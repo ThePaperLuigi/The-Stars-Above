@@ -8,95 +8,93 @@ namespace StarsAbove.Systems;
 
 public class UIVideo(Asset<Video> video) : UIElement
 {
-	private readonly Asset<Video>? video = video;
-	private VideoPlayer videoPlayer = null;
-	public bool StartVideo { get; set; } = true;
-	public bool FinishedVideo { get; set; } = false;
-	public Color BackgroundColor { get; set; } = Color.Black;
+    private const int StartupTimeoutTicks = 120;
+
+    private VideoPlayer videoPlayer;
+    private Texture2D firstFrame;
+    private bool playbackPrepared;
+    private int startupTicks;
+
+    internal bool PlaybackRequested { get; set; }
+    internal bool WaitingForFirstFrame => PlaybackRequested && videoPlayer?.State != MediaState.Playing;
+    internal bool FinishedVideo => StartupTimedOut || PlaybackStopped;
+    internal Color IntroColor { get; init; } = Color.Black;
+    public Color BackgroundColor { get; set; } = Color.Black;
+
+    private bool StartupTimedOut => startupTicks >= StartupTimeoutTicks;
+    private bool PlaybackStopped => playbackPrepared && videoPlayer.State == MediaState.Stopped;
 
     public override void OnDeactivate()
     {
-        // Clear the video player object
+        ResetPlayback();
         videoPlayer?.Dispose();
         videoPlayer = null;
     }
 
-    public override void Update(GameTime gameTime)
+    internal void ResetPlayback()
     {
-		// Check if the video file is valid
-        if (this.video?.Value is not Video video)
-        {
-            return;
-        }
-
-        // Ensure that the video player object exists
-        videoPlayer ??= new();
-
-        // Wait for the start signal to play the video
-        if (StartVideo)
-        {
-            // Set videoplayer settings and then play the video 
-            videoPlayer.IsLooped = false;
-            videoPlayer.Play(video);
-
-            // Set flags
-            StartVideo = false;
-            FinishedVideo = false;
-        }
-
-        // Wait for the video to finish playing
-        if (videoPlayer.State != MediaState.Playing)
-        {
-            // Stop the video from playing
-            videoPlayer.Stop();
-
-            // Set flags
-            FinishedVideo = true;
-        }
+        videoPlayer?.Stop();
+        firstFrame = null;
+        playbackPrepared = false;
+        startupTicks = 0;
+        PlaybackRequested = false;
     }
 
+    public override void Update(GameTime gameTime)
+    {
+        if (!playbackPrepared && video.IsLoaded && video.Value is Video clip)
+        {
+            videoPlayer ??= new();
+            videoPlayer.IsMuted = true;
+            videoPlayer.Play(clip);
+            videoPlayer.Pause();
+            playbackPrepared = true;
+        }
+
+        if (WaitingForFirstFrame)
+        {
+            startupTicks++;
+        }
+    }
+//If the video doesn't load right away (first load, etc) waits
     protected override void DrawSelf(SpriteBatch spriteBatch)
-	{
-        // Check if the video is currently playing
-        if (videoPlayer?.State != MediaState.Playing)
+    {
+        bool startingPlayback = videoPlayer?.State == MediaState.Paused;
+        if (startingPlayback && !StartupTimedOut)
+        {
+            firstFrame ??= videoPlayer.GetTexture();
+        }
+
+        if (!PlaybackRequested || PlaybackStopped)
         {
             return;
         }
 
-        // Get the size of the UI element.
-		CalculatedStyle dimensions = GetDimensions();
+        Texture2D frameTexture = null;
+        if (!StartupTimedOut)
+        {
+            frameTexture = startingPlayback ? firstFrame : videoPlayer?.GetTexture();
+        }
+        CalculatedStyle dimensions = GetDimensions();
 
-        // Draw a black background to fill the entire screen
         spriteBatch.Draw(
             TextureAssets.MagicPixel.Value,
             dimensions.Position(),
             new Rectangle(0, 0, (int)Math.Ceiling(dimensions.Width), (int)Math.Ceiling(dimensions.Height)),
-            BackgroundColor,
+            frameTexture == null ? IntroColor : BackgroundColor,
             0f,
             Vector2.Zero,
             1f,
             SpriteEffects.None,
             0);
 
-        // Get the current frame of the video as a Texture2D
-        Texture2D frameTexture = videoPlayer.GetTexture();
+        if (frameTexture == null)
+        {
+            return;
+        }
 
-        // Get the size of the texture in pixels
-        int width = frameTexture.Width;
-        int height = frameTexture.Height;
-
-        // Determine the scale on the X an Y
-        float scaleX = dimensions.Width / width;
-        float scaleY = dimensions.Height / height;
-
-        // Get the smallest scale
-        float scale = Math.Min(scaleX, scaleY);
-
-        // Draw the frame of the video to the element with
-        // the appropriate scale to fill the entire screen.
-        // When not on 16:9 aspect ratio the black background
-        // will be visible on the places not covered by the video.
-		spriteBatch.Draw(
+        float scale = Math.Min(dimensions.Width / frameTexture.Width, dimensions.Height / frameTexture.Height);
+        spriteBatch.Draw(
             frameTexture,
             dimensions.Center(),
             frameTexture.Bounds,
@@ -106,5 +104,12 @@ public class UIVideo(Asset<Video> video) : UIElement
             scale,
             SpriteEffects.None,
             0f);
-	}
+
+        if (startingPlayback)
+        {
+            firstFrame = null;
+            videoPlayer.IsMuted = false;
+            videoPlayer.Resume();
+        }
+    }
 }

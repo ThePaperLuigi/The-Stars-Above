@@ -10,10 +10,11 @@ namespace StarsAbove.UI.CutsceneUI
 {
     internal class CutsceneUI : UIState
 	{
+        private const int VideoPreparationTicks = 10;
+
         // ----- Variables -----
         private float _cutsceneIntroAlpha = 0;
         private float _cutsceneExitAlpha = 0;
-        private bool _anyCutsceneActive;
 
         // ----- UI Elements -----
         private UIElement _area;
@@ -43,7 +44,7 @@ namespace StarsAbove.UI.CutsceneUI
             _area.Height.Set(0f, 1f);
             Append(_area);
 
-            _edinGenesisQuasarVideo = new UIVideo(Request<Video>("StarsAbove/Video/EdinGenesisQuasar"));
+            _edinGenesisQuasarVideo = new UIVideo(Request<Video>("StarsAbove/Video/EdinGenesisQuasar")) { IntroColor = Color.Transparent };
             _edinGenesisQuasarVideo.Top.Set(0f, 0f);
             _edinGenesisQuasarVideo.Left.Set(0f, 0f);
             _edinGenesisQuasarVideo.Width.Set(0f, 1f);
@@ -55,7 +56,7 @@ namespace StarsAbove.UI.CutsceneUI
             _nalhaunCutsceneVideo.Width.Set(0f, 1f);
             _nalhaunCutsceneVideo.Height.Set(0f, 1f);
 
-            _tsukiCutsceneVideo = new UIVideo(Request<Video>("StarsAbove/Video/TsukiyomiBossCutscene"));
+            _tsukiCutsceneVideo = new UIVideo(Request<Video>("StarsAbove/Video/TsukiyomiBossCutscene")) { IntroColor = Color.White };
             _tsukiCutsceneVideo.Top.Set(0f, 0f);
             _tsukiCutsceneVideo.Left.Set(0f, 0f);
             _tsukiCutsceneVideo.Width.Set(0f, 1f);
@@ -67,19 +68,19 @@ namespace StarsAbove.UI.CutsceneUI
             _tsukiCutsceneVideo2.Width.Set(0f, 1f);
             _tsukiCutsceneVideo2.Height.Set(0f, 1f);
 
-            _warriorCutsceneVideo = new UIVideo(Request<Video>("StarsAbove/Video/WarriorIntroCutscene"));
+            _warriorCutsceneVideo = new UIVideo(Request<Video>("StarsAbove/Video/WarriorIntroCutscene")) { IntroColor = Color.White };
             _warriorCutsceneVideo.Top.Set(0f, 0f);
             _warriorCutsceneVideo.Left.Set(0f, 0f);
             _warriorCutsceneVideo.Width.Set(0f, 1f);
             _warriorCutsceneVideo.Height.Set(0f, 1f);
 
-            _warriorCutsceneVideo2 = new UIVideo(Request<Video>("StarsAbove/Video/WarriorFinalPhaseCutscene"));
+            _warriorCutsceneVideo2 = new UIVideo(Request<Video>("StarsAbove/Video/WarriorFinalPhaseCutscene")) { IntroColor = Color.White };
             _warriorCutsceneVideo2.Top.Set(0f, 0f);
             _warriorCutsceneVideo2.Left.Set(0f, 0f);
             _warriorCutsceneVideo2.Width.Set(0f, 1f);
             _warriorCutsceneVideo2.Height.Set(0f, 1f);
 
-            _starfarerIntroVideo = new UIVideo(Request<Video>("StarsAbove/Video/StarfarerIntroCutscene"));
+            _starfarerIntroVideo = new UIVideo(Request<Video>("StarsAbove/Video/StarfarerIntroCutscene")) { IntroColor = Color.White };
             _starfarerIntroVideo.Top.Set(0f, 0f);
             _starfarerIntroVideo.Left.Set(0f, 0f);
             _starfarerIntroVideo.Width.Set(0f, 1f);
@@ -183,43 +184,33 @@ namespace StarsAbove.UI.CutsceneUI
             }
         }
 
-		public override void Update(GameTime gameTime)
+        public override void Update(GameTime gameTime)
         {
             _cutsceneIntroAlpha = MathHelper.Clamp(_cutsceneIntroAlpha, 0f, 1f);
             _cutsceneExitAlpha = MathHelper.Clamp(_cutsceneExitAlpha, 0f, 1f);
 
-            bool introWhite = false; //If true, intro is white. If false, intro is black.
-            bool outroWhite = false; //If true, outro is white. If false, outro is black.
-
             AstarteDriver();
-            NalhaunCutscene();
-            TsukiCutscene(ref introWhite, ref outroWhite);
-            TsukiCutscene2(ref introWhite, ref outroWhite);
-            WarriorCutscene1(ref introWhite, ref outroWhite);
-            WarriorCutscene2(ref introWhite, ref outroWhite);
-            IntroCutscene(ref introWhite, ref outroWhite);
+            UpdateCutscene(_nalhaunCutsceneVideo, BossPlayer.nalhaunCutsceneProgress, outroWhite: false);
+            UpdateCutscene(_tsukiCutsceneVideo, BossPlayer.tsukiCutsceneProgress, outroWhite: false);
+            UpdateCutscene(_tsukiCutsceneVideo2, BossPlayer.tsukiCutscene2Progress, outroWhite: true);
+            UpdateCutscene(_warriorCutsceneVideo, BossPlayer.warriorCutsceneProgress, outroWhite: true);
+            UpdateCutscene(_warriorCutsceneVideo2, BossPlayer.warriorCutsceneProgress2, outroWhite: true);
+            UpdateCutscene(_starfarerIntroVideo, BossPlayer.introCutsceneProgress, outroWhite: true);
 
-            if (StarsAbovePlayer.chosenStarfarer == 1)
+            if (BossPlayer.introCutsceneProgress == 1)
             {
-                AsphodeneFF(ref introWhite, ref outroWhite);
+                StarsAbovePlayer.seenIntroCutscene = true;
             }
-            else if (StarsAbovePlayer.chosenStarfarer == 2)
-            {
-                EridaniFF(ref introWhite, ref outroWhite);
-            }
+
+            int fireflyProgress = BossPlayer.ffCutsceneProgress;
+            int chosenStarfarer = StarsAbovePlayer.chosenStarfarer;
+            UpdateCutscene(_asphodeneFFVideo, chosenStarfarer == 1 ? fireflyProgress : 0, outroWhite: true);
+            UpdateCutscene(_eridaniFFVideo, chosenStarfarer == 2 ? fireflyProgress : 0, outroWhite: true);
 
             if (BossPlayer.VideoDuration == 0)
             {
-                if (outroWhite)
-                {
-                    BossPlayer.BlackAlpha = 0f;
-                    BossPlayer.WhiteAlpha = 1f;
-                }
-                else
-                {
-                    BossPlayer.WhiteAlpha = 0f;
-                    BossPlayer.BlackAlpha = 1f;
-                }
+                BossPlayer.BlackAlpha = 0f;
+                BossPlayer.WhiteAlpha = 1f;
             }
 
             BossPlayer.WhiteAlpha -= 0.01f;
@@ -230,81 +221,38 @@ namespace StarsAbove.UI.CutsceneUI
 
         private void AstarteDriver()
         {
-            UIVideo Video = _edinGenesisQuasarVideo;
-            if (StarsAbovePlayer.astarteCutsceneProgress <= 60 && StarsAbovePlayer.astarteCutsceneProgress > 0)
+            int progress = StarsAbovePlayer.astarteCutsceneProgress;
+            if (progress is > 0 and <= 60)
             {
                 _cutsceneIntroAlpha += 0.05f;
-
             }
 
             _cutsceneExitAlpha -= 0.02f;
             if (StarsAbovePlayer.WhiteFade >= 20)
             {
                 _cutsceneExitAlpha = 1f;
-
             }
 
-            if (StarsAbovePlayer.astarteCutsceneProgress == 1)
+            if (UpdateVideo(_edinGenesisQuasarVideo, progress))
+            {
+                BossPlayer.WhiteAlpha = 1f;
+            }
+
+            if (_edinGenesisQuasarVideo.WaitingForFirstFrame)
+            {
+                _cutsceneIntroAlpha = 1f;
+            }
+            else if (progress <= 0)
             {
                 _cutsceneIntroAlpha = 0f;
-                _anyCutsceneActive = true;
-                _edinGenesisQuasarVideo.FinishedVideo = false;
-                _edinGenesisQuasarVideo.StartVideo = true;
-                _area.Append(_edinGenesisQuasarVideo);
-            }
-
-            if (Video.FinishedVideo)
-            {
-                Video.FinishedVideo = false;
-                _anyCutsceneActive = false;
-                BossPlayer.WhiteAlpha = 1f;
-
-                _edinGenesisQuasarVideo.Remove();
-            }
-        }
-        
-        private void NalhaunCutscene()
-        {
-            UIVideo Video = _nalhaunCutsceneVideo;
-            var cutsceneProgress = BossPlayer.nalhaunCutsceneProgress;
-
-            if (cutsceneProgress <= 60 && cutsceneProgress > 0)
-            {
-                BossPlayer.BlackAlpha += 0.1f;
-            }
-            
-            if (cutsceneProgress == 1)
-            {
-                _anyCutsceneActive = true;
-
-                Video.FinishedVideo = false;
-                Video.StartVideo = true;
-                _area.Append(Video);
-            }
-
-            if (Video.FinishedVideo)
-            {
-                Video.FinishedVideo = false;
-                _anyCutsceneActive = false;
-
-                BossPlayer.BlackAlpha = 1f;
-
-                Video.Remove();
             }
         }
 
-        private void TsukiCutscene(ref bool introWhite, ref bool outroWhite)
+        private void UpdateCutscene(UIVideo video, int progress, bool outroWhite)
         {
-            UIVideo Video = _tsukiCutsceneVideo;
-            var cutsceneProgress = BossPlayer.tsukiCutsceneProgress;
-
-            introWhite = true;
-            outroWhite = false;
-
-            if (cutsceneProgress <= 60 && cutsceneProgress > 0)
+            if (progress is > 0 and <= 60)
             {
-                //If the cutscene hasn't started yet, give time for the screen to fade.
-                if (introWhite)
+                if (video.IntroColor == Color.White)
                 {
                     BossPlayer.WhiteAlpha += 0.1f;
                 }
@@ -314,271 +262,38 @@ namespace StarsAbove.UI.CutsceneUI
                 }
             }
 
-            if (cutsceneProgress == 1)
+            if (UpdateVideo(video, progress))
             {
-                _anyCutsceneActive = true;
-
-                Video.FinishedVideo = false;
-                Video.StartVideo = true;
-
-                _area.Append(Video);
-            }
-
-            if (Video.FinishedVideo)
-            {
-                Video.FinishedVideo = false;
-                _anyCutsceneActive = false;
-
-                BossPlayer.BlackAlpha = 1f;
-                Video.Remove();
-            }
-        }
-
-        private void TsukiCutscene2(ref bool introWhite, ref bool outroWhite)
-        {
-            UIVideo Video = _tsukiCutsceneVideo2;
-            var cutsceneProgress = BossPlayer.tsukiCutscene2Progress;
-
-            introWhite = false;
-            outroWhite = true;
-
-            if (cutsceneProgress <= 60 && cutsceneProgress > 0)
-            {
-                //If the cutscene hasn't started yet, give time for the screen to fade.
-                if (introWhite)
+                if (outroWhite)
                 {
-                    BossPlayer.WhiteAlpha += 0.1f;
+                    BossPlayer.WhiteAlpha = 1f;
                 }
                 else
                 {
-                    BossPlayer.BlackAlpha += 0.1f;
+                    BossPlayer.BlackAlpha = 1f;
                 }
-            }
-
-            if (cutsceneProgress == 1)
-            {
-                _anyCutsceneActive = true;
-
-                Video.FinishedVideo = false;
-                Video.StartVideo = true;
-
-                _area.Append(Video);
-
-            }
-
-            if(Video.FinishedVideo)
-            {
-                Video.FinishedVideo = false;
-                _anyCutsceneActive = false;
-
-                BossPlayer.WhiteAlpha = 1f;
-                Video.Remove();
             }
         }
-
-        private void WarriorCutscene1(ref bool introWhite, ref bool outroWhite)
+        private bool UpdateVideo(UIVideo video, int progress)
         {
-            UIVideo Video = _warriorCutsceneVideo;
-            var cutsceneProgress = BossPlayer.warriorCutsceneProgress;
-
-            introWhite = true;
-            outroWhite = true;
-
-            if (cutsceneProgress <= 60 && cutsceneProgress > 0)
+            bool finished = video.FinishedVideo;
+            if (finished || (progress <= 0 && video.Parent != null && !video.PlaybackRequested))
             {
-                //If the cutscene hasn't started yet, give time for the screen to fade.
-                if (introWhite)
-                {
-                    BossPlayer.WhiteAlpha += 0.1f;
-                }
-                else
-                {
-                    BossPlayer.BlackAlpha += 0.1f;
-                }
-
-
+                video.ResetPlayback();
+                video.Remove();
             }
 
-            if (cutsceneProgress == 1)
+            if (progress == 1)
             {
-                _anyCutsceneActive = true;
-
-                Video.FinishedVideo = false;
-                Video.StartVideo = true;
-
-                _area.Append(Video);
+                video.PlaybackRequested = true;
+                _area.Append(video);
             }
-
-            if (Video.FinishedVideo)
+            else if (progress is > 1 and <= VideoPreparationTicks && video.Parent == null)
             {
-                Video.FinishedVideo = false;
-                _anyCutsceneActive = false;
-
-                BossPlayer.WhiteAlpha = 1f;
-                Video.Remove();
-            }
-        }
-
-        private void WarriorCutscene2(ref bool introWhite, ref bool outroWhite)
-        {
-            UIVideo Video = _warriorCutsceneVideo2;
-            var cutsceneProgress = BossPlayer.warriorCutsceneProgress2;
-
-            introWhite = true;
-            outroWhite = true;
-
-            if (cutsceneProgress <= 60 && cutsceneProgress > 0)
-            {
-                //If the cutscene hasn't started yet, give time for the screen to fade.
-                if (introWhite)
-                {
-                    BossPlayer.WhiteAlpha += 0.1f;
-                }
-                else
-                {
-                    BossPlayer.BlackAlpha += 0.1f;
-                }
+                _area.Append(video);
             }
 
-            if (cutsceneProgress == 1)
-            {
-                _anyCutsceneActive = true;
-
-                Video.FinishedVideo = false;
-                Video.StartVideo = true;
-
-                _area.Append(Video);
-            }
-
-            if (Video.FinishedVideo)
-            {
-                Video.FinishedVideo = false;
-                _anyCutsceneActive = false;
-
-                BossPlayer.WhiteAlpha = 1f;
-                Video.Remove();
-            }
-        }
-
-        private void IntroCutscene(ref bool introWhite, ref bool outroWhite)
-        {
-            UIVideo Video = _starfarerIntroVideo;
-            var cutsceneProgress = BossPlayer.introCutsceneProgress;
-
-            introWhite = true;
-            outroWhite = true;
-
-            if (cutsceneProgress <= 60 && cutsceneProgress > 0)
-            {
-                //If the cutscene hasn't started yet, give time for the screen to fade.
-                if (introWhite)
-                {
-                    BossPlayer.WhiteAlpha += 0.1f;
-                }
-                else
-                {
-                    BossPlayer.BlackAlpha += 0.1f;
-                }
-            }
-
-            if (cutsceneProgress == 1)
-            {
-                _anyCutsceneActive = true;
-
-                Video.FinishedVideo = false;
-                Video.StartVideo = true;
-                StarsAbovePlayer.seenIntroCutscene = true;
-                _area.Append(Video);
-            }
-
-            if (Video.FinishedVideo)
-            {
-                Video.FinishedVideo = false;
-                _anyCutsceneActive = false;
-
-                BossPlayer.WhiteAlpha = 1f;
-                Video.Remove();
-            }
-        }
-
-        private void AsphodeneFF(ref bool introWhite, ref bool outroWhite)
-        {
-            UIVideo Video = _asphodeneFFVideo;
-            var cutsceneProgress = BossPlayer.ffCutsceneProgress;
-
-            introWhite = false;
-            outroWhite = true;
-
-            if (cutsceneProgress <= 60 && cutsceneProgress > 0)
-            {
-                //If the cutscene hasn't started yet, give time for the screen to fade.
-                if (introWhite)
-                {
-                    BossPlayer.WhiteAlpha += 0.1f;
-                }
-                else
-                {
-                    BossPlayer.BlackAlpha += 0.1f;
-                }
-            }
-
-            if (cutsceneProgress == 1)
-            {
-                _anyCutsceneActive = true;
-
-                Video.FinishedVideo = false;
-                Video.StartVideo = true;
-                _area.Append(Video);
-            }
-
-            if (Video.FinishedVideo)
-            {
-                Video.FinishedVideo = false;
-                _anyCutsceneActive = false;
-
-                BossPlayer.WhiteAlpha = 1f;
-                Video.Remove();
-            }
-        }
-
-        private void EridaniFF(ref bool introWhite, ref bool outroWhite)
-        {
-            UIVideo Video = _eridaniFFVideo;
-            var cutsceneProgress = BossPlayer.ffCutsceneProgress;
-
-            introWhite = false;
-            outroWhite = true;
-
-            if (cutsceneProgress <= 60 && cutsceneProgress > 0)
-            {//If the cutscene hasn't started yet, give time for the screen to fade.
-
-                if (introWhite)
-                {
-                    BossPlayer.WhiteAlpha += 0.1f;
-                }
-                else
-                {
-                    BossPlayer.BlackAlpha += 0.1f;
-                }
-            }
-
-            if (cutsceneProgress == 1)
-            {
-                _anyCutsceneActive = true;
-
-                Video.FinishedVideo = false;
-                Video.StartVideo = true;
-                _area.Append(Video);
-            }
-
-            if (Video.FinishedVideo)
-            {
-                Video.FinishedVideo = false;
-                _anyCutsceneActive = false;
-
-                BossPlayer.WhiteAlpha = 1f;
-                Video.Remove();
-            }
+            return finished;
         }
     }
 }
