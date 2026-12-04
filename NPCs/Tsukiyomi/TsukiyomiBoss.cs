@@ -150,18 +150,7 @@ namespace StarsAbove.NPCs.Tsukiyomi
 		}
         public override void BossLoot(ref string name, ref int potionType)
         {
-			
-			potionType = ItemID.None;
-
-            NPC.SetEventFlagCleared(ref DownedBossSystem.downedTsuki, -1);
-
-            DownedBossSystem.downedTsuki = true;
-
-            if (Main.netMode == NetmodeID.Server)
-            {
-                NetMessage.SendData(MessageID.WorldData); // Immediately inform clients of new world state.
-            }
-
+            potionType = ItemID.None;
             base.BossLoot(ref name, ref potionType);
         }
         public override bool CheckDead()
@@ -179,6 +168,7 @@ namespace StarsAbove.NPCs.Tsukiyomi
 		}
         public override void OnKill()
         {
+            DownedBossSystem.RecordSubworldBossDefeat(DownedBossSystem.SubworldBoss.Tsukiyomi);
             NPC.SetEventFlagCleared(ref DownedBossSystem.downedStarfarers, -1);
 
             DownedBossSystem.downedStarfarers = true;
@@ -1114,16 +1104,7 @@ namespace StarsAbove.NPCs.Tsukiyomi
 			NPC.dontTakeDamage = true;
 			
 			NPC.localAI[1] += 1f;
-
-            NPC.SetEventFlagCleared(ref DownedBossSystem.downedTsuki, -1);
-
-            DownedBossSystem.downedTsuki = true;
-
-            if (Main.netMode == NetmodeID.Server)
-            {
-                NetMessage.SendData(MessageID.WorldData); // Immediately inform clients of new world state.
-            }
-
+            DownedBossSystem.RecordSubworldBossDefeat(DownedBossSystem.SubworldBoss.Tsukiyomi);
 
             if (NPC.localAI[1] == 10)
             {

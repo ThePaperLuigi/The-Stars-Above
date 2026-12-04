@@ -130,7 +130,6 @@ namespace StarsAbove.Systems.Items
 
         public int OldHP;
         public int HeldWeaponTypeChoice;
-
         //Increase damage of effects
         public float damageModAdditive;
         public float damageModMultiplicative;
@@ -161,13 +160,10 @@ namespace StarsAbove.Systems.Items
 
         public override GlobalItem Clone(Item item, Item itemClone)
         {
-            if (item.TryGetGlobalItem(out ItemMemorySystem fromItem)
-                && itemClone.TryGetGlobalItem(out ItemMemorySystem toItem))
-            {
-                toItem.legendaryShieldMemories = new List<int>(fromItem.legendaryShieldMemories);
-            }
-
-            return base.Clone(item, itemClone);
+        //Ensure the list is saved properly (hopefully fixes issues with missing weapon memories
+            var clone = (ItemMemorySystem)base.Clone(item, itemClone);
+            clone.legendaryShieldMemories = new List<int>(legendaryShieldMemories);
+            return clone;
         }
 
         public override void NetSend(Item item, BinaryWriter writer)
@@ -210,21 +206,11 @@ namespace StarsAbove.Systems.Items
                 // Read the tarot card
                 tarotCardType = reader.ReadInt32();
                 
-                // Read the shield memories
                 var count = reader.ReadInt32();
-
-                // Only read additional data when the count is
-                // greater than zero
-                if (count > 0)
+                legendaryShieldMemories.Clear();
+                for (int i = 0; i < count; i++)
                 {
-                    // Reset list
-                    legendaryShieldMemories = [];
-                    
-                    // Loop and read
-                    for (var i = 0; i < count; i++)
-                    {
-                        legendaryShieldMemories.Add(reader.ReadInt32());
-                    }
+                    legendaryShieldMemories.Add(reader.ReadInt32());
                 }
             }
             
@@ -267,7 +253,7 @@ namespace StarsAbove.Systems.Items
                 itemMemorySlot3 = tag.GetInt("M3");
                 tarotCardType = tag.GetInt("TarotEffect");
 
-                legendaryShieldMemories = (List<int>)tag.GetList<int>("LegendaryShieldMemoryList");
+                legendaryShieldMemories = new List<int>(tag.GetList<int>("LegendaryShieldMemoryList"));
             }
             
             base.LoadData(item, tag);
@@ -290,23 +276,24 @@ namespace StarsAbove.Systems.Items
         }
         public override bool? UseItem(Item item, Player player)
         {
-            if(ChoiceGlasses && !player.HasBuff(BuffType<ChoiceGlassesLock>()) && player.GetModPlayer<StarsAbovePlayer>().inCombat > 0)
+            var memories = GetActiveMemories(item, player);
+            if(memories.ChoiceGlasses && !player.HasBuff(BuffType<ChoiceGlassesLock>()) && player.GetModPlayer<StarsAbovePlayer>().inCombat > 0)
             {
                 player.AddBuff(BuffType<ChoiceGlassesLock>(), 60 * 60);
                 HeldWeaponTypeChoice = item.type;
             }
-            if(PowerMoon && player.altFunctionUse == 2  && !player.HasBuff(BuffType<PowerMoonCooldown>()))
+            if(memories.PowerMoon && player.altFunctionUse == 2  && !player.HasBuff(BuffType<PowerMoonCooldown>()))
             {
                 player.AddBuff(BuffType<PowerMoonCooldown>(), 60 * 4);
                 player.GetModPlayer<StarsAbovePlayer>().novaGauge += 4;
             }
-            if (RuinedCrown && player.altFunctionUse == 2 && !player.HasBuff(BuffType<RuinedCrownCooldown>()))
+            if (memories.RuinedCrown && player.altFunctionUse == 2 && !player.HasBuff(BuffType<RuinedCrownCooldown>()))
             {
                 player.AddBuff(BuffType<RuinedCrownCooldown>(), 60 * 10);
                 player.AddBuff(BuffType<RuinedCrownBuff>(), 60 * 2);
 
             }
-            if (CrystalshotCartridge && player.altFunctionUse == 2 && !player.HasBuff(BuffType<CrystalshotCooldown>()))
+            if (memories.CrystalshotCartridge && player.altFunctionUse == 2 && !player.HasBuff(BuffType<CrystalshotCooldown>()))
             {
                 Vector2 velocity = Vector2.Normalize(player.DirectionTo(player.GetModPlayer<StarsAbovePlayer>().playerMousePos)) * 10f;
 
@@ -340,7 +327,7 @@ namespace StarsAbove.Systems.Items
 
             }
 
-            if (Trumpet)
+            if (memories.Trumpet)
             {
                 SoundEngine.PlaySound(StarsAboveAudio.SFX_Trumpet, player.Center);
             }
@@ -348,7 +335,7 @@ namespace StarsAbove.Systems.Items
         }
         public override void ModifyManaCost(Item item, Player player, ref float reduce, ref float mult)
         {
-            if (LonelyBand && ItemsThatHaveMultiplayerEffects.Contains(item.type) && Main.netMode == NetmodeID.SinglePlayer)
+            if (GetActiveMemories(item, player).LonelyBand && ItemsThatHaveMultiplayerEffects.Contains(item.type) && Main.netMode == NetmodeID.SinglePlayer)
             {
                 reduce -= 0.8f;
             }
@@ -357,24 +344,26 @@ namespace StarsAbove.Systems.Items
         int dekuNutCD;
         public override void OnConsumeMana(Item item, Player player, int manaConsumed)
         {
-            if(DekuNut)
+            var memories = GetActiveMemories(item, player);
+            if(memories.DekuNut)
             {
-                if(dekuNutCD <= 0)
+                if(memories.dekuNutCD <= 0)
                 {
                     player.Heal(1);
-                    dekuNutCD = 3;
+                    memories.dekuNutCD = 3;
                     return;
                 }
-                dekuNutCD--;
+                memories.dekuNutCD--;
             }
 
             base.OnConsumeMana(item, player, manaConsumed);
         }
         public override void OnConsumeItem(Item item, Player player)
         {
-            if(item.healLife > 0 && AetherBarrel)
+            var modPlayer = player.GetModPlayer<ItemMemorySystemPlayer>();
+            if(item.healLife > 0 && modPlayer.GetHeldMemories()?.AetherBarrel == true)
             {
-                player.GetModPlayer<ItemMemorySystemPlayer>().powderCharges = 2;
+                modPlayer.powderCharges = 2;
             }
 
 
@@ -382,11 +371,12 @@ namespace StarsAbove.Systems.Items
         }
         public override void ModifyShootStats(Item item, Player player, ref Vector2 position, ref Vector2 velocity, ref int type, ref int damage, ref float knockback)
         {
-            if(ChronalDecelerator)
+            var memories = GetActiveMemories(item, player);
+            if(memories.ChronalDecelerator)
             {
                 velocity *= 2f;
             }
-            if(MercenaryAuracite)
+            if(memories.MercenaryAuracite)
             {
                 knockback = 0f;
             }
@@ -394,13 +384,29 @@ namespace StarsAbove.Systems.Items
         }
         public override void UpdateInventory(Item item, Player player)
         {
+            UpdateMemories(item, player);
+        }
+        public override void UpdateAccessory(Item item, Player player, bool hideVisual)
+        {
+            if (item.type == ItemType<LegendaryShield>())
+            {
+                UpdateMemories(item, player);
+                player.GetModPlayer<ItemMemorySystemPlayer>().EquippedShieldMemories = this;
+            }
+        }
+
+        private ItemMemorySystem GetActiveMemories(Item item, Player player)
+        {
+            return item == player.HeldItem
+                ? player.GetModPlayer<ItemMemorySystemPlayer>().EquippedShieldMemories ?? this
+                : this;
+        }
+
+        private void UpdateMemories(Item item, Player player)
+        {
             if ((StarsAboveGlobalItem.AstralWeapons.Contains(item.type) || StarsAboveGlobalItem.UmbralWeapons.Contains(item.type) || StarsAboveGlobalItem.SpatialWeapons.Contains(item.type)) && tarotCardType == -1)
             {
                 tarotCardType = Main.rand.Next(0, 20);
-            }
-            if(player.GetModPlayer<WeaponPlayer>().LegendaryShieldEquippedAsAccessory)
-            {
-                return;
             }
             ResetMemories(player);
             if (itemMemorySlot1 != 0)
@@ -415,63 +421,33 @@ namespace StarsAbove.Systems.Items
             {
                 CheckMemories(item, itemMemorySlot3, player);
             }
-            //Special code for the Legendary Shield's ability to eat all memories
-            if(item.type == ModContent.ItemType<LegendaryShield>())
+            if (item.type == ItemType<LegendaryShield>())
             {
-                if(legendaryShieldMemories == null)
+                foreach (int memory in legendaryShieldMemories)
                 {
-
+                    CheckMemories(item, memory, player);
                 }
-                else
-                {
-                    for (int i = 0; i < legendaryShieldMemories.Count; i++)
-                    {
-                        CheckMemories(item, legendaryShieldMemories[i], player);
-
-                    }
-                }
-                
             }
-            //All effects are processed at the end just in case some weapons have 'buff other effect' effects
-            BuffMemories(player, item);
+            BuffMemories(player);
             Memories(player, item);
         }
-        public override void UpdateEquip(Item item, Player player)
-        {
-            ResetMemories(player);
 
-            //The Legendary Shield can also be equipped as an accessory
-            if (item.type == ModContent.ItemType<LegendaryShield>())
-            {
-                for (int i = 0; i < legendaryShieldMemories.Count; i++)
-                {
-                    CheckMemories(item, legendaryShieldMemories[i], player);
-                }
-            }//All effects are processed at the end just in case some weapons have 'buff other effect' effects
-            BuffMemories(player, item);
-            Memories(player, item);
-
-            SyncMemoriesToModPlayer(player);
-
-        }
-        public override void UpdateAccessory(Item item, Player player, bool hideVisual)
-        {
-           
-        }
-        public override void HoldItem(Item item, Player player)
-        {
-            if (player.GetModPlayer<WeaponPlayer>().LegendaryShieldEquippedAsAccessory)
-            {
-                return;
-            }
-            SyncMemoriesToModPlayer(player);
-
-            
-        }
-
-        private void SyncMemoriesToModPlayer(Player player)
+        internal void ApplyPlayerEffects(Player player)
         {
             var modPlayer = player.GetModPlayer<ItemMemorySystemPlayer>();
+            modPlayer.cooldownMod = cooldownReductionMod;
+            if (NetheriteBar)
+            {
+                player.statDefense += 4;
+            }
+            if (MercenaryAuracite)
+            {
+                player.GetCritChance(DamageClass.Generic) += modPlayer.MercenaryCritChance;
+            }
+            if (Aeonseal && modPlayer.aeonsealPath == 5)
+            {
+                player.statDefense += Math.Min(30, (int)(player.HeldItem.damage * 0.01));
+            }
             modPlayer.ChoiceGlasses = ChoiceGlasses;//1
             modPlayer.RedSpiderLily = RedSpiderLily;//2
             modPlayer.AetherBarrel = AetherBarrel;//3
@@ -531,7 +507,7 @@ namespace StarsAbove.Systems.Items
 
         }
 
-        public override void ModifyWeaponDamage(Item item, Player player, ref StatModifier damage)
+        internal void ApplyWeaponDamage(Item item, Player player, ref StatModifier damage)
         {
             if(ReprintedBlueprint && player.ShoppingZone_AnyBiome)
             {
@@ -787,7 +763,6 @@ namespace StarsAbove.Systems.Items
                 }
             }
 
-            base.ModifyWeaponDamage(item, player, ref damage);
         }
         private void ResetMemories(Player player)
         {
@@ -874,7 +849,7 @@ namespace StarsAbove.Systems.Items
         }
 
         //Memories which provide buffs to other memories are calculated first.
-        private void BuffMemories(Player player, Item item)
+        private void BuffMemories(Player player)
         {
             if(SigilOfHope)
             {
@@ -892,11 +867,6 @@ namespace StarsAbove.Systems.Items
             {
                 damageModAdditive += 0.08f;
             }
-            if (Aeonseal && player.GetModPlayer<ItemMemorySystemPlayer>().aeonsealPath == 5)
-            {
-                player.statDefense += Math.Min(30,(int)(item.damage * 0.01));
-            }
-            player.GetModPlayer<ItemMemorySystemPlayer>().cooldownMod = cooldownReductionMod;
         }
         //All other memories.
         private void Memories(Player player, Item item)
@@ -932,7 +902,7 @@ namespace StarsAbove.Systems.Items
             SetMemory(slot, 18, "Trumpet", ref Trumpet, item, player);
             SetMemory(slot, 19, "GuppyHead", ref GuppyHead, item, player);
             SetMemory(slot, 20, "Pawn", ref Pawn, item, player);
-            SetMemory(slot, 21, "ReprintedBlueprint", ref Pawn, item, player);
+            SetMemory(slot, 21, "ReprintedBlueprint", ref ReprintedBlueprint, item, player);
             SetMemory(slot, 22, "ResonanceGem", ref ResonanceGem, item, player);
 
             SetMemory(slot, 26, "RuinedCrown", ref RuinedCrown, item, player);
@@ -968,9 +938,7 @@ namespace StarsAbove.Systems.Items
             check = 100;//TarotCard
             if (slot == check)
             {
-                    TarotCard = true;
-                if (player.HeldItem == item)
-                    player.GetModPlayer<ItemMemorySystemPlayer>().TarotCard = true;
+                TarotCard = true;
                 string itemIcon = $"[i:{ItemType<TarotCard>()}]";
                 string itemName = "TarotCard";
                 string cardName = "";
@@ -1057,8 +1025,6 @@ namespace StarsAbove.Systems.Items
             if (slot == check)
             {
                 Aeonseal = true;
-                if (player.HeldItem == item)
-                    player.GetModPlayer<ItemMemorySystemPlayer>().Aeonseal = true;
                 string itemIcon = $"[i:{ItemType<Aeonseal>()}]";
                 string itemName = "Aeonseal";
                 string cardName = "";
@@ -1154,7 +1120,7 @@ namespace StarsAbove.Systems.Items
                     tooltipAddition = $"[i:{ItemType<Spatial>()}]";
                 }
                 
-                if (StarsAbove.showMemoryInfoKey.Old && item.damage > 0)
+                if (StarsAbove.showMemoryInfoKey.Old && (item.damage > 0 || item.type == ItemType<LegendaryShield>()))
                 {
                     foreach (var l in tooltips)
                     {
@@ -1293,6 +1259,32 @@ namespace StarsAbove.Systems.Items
         //Aeonseals
         public bool Aeonseal;
 
+        internal ItemMemorySystem EquippedShieldMemories;
+
+        public override void ModifyWeaponDamage(Item item, ref StatModifier damage)
+        {
+            ItemMemorySystem memories;
+            if (item == Player.HeldItem)
+            {
+                memories = GetHeldMemories();
+            }
+            else
+            {
+                item.TryGetGlobalItem(out memories);
+            }
+            memories?.ApplyWeaponDamage(item, Player, ref damage);
+        }
+
+        internal ItemMemorySystem GetHeldMemories()
+        {
+            if (EquippedShieldMemories != null)
+            {
+                return EquippedShieldMemories;
+            }
+
+            Item heldItem = Player.HeldItem;
+            return !heldItem.IsAir && heldItem.TryGetGlobalItem(out ItemMemorySystem memories) ? memories : null;
+        }
 
         public float cooldownMod;
 
@@ -1501,32 +1493,19 @@ namespace StarsAbove.Systems.Items
             {
                 aeonsealPath = Main.rand.Next(0, 11);
             }
-            if (Rageblade)
-            {
-                if (Player.GetModPlayer<StarsAbovePlayer>().inCombat <= 0)
-                {
-                    ragebladeStacks = 0;
-                }
-            }
-            else
-            {
-                ragebladeStacks = 0;
-
-            }
-            
-            if(NetheriteBar)
-            {
-                Player.statDefense += 4;
-            }
-            if(MercenaryAuracite)
-            {
-                Player.GetCritChance(DamageClass.Generic) += MercenaryCritChance;
-            }
             if(crystalshot > 0)
             {
                 Player.AddBuff(BuffType<CrystalshotPrepped>(), 10);
             }
             base.PreUpdate();
+        }
+        public override void PostUpdateEquips()
+        {
+            GetHeldMemories()?.ApplyPlayerEffects(Player);
+            if (!Rageblade || Player.GetModPlayer<StarsAbovePlayer>().inCombat <= 0)
+            {
+                ragebladeStacks = 0;
+            }
         }
         public override void PostUpdateRunSpeeds()
         {
@@ -1840,6 +1819,8 @@ namespace StarsAbove.Systems.Items
         }
         public override void ResetEffects()
         {
+            EquippedShieldMemories = null;
+            cooldownMod = 0f;
             ChoiceGlasses = false;//1
             RedSpiderLily = false;//2
             AetherBarrel = false;//3
@@ -1873,6 +1854,12 @@ namespace StarsAbove.Systems.Items
             SigilOfHope = false;//31
             JackalMask = false;//32
             KnightsShovelhead = false;//33
+
+            WetCrowbar = false;
+            CrystalshotCartridge = false;
+            OutbackWrangler = false;
+            LonelyBand = false;
+            StrangeScrap = false;
 
             //Each weapon has a random tarot card effect assigned.
             TarotCard = false;//100

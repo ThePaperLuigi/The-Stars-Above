@@ -6146,6 +6146,18 @@ Mods: {
 						// Eridani: We can't use this yet.
 					}
 				}
+
+				ThirteenthArcana: {
+					Unlocked: {
+						// Asphodene: This Stellar Nova deals potent area damage, and can even resurrect your friends.
+						// Eridani: This Nova strikes foes all around you, and can revive allies- if necessary.
+					}
+
+					Locked: {
+						// Asphodene: We don't have access to this yet.
+						// Eridani: We can't use this yet.
+					}
+				}
 			}
 
 			StellarNovaInfo: {
@@ -6404,6 +6416,8 @@ Mods: {
 			SpeedUpLight: 永恒之光受到催化，夜幕不再降临……
 			TsukiyomiBossChecklist: BossCheckList已经更新！并为你揭露了一位隐藏的敌人！
 			CanBeShimmeredSpoils: 可以被微光转化为星体残片
+			// ShowFullWeaponDescription: Hold the Weapon Action Key to display full description
+			// ShowShortWeaponDescription: Hold the Weapon Action Key to display short description
 			BlockedNova: 一位强大的敌人阻止你使用天体新星！
 			LockedChest: 这个箱子被一股神秘的力量锁住了……
 			UnlockedHairstyle: 一个新发型解锁了！
@@ -6854,6 +6868,2991 @@ Mods: {
 		}
 
 		Items: {
+			AegisDriver: {
+				Tooltip:
+					'''
+					当拥有40或以上的魔力值时，投掷出的武器会消耗40点魔力值，产生特殊效果
+					该武器会被赋能，造成更多的伤害，并使敌人受到灼烧
+					被灼烧的敌人被赋能的刀刃伤害时会受到更多伤害
+					若没有足够的魔力值，武器会失去赋能且只造成一半的伤害
+					赋能的武器命中敌人会向[c/FF5858:圣杯能量槽]充能
+					当[c/FF5858:圣杯能量槽]充能完成时，下一次命中敌人会清空[c/FF5858:圣杯能量槽]，并造成大量的暴击伤害
+					当手持该武器时，[c/FF5858:圣杯能量槽]也会缓缓充能
+					“这！就是天之圣杯的力量！”
+					'''
+				/* ShortTooltip:
+					'''
+					Consumes 40 mana for an empowered attack (Charges on hit)
+					At full charge, the next attack deals bonus damage
+					'This is the Aegis's power!'
+					''' */
+				DisplayName: 天之圣杯
+			}
+
+			AncientBook: {
+				Tooltip:
+					'''
+					召唤[c/B875F0:虚空章鱼]用追踪激光攻击敌人
+					每召唤一个[c/B875F0:虚空章鱼]，所有[c/B875F0:虚空章鱼]的伤害都会提升1%
+					点击右键发射3秒[c/E752B3:怪异爆裂]，熔化你面前的敌人（1分钟冷却）
+					召唤了至少1只[c/B875F0:虚空章鱼]后，会出现[c/5652E7:深渊计量槽]
+					当[c/B875F0:虚空章鱼]或者[c/E752B3:怪异爆裂]造成伤害后，即其没有手持该武器，[c/5652E7:深渊计量槽]也会充能
+					当[c/5652E7:深渊计量槽]完全充能后，手持该武器时会激活[c/AC49F5:古神召唤]
+					[c/AC49F5:古神召唤]会召唤魔法之门包围最近的敌人
+					在短暂的延迟后，将会召唤触手对敌人进行攻击，并造成暗影焰减益，持续7秒
+					每多存在一个[c/B875F0:虚空章鱼]，[c/AC49F5:古神召唤]产生的传送门数量就会增加，且[c/E752B3:怪异爆裂]造成更多伤害
+					该武器的伤害会随着世界进度的推进而增加
+					“我们很开心，我们在这儿，我扪恨开腥，我们……”
+					'''
+				/* ShortTooltip:
+					'''
+					Summons void octopi; each active summon slightly increases summon damage
+					Right click to fire a beam towards your cursor (1 minute cooldown)
+					When summons or beam deals damage, charge gauge; at max charge, strike nearby foes with tentacles
+					Damage scales with world progression
+					'We are happy. We are here. We are hype. We are...'
+					''' */
+				DisplayName: 异体学古书
+			}
+
+			Apalistik: {
+				Tooltip:
+					'''
+					5点召唤标记伤害
+					这把武器击中敌怪时对其造成4秒的[c/4A91FF:断流]
+					召唤物攻击处于[c/4A91FF:断流]状态的敌怪时消耗该效果并额外造成30%伤害
+					此外，手持该武器时，召唤物有10%的概率为敌人附加5秒[c/4776A7:渊洋围猎]
+					当你使用该武器命中处于[c/4776A7:渊洋围猎]状态的敌人时，敌人会被引爆，受到伤害并向周围释放气泡弹幕
+					气泡弹幕视作召唤伤害，且有30%的概率暴击
+					若气泡弹幕命中处于[c/4A91FF:断流]状态下的敌怪，则此次伤害必定暴击
+					该武器的伤害会随着世界进度的推进而增加
+					'''
+				/* ShortTooltip:
+					'''
+					Attacks inflict a debuff that causes minion damage to be empowered
+					Minions inflict a debuff that causes this weapon's hit to be empowered and spew damaging bubbles
+					Damage scales with world progression
+					''' */
+				DisplayName: 埃帕利斯克
+			}
+
+			ApalistikUpgraded: {
+				Tooltip:
+					'''
+					18点召唤标记伤害
+					这把武器击中敌怪时对其造成4秒的[c/4A91FF:断流]
+					召唤物攻击处于[c/4A91FF:断流]状态的敌怪时消耗该效果并额外造成30%伤害
+					此外，手持该武器时，召唤物有10%的概率为敌人附加5秒[c/4776A7:渊洋围猎]
+					当你使用该武器命中处于[c/4776A7:渊洋围猎]状态的敌人时，敌人会被引爆，受到伤害并向周围释放气泡弹幕
+					气泡弹幕视作召唤伤害，且有30%的概率暴击
+					若气泡弹幕命中处于[c/4A91FF:断流]状态下的敌怪，则此次伤害必定暴击
+					点击右键让自己浸入[c/00FFC1:源洋之怒]状态，持续8秒
+					处于[c/00FFC1:源洋之怒]状态下，使用该武器会发射扇形气泡弹幕
+					此外，你的召唤物将会造成双倍伤害
+					[c/00FFC1:源洋之怒]有30秒冷却时间
+					该武器的伤害会随着世界进度的推进而大幅增加
+					'''
+				/* ShortTooltip:
+					'''
+					Attacks inflict a debuff that causes minion damage to be empowered
+					Minions inflict a debuff that causes this weapon's hit to be empowered and spew damaging bubbles
+					Right click to empower the weapon for 8 seconds, causing attacks to fire bubbles and empowering minions (30 second cooldown)
+					Damage scales with world progression
+					''' */
+				DisplayName: 源洋·埃帕利斯克
+			}
+
+			ArachnidNeedlepoint: {
+				Tooltip:
+					'''
+					3点召唤标记伤害
+					该鞭子可以无视地形攻击敌人，并为目标施加标记
+					点击右键部署一台[c/83CAEB:蛛形纲机器]盘旋在你周围，并抓在敌人身上进行攻击
+					同一时间内一台[c/83CAEB:蛛形纲机器]只能抓住并攻击一个敌人
+					多台抓住敌人的[c/83CAEB:蛛形纲机器]之间会产生丝线，快速的对处于丝线上的敌人造成伤害
+					在召唤了至少一台非静态[c/83CAEB:蛛形纲机器]之后，双击DOWN部署静态[c/83CAEB:蛛形纲机器]
+					静态[c/83CAEB:蛛形纲机器]不会造成伤害，但会参与丝线连接
+					对被[c/83CAEB:蛛形纲机器]抓住的敌人使用鞭子形态攻击必定暴击，并获得4秒的[c/3A8BF3:针刺之网]增益
+					[c/3A8BF3:针刺之网]使所有召唤物的伤害提升30%
+					'''
+				/* ShortTooltip:
+					'''
+					Right click to deploy a mechanical spider that latches onto targets
+					Multiple spiders will tether to each other, dealing damage between them
+					Double tap DOWN to deploy a stationary spider (At least one normal spider must be spawned)
+					Striking foes with spiders latched on buffs minion damage
+					''' */
+				DisplayName: 蛛形纲针鞭
+			}
+
+			ArchitectLuminance: {
+				Tooltip:
+					'''
+					[c/F592BF:该武器不受星相武器切换伤害类型的伤害惩罚]
+					手持该武器为你装备[c/6EF367:耀明械装]，增加30防御
+					点击右键在光标处召唤[c/70D38B:塞壬]持续15秒（2分钟冷却）
+					[c/70D38B:塞壬]会释放星尘爆发，使用高能光束抹除周围的敌人，且期间无需手持该武器
+					当前你所选的[c/F592BF:星相伤害类型]会影响该武器的攻击效果
+					[c/FFAB4D:近战]：武器挥舞速度加快，你的防御会增加其暴击伤害
+					[c/EF4DFF:魔法]：不挥舞武器，发射6股扇形分布的闪耀之焰，造成1/3基础伤害
+					[c/4DFF5B:远程]：不挥舞武器，快速发射穿透弹幕，造成1/3基础伤害但不消耗弹药
+					[c/00CDFF:召唤]：[c/6EF367:耀明械装]间接性攻击周围的敌人，且可造成暴击
+					“为了未来！”
+					'''
+				/* ShortTooltip:
+					'''
+					[c/F592BF:This weapon is unaffected by Aspected Damage Type penalty]
+					Gain 30 defense
+					Right click to summon an artifice siren at your cursor for 15 seconds (1 minute cooldown)
+					The current [c/F592BF:Aspected Damage Type] influences the weapon's attacks
+					'For the future!'
+					''' */
+				DisplayName: 创世纪之辉
+			}
+
+			AshenAmbition: {
+				Tooltip:
+					'''
+					攻击会穿透敌人，且不能造成击退
+					点击右键使你消失，在你的光标位置发动[c/926AD9:灰烬行刑]（1分钟冷却）
+					在短暂的延迟后，传送至你的光标位置，并对周围的敌人造成伤害，且立刻处决周围生命值低于该武器基础伤害5倍的敌人
+					生命低于处决阈值的敌人会发光来提示你
+					以[c/926AD9:灰烬行刑]击败敌人会立刻大幅减少灰烬行刑的冷却时间（最低剩余2秒），并使你叠加1层[c/812ABA:虚空呼唤]
+					每层[c/812ABA:虚空呼唤]会为你增加5%的移动速度
+					在[c/812ABA:虚空呼唤]叠加至第五层时，移除所有[c/812ABA:虚空呼唤]层数，并让[c/926AD9:灰烬行刑]进入10秒冷却
+					同时，获得2秒[c/FF7EF3:灰烬之力]，显著的提升生命恢复并增加20%伤害
+					[c/926AD9:灰烬行刑]未能处决敌人时，你会返回到初始位置并清空所有[c/812ABA:虚空呼唤]
+					“抛弃你那愚昧的野心吧”
+					'''
+				/* ShortTooltip:
+					'''
+					Right click to save your cursor's position; after a short delay, teleport and deal damage
+					This attack executes weak foes, and on execute, refresh cooldown and grant a stacking buff
+					At 5 stacks, remove all stacks but gain a powerful healing buff (Missing an execute removes all stacks)
+					'Put these foolish ambitions to rest'
+					''' */
+				DisplayName: 灰烬意识
+			}
+
+			BloodBlade: {
+				Tooltip:
+					'''
+					该武器的攻击会朝光标方向进行大范围的快速斩击
+					用该攻击命中敌人会回复造成伤害的一小部分生命值（最多回复5点）
+					当手持该武器时，获得[c/A20000:渴血之刃]增益
+					[c/A20000:渴血之刃]会在你生命值降低时给予你强力的增益，但是会阻止生命自然恢复
+					伤害、暴击率和暴击伤害会随着你的生命值减少而增加
+					伤害加成的上限为200%
+					点击右键消耗当前生命值的20%释放[c/FF1B00:拔刀：炎龙]（20秒冷却）
+					在短暂的带有无敌帧的延迟后，你将释放[c/FF1B00:拔刀：炎龙]
+					[c/FF1B00:拔刀：炎龙]对你周围大范围内的敌人造成400%的伤害
+					使用[c/FF1B00:拔刀：炎龙]击杀敌人后，会立刻刷新冷却时间
+					“那么，让一切都变成灰烬吧!”
+					'''
+				/* ShortTooltip:
+					'''
+					Heal HP on hit; Gain stats as HP is lost
+					Right click to consume HP to attack all nearby foes (20 second cooldown; reset on kill)
+					'So, let all become ash!'
+					''' */
+				DisplayName: 血刃
+			}
+
+			BurningDesire: {
+				Tooltip:
+					'''
+					以极快的速度进行连击，前两击造成多次伤害
+					第三击向下攻击，额外造成20%伤害并给予玩家一层[c/FFC84A:强力击]
+					每层[c/FFC84A:强力击]使玩家攻击力+5%、防御力+5（最多5层）
+					[c/FFC84A:强力击]积攒到五层后，右键消耗全部层数发动持续15秒的[c/FF3E00:沸腾之血]
+					[c/FF3E00:沸腾之血]期间玩家攻击力+30%，防御力+30，无法自然回复生命且自身生命会不断流失（该效果不会使生命降至0）
+					根据已损失的生命值，提高攻击速度，并且攻击会有爆炸追击
+					[c/FF3E00:沸腾之血]持续期间右键释放[c/DC0000:沸腾爆裂]并结束[c/FF3E00:沸腾之血]
+					[c/DC0000:沸腾爆裂]对大范围内敌人造成巨大伤害，伤害值取决于已损失生命和[c/FF3E00:沸腾之血]期间造成伤害的四分之一
+					[c/FF3E00:沸腾之血]结束时获得20秒的[c/DA9090:熄灭]，期间不能发动[c/FF3E00:沸腾之血]
+					“我洒下的血只会让气氛更加热烈！”
+					'''
+				/* ShortTooltip:
+					'''
+					Attacks build stacks; right click to consume 5 stacks to enter an empowered state for 15 seconds
+					Empowered state grants attack speed and defense, but HP drains over time
+					Right click while empowered to unleash a burst, ending the empowered state
+					'My blood's only going to make this place hotter!'
+					''' */
+				DisplayName: 爆裂热忱
+			}
+
+			CaesuraOfDespair: {
+				Tooltip:
+					'''
+					手持该武器会将你变形为[c/E03166:法埃·拿非利]
+					攻击造成召唤伤害，且可以穿透敌人
+					处于[c/E03166:法埃·拿非利]期间获得无限的飞行时间
+					此外，3个[c/D36F6F:拿非利碎片]以及[c/D36F9C:IRys]将会围绕着你
+					每个[c/D36F6F:拿非利碎片]分别独立瞄准并攻击附近的敌人
+					[c/D36F9C:IRys]会自主凝视附近的敌人，使其获得[c/D7367F:IRys的凝视]
+					被[c/D7367F:IRys的凝视]影响的敌人受到的全来源伤害提升50%，且召唤物能对其以15%的几率造成暴击
+					“希望已经降临”
+					'''
+				/* ShortTooltip:
+					'''
+					Gain unlimited flight
+					Attacks deal minion damage and summoned shards will attack nearby foes
+					Mark a nearby foe, increasing damage taken and causing minions to have a chance to crit
+					'Hope has descended'
+					''' */
+				DisplayName: 《绝望之苏拉》
+			}
+
+			CarianDarkMoon: {
+				Tooltip:
+					'''
+					造成暴击会使目标冻伤，持续3秒
+					点击右键消耗100点魔力值，在短暂的咏唱后，获得持续18秒的[c/92D7FF:月光大剑]增益，在咏唱期间无法攻击及切换武器
+					[c/92D7FF:月光大剑]增益会使该武器获得来自月亮的力量，额外造成10点伤害和12点盔甲穿透力
+					在增益持续时间内，攻击会发射可穿透的弹幕，且剑刃伤害敌人必定造成冻伤
+					弹幕有无限的穿透次数，但每命中一次弹幕伤害就将减半
+					[c/92D7FF:月光大剑]在激活时会阻止魔力自然恢复，该技能有8秒的冷却时间
+					“现在，步入群星时代……”
+					'''
+				/* ShortTooltip:
+					'''
+					Critical strikes inflict Frostburn
+					Right click to consume 100 Mana to empower the blade (8 second cooldown)
+					Empowered attacks inflict Frostburn and fire projectiles
+					'Now cometh the age of stars...'
+					''' */
+				DisplayName: 卡利亚的暗月
+			}
+
+			ClaimhSolais: {
+				Tooltip:
+					'''
+					使用该武器造成暴击后会获得一层[c/F1AF42:耀光] (Up to 10)
+					在拥有5层[c/F1AF42:耀光]时，点击右键释放[c/F35B43:耀光之魂]，消耗所有[c/F1AF42:耀光]
+					释放[c/F35B43:耀光之魂]后，你获得1秒无敌
+					[c/F35B43:耀光之魂]会对大范围内的敌人造成大量暴击伤害
+					[c/F35B43:耀光之魂]造成的伤害会受到部分防御值和[c/F1AF42:耀光]层数的影响
+					超过10层的[c/F1AF42:耀光]层数会转而提供4秒铁皮增益
+					“一把不败之剑——剑刃辉光闪耀”
+					'''
+				/* ShortTooltip:
+					'''
+					Critical strikes grant stacks (Max 10)
+					Stacks above 10 grant Ironskin instead
+					Right click with 5 stacks to consume all stacks, gaining Invincibility and attacking nearby foes
+					Right click ability is empowered by defense stat
+					'An indefatigable sword- its blade glitters with light'
+					''' */
+				DisplayName: 克劳索拉斯
+			}
+
+			CosmicDestroyer: {
+				Tooltip:
+					'''
+					[c/F592BF:该武器不受星相武器切换伤害类型的伤害惩罚]
+					发射大量超能弹幕
+					攻击敌人会累积[c/00B7FF:玛奇顿能量]
+					当[c/00B7FF:玛奇顿能量]充能完成，点击右键发动[c/FE3727:炽热玛奇顿]，持续8秒
+					在[c/FE3727:炽热玛奇顿]期间，接下来的十一发子弹将会变成强力的[c/CF1E1E:玛奇顿射击]
+					[c/CF1E1E:炽热玛奇顿]造成300%的伤害，且对生命值低于50%的敌人必定暴击
+					当[c/FE3727:炽热玛奇顿]子弹耗尽或者时间结束，你会获得1秒的[c/A56363:过热]，无法使用该武器
+					“这……并非常见之物”
+					'''
+				/* ShortTooltip:
+					'''
+					[c/F592BF:This weapon is unaffected by Aspected Damage Type penalty]
+					On hit, fill gauge; once gauge is full, right click to empower the next eleven shots for 8 seconds
+					Briefly overheat once all shots are consumed
+					'This isn't... something you see everyday'
+					''' */
+				DisplayName: 宇宙毁灭者
+			}
+
+			CatalystMemory: {
+				Tooltip:
+					'''
+					手持该武器呼唤出剑刃，获得[c/EAC0ED:星媒之刃]增益，提升10%移动速度
+					使用该武器进行攻击时，有10%的概率发射一枚[c/F581FE:微光棱晶]，造成50%的基础伤害
+					[c/F581FE:微光棱晶]能穿透最多3个敌人，对生命值低于50%的敌人额外造成30%的伤害
+					点击右键在光标处召唤一枚[c/7B48CA:耀目棱晶]，持续20秒（1分钟冷却）
+					[c/7B48CA:耀目棱晶]若离你太远则会自动破碎
+					当[c/7B48CA:耀目棱晶]在场时，获得10点防御，提升10%的伤害和10%的移动速度
+					你受到伤害的80%会转移至[c/7B48CA:耀目棱晶]身上，[c/7B48CA:耀目棱晶]拥有250点生命值
+					一旦[c/7B48CA:耀目棱晶]生命值归零，则会破碎，并给予[c/484CCA:耀目咏叹]增益，持续2秒
+					[c/484CCA:耀目咏叹]使你获得大量生命恢复，并提升50点防御
+					当[c/7B48CA:耀目棱晶]在场时，点击武器技能键朝光标处发射武器，命中[c/7B48CA:耀目棱晶]可将其击碎
+					以此方法击碎[c/7B48CA:耀目棱晶]时，立刻获得70点生命值并额外获得[c/FF61CA:耀目剑舞]增益，持续5秒
+					[c/FF61CA:耀目剑舞]提升30%的近战攻击速度
+					[c/7B48CA:耀目棱晶]破碎后，会对其范围内的敌人造成伤害
+					'''
+				/* ShortTooltip:
+					'''
+					[c/8AC1F1:This weapon has a unique damage type; inherits bonuses from all damage classes]
+					Attacks have a chance to fire a crystal
+					Right click to conjure a prismic on your cursor, providing minor buffs and absorbing damage taken (1 minute cooldown)
+					Press the Weapon Action key with the prismic present to shatter it, granting HP and increasing melee speed
+					''' */
+				DisplayName: 触媒之忆
+			}
+
+			BlackSilenceWeapon: {
+				Tooltip:
+					'''
+					点击右键在9把不同的武器中随机选出3把武器，每把武器都有独特的攻击模式（5秒冷却）
+					在切换武器后，会获得该武器对应的独特增益，持续12秒
+					[c/6C6C6C:杜兰达尔]：进行大范围扇形斩击，有较高暴击率；对生命值低于50%的敌人额外造成50%的暴击伤害
+					[c/6C6C6C:榉树工坊]：交替挥舞手斧和页锤，造成的伤害的部分会治疗自身；对生命值低于50%的敌人额外造成30%的伤害
+					[c/6C6C6C:琅琊工坊]：朝光标位置冲锋一定距离，对敌人造成一半伤害（攻击后有冷却时间），若冲刺终点有物块阻挡，则不会发生位移；额外造成30%的暴击伤害
+					[c/6C6C6C:老男孩工坊]：投掷一柄锤子，可在最大射程处命中敌人2次，对生命值低于50%的敌人造成200%的伤害；获得20点防御力
+					[c/6C6C6C:阿拉斯工坊]：以中距离的刺击进行攻击，范围较广，没有击退力；提高30%的移动速度
+					[c/6C6C6C:墨工坊]：每次攻击都会在范围内进行处决斩击（攻击后有冷却时间）；命中敌人后对其造成流血，持续4秒
+					[c/6C6C6C:逻辑工作室]：使用枪械和子弹进行远程攻击（每第三次射击额外造成40%的伤害）；获得20%的护甲穿透
+					[c/6C6C6C:卡莉斯塔工作室]：进行中范围弧形斩击，每次攻击造成2次伤害；受到伤害的80%返还给敌人
+					[c/6C6C6C:轮盘重工]：使用武器猛击地面，对附近所有敌人造成25%的伤害；造成的伤害增加10%
+					当所有9种武器都被选中过后，使用武器技能键释放[c/525252:Furioso]，进入[c/323232:漆黑噤默]状态，持续12秒
+					[c/323232:漆黑噤默]状态下，进行攻击将会轮换使用所有武器进行攻击
+					在[c/525252:Furioso]未准备完成时，你选择武器时未选中过的武器旁边会出现一个图标来提示你
+					[c/323232:漆黑噤默]状态下，你会获得所有武器的独特增益，这使得你可以不用预先激活期望的增益
+					“我没有选择，一码，归一码。”
+					'''
+				/* ShortTooltip:
+					'''
+					[c/8AC1F1:This weapon has a unique damage type; inherits bonuses from all damage classes]
+					Right-click to choose from 3 random weapons from a pool of 9 different weapons, each with unique attack patterns (5 second cooldown)
+					After choosing a weapon, gain a unique buff based on the chosen weapon that lasts for 12 seconds
+					Once all 9 weapons have been chosen once, press the Weapon Action Key to enter an empowered state, cycling through all weapons briefly
+					'It can't be helped. That's that, and this is this'
+					''' */
+				DisplayName: 漆黑噤默的手套
+			}
+
+			CrimsonKey: {
+				Tooltip:
+					'''
+					唤起了你的反叛之心
+					释放绝对强力的子弹
+					根据最大生命值和最大魔力值来获得额外伤害
+					此外，所有伤害类型中的最高暴击率将转换为额外伤害
+					只能召唤一个
+					消耗5召唤栏
+					“蹂躏祂们”
+					'''
+				/* ShortTooltip:
+					'''
+					Uses 5 minion slots; only one can be summoned at a time
+					Minion scales based on Max HP
+					Crit chance is converted into bonus damage
+					'Ravage them'
+					''' */
+				DisplayName: 罪人之钥
+			}
+
+			CrimsonOutbreak: {
+				Tooltip:
+					'''
+					每次射击发射3枚高精度的[c/C70039:纳米瘟疫]弹药
+					受到[c/C70039:纳米瘟疫]影响的敌人会在一段时间内持续受到伤害，且受到更多来自该武器的伤害
+					每造成一次[c/C70039:纳米瘟疫]都会叠加层数，且进一步提升受到来自该武器的伤害（最多叠加20层）
+					对处于[c/C70039:纳米瘟疫]英雄的敌人造成3倍暴击伤害
+					“~指令=击杀 当敌人=出现：执行（指令）~”
+					'''
+				/* ShortTooltip:
+					'''
+					Inflict stacking damage over time
+					Critical strikes against afflicted foes deals triple damage
+					'~directive = KILL while enemies = PRESENT: execute(directive)~'
+					''' */
+				DisplayName: 全面爆发
+			}
+
+			CrimsonSakuraAlpha: {
+				Tooltip:
+					'''
+					攻击敌人会掉落[c/B08FFC:信号球]
+					拾取[c/B08FFC:信号球]后点击右键释放一个特殊技能
+					[c/B08FFC:信号球]拾取后会持续20秒，再次拾取刷新冷却，不可叠加
+					拾取[c/FC8F8F:红色信号球]以释放[c/FC8F8F:赤渊-烁华]，攻击正前方范围内的敌人，造成双倍伤害
+					拾取[c/8FBFFC:蓝色信号球]以释放[c/8FBFFC:赤渊-碎光散]，释放后2秒之内你的近战攻击必定暴击
+					拾取[c/FCF08F:黄色信号球]以释放[c/FCF08F:赤渊-缭乱]，向前方长距离刺击，对路径上的敌人造成伤害
+					获得多个信号球时点击右键会按照你拾取的顺序依次释放相应技能
+					在快速连续使用3个不同的技能时，再次点击右键进入[c/F04040:剑意状态]
+					[c/F04040:剑意状态]期间持续流失魔力值，结束后有60秒的冷却时间
+					在[c/F04040:剑意状态]状态下，攻击速度增加，且攻击附带弹幕
+					[c/F04040:剑意状态]在魔力值为0时结束，期间禁用其他恢复魔力手段
+					你处于[c/F04040:剑意状态]下的时间越长，流失魔力值的速度就越快
+					此时你攻击敌人会掉落[c/A7A7A7:剑意球]来代替[c/B08FFC:信号球]，它会为你恢复部分魔力值，以维持[c/F04040:剑意状态]
+					[c/F04040:剑意状态]下产生的弹幕不会使敌人掉落[c/A7A7A7:剑意球]
+					在[c/F04040:剑意状态]下你无法使用该武器的特殊技能
+					“让深渊的业火，了结一切……”
+					'''
+				/* ShortTooltip:
+					'''
+					Skill orbs drop on hit
+					Right click after picking up a skill orb to unleash a unique ability (Orbs last for 20 seconds)
+					After using all 3 orb types in succession, right click to enter an empowered state (60 second cooldown on end)
+					Empowered attacks are faster and fire sword waves, but Mana drains constantly and empowered state ends when Mana is drained
+					'This is the final journey'
+					''' */
+				DisplayName: 红樱
+			}
+
+			DeathInFourActs: {
+				Tooltip:
+					'''
+					每第四次攻击必定造成暴击，且使你获得敏捷增益
+					在第四次射击后，需要花费2秒进行重新装填
+					“我于杀戮之中盛放，一如黎明中的花朵”
+					'''
+				/* ShortTooltip:
+					'''
+					Every fourth shot will be a critical strike and grant Swiftness
+					'In carnage, I bloom, like a flower in the dawn'
+					''' */
+				DisplayName: 四幕之内的死亡
+			}
+
+			DerFreischutz: {
+				Tooltip:
+					'''
+					子弹将会从光标处射出
+					不需要视野，子弹将会沿着初始的运动方向行进
+					暴击率和伤害会随着射击次数的增加而增加
+					但第七次射击会伤害自己并可以击中友方
+					若这一次射击对自己致命，则该武器无法继续射击
+					“传说他永远不会脱靶，但是他的第七发子弹永远只会命中自己所爱之人”
+					'''
+				/* ShortTooltip:
+					'''
+					[c/8AC1F1:This weapon has a unique damage type; inherits bonuses from all damage classes at 70% efficiency, but inherits 150% from critical strike chance modifiers]
+					Bullets fire from your cursor and gain strength per bullet shot
+					The seventh shot deals self damage and can damage allies
+					'This magical bullet can truly hit anyone- just like you say'
+					''' */
+				DisplayName: 《魔弹射手》
+			}
+
+			Drachenlance: {
+				Tooltip:
+					'''
+					点击右键发动跳跃跃入空中（12秒冷却），并为自己注入[c/6090EC:苍天龙血]，持续5秒
+					你还会获得持续1秒的羽落效果
+					[c/6090EC:苍天龙血]会为你带来以下效果：
+					处于[c/6090EC:苍天龙血]状态下，你的第一次攻击会使你朝光标位置冲刺
+					此外，你的伤害增加40%，移动速度增加，且不会受到摔落伤害
+					注入两次[c/6090EC:苍天龙血]后，你的下一次跳跃会为你注入[c/EC6060:红莲龙血]
+					[c/EC6060:红莲龙血]会为你带来以下效果：
+					处于[c/EC6060:红莲龙血]状态下，你的第一次攻击会朝光标位置发射龙火，并降低命中目标的防御力
+					此外，你的伤害和暴击率增加60%，且不会受到摔落伤害
+					在初次攻击之后，每次攻击都会使你朝光标位置冲刺，造成大量额外伤害并获得1秒无敌
+					苍天龙血使用次数会在你切换武器时重置
+					“诞生于人与龙持续不断的冲突中，锻造它是为了能更好的击穿他们死敌的厚实鳞片”
+					'''
+				/* ShortTooltip:
+					'''
+					Right click to jump in the air and empower the next attack
+					After 2 jumps, the next jump is empowered and launches fireballs while granting brief continuous empowered attacks
+					'Born amidst the timeless conflict between men and dragons, forged that they might better pierce the scaled hides of their mortal foes'
+					''' */
+				DisplayName: 穿心枪盖博尔格
+			}
+
+			DreadnoughtChemtank: {
+				Tooltip:
+					'''
+					使用该武器进行攻击会发射短距离的霰弹弹药
+					手持该武器时你会被6枚[c/5ADC54:净除标记]包围
+					使用该武器朝[c/5ADC54:净除标记]的方向攻击将会激活该标记，并朝目标方向释放[c/28A223:回响烈焰]
+					[c/28A223:回响烈焰]会造成敌人最大生命值的5%的伤害（最多造成250点），并使目标获得诅咒焰减益，持续3秒
+					每个[c/5ADC54:净除标记]在激活后有独立的8秒的冷却时间
+					双击任意方向键可以释放[c/5CB068:鄙弃]，朝目标方向快速冲刺（1秒冷却）
+					激活[c/5CB068:鄙弃]会让你在短时间内获得20点防御力
+					'''
+				/* ShortTooltip:
+					'''
+					Attacking in the direction of a marker deals bonus damage and inflicts Cursed Inferno
+					Double tap any cardinal direction to dash and gain brief defense (1 second cooldown)
+					''' */
+				DisplayName: 无畏炼金罐
+			}
+
+			EternalStar: {
+				Tooltip:
+					'''
+					手持该武器会出现一个[c/C2A4AA:永恒计]
+					使用该武器会驱使随机的[c/FFB47A:纹章之星]从空中陨落
+					[c/FFB47A:纹章之星]在破碎前会造成5次伤害
+					破碎的[c/FFB47A:纹章之星]会根据其类型概率碎成[c/FF6988:纹星碎块]
+					当拾取[c/FF6988:纹星碎块]时，会根据种类给予你8秒种的强力增益
+					[c/FFDC59:黄晶碎块]使你增加20点防御和5%的伤害
+					[c/FF59CD:紫晶碎块]使你增加魔力恢复和5%的伤害
+					[c/59CFFF:海蓝碎块]使你获得120点魔力值并增加5%的伤害
+					[c/FF5959:朱砂碎块]使你增加50点护甲穿透并和5%的伤害
+					[c/59FF68:孔雀石碎块]使你增加10%的暴击率和5%的伤害
+					此外，蒐集[c/FF6988:纹星碎块]会为[c/C2A4AA:永恒计]充能
+					当[c/C2A4AA:永恒计]充满时，点击右键可消耗你的[c/C2A4AA:永恒计]充能并在光标处召唤[c/59FFCD:太古超星]
+					[c/59FFCD:太古超星]将会持续存在5秒，期间对其附近的所有敌人造成伤害
+					[c/59FFCD:太古超星]消逝时，会产生剧烈的爆炸，对周围的敌人造成500%的伤害
+					'''
+				/* ShortTooltip:
+					'''
+					Attacks have a chance to leave behind fragments that grant buffs when picked up
+					Fragments also charge gauge when picked up; once full, right click to unleash a powerful star at your cursor, dealing damage over time
+					''' */
+				DisplayName: 永恒之星
+			}
+
+			EverlastingPickaxe: {
+				Tooltip:
+					'''
+					可以快速开采任何矿石
+					点击右键在原地放置[c/82D1D5:无尽火药]粉尘，持续20秒
+					挥舞无尽锤摧毁[c/82D1D5:无尽火药]会产生以火药为中心的大范围连锁爆炸，并且会摧毁物块
+					按下武器技能键将[c/82D1D5:无尽火药]装入无尽锤
+					当装填[c/82D1D5:无尽火药]后，该物品的挖掘能力被禁用，并大幅度提升攻击能力
+					攻击变为在前方反复挥舞无尽锤，并向光标处发射[c/82D1D5:无尽火药]的一部分
+					一旦[c/82D1D5:无尽火药]与敌人或物块接触，则他会在消失前产生多次爆炸
+					当装填[c/82D1D5:无尽火药]后，按下武器技能键恢复成默认状态
+					“在奈落之底……等你”
+					'''
+				/* ShortTooltip:
+					'''
+					[c/8AC1F1:This weapon has a unique damage type; inherits bonuses from all damage classes]
+					Right click to place gunpowder; attacking the gunpowder causes consecutive explosions
+					Press the Weapon Action Key to swap form
+					In the changed form, mining is disabled but attacks are empowered
+					'At the Netherworld's bottom... I'll be waiting'
+					''' */
+				DisplayName: 无尽锤
+			}
+
+			EveryMomentMatters: {
+				Tooltip:
+					'''
+					每第四次攻击必定造成暴击，且使你获得敏捷增益
+					每次射击会增加伤害
+					每第八次攻击会造成3倍伤害
+					在第四次射击后，需要一定时间重新装填
+					“我，从污秽和淤泥中复苏，我是灼热的青莲，我是，独一的美！”
+					'''
+				/* ShortTooltip:
+					'''
+					Every fourth shot deals critical damage and grants Swiftness
+					Every eighth shot deals triple damage
+					'I have risen from the filth and muck. I am the lotus blossom. I am beauty.'
+					''' */
+				DisplayName: 完美谢幕
+			}
+
+			ForceOfNature: {
+				Tooltip:
+					'''
+					向光标方向的大范围内发射弹幕
+					命中敌人会获得4秒的敏捷增益
+					攻击时会产生后坐力击退自身
+					在第二次射击后，需要重新装填（在没有子弹的情况下使用武器进行装填）
+					点击右键进行[c/EE582F:爆破装药]，使自身朝光标的相反方向发射（6秒冷却）
+					[c/EE582F:爆破装药]会瞬间为该武器重新装填
+					'''
+				/* ShortTooltip:
+					'''
+					Dealing damage grants Swiftness
+					Reloads after two attacks (Attack to reload)
+					Right click to launch yourself in the opposite direction and reload
+					''' */
+				DisplayName: 自然之力
+			}
+
+			Genocide: {
+				Tooltip:
+					'''
+					使用该武器进行攻击会发射一枚有强大击退能力的爆炸弹片
+					命中敌人会使你的移动速度和暴击率增加，持续4秒
+					每六次射击后需要重新装填武器
+					装填之前的最后一发弹片伤害半径更大，且造成200%的伤害
+					攻击时，武器会朝目标发射一枚导弹（3秒冷却）
+					在命中目标或者击中物块时，导弹会爆炸，造成300%的伤害
+					点击右键发射[c/4BF0DE:溅射等离子榴弹]（8秒冷却）
+					[c/4BF0DE:溅射等离子榴弹]会自动弹向附近的敌人（最多3次）
+					被[c/4BF0DE:溅射等离子榴弹]命中的敌人会进入重伤状态，使该武器对其造成的伤害提升50%
+					[c/4BF0DE:溅射等离子榴弹]不会弹射到处于重伤状态的敌人身上
+					“住嘴，眼睛瞪大～一点！”
+					'''
+				/* ShortTooltip:
+					'''
+					Attacks explode, fires artillery, and grants buffs on hit (Must reload after 6 shots)
+					The final shot has a stronger explosion
+					Right click to fire a bouncing grenade, causing foes hit to take more damage from this weapon
+					'Keep your mouth shut and eyes open!'
+					''' */
+				DisplayName: 无边绝望
+			}
+
+			Hawkmoon: {
+				Tooltip:
+					'''
+					[c/F592BF:该武器在远程和魔法伤害类型下不会受到伤害类型变换惩罚]
+					点击右键填装12发子弹
+					在完美的时击装填会获得[c/0059FF:超因果射击]，直到这12发子弹用完
+					[c/0059FF:超因果射击]会提升伤害，同时使得子弹必定暴击
+					“你所谓之暗影，就是你进化之路的终结。”
+					'''
+				/* ShortTooltip:
+					'''
+					[c/F592BF:This weapon is unaffected by Aspected Damage Type penalty when aspected to Ranged or Magic damage]
+					Right click to reload 12 rounds (Time the reload perfectly to empower shots and guarantee critical strikes)
+					'What you call Darkness is the end of your evolution'
+					''' */
+				DisplayName: 隼月
+			}
+
+			HollowheartAlbion: {
+				Tooltip:
+					'''
+					手持该武器会召唤[c/D66AAB:梅露辛]和[c/6AD6AF:阿隆戴特]环绕在你的身旁，并向光标攻击
+					点击左键使用[c/D66AAB:梅露辛]进行攻击
+					[c/D66AAB:梅露辛]的攻击会发射一枚有50%几率点燃敌人6秒的导弹
+					用[c/D66AAB:梅露辛]攻击被冻伤的敌人造成额外的暴击伤害并移除冻伤
+					点击右键使用[c/6AD6AF:阿隆戴特]进行攻击
+					[c/6AD6AF:阿隆戴特]的攻击会发射一枚有50%几率冻伤敌人6秒的导弹
+					用[c/6AD6AF:阿隆戴特]攻击被点燃的敌人造成额外的暴击伤害并移除点燃
+					此武器在以上条件之外的情况下无法造成暴击
+					“即便是短暂的梦，我的双翼也会为你而展”
+					'''
+				/* ShortTooltip:
+					'''
+					Left click and right click attacks inflict On Fire and Frostburn respectively
+					Left click attacks deal bonus damage to foes with Frostburn; right click attacks deal bonus damage to foes On Fire
+					'Even if it's just for a short dream, my wings will fly for your sake.'
+					''' */
+				DisplayName: 无人知晓的无垢搏动
+			}
+
+			Hullwrought: {
+				Tooltip:
+					'''
+					[c/F7D76A:按住左键来蓄力；如果武器完全蓄力，攻击会有所不同]
+					点击右键使得该武器在[c/00CDFF:打击形态]和[c/FF7C00:爆裂形态]之间进行切换，且有1/3秒冷却
+					在[c/00CDFF:打击模式]下，攻击偏向近距离的近战攻击
+					未蓄力攻击会在扇形范围内挥舞武器
+					蓄力攻击会推动你向前冲刺，并在圆形范围内挥舞武器，造成双倍伤害
+					在[c/FF7C00:爆裂模式]下，攻击偏向远距离的缓慢而强力的攻击
+					未蓄力攻击被禁用
+					蓄力攻击需要进行长时间的蓄力才能发射，但是会发射一枚强大的炮弹，且会在暴击时击晕敌方1/3秒
+					保持蓄力状态下每1/2秒进行一次超蓄力，最多强化10次
+					当发射蓄力攻击时拥有5层或以上的超蓄力，则该次攻击必定暴击
+					'''
+				/* ShortTooltip:
+					'''
+					[c/F7D76A:Hold left click to charge the weapon; if the weapon is fully charged, the attack varies]
+					Right click to swap forms; charged and uncharged attacks vary between forms
+					''' */
+				DisplayName: 厉战
+			}
+
+			HullwroughtMKII: {
+				Tooltip:
+					'''
+					[c/F7D76A:按住左键来蓄力；如果武器完全蓄力，攻击会有所不同]
+					点击右键使得该武器在[c/00CDFF:打击形态]、[c/FF7C00:爆裂形态]和[c/BE5CC8:神秘形态]之间进行切换，且有1/3秒冷却
+					在[c/00CDFF:打击模式]下，攻击偏向近距离的近战攻击
+					未蓄力攻击会在扇形范围内挥舞武器
+					蓄力攻击会推动你向前冲刺，并在圆形范围内挥舞武器，造成双倍伤害
+					在[c/FF7C00:爆裂模式]下，攻击偏向远距离的缓慢而强力的攻击
+					未蓄力攻击被禁用
+					蓄力攻击需要进行长时间的蓄力才能发射，但是会发射一枚强大的炮弹，且会在暴击时击晕敌方1/3秒
+					保持蓄力状态下每1/2秒进行一次超蓄力，最多强化10次
+					当发射蓄力攻击时拥有5层或以上的超蓄力，则该次攻击必定暴击
+					在[c/BE5CC8:神秘形态]下，攻击偏向魔法类爆发攻击，每次攻击消耗20魔力值
+					未蓄力攻击发射微弱的追踪弹幕
+					蓄力攻击发射强力而缓慢的星云能量，并会随着时间的推移造成更多伤害
+					蓄力攻击需要80点魔力值
+					未处于[c/BE5CC8:神秘形态]时获得魔力再生效果
+					'''
+				/* ShortTooltip:
+					'''
+					[c/F7D76A:Hold left click to charge the weapon; if the weapon is fully charged, the attack varies]
+					Right click to swap between 3 forms; charged and uncharged attacks vary between forms
+					''' */
+				DisplayName: 厉战MKII
+			}
+
+			HunterSymphony: {
+				Tooltip:
+					'''
+					使用该武器进行攻击会朝前方挥舞武器
+					非演奏攻击时增加魔力恢复
+					按住方向键并点击右键来演奏[c/72D16A:猎人旋律]（20秒冷却，使用该武器攻击敌人会减少冷却）
+					[c/72D16A:猎人旋律]会根据你释放时所按的方向键给予你和附近的队友不同的独特增益
+					上：[c/49C0F0:激昂旋律]获得12点防御力并抵抗击退
+					下：[c/F04949:挑战旋律]增加6%的伤害
+					左：[c/49F059:活力旋律]增加15%的移动速度，激活时治疗40点生命值
+					右：[c/AC49F0:看破旋律]增加12%暴击率
+					在第3次演奏[c/72D16A:猎人旋律]时，还会同时获得[c/941818:炎火旋律]
+					[c/941818:炎火旋律]为你和附近队友提升20%的伤害
+					'''
+				/* ShortTooltip:
+					'''
+					Right click to play melodies, buffing self and allies (20 second cooldown, reduced on hit)
+					Play different melodies based on current movement direction key
+					After 3 melodies, right click to play a stronger melody that buffs damage
+					''' */
+				DisplayName: 猎人的交响乐
+			}
+
+			IgnitionAstra: {
+				Tooltip:
+					'''
+					已 移 除 武 器 ！
+					挥动这把剑刃会使星光或本影能量在你周围弥漫
+					点击右键以切换星相（2秒冷却）
+					[c/5dc2e3:星体相位]期间，击中敌人会恢复部分魔力值
+					[c/5dc2e3:星体相位]期间，魔力再生会逐渐增加
+					[c/5dc2e3:星体相位]期间，攻击力将会减半，但防御力会提高
+					[c/b03fed:本影相位]期间，每次攻击会在弧形范围快速切割两次，并生成大量星光弹幕从天而降
+					[c/b03fed:本影相位]期间，被击中的敌人会永远受到源星枯萎减益直到死亡
+					[c/b03fed:本影相位]期间，魔力值将会持续减少且不会再生，但伤害增加
+					“宇宙于终结的边缘，宇宙中心，群星燃烬。”
+					'''
+				/* ShortTooltip:
+					'''
+					Removed weapon
+					'The universe stands at the precipice of the end. At the center of it stands Ignition Astra'
+					''' */
+				DisplayName: 群星燃烬
+			}
+
+			InugamiRipsaw: {
+				Tooltip:
+					'''
+					攻击会造成持续伤害，且在命中时获得3秒耐力
+					击败敌人会为你回复5点生命值
+					在生命值低于100点时击败敌人会立刻为你回复15点生命值
+					点击右键进入持续5秒的[c/b03fed:狂暴模式]，增加造成的伤害，但是期间持续受到伤害（20秒冷却）
+					“它会捕食迷路的手指”
+					'''
+				/* ShortTooltip:
+					'''
+					Defeating foes heals HP
+					Right click to enter an empowered state, increasing damage dealt but dealing self damage
+					'It preys on stray fingers'
+					''' */
+				DisplayName: 面包狗链锯
+			}
+
+			IzanagiEdge: {
+				Tooltip:
+					'''
+					每第四次攻击必定造成暴击
+					该武器的所有暴击都将造成四倍而不是原先的两倍伤害
+					每次射击会增加伤害
+					在第四次射击后，需要一定时间重新装填
+					若射击命中了足够的次数，你的下一次装填会触发[c/66B2D1:砥砺刀锋]
+					[c/66B2D1:砥砺刀锋]触发后的下一次射击将造成500%的暴击伤害，并立刻重新装填
+					若[c/66B2D1:砥砺刀锋]命中敌人，则获得100魔力值
+					若该武器的伤害类型被变更为近战，则获得魔力值的增益不会生效，但武器攻击速度大幅提升
+					手持该武器时，你获得敏捷增益
+					“实现我们的目标，艾达！”
+					'''
+				/* ShortTooltip:
+					'''
+					Every fourth shot is a guaranteed critical strike (Must reload after every four shots)
+					Landing enough shots grants an empowered reload, reducing shot count to one but drastically empowering the shot
+					'Strike true! Ziodyne!'
+					''' */
+				DisplayName: 伊邪那岐的重担
+			}
+
+			KarlanTruesilver: {
+				Tooltip:
+					'''
+					释放强力的真银斩（无限穿透）
+					暴击时额外造成相当于玩家当前生命值十分之一的伤害
+					每次穿透会减半伤害
+					“——天空似乎暗了下来，要下雪了——”
+					'''
+				/* ShortTooltip:
+					'''
+					Critical strikes deal bonus damage based on HP
+					'When the aether darkens, 'tis an omen that snowfall draws dear...'
+					''' */
+				DisplayName: 喀兰之真银
+			}
+
+			KazimierzSeraphim: {
+				Tooltip:
+					'''
+					手持该武器会召唤围绕玩家的[c/FF8B00:慑敌辉光]，伤害与其接触的敌人
+					这把剑击中敌人时给予一层[c/F1AF42:耀光] （暴击时改为给予两层，最多10层）
+					当[c/FF8B00:慑敌辉光]攻击敌人时，消耗全部的[c/F1AF42:耀光]，每消耗一层伤害提高5点
+					持有5层以上[c/F1AF42:耀光]时，[c/FF8B00:慑敌辉光]的攻击必定暴击
+					“光芒将坚守此地！”
+					'''
+				/* ShortTooltip:
+					'''
+					An orbiting spark deals damage to nearby foes and attacks grant stacks on hit
+					When the spark hits an enemy, deal bonus damage based on stacks
+					'The light holds resolute here!'
+					''' */
+				DisplayName: 卡西米尔之耀
+			}
+
+			BrilliantSpectrum: {
+				Tooltip:
+					'''
+					[c/8AC1F1:该武器有独特的伤害类型，会继承所有职业的加成]
+					使用近距离的弹幕攻击敌人；点击右键可以向光标位置冲刺，在短时间内获得无敌（1秒冷却）
+					造成暴击使你获得轻快3秒，提高你的攻击和移动速度
+					按住武器技能键会放慢自身速度并进入[c/33FF93:吸势]状态，吸收所有到来的伤害同时持续消耗自身生命值（生命值的消耗速率随着时间推移增加）
+					激活[c/33FF93:吸势]需要消耗10点生命值，在低于50点生命值时无法生效
+					被吸收的伤害的一部分转化为[c/39EEB5:势能]，在攻击时会消耗一部分[c/39EEB5:势能]造成更多的伤害
+					[c/39EEB5:势能]会随着时间的流逝慢慢减少，且在脱离战斗后快速流逝
+					当受到特定减益时，根据受到的减益激活[c/B77CEC:热动力学]效果
+					着火了！，暗影焰，燃烧：消耗掉减益增加[c/33FF93:吸势]的效果，让自身获得的[c/39EEB5:势能]量增加，持续10秒
+					冰冻，冷冻，霜冻：[c/39EEB5:势能]以更快的速度消耗
+					该武器的伤害会随着世界进度的推进而增加
+					“我想，你可以借用我的力量，但这门大炮可不行。毕竟，这只是一场游戏……”
+					'''
+				/* ShortTooltip:
+					'''
+					[c/8AC1F1:This weapon has a unique damage type; inherits bonuses from all damage classes]
+					Right click to dash towards your cursor and become Invincible
+					Critical strikes increase attack and movement speed
+					Hold the Weapon Action Key to absorb incoming damage while draining HP; absorbed damage is consumed on hit to deal bonus damage
+					Damage scales with world progression
+					'I guess you can borrow some of my power, there's no way this is canon. It's just a game, after all...'
+					''' */
+				DisplayName: Kariumu的青睐
+			}
+
+			KeyOfTheKingsLaw: {
+				Tooltip:
+					'''
+					22召唤标记伤害
+					向你瞄准的位置快速发射锐利的刀剑
+					召唤物攻击被标记的敌怪时为其附加一项随机减益，那个减益持续2秒
+					使用时获得一项随机的战斗相关增益，那个增益持续2秒
+					“你的好运也就到此为止了，杂修！”
+					'''
+				/* ShortTooltip:
+					'''
+					22 summon tag damage
+					Grants random buffs and inflicts random debuffs
+					'I see your luck has run out, mongrel!'
+					''' */
+				DisplayName: 王之宝钥
+			}
+
+			Kifrosse: {
+				Tooltip:
+					'''
+					使用后，消耗所有召唤栏（最多消耗9个），召唤一个[c/7AE1CE:妖狐灵冬]，每个召唤栏会为其增加5%的伤害
+					当[c/7AE1CE:妖狐灵冬]处于静止状态下，会向周围施加庇护光环，给予周围的队友[c/B8F7FC:伟岸之雪]增益，获得16点防御力
+					当[c/7AE1CE:妖狐灵冬]处于运动状态下，它会进行变身，给予召唤者敏捷增益
+					当消耗的召唤栏少于3时：
+					[c/7AE1CE:妖狐灵冬]会召唤[c/129BE4:飘渺狐火]，周期性的攻击周围的敌人并造成2秒的冻伤
+					当消耗的召唤栏大于等于3时：
+					召唤两个而不是一个[c/129BE4:飘渺狐火]
+					[c/7AE1CE:妖狐灵冬]会周期性的给予召唤者[c/88CEFF:天照大御命之恩]效果，使其对冻伤的敌人额外造成50%的伤害
+					当消耗的召唤栏大于等于6时：
+					召唤的两个[c/129BE4:飘渺狐火]会被[c/12DAE4:霜雪狐火]替代，后者的攻击速度更快且最多穿透3次
+					造成的冻伤减益会持续12秒
+					[c/88CEFF:天照大御命之恩]效果将会常驻
+					当消耗了9个召唤栏时：
+					召唤三个而不是两个[c/12DAE4:霜雪狐火]
+					庇护光环内的队友都会获得[c/88CEFF:天照大御命之恩]效果
+					双击DOWN获得[c/0464A7:天照大御命之冬]效果
+					[c/0464A7:天照大御命之冬]会使[c/12DAE4:霜雪狐火]的攻击速度大幅增加
+					[c/0464A7:天照大御命之冬]持续4秒，有40秒冷却
+					'''
+				/* ShortTooltip:
+					'''
+					Uses up to 9 minion slots to summon a foxfrost mystic (Form shifts when moving)
+					Attakcs are empowered based on slots consumed
+					Summon grants protective aura to nearby players
+					At 9 minion slots, double tap DOWN to enter an empowered state (40 second cooldown)
+					''' */
+				DisplayName: 妖狐灵冬
+			}
+
+			KonpakuKatana: {
+				Tooltip:
+					'''
+					手持该武器会生成半灵攻击敌人
+					发射快速的远距弹幕，造成召唤伤害
+					接近敌方弹幕或具有接触伤害的敌人会提供亡舞增益（提高30%伤害），持续2秒
+					“如果有什么东西是搞不懂的，那就斩了再说！”
+					'''
+				/* ShortTooltip:
+					'''
+					Summons a spirit to attack foes
+					Proximity to hostile projectiles or enemies with contact damage grants bonus damage
+					'If there is something I can't make clear, I try cutting it!'
+					''' */
+				DisplayName: 白楼剑
+			}
+
+			KroniicAccelerator: {
+				Tooltip:
+					'''
+					使用该武器会掷出穿透弹幕
+					手持该武器时额外召唤2个[c/0C65A7:时钟指针]环绕你
+					[c/0C65A7:时钟指针]击中敌人时，你会获得[c/97BCBB:时域热能]，并填充你的[c/EFCE38:时能槽]
+					若[c/EFCE38:时能槽]中的[c/97BCBB:时域热能]，你的武器和[c/0C65A7:时钟指针]都会额外造成60点伤害
+					[c/97BCBB:时域热能]会随着时间推移而逐渐流失
+					点击右键消耗50点魔力值和80点[c/97BCBB:时域热能]来准备[c/6764F9:时序构造]
+					3秒后，[c/EFCE38:时能槽]的指示灯亮起，代表[c/6764F9:时序构造]准备完成
+					此时点击右键释放[c/6764F9:时序构造]，在释放的瞬间你会返回你准备[c/6764F9:时序构造]时所在的位置
+					你的生命值与魔力值也将恢复至准备[c/6764F9:时序构造]时的数值
+					[c/6764F9:时序构造]在准备完成后6秒内会过期，且拥有1分钟的冷却时间
+					“时机……已至”
+					'''
+				/* ShortTooltip:
+					'''
+					Timepieces attack nearby foes when held; charges gauge on hit
+					Right click to consume 50 Mana and gauge to mark a position and save current HP and Mana (1 minute cooldown)
+					After 3 seconds, right click again to return to the marked position with the HP and Mana saved
+					'The time.. has come'
+					''' */
+				DisplayName: Kronii的国度
+			}
+
+			LiberationBlazing: {
+				Tooltip:
+					'''
+					切换至该武器会获得进入20秒的“[c/FF2B2B:烈焰核心]”状态
+					当你获得[c/FF2B2B:烈焰核心]后，会进入2分钟的冷却
+					[c/FF2B2B:烈焰核心]状态下，该武器的攻击附带爆炸效果，并点燃命中的敌人3秒
+					若你未处在[c/FF2B2B:烈焰核心]状态下，你手持该武器会被持续灼烧直到收起该武器
+					点击右键释放[c/AD2500:轰霸斩]，在你周围释放强烈的爆炸，并给予你2秒无敌
+					[c/AD2500:轰霸斩]会使你流失50点生命值，并使点燃自身8秒
+					[c/AD2500:轰霸斩]当你生命值低于50点或者自身正在燃烧时无法使出
+					当你的生命值低于100，自身正在燃烧且处于[c/FF2B2B:烈焰核心]状态下时，你获得极高的生命恢复
+					这个生命恢复效果仅在你手持该武器时生效
+					“为了解放这个世界而战！”
+					'''
+				/* ShortTooltip:
+					'''
+					Holding this weapon grants a powerful buff for 20 seconds; once obtained, buff can not be re-acquired for 2 minutes
+					Without this buff, the weapon deals self damage while held
+					Right click to spray powerful flames and gain Invincibility
+					'Fight to emancipate this world'
+					''' */
+				DisplayName: 解放烈焰
+			}
+
+			LightUnrelenting: {
+				Tooltip:
+					'''
+					若你当前的魔力值大于50，则发射一道可造成双倍伤害的光之刃灼烧敌人
+					点击右键激发你的无限潜能，进入[c/F1AF42:突破极限]状态，持续20秒（1分钟冷却）
+					[c/F1AF42:突破极限]状态下时，你的生命值会无限制地转换为魔力值直到魔力值充满
+					此外，你的所有伤害提升10%，魔法伤害额外提升100%
+					“我会超过你的！”
+					'''
+				/* ShortTooltip:
+					'''
+					Attacks optionally consume 50 Mana to fire a blade of light
+					Right click to break limits for 20 seconds (1 minute cooldown)
+					While limits are broken, HP is converted to mana constantly and all damage is increased
+					'I shall transcend you!'
+					''' */
+				DisplayName: 冷酷之光
+			}
+
+			LuminaryWand: {
+				Tooltip:
+					'''
+					手持该武器会召唤一个友好的[c/F1D671:星之子]
+					你的防御值会等量的为[c/F1D671:星之子]增加接触伤害
+					当[c/F1D671:星之子]对敌人造成伤害时，会有小概率掉落[c/71F1CA:星点]
+					当你手持该武器时，若你拾取[c/71F1CA:星点]，则会朝你光标位置发射一枚[c/E4559E:星星爆弹]
+					[c/E4559E:星星爆弹]视作召唤伤害
+					[c/E4559E:星星爆弹]会根据你所拾取的[c/71F1CA:星点]的颜色产生对应的独特效果
+					[c/E45555:红色星点]有着更高的基础伤害
+					[c/EC8B35:橙色星点]会使敌人燃烧4秒
+					[c/E4CE55:黄色星点]会束缚敌人1秒
+					[c/35EC43:绿色星点]有30%的几率造成暴击
+					[c/3596EC:蓝色星点]命中敌人时为你恢复10点魔力值
+					[c/9E35EC:紫色星点]会对敌人施加4秒的源星枯萎
+					'''
+				/* ShortTooltip:
+					'''
+					Holding this weapon conjures a starchild that deals damage based on defense
+					Starchild attacks have a chance to drop star bits; collecting starbits will fire a starblast
+					Starblast's effects vary based on star bit color
+					''' */
+				DisplayName: 群星魔棒
+			}
+
+			MementoMuse: {
+				Tooltip:
+					'''
+					手持该武器会出现一个[c/D8305F:节拍器]
+					随着节拍挥舞该武器，会造成更多的伤害，并释放强力的弹幕
+					跟随正确的节拍挥舞会缓慢提升暴击率
+					最大Combo数为12
+					达到最大Combo后，你可以随时使用[c/FF749B:节奏爆发]
+					点击右键释放[c/FF749B:节奏爆发]，在2秒内你的攻击必定处于正确节拍
+					[c/FF749B:节奏爆发]会使你的Combo数归零
+					“我不会渴求太多，请你，为了我，去死，好吗？”
+					'''
+				/* ShortTooltip:
+					'''
+					Attack in tandem with the beat to deal bonus damage and fire a demon slash
+					Perfect combo increases critical hit chance; at 12, right click to allow all attacks to be timed perfectly and reset combo to 0
+					'I'm not asking for much- do me a favor and die?'
+					''' */
+				DisplayName: 勿忘缪斯
+			}
+
+			Mercy: {
+				Tooltip:
+					'''
+					使用该武器进行攻击会向前方短距离快速挥舞
+					点击右键释放[c/DC3961:苦痛利刃]（12秒冷却）
+					[c/DC3961:苦痛利刃]会标记光标附近的敌人并朝它们冲刺
+					冲刺过程中获得无敌，且攻击敌人造成300%的伤害
+					一旦敌人被命中，则会受到[c/FF3200:流血地狱]效果，在短时间内受到大量伤害
+					此外，还会对敌人造成其已损失生命值的10%的真实伤害（最多2000点）
+					该武器的普通攻击产生暴击会立刻减少[c/DC3961:苦痛利刃]1秒的冷却时间
+					你的队友在攻击处于[c/FF3200:流血地狱]的敌人会获得持续8秒的怒气增益
+					此外，这些攻击还会对敌人造成其已损失生命值的2%的额外真实伤害（最多250点）
+					“从诺贤街的深处而来”
+					'''
+				/* ShortTooltip:
+					'''
+					Right click to become briefly Invincible and charge towards a nearby enemy and deal partial true damage (12 second cooldown)
+					Critical strikes reduce charge cooldown
+					'From the depths of Noxian streets'
+					''' */
+				DisplayName: 解脱
+			}
+
+			MiserysCompany: {
+				Tooltip:
+					'''
+					右键在[c/CE4A3F:重剑形态]、 [c/3FCCCE:战镰形态]和[c/CE3FAD:霰弹枪形态]之间切换（每次切换有2秒冷却）
+					[c/CE4A3F:重剑形态]：进行近距离的快速挥砍
+					[c/3FCCCE:战镰形态]：将可穿透物块的镰刀丢出
+					[c/CE3FAD:霰弹枪形态]：发射一束霰弹，每颗子弹的伤害为武器面板的一半（不消耗弹药）
+					'''
+				// ShortTooltip: Right click to swap between 3 forms, changing weapon attacks (2 second cooldown)
+				DisplayName: 厄运缠身
+			}
+
+			MorningStar: {
+				Tooltip:
+					'''
+					攻击时将圣鞭挥出，圣鞭晨星命中敌人时爆炸，造成四分之一的基础伤害并令其燃烧4秒
+					按下武器技能键召唤[c/CBA09A:阿鲁卡多之剑]，消耗最多3个随从栏召唤一把剑助你战斗
+					每一个消耗的随从栏都会使[c/CBA09A:阿鲁卡多之剑]获得强化，最强状态下剑的速度大幅提高并获得10%的暴击率
+					[c/CBA09A:阿鲁卡多之剑]对4秒内被圣鞭击中的敌人造成的伤害提高10%，消耗了3个随从栏的场合下，改为30%
+					右键消耗20魔力，在以下三个[c/3E7299:法术技艺]中随机选择一个发动（3秒冷却）
+					[c/8EE7E4:冰锥扇]: 发射一排冰锥，命中则造成3秒的霜冻
+					[c/B4E93A:咒炎爆]: 以自身为中心释放一次炎爆，命中则造成3秒的咒火
+					[c/F3E63E:闪电链]: 发射一枚闪电弹，命中时进行折射并造成3秒的灵液
+					“一个半吸血鬼，一个吸血鬼猎人，一个魔法师”
+					'''
+				/* ShortTooltip:
+					'''
+					Inflicts On Fire and explodes on hit
+					Pres the Weapon Action Key to consume up to 3 minion slots, summoning a floating blade
+					Right click to consume 20 Mana to unleash a random spell
+					'A vampire, a hunter, and a scholar'
+					''' */
+				DisplayName: 圣鞭晨星
+			}
+
+			Naganadel: {
+				Tooltip:
+					'''
+					点击右键消耗25点魔力值，召唤最多5柄剑刃
+					剑刃在闲置时也会造成少量接触伤害
+					使用剑刃攻击，会使召唤的剑刃朝光标处发射
+					当所有的剑刃都被召唤时，点击右键一次性发射所有剑刃，并产生随机的效果
+					每柄剑刃都有独特的效果：
+					[c/54AFDF:星尘之锋]只造成一半伤害，但命中敌人时会为你恢复20点魔力值
+					[c/54DF80:星旋之锋]发射的更远更快，可以使你获得敏捷，且暴击将会造成600%的伤害
+					[c/DF8454:日耀之锋]射速较慢，射程较短，但是会焚烧命中的敌人，且对处于燃烧的敌人造成双倍伤害
+					[c/C654DF:星云之锋]命中敌人时召唤落星协同攻击
+					[c/BDD5B5:纳甘纳德尔]的召唤需要50点魔力值，但是有以上4种剑刃的所有效果
+					若目标的距离超出了剑刃的射程，剑刃会在消失的过程中造成剩余的伤害
+					切换武器时召唤出来的剑刃会消失
+					“我不会后悔，这是唯一的路”
+					'''
+				/* ShortTooltip:
+					'''
+					Right click to consume 25 Mana to summon aspected blades
+					Attacks fire summoned blades; blades have unique effects on hit
+					Right click once all blades are summoned to launch all blades at once
+					'I have no regrets. This is the only path'
+					''' */
+				DisplayName: 纳甘纳德尔
+			}
+
+			NeoDealmaker: {
+				Tooltip:
+					'''
+					[c/F7D76A:长按左键为武器蓄力；武器蓄力的时间越长，产生的攻击就越强]
+					使用该武器会发射一枚弹丸，且暴击会为敌人施加持续20秒的迈达斯减益
+					完全充能的攻击会发射一个[c/FBD63E:【大仁物】]，可以最多穿透8个敌人并穿透物块且造成200%的伤害
+					[c/FBD63E:【大仁物】]对处于迈达斯状态的敌人造成的伤害提高15%（暴击时改为25%）
+					被[c/FBD63E:【大仁物】]击败的敌人至少掉落5银币
+					“现在你即将成为一位……”
+					'''
+				/* ShortTooltip:
+					'''
+					[c/F7D76A:Hold left click to charge the weapon; the longer the weapon is charged, the stronger the resulting attack will become]
+					Uncharged attacks inflict Midas
+					Charged attacks pierce foes, ignore terrain, and deal bonus damage to foes afflicted with Midas
+					Defeating foes with the charged attack drops extra money
+					'Now's your chance to be a...'
+					''' */
+				DisplayName: 成交神器·NEO
+			}
+
+			Ozma: {
+				Tooltip:
+					'''
+					手持该武器召唤[c/6A6A6A:增幅器序列]跟随玩家
+					点击左键使用[c/6A6A6A:增幅器序列]进行独特的五次连击
+					点击右键消耗60魔力才能发动，按[c/CF2D2D:涡旋极星]、[c/E2BC3D:苦难咫尺]和[c/33AAE6:南十字星]的循环顺序发动信号球技能
+					[c/CF2D2D:涡旋极星]
+					发动时迅速在光标附近造成大量伤害
+					[c/CF2D2D:涡旋极星]发动时，获得2秒的怒气增益
+					[c/E2BC3D:苦难咫尺]
+					略微延迟后，对光标位置发动穿刺攻击
+					[c/E2BC3D:苦难咫尺]眩晕命中的敌怪2秒
+					[c/33AAE6:南十字星]
+					以光标为中心生成病毒区域，对其中的所有敌人造成伤害
+					[c/33AAE6:南十字星]造成伤害时，为玩家回复数值等同于那次伤害10%（最高5点）的生命值和魔力值
+					此武器任意攻击的暴击令玩家进入持续3秒的[c/AD0000:湮灭状态]
+					[c/AD0000:湮灭状态]持续时，玩家伤害+30%，暴击率+10%
+					在[c/AD0000:湮灭状态]中，右键发动[c/B98080:终焉降临]（2分钟冷却）
+					[c/B98080:终焉降临]持续杀伤其中的敌人，每次造成伤害时附加1秒的眩晕
+					“我是怪物……我……”
+					'''
+				/* ShortTooltip:
+					'''
+					Right click to consume 60 Mana, unleashing unique attacks
+					Critical strikes grant brief increased damage and critical strike chance; right click during this empowered state to unleash a powerful attack
+					'I am.. a monster..'
+					''' */
+				DisplayName: 奥兹玛增幅器
+			}
+
+			PenthesileaMuse: {
+				Tooltip:
+					'''
+					使用该武器进行攻击会向前方挥舞剑刃
+					每经过15秒，离你最近的Boss敌人会被[c/E83D71:上色]并会滴落墨滴
+					点击右键查看所有的[c/889FCA:神秘颜料]
+					选择一个[c/889FCA:神秘颜料]会使你的攻击变为相应颜色
+					使用正确的[c/889FCA:神秘颜料]攻击被[c/E83D71:上色]的敌人必定造成暴击
+					使用错误的[c/889FCA:神秘颜料]攻击被[c/E83D71:上色]的敌人只会造成一半伤害，若是相反的颜色，则只会造成1/3的伤害
+					此外，每个[c/889FCA:神秘颜料]在攻击敌人时都会出现一个持续4秒的特殊减益
+					[c/E45555:红色颜料]使敌人燃烧/[c/35EC43:绿色颜料]施加诅咒狱火
+					[c/EC8B35:橙色颜料]施加灵液  /[c/3596EC:蓝色颜料]冻伤你的敌人
+					[c/E4CE55:黄色颜料]施加迈达斯/[c/9E35EC:紫色颜料]施加酸性毒液
+					'''
+				/* ShortTooltip:
+					'''
+					Right click to select a color; colors inflict different debuffs
+					Nearby bosses will be colored over time; matching the color will guarantee critical strikes
+					''' */
+				DisplayName: 彭忒希勒娅之灵感
+			}
+
+			ElCapitansHardware: {
+				Tooltip:
+					'''
+					使用该武器可发射能穿透敌人且能反弹最多4次的子弹
+					攻击敌人将会为[c/96BB7F:变节槽]充能（暴击会增加更多充能）
+					命中Boss敌人会额外为[c/96BB7F:变节槽]充能
+					一旦[c/96BB7F:变节槽]的充能满50%，点击右键消耗所有[c/96BB7F:变节槽]能量，切换武器并发射[c/F9CF49:陀螺碟]，持续4秒
+					[c/F9CF49:陀螺碟]会自动瞄准并攻击附近的敌人
+					若在激活该效果时[c/96BB7F:变节槽]高于50%，则会根据多出部分的比例为[c/F9CF49:陀螺碟]增加伤害
+					“游 戏 对 吧 ？！”
+					'''
+				/* ShortTooltip:
+					'''
+					Attacks pierce and bounce up to 4 times; on hit, charge gauge
+					Right click to consume 50% gauge to fire a homing disk
+					'GAME RIGHTS?!'
+					''' */
+				DisplayName: 酋长岩硬件
+			}
+
+			Persephone: {
+				Tooltip:
+					'''
+					在地狱时，能发射冰弹且使被剑刃击中的敌人陷入霜冻
+					“这朵玫瑰只余荆棘”
+					'''
+				/* ShortTooltip:
+					'''
+
+					'Only thorns left on this rose'
+					''' */
+				DisplayName: 帕尔塞福涅
+			}
+
+			PhantomInTheMirror: {
+				Tooltip:
+					'''
+					8点召唤标记伤害
+					通常攻击对敌造成2秒的霜冻减益
+					在当前魔力值在100以上时右键在鼠标位置召唤[c/67B6D3:虚影之匕]（不消耗魔力）
+					[c/67B6D3:虚影之匕]存在时，你的魔力值不能自然回复且会迅速流失
+					此时，右键会将玩家与[c/67B6D3:虚影之匕]交换位置（半秒冷却）
+					与[c/67B6D3:虚影之匕]切换位置时，发动[c/AC5454:血色新月]
+					[c/AC5454:血色新月]对你自己和[c/67B6D3:虚影之匕]周围的所有敌怪造成伤害
+					[c/AC5454:血色新月]命中处于霜冻状态下的敌人会造成200点额外伤害并使其失去霜冻减益，同时玩家回复90魔力
+					“为了我——歌唱吧！歌唱吧！歌唱吧！”
+					'''
+				/* ShortTooltip:
+					'''
+					8 summon tag damage
+					Inflicts Frostburn on hit
+					Right click to summon a phantom dagger with 100 Mana available; drains Mana over time and disappears if all Mana is drained
+					Right click with a dagger present to swap with the dagger and deal damage at both positions
+					Deal bonus damage to foes afflicted with Frostburn while gaining Mana
+					'Yes, lift your voices! Sing for me! Sing for me!!'
+					''' */
+				DisplayName: 镜中虚影
+			}
+
+			PleniluneGaze: {
+				Tooltip:
+					'''
+					[c/F7D76A:长按左键为武器蓄力；武器蓄力的时间越长，产生的攻击就越强]
+					完全蓄力后发射会使箭转化为独特的[c/8AE6EA:霜华矢]
+					[c/8AE6EA:霜华矢]后霜华绽发，且分裂为5支双倍伤害的寒气箭
+					点击右键消耗90魔力，迅速后退并在原地留下一朵[c/7ED0EA:冰莲]
+					一段时间后，[c/7ED0EA:冰莲]会绽放，并绽放出8支寒气箭
+					“如琉璃般飘落”
+					'''
+				/* ShortTooltip:
+					'''
+					[c/F7D76A:Hold left click to charge the weapon; the longer the weapon is charged, the stronger the resulting attack will become]
+					Charged attacks split into 5 arrows
+					Right click to consume 90 Mana, dashing backwards and spawning a ice flower that explodes into arrows
+					'Holding it makes you sleepy'
+					''' */
+				DisplayName: 循循守月
+			}
+
+			RadGun: {
+				Tooltip:
+					'''
+					点击右键将40魔力值作为12发弹药装填至武器内
+					完美的装填会使你能造成6到8倍伤害，并额外返还20魔力值
+					若未能完美装填，则会重置增益
+					“老兄，你够坏吗？”
+					'''
+				/* ShortTooltip:
+					'''
+					Right click to load 12 rounds (Consumes 40 Mana)
+					Timing the reload perfectly boosts damage and refunds partial Mana
+					Bonus can stack; stacks are lost if reload is mistimed
+					'Are you a bad enough dude?'
+					''' */
+				DisplayName: 拉德枪
+			}
+
+			RedMage: {
+				Tooltip:
+					'''
+					该武器会在短暂延迟后进行攻击，左键使用和右键使用攻击略有不同
+					点击左键：释放[c/4E01FF:赤火炎]，使敌人燃烧，持续4秒，并增加5点[c/4E01FF:黑魔元]
+					点击右键：释放[c/FFE7BA:赤飞石]，暴击后恢复12点生命值，并增加5点[c/FFE7BA:白魔元]
+					攻击时，有50%的几率获得持续4秒的[c/FF74EC:连续咏唱]
+					[c/FF74EC:连续咏唱]会移除下次攻击的延迟并增幅下一次攻击
+					点击左键（[c/FF74EC:连续咏唱]）：释放[c/4E01FF:赤闪雷]，此次攻击必定暴击，并增加6点[c/4E01FF:黑魔元]
+					点击右键（[c/FF74EC:连续咏唱]）：释放[c/FFE7BA:赤疾风]，穿透敌人，并增加6点[c/FFE7BA:白魔元]
+					当[c/4E01FF:黑魔元]与[c/FFE7BA:白魔元]均累计拥有50点时，按下武器技能键获得一个持续20秒的独特Buff和3层[c/C36BD5:魔法剑效果提高]
+					你会进入[c/4E01FF:黑魔]抑或[c/FFE7BA:白魔]状态，取决于哪个魔元的积累更高（魔元平衡时随机获得一个增益，并减少一层[c/C36BD5:魔法剑效果提高]）
+					可以消耗[c/C36BD5:魔法剑效果提高]层数来代替魔力值释放瞬发的魔攻击（点击左键和右键均为释放魔攻击）
+					[c/4E01FF:黑魔]状态下魔攻击会循环使用以下技能：[c/FF1515:魔连攻]，[c/FF1515:赤核爆]和[c/FF1515:焦热]
+					[c/FF1515:魔连攻]在你前方扇形方向发动多次突刺攻击
+					[c/FF1515:赤核爆]会以你的光标为中心吟唱大范围的AOE伤害
+					[c/FF1515:焦热]造成500%的伤害，并增加11点[c/4E01FF:黑魔元]
+					[c/FFE7BA:白魔]状态下魔攻击会循环使用以下技能：[c/FF1515:魔续斩]，[c/FF1515:赤神圣]和[c/FF1515:决断]
+					[c/FF1515:魔续斩]使你朝光标处冲锋，并获得2秒无敌
+					[c/FF1515:赤神圣]会以你的光标为中心吟唱大范围的AOE伤害
+					[c/FF1515:决断]穿透敌人，每击中一个敌人恢复5点生命值，并增加11点[c/FFE7BA:白魔元]
+					'''
+				/* ShortTooltip:
+					'''
+					Attacks vary based on left and right click and have a chance to be empowered
+					Left click attacks grant black mana; Right click attacks gain white mana
+					Once both black and white mana are above 50, press the Weapon Action Key to enter an empowered state, altering the next 3 attacks (Varies based on current black/white mana)
+					''' */
+				DisplayName: 赤红刺剑
+			}
+
+			RexLapis: {
+				Tooltip:
+					'''
+					使用该武器进行攻击会快速向前方刺击
+					每次攻击命中都会获得持续2秒的[c/F8D496:玉璋护盾]，为你增加30点防御
+					点击右键消耗150点魔力值，从天召唤一颗巨大的岩星，造成200%的伤害
+					此外，这次攻击会额外造成你最大生命值的50%的额外伤害
+					这颗流星使被命中的敌人陷入[c/CB8952:石化]3秒，大幅削减他们的移动速度
+					用该武器攻击陷入[c/CB8952:石化]的敌人会造成额外伤害
+					造成暴击将会[c/F1D078:击碎]被[c/CB8952:石化]的敌人
+					[c/F1D078:击碎][c/CB8952:石化]的敌人时会对其造成500%的伤害
+					“天动万象！”
+					'''
+				/* ShortTooltip:
+					'''
+					Attacks grant defense
+					Right click to consume 150 mana to drop a meteor (20 second cooldown)
+					Meteor petrifies foes and deals damage based on current Max HP
+					Critical strikes shatter petrified foes for bonus damage
+					'I will have order!'
+					''' */
+				DisplayName: 贯虹之槊
+			}
+
+			RideTheBull: {
+				Tooltip:
+					'''
+					发射密集的强力子弹
+					击杀敌人为你恢复部分魔力值并使你获得怒气
+					“没有什么是30发子弹解决不了的”
+					'''
+				/* ShortTooltip:
+					'''
+					Defeating foes refills Mana and grants Wrath
+					'Never stop shooting'
+					''' */
+				DisplayName: 越橘莓
+			}
+
+			RupturedHeaven: {
+				Tooltip:
+					'''
+					施 工 中 的 武 器 ！
+					使用该武器进行攻击会以弧形挥舞剑刃，命中敌人时获得2秒怒气
+					点击右键使用鞭武器攻击，造成的伤害减少20%，但是会在暴击时给予[战术家之眼]增益
+					[战术家之眼]使你和你附近的队友获得危险感，猎人和拾心效果，持续5秒
+					按下武器技能键在[教授的课程]之间切换，手持该武器时给予附近盟友增益
+					[c/8EE7E4:雄狮的课程]会提升18%的近战伤害和10%的攻击速度
+					[c/B4E93A:猎鹰的课程]会提升18%的魔法伤害并提升魔力恢复
+					[c/F3E63E:迅鹿的课程]会提升18%的远程伤害和8%的暴击率
+					“开始上课！”
+					'''
+				/* ShortTooltip:
+					'''
+
+					'Let the lesson begin!'
+					''' */
+				DisplayName: 破碎天堂
+			}
+
+			SakuraVengeance: {
+				Tooltip:
+					'''
+					每30秒，该武器都会循环变更4种[c/FF71D8:元素技能]
+					[c/55B168:崩裂大地]提升10点防御力并减少受到伤害的25%
+					攻击使敌人眩晕1秒（暴击使敌人眩晕4秒并使你获得1秒无敌）
+					[c/B0BEB3:天坠截击]提升20%的攻击和移动速度
+					攻击会呼唤落星协同攻击，并造成灵液减益，持续8秒
+					[c/8AD8E6:凛冽阴霾]增加生命和魔力恢复，且在命中敌人时造成2秒霜火
+					处于你附近的敌人会持续被霜火灼烧，直到他们离开你周围
+					[c/B9384E:火山暴怒]增加20%的伤害和暴击率，且在命中敌人时使其燃烧2秒
+					击杀敌人将会产生爆炸并生成火炎雨，造成诅咒炎减益，持续8秒
+					手持该武器会出现一个[c/CE8EBD:复仇计]
+					使用该武器击杀敌人会为[c/CE8EBD:复仇计]充能
+					点击右键消耗完全的[c/CE8EBD:复仇计]并进入[c/DF2AAE:元素混沌]状态，持续14秒
+					[c/DF2AAE:元素混沌]给予所有[c/FF71D8:元素技能]的增益且能为敌人施加所有相应的减益
+					[c/DF2AAE:元素混沌]不会赋予每个人独特的[c/FF71D8:元素技能]能力
+					“记住那些逝去的人，他们将会永远活着”
+					'''
+				/* ShortTooltip:
+					'''
+					Holding this weapon grants a unique buff (Buff changes every 30 seconds)
+					Defeating foes charges gauge; right click to consume gauge and enter elemental chaos
+					Elemental chaos grants all unique cycling buffs at once
+					'Remember those who have passed, and they will forever live on'
+					''' */
+				DisplayName: 樱之复仇
+			}
+
+			ShadowlessCerulean: {
+				Tooltip:
+					'''
+					该武器的攻击会朝光标方向进行大范围的斩击，且命中后会为[c/3CC7FF:青色怒焰槽]充能
+					造成暴击会使[c/3CC7FF:青色怒焰槽]的充能更多
+					当[c/3CC7FF:青色怒焰槽]充能达到最大值时，可以点击右键释放 [c/007BEE:影霄·绝影]
+					[c/007BEE:影霄·绝影]会使你传送至光标位置，期间无敌且无法移动
+					在这段时间内，你会对你所处位置的周围持续的释放连续的强力斩击
+					被[c/007BEE:影霄·绝影]伤害的敌人会被束缚且受到20秒的冻伤
+					[c/007BEE:影霄·绝影]的最后一击会对范围内的一个敌人造成更高倍率的暴击
+					[c/007BEE:影霄·绝影]结束后，你会朝与你光标所在位置相反的方向被弹开，且进入持续8秒的[c/EE007E:青色怒焰]状态
+					[c/EE007E:青色怒焰]期间，你的攻击必定造成暴击且忽略敌人50点护甲
+					[c/EE007E:青色怒焰]结束时给予玩家20秒的[c/9E7F90:燃尽], 令玩家的攻击力和防御力减半
+					[c/9E7F90:燃尽]持续期间，[c/3CC7FF:青色怒焰槽]无法充能
+					“总有一天你会理解我的选择……原谅我”
+					'''
+				/* ShortTooltip:
+					'''
+					On hit, charge gauge; critical strike charge gauge faster
+					Right click to consume gauge, teleporting to the cursor and unleashing rapid slashes
+					After this attack, enter an empowered state for 8 seconds; once empowered state ends, become weakened for 20 seconds
+					'You will understand my choice one day... Forgive me'
+					''' */
+				DisplayName: 影霄
+			}
+
+			Skofnung: {
+				Tooltip:
+					'''
+					这柄剑可以迅速的突刺并将敌人大幅度击退
+					手持该剑会召唤能够自行攻击敌人的[c/395A37:怨念之刃]
+					[c/395A37:怨念之刃]对接触的敌人每4秒造成玩家防御力一半的伤害 (每个敌人的接触时间单独计算)
+					当[c/395A37:怨念之刃]暴击时，给予玩家8秒的[c/7E2626:浴血奋战]增益（伤害增加10%）
+					'''
+				/* ShortTooltip:
+					'''
+					Holding this weapon conjures a blade that deals damage based on defense
+					When the blade deals critical strike damage, gain a damage buff
+					''' */
+				DisplayName: 斯科夫农
+			}
+
+			SkyStrikerArms: {
+				Tooltip:
+					'''
+					[c/F592BF:该武器不受星相武器切换伤害类型的伤害惩罚]
+					点击右键打开[c/90B1BE:闪刀模式]选择菜单（切换武器后解除闪刀模式并重置菜单）
+					每种[c/90B1BE:闪刀模式]会给予闪刀机独特的增益和攻击模式
+					[c/EC5656:闪灭模式：燎里·烈火再燃]
+					增加50%伤害，但是降低30点防御力
+					攻击变为快速挥舞战刃并使敌人灼烧8秒
+					暴击会使被灼烧的敌人失去灼烧，且造成更多的伤害
+					[c/56D1EC:刀卫模式：雫空·妨害波纹]
+					获得20点防御力，敌人更有可能以你为目标，所受伤害的80%反弹给攻击者
+					攻击变为举起波纹盾牌，并摧毁附近的弹幕（2秒冷却时间）
+					此外，举起盾牌时，在盾牌范围内的队友获得10点防御力
+					[c/ECCA56:斗闪模式：魁奈·剪斗交刃]
+					攻击生命值低于50%的敌人时获得持续2秒的愤怒增益
+					攻击变为近距离的急速拳击，造成120%的伤害
+					暴击会发射出能够穿透敌人的黑寡妇飞爪
+					[c/66EC56:击刀模式：飒天·爆风偏向]
+					暴击率提升20%
+					攻击变为极长距离的穿透性炮击，造成150%的伤害，具有一定的后坐力
+					暴击将造成400%的伤害
+					'''
+				/* ShortTooltip:
+					'''
+					[c/F592BF:This weapon is unaffected by Aspected Damage Type penalty]
+					Right click to swap forms; forms attack in unique ways
+					''' */
+				DisplayName: 闪刀机关：闪刀机
+			}
+
+			SparkblossomBeacon: {
+				Tooltip:
+					'''
+					召唤[c/49EAFA:“浮标”]用追踪的电火花攻击敌怪
+					[c/49EAFA:“浮标”]会自动锁定敌人并忽略地型影响
+					手持时，获得15%护甲穿透
+					[c/49EAFA:“浮标”]攻击时有10%概率自爆，会对小范围敌怪造成200%的暴击伤害并返回玩家身边
+					[c/49EAFA:“浮标”]自爆时有50%概率生成一颗魔力星
+					[c/49EAFA:“浮标”]每次攻击后攻击力+2%(最多+10%，自爆后重置)
+					“控制好距离——嘿！”
+					'''
+				/* ShortTooltip:
+					'''
+					Summons latch onto foes and have a chance to explode on attack, dealing bonus damage and then returning after a delay
+					Explosions can spawn a Mana Star
+					'Keep a good distance - there!'
+					''' */
+				DisplayName: 火花绽放
+			}
+
+			StygianNymph: {
+				Tooltip:
+					'''
+					[c/F7D76A:按住左键来蓄力；如果武器完全蓄力，攻击会有所不同]
+					手持该武器会使[c/8BD1D1:双生意识]出现，开始为100%[c/C7FFFA:表意识]
+					未蓄力攻击会在大圆形范围内横扫，并使[c/8BD1D1:双生意识]向[c/C7FFFA:表意识]偏移
+					蓄力攻击向前方敌人造成多次伤害，并使[c/8BD1D1:双生意识]向[c/B60000:里意识]偏移
+					当[c/C7FFFA:表意识]超过50%时，可以施放[c/C7FFFA:永恒 = 一瞬]
+					当[c/B60000:里意识]超过50%时，获得[c/B60000:朝夕]增益
+					符合条件时，按下武器技能键释放[c/C7FFFA:永恒 = 一瞬]，向光标位置移动（8秒冷却）
+					[c/B60000:朝夕]可以提高40%伤害与20%暴击率
+					“拜托了，另一个我”
+					'''
+				/* ShortTooltip:
+					'''
+					[c/F7D76A:Hold left click to charge the weapon; if the weapon is fully charged, the attack varies]
+					Left click and right click attacks alter the gauge
+					When gauge is above 50%, press the Weapon Action Key to dash towards your cursor and ignore one hit of damage
+					When gauge is below 50%, attacks are empowered
+					'Darkness comes from within'
+					''' */
+				DisplayName: 彼岸之扉
+			}
+
+			Suistrume: {
+				Tooltip:
+					'''
+					使用该武器会消耗魔力值并填充[c/c2f4ff:演唱能量]，随后你的[c/40b9ff:星际演唱会]就要开始了
+					[c/40b9ff:星际演唱会]将会提升15%全种类伤害
+					[c/40b9ff:星际演唱会]将会提升40%的移动速度
+					[c/40b9ff:星际演唱会]将会给附近的玩家（包括演奏者）增加5%的伤害以及额外的生命恢复和魔力恢复效果
+					[c/c2f4ff:演唱能量]会随着时间的推移而逐渐减少
+					在[c/40b9ff:星际演唱会]期间保持移动将会增加[c/c2f4ff:演唱能量]
+					[c/c2f4ff:演唱能量]会根据你受到的伤害而进一步消耗（每次受击最多损失30%的能量）
+					若[c/c2f4ff:演唱能量]归零，则[c/40b9ff:星际演唱会]会提前终止并进入2分钟的冷却
+					若[c/40b9ff:星际演唱会]完整演出，则你恢复所有的生命值和魔力值且[c/40b9ff:星际演唱会]进入1分钟的冷却
+					“不管你唱的是什么，都很可爱捏”
+					'''
+				/* ShortTooltip:
+					'''
+					Expend mana and begin a performance, buffing self and allies (2 minute cooldown on end)
+					Performance gauge is lost over time and when taking damage, but regained when moving
+					Completing the performance restores all HP and MP and halves cooldown
+					'Whatever you're singing, it's cute as always'
+					''' */
+				DisplayName: 星声
+			}
+
+			Tartaglia: {
+				Tooltip:
+					'''
+					[c/F7D76A:长按左键为武器蓄力；武器蓄力的时间越长，产生的攻击就越强]
+					完全蓄力后发射会使箭转化为独特的[c/25ACF0:激流矢]
+					[c/25ACF0:激流矢]会对敌人施加12秒的[c/4A91FF:断流]
+					点击右键消耗200点魔力，进入持续8秒的[c/2361C1:狂澜]状态
+					[c/2361C1:狂澜]状态下，攻击会变为快速的短距离近战攻击，造成双倍伤害且魔力不会再生
+					此外，在该状态下获得额外的移动速度加成
+					该状态下，攻击受到[c/4A91FF:断流]影响的敌人会造成额外伤害
+					不消耗弹药
+					“破绽，稍纵即逝！”
+					'''
+				/* ShortTooltip:
+					'''
+					[c/F7D76A:Hold left click to charge the weapon; the longer the weapon is charged, the stronger the resulting attack will become]
+					Charged attacks fire a special arrow that inflicts Riptide
+					Right click to consume 200 Mana and enter an empowered state, becoming close-ranged
+					Empowered attacks deal bonus damage to foes afflicted with Riptide
+					'Shouldn't let your guard down!'
+					''' */
+				DisplayName: 达达利亚
+			}
+
+			TheOnlyThingIKnowForReal: {
+				Tooltip:
+					'''
+					[c/8AC1F1:该武器有独特的伤害类型，会继承所有职业的加成]
+					[c/F7D76A:长按左键为武器蓄力；武器蓄力的时间越长，产生的攻击就越强]
+					蓄力攻击将会释放[c/8D0404:扳机居合]，传送至光标位置（范围内），使你获得2秒无敌，并斩杀周围的敌人
+					当给武器蓄力时，你无法移动
+					当使用[c/8D0404:扳机居合]后，你会受到12秒的[c/B96B6B:后座反冲]减益
+					[c/B96B6B:后座反冲]会使[c/8D0404:扳机居合]的伤害减半，并移除无敌效果
+					在蓄力完成的一瞬间释放蓄力攻击将会增加50%的伤害
+					点击右键释放[c/FF7B7B:扳机招架]1秒（12秒冷却时间）
+					在此期间，你受到的所有伤害都将会被抵消并返还至敌人身上
+					成功进行招架将会移除[c/B96B6B:后座反冲]并使你进入[c/EC2B65:血脉偾张]状态
+					[c/EC2B65:血脉偾张]增加你30%的伤害，持续到你受到伤害或者切换武器
+					在你生命值低于100时，[c/FF7B7B:扳机招架]的冷却时间翻倍，但是成功招架会刷新冷却
+					此外，[c/EC2B65:血脉偾张]会变为为你增加50%的伤害
+					“让我们起舞吧”
+					'''
+				/* ShortTooltip:
+					'''
+					[c/8AC1F1:This weapon has a unique damage type; inherits bonuses from all damage classes]
+					[c/F7D76A:Hold left click to charge the weapon; the longer the weapon is charged, the stronger the resulting attack will become]
+					Charged attacks teleport to your cursor, grant Invincibility, and rapidly slash around you (Consecutive uses have no Invincibility and reduced damage)
+					Right click to parry for 1 second (12 second cooldown)
+					On a successful parry, remove penalty for using charged attack and gain increased damage until damage is taken
+					Below 100 HP, parry cooldown is doubled but parries have no cooldown; parry buff damage is increased and natural life regeneration is disabled
+					'Let's dance'
+					''' */
+				DisplayName: 心只一念
+			}
+
+			TwinStars: {
+				Tooltip:
+					'''
+					手持该武器时召唤双星环绕你，并提高你100点最大魔力
+					使用时双星会发射强大的穿透激光，同时急剧消耗魔力（无视魔力消耗减免）
+					此武器暴击时你会获得持续一小段时间的[c/47D9E7:二元星等]增益
+					[c/47D9E7:二元星等]生效期间，激光会在路径上留下燃烧弹
+					玩家现有魔力值在250以上时该武器伤害+50%
+					此外，此武器造成的伤害会提高相当于玩家八分之一现有魔力的那个数值
+					'''
+				/* ShortTooltip:
+					'''
+					Gain 100 Max Mana when held
+					Critical strikes cause beams to leave napalm
+					With high Mana, deal more damage
+					A portion of Max Mana is added to damage
+					''' */
+				DisplayName: 天鹅座双子星
+			}
+
+			UltimaThule: {
+				Tooltip:
+					'''
+					[c/F7D76A:按住左键来蓄力；如果武器完全蓄力，攻击会有所不同]
+					手持该武器会产生5颗[c/14E6FF:空间行星]环绕你
+					未蓄力攻击会劈砍一块极大区域造成极高空间伤害
+					蓄力攻击会从宇宙召唤星星和一颗[c/FF14A6:死星]坠向敌人
+					[c/14E6FF:空间行星]击中敌人时，它会爆炸成小行星并提供12秒的寰宇操纵增益
+					[c/14E6FF:空间行星]碰撞后会在2秒后重生
+					在寰宇操纵期间用未蓄力攻击击中敌人后，增益会变为12秒的[c/145BFF:不谐天音]
+					在[c/145BFF:不谐天音]期间用蓄力攻击时，会清除[c/145BFF:不谐天音]并使死星造成三倍伤害且更多星星从天而降
+					右键激活[c/FF9F14:寰宇构思]并使行星向你汇聚，提供[c/EBDD8D:超叠加态]增益（2分钟冷却）
+					此外，汇聚而来的天体会对进路径上的敌人造成伤害
+					[c/EBDD8D:超叠加态]会提供极大的生命再生与无敌
+					7秒后，[c/FF9F14:寰宇构思]会清除并爆发出寰宇能量
+					[c/FF9F14:寰宇构思]有两分钟的冷却
+					“你仍可砥砺前行”
+					'''
+				/* ShortTooltip:
+					'''
+					[c/8AC1F1:This weapon has a unique damage type; inherits bonuses from all damage classes]
+					[c/F7D76A:Hold left click to charge the weapon; if the weapon is fully charged, the attack varies]
+					Charged attacks conjure stars and planets to descend
+					Holding this weapon causes planets to orbit you, exploding on contact and granting a special buff
+					Uncharged attacks with the special buff becomes a new buff, empowering charged attacks
+					Right click to converge the cosmos, becoming Invincible, rapidly healing, and dealing damage to all nearby foes (2 minute cooldown)
+					'And yet you can walk on'
+					''' */
+				DisplayName: 天外天垓
+			}
+
+			Unforgotten: {
+				Tooltip:
+					'''
+					[c/F7D76A:按住左键来蓄力；如果武器完全蓄力，攻击会有所不同]
+					未蓄力的攻击会在[c/C2E6C1:风剑]与[c/F10079:亚扎卡纳之剑]之间切换
+					[c/C2E6C1:风剑]拥有固定的50%暴击率
+					[c/F10079:亚扎卡纳之剑]不能造成击退和暴击效果，但会额外追加一次数值为原伤害一半的真实伤害
+					蓄力攻击会消耗30魔力并会根据前一剑的效果而改变
+					若前一剑使用的是[c/C2E6C1:风剑]，则蓄力攻击会使用错玉切，这次攻击会造成错玉断骨减益，在10秒内持续对目标造成伤害
+					若前一剑使用的是[c/F10079:亚扎卡纳之剑]，则蓄力攻击会使用凌神斩，对具有错玉断骨减益的敌人造成2000%的暴击伤害并清除该减益
+					右键以消耗40点魔力使用[c/8E60D1:破障之锋]
+					[c/8E60D1:破障之锋]会使你并向前冲刺并进入灵体状态8秒，期间你的移动速度将得到提升
+					[c/8E60D1:破障之锋]效果结束时，你附近所有敌人受到你在灵体状态下使用该武器造成的总伤害1/3的伤害
+					[c/8E60D1:破障之锋]效果结束时，你会强制回到本体所在位置并在短时间内不能攻击
+					[c/8E60D1:破障之锋]有22秒冷却时间
+					“一剑诛恶，一剑镇魂”
+					'''
+				/* ShortTooltip:
+					'''
+					[c/F7D76A:Hold left click to charge the weapon; if the weapon is fully charged, the attack varies]
+					Uncharged attacks alternate between unique critical strikes and true damage hits
+					Charged attacks consume 30 Mana and change depending on the prior attack
+					Right click to consume 40 Mana, launching forwards and leaving behind an afterimage; after 8 seconds, return to the afterimage
+					Deal bonus damage to all foes hit when returning to the afterimage
+					'One to cut, one to seal'
+					''' */
+				DisplayName: 封魔双剑
+			}
+
+			VenerationOfButterflies: {
+				Tooltip:
+					'''
+					向敌人发射阵阵扑动的蝴蝶能量，同时为蝴蝶能量槽充能
+					发射的弹幕会使敌人陷入混乱且对混乱的敌人造成额外的伤害
+					当蝴蝶能量槽完全充能后，点击右键使自身陷入[c/9B88D7:蝶之恍惚]5秒
+					在[c/9B88D7:蝶之恍惚]期间，该武器不消耗魔法且攻速加倍
+					期间你会获得5%的伤害减免和缓降效果
+					'''
+				/* ShortTooltip:
+					'''
+					Attacks inflict Confusion, charge gauge and deal bonus damage to Confused foes
+					Right click to consume gauge and enter an empowered state, doubling attack speed, reducing damage taken, and reducing Mana cost to 0
+					''' */
+				DisplayName: 蝶之崇拜
+			}
+
+			VermillionDaemon: {
+				Tooltip:
+					'''
+					手持该武器会阻止魔力自然恢复
+					使用该武器进行攻击会向前进行三连击
+					连击的最后一击命中敌人会获得15点魔力值，并施加[c/B81E1E:赤红标记]，持续12秒
+					点击右键消耗30点魔力值释放[c/F13791:位移破击]，将武器朝光标处投掷，同时期间禁用普通攻击
+					使用[c/F13791:位移破击]命中物块时会将你传送至目标位置
+					使用[c/F13791:位移破击]命中敌人时会将你传送至敌人位置并造成200%的伤害
+					此外，这会使你获得1秒无敌
+					使用[c/F13791:位移破击]命中拥有[c/B81E1E:赤红标记]的敌人会使你获得一层[c/F48080:幻影武器]，最多拥有3层
+					此外，这将会移除敌人身上的[c/B81E1E:赤红标记]
+					每个[c/F48080:幻影武器]的武器在你进行普通攻击时会同步攻击敌人
+					当拥有3层[c/F48080:幻影武器]时，点击右键不消耗魔力释放[c/C80000:惩戒]
+					[c/C80000:惩戒]消耗所有[c/F48080:幻影武器]，朝你光标位置发射大量武器造成伤害，持续3秒
+					“恐怕你的运气到头了”
+					'''
+				/* ShortTooltip:
+					'''
+					Combo finishers inflict mark
+					Right click to warp to a thrown weapon and attack
+					Warp attacks on marked targets grant follow up attacks when attacking
+					After 3 hits on marked targets with warp attacks, right click to unleash a special attack
+					'I'm afraid you're out of luck'
+					''' */
+				DisplayName: 朱红恶魔
+			}
+
+			VirtuesEdge: {
+				Tooltip:
+					'''
+					使用该武器进行攻击会向前方挥舞剑刃
+					手持该武器会出现[c/4C3BB6:美德量谱]
+					该武器命中敌人后，[c/49C7EC:星体通量]将会填充[c/4C3BB6:美德量谱]
+					造成暴击将会更快填充[c/4C3BB6:美德量谱]
+					当[c/4C3BB6:美德量谱]填充完成，点击右键在位面中撕开空洞，释放[c/495DEC:天体虚空]，持续8秒（45秒冷却）
+					[c/495DEC:天体虚空]将持续对周围敌人造成大量伤害，并将它们吸入中心
+					在此期间使用武器命中敌人后，[c/4C3BB6:本影通量]将会填充[c/4C3BB6:美德量谱]
+					若[c/4C3BB6:美德量谱]在[c/495DEC:天体虚空]持续期间被填充满，则[c/495DEC:天体虚空]在结束后会产生坍缩，造成500%的伤害
+					[c/495DEC:天体虚空]在重新生效前有45秒的冷却时间
+					“穿透一切物质！”
+					'''
+				/* ShortTooltip:
+					'''
+					Attacks charge gauge; right click to consume gauge and tear spacetime (45 second cooldown)
+					Tear will drag foes inwards and deal bonus damage; attacks during this time fill gauge alternatively
+					If gauge is full when the tear disappears, it explodes dramatically
+					'Pierce through all matter!'
+					''' */
+				DisplayName: 美德之锋
+			}
+
+			VisionOfEuthymia: {
+				Tooltip:
+					'''
+					使用该物品会召唤持续40秒的[c/C341E9:雷罚恶曜之眼]
+					在[c/C341E9:雷罚恶曜之眼]持续期间再次使用该物品可以刷新持续时间
+					用弹幕暴击敌人时，[c/C341E9:雷罚恶曜之眼]会协同攻击并造成1/5的伤害，上限为100
+					协同攻击有2秒冷却
+					[c/C341E9:雷罚恶曜之眼]存在时，消耗的魔力值会被存入[c/8A71D6:永恒能量]，上限1000
+					[c/8A71D6:永恒能量]会随着时间逐渐增长到500
+					[c/8A71D6:永恒能量]越高，协同攻击的冷却越短
+					受到伤害会减少[c/8A71D6:永恒能量]，减少量与伤害值的一半成正比
+					[c/C341E9:雷罚恶曜之眼]消失时，会重置[c/8A71D6:永恒能量]
+					“此身应许臣民一梦，即是千世万代不变不移的永恒”
+					'''
+				/* ShortTooltip:
+					'''
+					On use, summon an eye that follows-up attacks with lightning, dealing a percentage of damage dealt again (2 second cooldown)
+					Consumed mana charges gauge; follow-up cooldown is reduced with higher gauge but lost when taking damage
+					'Fulfill your promise; an everlasting Eternity'
+					''' */
+				DisplayName: 恶曜之眼
+			}
+
+			VoiceOfTheFallen: {
+				Tooltip:
+					'''
+					暴击造成1500%的伤害
+					每次射击增加4%的暴击率
+					造成暴击后，叠加的暴击率会重置
+					“那里的寄生物会让寄主……的牙齿比你的更加锋利”
+					'''
+				/* ShortTooltip:
+					'''
+					Critical strikes deal 1500% damage
+					Critical strike chance increases by 4% with every shot (Resets on critical strike)
+					'There are parasites that may benefit the host... teeth sharper than your own'
+					''' */
+				DisplayName: 蠕虫低语
+			}
+
+			Xenoblade: {
+				Tooltip:
+					'''
+					[c/F7D76A:按住左键来蓄力；如果武器完全蓄力，攻击会有所不同]
+					未蓄力的普通攻击会朝前方小范围挥砍，并为你恢复3点魔力值
+					蓄力攻击会造成双倍伤害，且具有强大的击退能力，并且挥舞范围变大
+					蓄力时会持续消耗魔力值
+					在连续两次普通攻击之后，下次蓄力攻击蓄力速度大幅提升
+					点击右键使[c/E35D5D:异度剑艺]在[c/C80000:擊]、[c/52BEF3:疾]、[c/E3D55D:盾]、[c/40EF28:翔]、[c/9923CD:斬]形态之间切换
+					当前的异度剑艺将会根据形式获得不同增益
+					[c/C80000:擊]形态使你获得泰坦增益，且蓄力攻击会变为[c/C80000:Mechon's Bane]，此次攻击必定暴击
+					[c/52BEF3:疾]形态使你获得敏捷增益，期间禁用蓄力攻击，普通攻击将变的更快和更强力
+					[c/E3D55D:盾]形态使你获得耐力增益，当你蓄力完成且未攻击时会停止后续魔力消耗，并额外获得18点防御力
+					[c/40EF28:翔]形态使你获得羽落增益，且你的蓄力攻击会额外消耗40点魔力值朝你的光标位置冲刺一小段距离（给予的羽落增益会在你当前魔力值低于100时消失）
+					[c/9923CD:斬]形态使你获得怒气增益，期间禁用普通攻击，蓄力攻击将变得更快
+					“这就是莫纳德的力量！”
+					'''
+				/* ShortTooltip:
+					'''
+					[c/F7D76A:Hold left click to charge the weapon; if the weapon is fully charged, the attack varies]
+					Uncharged attacks restore Mana; after two uncharged attack, the next charged attack is prepared faster
+					Charged attacks are empowered, but charging the weapon drains Mana
+					Right click to cycle arts, granting unique buffs
+					'THIS is the Monado's power!'
+					''' */
+				DisplayName: 异度之刃
+			}
+
+			YunlaiStiletto: {
+				Tooltip:
+					'''
+					右键消耗80魔力，在光标处放置[c/CB8EE3:雷楔]
+					[c/CB8EE3:雷楔]存在时，再次右键会传送到雷楔的位置
+					并且，你的下一次攻击会变成[c/B703FF:霆霓快雨]
+					[c/B703FF:霆霓快雨]会扫过宽弧形，造成300%的伤害
+					如果[c/B703FF:霆霓快雨]杀死了一个敌人，则返还放置雷楔消耗的魔力
+					如果尝试传送到无法到达的位置，雷楔会被消耗且不会传送，但仍然能使用[c/B703FF:霆霓快雨]
+					“剑光如我，斩尽芜杂！”
+					'''
+				/* ShortTooltip:
+					'''
+					Right click to consume 80 Mana, placing a stiletto
+					Right click to teleport to the stiletto and empower the next attack; refunds Mana if a foe is defeated
+					'Woven from lightning itself, from a land where gods roam free'
+					''' */
+				DisplayName: 云来短剑
+			}
+
+			AdornmentOfTheChaoticGod: {
+				Tooltip:
+					'''
+					召唤一个[c/6DE552:饰物灵]来攻击你的敌人（只能召唤一个）
+					[c/6DE552:饰物灵]会不断朝敌人发射无法预测效果的魔力[c/CAF5C1:混沌箭]
+					此外，有可能发射其他随机的东西
+					点击右键投掷骰子，让[c/6DE552:饰物灵]激活[c/2AFBA9:纯粹混沌]效果，持续6秒
+					有60%的几率获得[c/00D8AE:正向混沌]的其中一个效果：让你的攻击速度翻倍、[c/CAF5C1:混沌箭]必定暴击或者获得无敌
+					有30%的几率获得[c/B700D8:逆向混沌]的其中一个效果：在短时间内给予自己大量减益或者使所有发射的弹幕变为伤害减半的随机物品
+					有10%的几率获得持续时间减半的全部正面效果
+					召唤物发射弹幕的速度会根据召唤的次数少量增加
+					“混沌可以给予，混沌也可以索取”
+					'''
+				/* ShortTooltip:
+					'''
+					Summon a chaotic adornment, attacking with magic bolts and random objects (Only one can be summoned at a time)
+					Right click to roll the dice, gaining a random positive or negative effect
+					'Chaos can giveth, and chaos can taketh'
+					''' */
+				DisplayName: 混沌之神的饰物
+			}
+
+			AgnianFarewell: {
+				Tooltip:
+					'''
+					演奏此乐器使自身获得持续2分钟的[c/FFE86A:远离预言之计]
+					[c/FFE86A:远离预言之计]会增加自身的运气和最大运气，同时增加敌人的生成率（8分钟冷却时间）
+					在[c/FFE86A:远离预言之计]生效且物品栏内有阿格尼亚的永别时击败敌人会使你获得持续10秒的[c/FC6969:永别之炎]
+					[c/FC6969:永别之炎]额外增加你的运气
+					若在星体的力量下使用阿格尼亚的永别（多人模式下玩家交换），则会进一步增加[c/FFE86A:远离预言之计]提供运气的幅度
+					'''
+				/* ShortTooltip:
+					'''
+					Gain increased Luck and max Luck while increasing enemy spawn rates for 2 minutes (8 minute cooldown)
+					When defeating foes with this effect active, gain more Luck
+					If used while wielding the strength of the Astral Aspect (through trading in Multiplayer), gain more Luck
+					''' */
+				DisplayName: 阿格尼亚的永别
+			}
+
+			Chronoclock: {
+				Tooltip:
+					'''
+					召唤一个[c/EB9FDA:时间碎片]协助你战斗，给予你免疫减速的能力（只能召唤一个）
+					[c/EB9FDA:时间碎片]会周期性的创造一个以她为中心的[c/52BFDF:时间泡]，并随着时间的推移逐渐膨胀
+					[c/52BFDF:时间泡]会在与敌人接触时破裂，造成伤害并释放[c/9FD9EB:时间脉冲]
+					[c/9FD9EB:时间脉冲]会在大范围内造成伤害，伤害量与[c/52BFDF:时间泡]的大小相关，并造成18点召唤标记伤害
+					在[c/52BFDF:时间泡]达到最大的10秒之后，[c/52BFDF:时间泡]自动引爆（你也可以按下武器技能键手动引爆）
+					站在[c/52BFDF:时间泡]内，你将获得[c/E8579B:轻快]，使你提升20%的攻击速度和10%的移动速度
+					此外，站在[c/52BFDF:时间泡]内受到伤害会使[c/52BFDF:时间泡]过早破裂，同时消除此次伤害（20秒冷却）
+					“好吧，那听起来像在浪费时间”
+					'''
+				/* ShortTooltip:
+					'''
+					Summon a fragment of time, gaining immunity to Slow
+					Attacks with a growing bubble that pops on contact with an enemy, dealing damage and inflicting 18 summon tag damage
+					Standing within the bubble increases attack and movement speed; taking damage in the bubble pops the bubble but negates damage taken (20 second cooldown)
+					'Well, that sounds like a waste of time'
+					''' */
+				DisplayName: 克洛的时钟
+			}
+
+			GoldenKatana: {
+				Tooltip:
+					'''
+					[c/8AC1F1:该武器有独特的伤害类型，会继承近战和魔法的伤害加成]
+					[c/F7D76A:按住左键来蓄力；如果武器完全蓄力，攻击会有所不同]
+					此外，该武器可以进行[c/F7D76A:过量蓄力]，产生额外的效果
+					该武器未蓄力时无法攻击
+					该武器的蓄力攻击效果取决于[c/F7D76A:过量蓄力]的次数
+					每进到下一段[c/F7D76A:过量蓄力]会额外消耗一定量的生命值（不会使你的生命值降至1）
+					蓄力攻击向前方挥舞剑刃，造成4秒霜火效果
+					第二段[c/F7D76A:过量蓄力]会消耗20点生命值，造成200%的伤害，并附加4秒暗影焰效果
+					第三段[c/F7D76A:过量蓄力]会消耗30点生命值，必定暴击且附加4秒[c/FF4DF4:超燃烧]
+					[c/FF4DF4:超燃烧]会在一段时间内造成大量伤害并无视大部分抗性
+					'''
+				/* ShortTooltip:
+					'''
+					[c/8AC1F1:This weapon has a unique damage type; inherits bonuses from both Melee and Magic damage]
+					[c/F7D76A:Hold left click to charge the weapon; can be overcharged]
+					Charged attacks become stronger and inflict unique debuffs the longer the charge is held
+					At max charge, consume 30 HP to guarantee a critical strike and inflict a powerful debuff
+					''' */
+				DisplayName: 至金之锋
+			}
+
+			IrminsulDream: {
+				Tooltip:
+					'''
+					点击左键并拖动可以绘制一个方框，松开左键将会释放[c/6CDA61:所闻遍计]（方框在达到最大尺寸后自动释放）
+					[c/6CDA61:所闻遍计]会对方框内的所有敌人造成伤害，并施加[c/2EB24A:蕴种印]，持续12秒
+					[c/2EB24A:蕴种印]会在一段时间内造成少量伤害
+					此外，拥有[c/2EB24A:蕴种印]的敌人受到包含着火了！、霜火、诅咒焰或暗影焰的伤害时，它会受到[c/94EF58:灭净三业]
+					[c/94EF58:灭净三业]将造成敌人最大生命值10%的伤害（最多造成120点，该伤害无法产生击杀）
+					但是，这样会导致[c/2EB24A:蕴种印]和触发[c/94EF58:灭净三业]的减益都会被消除
+					“知识，与你分享”
+					'''
+				/* ShortTooltip:
+					'''
+					Click and drag to draw a box; deals damage to foes caught within while dealing damage over time
+					When inflicting certain other damage over time effects to foes with this effect, deal bonus true damage but remove both debuffs
+					'Let knowledge be yours'
+					''' */
+				DisplayName: 千夜浮梦
+			}
+
+			KevesiFarewell: {
+				Tooltip:
+					'''
+					演奏此乐器使自身获得持续2分钟的[c/69B5FC:远离预言之旅]
+					[c/69B5FC:远离预言之旅]会增加自身的运气和最大运气，同时增加敌人的生成率（8分钟冷却时间）
+					在[c/69B5FC:远离预言之旅]生效且物品栏内有克维希的永别时击败敌人会使你获得持续10秒的[c/FC6969:永别之炎]
+					[c/FC6969:永别之炎]额外增加你的运气
+					若在本影的力量下使用克维希的永别（多人模式下玩家交换），则会进一步增加[c/69B5FC:远离预言之旅]提供运气的幅度
+					'''
+				/* ShortTooltip:
+					'''
+					Gain increased Luck and max Luck while increasing enemy spawn rates for 2 minutes (8 minute cooldown)
+					When defeating foes with this effect active, gain more Luck
+					If used while wielding the strength of the Umbral Aspect (through trading in Multiplayer), gain more Luck
+					''' */
+				DisplayName: 克维希的永别
+			}
+
+			KissOfDeath: {
+				Tooltip:
+					'''
+					点击右键在[c/F54F0C:天鱼]、[c/CF3C32:雷鸟]和[c/CF1826:巨兽台风]之间切换，有短暂的延迟
+					[c/F54F0C:天鱼]会使用强力的速射机枪，快速发射穿透性弹药，且对生命值大于50%的敌人额外造成20%的伤害
+					每发子弹将消耗2点魔力值（此魔力消耗无法被减免）
+					子弹将会附加12秒[c/F3CE36:安保等级]，并标记目标
+					[c/CF3C32:雷鸟]会部署无视地形限制的追踪炸弹，命中目标产生爆炸并对生命值低于50%的敌人额外造成20%的伤害
+					爆炸将会附加12秒[c/F3CE36:安保等级]，并标记目标
+					[c/CF1826:巨兽台风]会摆动一个巨大的棺材，释放时造成300%的伤害
+					使用[c/CF1826:巨兽台风]释放的攻击命中[c/F3CE36:安保等级]的敌人，会增加你的[c/EB936A:瘫痪值]
+					按下武器技能键将发动一次强力的攻击，并消耗[c/EB936A:瘫痪值]
+					使用武器技能会朝前方发动一次强力的近战攻击，其伤害随着消耗[c/EB936A:瘫痪值]的量的增多而增加
+					若消耗了超过一半的[c/EB936A:瘫痪值]，则这次攻击必定暴击
+					“没什么大不了的”
+					'''
+				/* ShortTooltip:
+					'''
+					Right click to cycle forms between Skyfish, Thunderbird and Behemoth Typhoon (attacks vary based on form)
+					Skyfish fires rapid bullets and Thunderbird launches homing bombs, both marking foes
+					Behemoth Typhoon swings a massive coffin and charges gauge when striking marked foes
+					Holding the Weapon Action Key charges a powerful attack, consuming gauge (Damage increases based on amount of gauge consumed)
+					'It's not a big deal'
+					''' */
+				DisplayName: 死亡之吻
+			}
+
+			LevinstormAxe: {
+				Tooltip:
+					'''
+					[c/F592BF:该武器在近战和魔法伤害类型下不会受到伤害类型变换惩罚]
+					当前的[c/F592BF:星相伤害类型]会影响武器的攻击模式（若选择的伤害类型不是近战或魔法，则无法使用）
+					点击右键激活[c/FDD059:聚集雷暴]，增强武器的伤害，持续8秒（30秒冷却）
+					[c/FFAB4D:近战]：攻击会高速投掷斧头，无视地形，并在命中敌人时从敌人身上辐射出雷电
+					[c/FDD059:聚集雷暴]处于激活状态时，获得敏捷，并增加15%的暴击率
+					此外，[c/FDD059:聚集雷暴]期间，暴击会使目标产生爆炸，使敌人再次承受伤害
+					[c/EF4DFF:魔法]：挥舞武器并向敌人发射强力的中距离闪电束，对每个敌人造成一半的伤害
+					闪电束无视地形且没有穿透限制，但是分裂出的闪电束伤害为原始闪电的一半
+					[c/FDD059:聚集雷暴]处于激活状态时，增加15%的伤害和暴击率
+
+					此外，[c/FDD059:聚集雷暴]期间，闪电束暴击将会让闪电束从天而降，造成一半且必定暴击的伤害
+					从天而降的闪电无法触发该效果
+					'''
+				/* ShortTooltip:
+					'''
+					[c/F592BF:This weapon is unaffected by Aspected Damage Type penalty when aspected to Melee or Magic damage]
+					The current [c/F592BF:Aspected Damage Type] influences the weapon's attacks (Can not be used if not Aspected to Melee or Magic)
+					Right click to enter an empowered state for 8 seconds (30 second cooldown)
+					When aspected to Melee, throw the weapon rapidly; when aspected to Magic, fire lightning towards foes
+					''' */
+				DisplayName: 雷电王斧
+			}
+
+			ManiacalJustice: {
+				Tooltip:
+					'''
+					使用该武器进行攻击会对近距离进行多次砍击
+					命中敌人获得1[c/FC578E:L V]（暴击会获得5[c/FC578E:L V]）
+					点击右键在短时间延迟后朝目标处释放[c/F4296D:屠杀挥砍]，造成300%的伤害（6秒冷却时间）
+					此外，[c/F4296D:屠杀挥砍]每命中一个目标给予你2[c/FC578E:L V]
+					[c/FC578E:L V]上限为100，且在脱离战斗会快速降低
+					受到伤害会重置[c/FC578E:L V]，但会根据[c/FC578E:L V]减少伤害
+					在20[c/FC578E:L V]时，攻击速度提升20%，且[c/F4296D:屠杀挥砍]的冷却时间减半
+					在50[c/FC578E:L V]时，攻击速度再提升10%，且所有攻击会为敌人附加10秒[c/DA11B5:业力报应]，随着时间造成伤害
+					在100[c/FC578E:L V]时，移除所有加成，但是按下武器技能键会释放[c/C91515:特殊攻击]，持续15秒，并清空[c/FC578E:L V]
+					在[c/C91515:特殊攻击]期间，攻击速度和伤害增加1倍，但是受到的伤害增加3倍
+					此外，获得无限的飞行时间和25%的闪避几率
+					一旦[c/C91515:特殊攻击]结束，该武器将在30秒内无法使用
+					'''
+				/* ShortTooltip:
+					'''
+					Attacks charge gauge; critical strikes charge gauge further
+					Right click to unleash a powerful slash while charging gauge
+					As gauge is charged, gain buffs; at max gauge, press the Weapon Action Key to unleash a powerful attack, consuming gauge
+					Additionally, gain potent buffs but damage taken is increased
+					Weapon is disabled for 30 seconds once effect concludes
+					''' */
+				DisplayName: 狂乱裁定
+			}
+
+			Manifestation: {
+				Tooltip:
+					'''
+					[c/8AC1F1:该武器有独特的伤害类型，会继承所有职业的70%伤害加成，但是会继承150%的暴击率加成]
+					使用该武器进行攻击会快速扫过前方大范围的区域；所有暴击伤害提高20%
+					受到或造成伤害会获得[c/D53B3B:情感值]（在低于200点生命值时造成暴击会加倍给予[c/D53B3B:情感值]）
+					击败敌人会使你增加5%的[c/D53B3B:情感值]（在低于200点生命值时翻倍）
+					一旦你的[c/D53B3B:情感值]达到峰值，自动进入[c/AE0000:E.G.O.展现]状态，且获得2秒无敌
+					[c/AE0000:E.G.O.展现]会使你增加30%的伤害，40%的攻击速度，90%的移动速度，但是会减少30点防御
+					若处于[c/AE0000:E.G.O.展现]状态，可以执行特殊的[c/FF0046:E.G.O.攻击]
+					可以点击右键使用[c/FF0046:血雾弥漫]或者点击武器技能键使用[c/FF0046:尸横遍野]（两种攻击共享1分钟冷却）
+					[c/FF0046:血雾弥漫]使用后获得1秒无敌，并在短暂的延迟后对近距离目标造成800%的暴击伤害
+					[c/FF0046:尸横遍野]使用后会对屏幕中的所有敌人造成300%的必定暴击的伤害
+					两个[c/FF0046:E.G.O.攻击]的任何伤害都会直接击杀生命值低于30%的非Boss敌人，并在激活后立刻重新填满[c/D53B3B:情感值]
+					若处于[c/AE0000:E.G.O.展现]状态，[c/D53B3B:情感值]会随着时间推移而逐渐减少（切换武器会直接重置）
+					处于[c/AE0000:E.G.O.展现]状态越久，你的[c/D53B3B:情感值]消耗越快
+					若[c/D53B3B:情感值]维持在10%以下超过3秒，[c/AE0000:E.G.O.展现]状态将结束，你会受到10秒脆弱
+					“让我们正式开始吧，我会把你们全部碾碎……”
+					'''
+				/* ShortTooltip:
+					'''
+					[c/8AC1F1:This weapon has a unique damage type; inherits bonuses from all damage classes at 70% efficiency, but inherits 150% from critical strike chance modifiers]
+					All critical strike damage is increased by 20%
+					Taking or dealing damage charges gauge; defeating foes charges gauge further
+					At max gauge, automatically manifest E.G.O., dramatically buffing stats but reducing defense
+					While manifesting E.G.O. right click to unleash a lethal slash on nearby foes; press the Weapon Action Key to strike in a wide area instead (1 minute cooldown)
+					Manifesting E.G.O. drains gauge and E.G.O. is lost when gauge is drained for 3 seconds (Drain increases over time)
+					'Let's start this for real- I'll crush you all...'
+					''' */
+				DisplayName: 拟态
+			}
+
+			Nanomachina: {
+				Tooltip:
+					'''
+					在魔力值为满的时候使用该物品会消耗所有魔力值并进入[c/FF0046:纳米机器展现]状态，持续20秒（12秒冷却时间）
+					处于[c/FF0046:纳米机器展现]状态时：获得等同于最大生命值的20%的屏障（屏障耐久最多100点），获得10%伤害减免，并免疫击退
+					此外，在进入状态的2秒内，额外获得40%的伤害减免
+					受到伤害将会优先消耗屏障耐久，抵消受到的伤害并给予1秒无敌
+					处于[c/FF0046:纳米机器展现]状态时，攻击敌人将会恢复5点生命值和魔力值（6秒冷却时间）
+					此外，击败敌人会增加[c/A00F0F:纳米机器能量]；一旦[c/A00F0F:纳米机器能量]充满，则会重置[c/FF0046:纳米机器展现]状态的持续时间和屏障耐久
+					击败敌人会增加5%的[c/A00F0F:纳米机器能量]
+					当退出[c/FF0046:纳米机器展现]状态时，也会清空所有的[c/A00F0F:纳米机器能量]
+					“纳米机器，小子！”
+					'''
+				/* ShortTooltip:
+					'''
+					Consume all Mana to gain a defensive buff for 20 seconds (12 second cooldown)
+					Defensive buff provides a barrier based on Max HP and attacks restore HP and Mana while charging gauge
+					Once gauge is charged, refesh barrier and duration
+					'Nanomachines, son!'
+					''' */
+				DisplayName: 纳米机器反应堆
+			}
+
+			PodZero42: {
+				Tooltip:
+					'''
+					召唤一个[c/EBD484:自动人形辅助机]（消耗2个召唤栏；只能同时召唤1个）
+					[c/EBD484:自动人形辅助机]会自主向周围敌人发射子弹
+					按下武器技能键操控[c/EBD484:自动人形辅助机]，并让其使用[c/E9C64A:机枪扫射]
+					[c/E9C64A:机枪扫射]会直接朝光标位置发射子弹
+					这些子弹的射速和弹速更快，且额外造成10%的伤害，但是每次射击消耗2点魔力值
+					这个魔力消耗无法被任何方式减免和抵消，但是会略微提升你魔力值开始回复的时间
+					在脱战状态下获得夜猫子增益，在战斗状态下获得猎人增益
+					“……愿人类荣光永存”
+					'''
+				/* ShortTooltip:
+					'''
+					Summons an automaton pod, granting Night Owl outside of combat and Hunter during combat
+					Uses 2 minion slots; only one can be summoned at a time		
+					Hold the Weapon Action Key to actively control the pod, empowering attacks but consuming Mana
+					'Glory to Mankind'
+					''' */
+				DisplayName: 辅助机0-42
+			}
+
+			SaltwaterScourge: {
+				Tooltip:
+					'''
+					手持该武器会定期清除一些与移动能力相关的减益，且在击杀敌人时必定获得15银币
+					使用该武器进行攻击会在发射加农炮弹和使用刀刃挥砍两种攻击方式之间循环
+					刀刃命中敌人会使敌人燃烧2秒，造成50%的伤害，且额外获得4秒敏捷
+					点击右键消耗50点魔力值，在光标处放置一个[c/BB3B27:火药桶]
+					这个魔力消耗无法被任何方式减免和抵消
+					你最多可以同时放置2个[c/BB3B27:火药桶]，且[c/BB3B27:火药桶]会在放置20秒之后或者切换武器后消失
+					在短暂的延迟后，[c/BB3B27:火药桶]进入激活状态，此时使用该武器命中[c/BB3B27:火药桶]会让其发生爆炸
+					爆炸将会造成400%的伤害，且给予8秒敏捷效果
+					此外，处于[c/BB3B27:火药桶]爆炸范围内的其他[c/BB3B27:火药桶]也会发生爆炸，这次爆炸造成的伤害额外提升50%
+					按下武器技能键获得3层[c/E18121:加农炮幕]，持续12秒（1分钟冷却）
+					在拥有[c/E18121:加农炮幕]层数的情况下，按下武器技能键会在光标位置从天而降发射一轮加农炮弹幕
+					此外，在使用后，获得12秒的敏捷效果
+					在使用最后一层[c/E18121:加农炮幕]时，加农炮弹幕的中心还会额外发射一颗巨型炮弹，造成300%的伤害，且眩晕敌人2秒
+					“不管是烈火还是深海，都取不走我的命。”
+					'''
+				/* ShortTooltip:
+					'''
+					Periodically cleans movement debuffs and increase enemy money drops
+					Attacks alternate between slashes and cannonballs, inflicting debuffs and providing buffs on hit
+					Right click to consume 50 Mana to place a powder keg that can be attacked, causing it and nearby kegs to explode (Up to 2)
+					Press the Weapon Action Key to gain 3 stacks of empowered attacks (1 minute cooldown)
+					Pressing the Weapon Action Key with stacks consumes a stack to rain cannonballs
+					'Neither the flames nor the depths could claim me...'
+					''' */
+				DisplayName: 海洋之灾
+			}
+
+			SanguineDespair: {
+				Tooltip:
+					'''
+					使用该武器还会额外消耗10点生命值，发射一枚可以跟随光标的子弹，且可以最多穿透3个敌人（消耗生命值可致死）
+					手持该武器会获得[c/EA6B69:阴郁绝望]效果，每失去一次生命值，伤害增加0.5%
+					点击右键释放[c/DA0300:吸血涌流]，发射一个不稳定的能量束，在命中敌人时产生巨大爆炸，造成大量伤害（30秒冷却）
+					[c/DA0300:吸血涌流]会根据已损失的生命值造成额外伤害（最多额外造成400%的伤害）
+					此外，[c/DA0300:吸血涌流]会为玩家恢复该技能对命中的第一个敌人造成的伤害的30%的生命值
+					[c/DA0300:吸血涌流]产生的爆炸若造成暴击则会额外为玩家恢复造成伤害的5%的生命值，并施加决死溃伤减益，使其不断流失生命，持续8秒
+					攻击对带有决死溃伤的敌人造成额外10%的伤害
+					且对带有决死溃伤的敌人造成的暴击伤害增加30%
+					'''
+				/* ShortTooltip:
+					'''
+					Attacks consume HP and follow your cursor
+					All damage increases based on missing HP
+					Right click to unleash a powerful bolt, dealing bonus damage based on missing HP and healing a portion of damage dealt while inflicting debuffs
+					''' */
+				DisplayName: 血染绝望
+			}
+
+			SoulReaver: {
+				Tooltip:
+					'''
+					[c/F7D76A:按住左键来蓄力；如果武器完全蓄力，攻击会有所不同]
+					手持该武器会为你的光标附魔，对周围的敌人施加暗影焰，持续0.5秒
+					使用该武器进行攻击会在周围挥舞镰刀
+					点击右键发射远程弹幕，可以无视地形并穿透敌人，但仅造成50%的伤害
+					使用该武器进行蓄力攻击会释放[c/8361FF:灵魂收割]，将你传送至（范围内的）光标位置，并对周围的敌人造成大量伤害
+					[c/8361FF:灵魂收割]对受到暗影焰影响的敌人造成的伤害增加50%
+					释放[c/8361FF:灵魂收割]时，获得短暂的无敌，但同时自身会受到3秒脆弱，使自身防御力减半
+					使用[c/8361FF:灵魂收割]后，你会进入10秒的[c/966CA0:灵魂分裂]状态，期间[c/8361FF:灵魂收割]的伤害降低2/3，同时减少释放距离
+					若[c/8361FF:灵魂收割]产生暴击，则[c/966CA0:灵魂分裂]的持续时间会缩短至2秒
+					击杀一名敌人后，获得一层[c/8148C4:暗黑灵魂]，每层增加2%的伤害（最多叠加10层）
+					脱离战斗后失去所有[c/8148C4:暗黑灵魂]层数
+					'''
+				/* ShortTooltip:
+					'''
+					[c/F7D76A:Hold left click to charge the weapon; if the weapon is fully charged, the attack varies]
+					Your cursor inflicts Shadowflame; defeating foes grants bonus damage (resets out of combat)
+					Right click to unleash a ranged slash
+					Charged attacks teleports to your cursor and deals potent damage; consecutive uses are weakened and have shorter range
+					Critical strikes with this attack reduce weakness time		
+					''' */
+				DisplayName: 夺魂
+			}
+
+			SunsetOfTheSunGod: {
+				Tooltip:
+					'''
+					[c/F592BF:该武器不受星相武器切换伤害类型的伤害惩罚]
+					点击右键释放[c/FFC500:日轮啊，顺从死亡]，跳至空中，并获得羽落和无敌，持续2秒（1分钟冷却）
+					[c/FFC500:日轮啊，顺从死亡]会朝你的光标引导一束强力光束，这个过程持续2秒
+					[c/FFC500:日轮啊，顺从死亡]会在光束结束后产生巨大的爆炸，造成200%的伤害且必定暴击，且会施加破晓减益，持续8秒
+					当前你所选的[c/F592BF:星相伤害类型]会影响这把武器的攻击方式（若你没有选择[c/F592BF:星相伤害类型]，无法使用该武器）
+					[c/FFAB4D:近战]：进行近距离的快速连刺；蓄力攻击会朝前方挥舞武器，并使敌人燃烧，持续8秒
+					[c/EF4DFF:魔法]：光枪在一段延迟之后在你的光标处汇聚，命中敌人会释放出电弧
+					[c/4DFF5B:远程]：快速投掷一柄高速长枪，造成200%的伤害，可无限穿透敌人和物块，并且没有伤害衰减
+					[c/00CDFF:召唤]：延伸出一条燃烧之鞭，在命中后造成破晓效果
+					“绝灭，即在此一刺。”
+					'''
+				/* ShortTooltip:
+					'''
+					[c/F592BF:This weapon is unaffected by Aspected Damage Type penalty]
+					The current [c/F592BF:Aspected Damage Type] influences the weapon's attacks (Weapon can not be used without [c/F592BF:Aspected Damage Type])
+					Right click to unleash a powerful beam and explosion
+					'With this single strike, I shall inflict extinction!'
+					''' */
+				DisplayName: 太阳神的落日
+			}
+
+			SupremeAuthority: {
+				Tooltip:
+					'''
+					使用该武器进行攻击会以弧形挥舞武器
+					对一个友好NPC点击右键，将其标记为[c/F1D761:牺牲]，持续5分钟
+					按下武器技能键击杀所有被[c/F1D761:牺牲]的目标，并使自身进入[c/DE8A2A:神威]状态，持续60秒（处于[c/DE8A2A:神威]状态时，无法标记[c/F1D761:牺牲]）
+					[c/DE8A2A:神威]状态下，最大生命值和伤害减半，免疫大多数减益
+					此外，根据[c/F1D761:牺牲]的数量，获得[c/7A17C8:暗影光环]的层数叠加
+					[c/DE8A2A:神威]状态下，造成暴击会叠加[c/BE60E7:蚕食]（最多2层）
+					点击右键消耗2层[c/BE60E7:蚕食]，在短暂延迟后于光标处释放[c/C100FF:灰飞烟灭],[c/7A17C8:暗影光环]能为你提升至多200点伤害
+					此外，[c/C100FF:灰飞烟灭]会对敌人造成最大生命值的1%的额外伤害，且会随着[c/7A17C8:暗影光环]的层数增加（每层[c/7A17C8:暗影光环]提升总伤害的0.1%）
+					[c/DE8A2A:神威]状态下，按下武器技能键会重置[c/DE8A2A:神威]的持续时间，但是会消耗当前生命值的50%
+					此外，你会被赋予[c/903F3F:神威衰退]，阻止生命值自然恢复
+					若你处于[c/903F3F:神威衰退]状态死亡，则会诅咒所有队友，持续2分钟
+					若[c/DE8A2A:神威]状态在Boss存活期间结束，你会获得[c/5E5050:终有一死]，减慢你的移动速度，且受到的伤害加倍，持续15秒
+					“恐惧吧，罪人。”
+					'''
+				/* ShortTooltip:
+					'''
+					Right click to mark NPCs as sacrifices; Pressing the Weapon Action Key will consume all sacrifices and grant an empowered state for 60 seconds
+					Empowered state halves Max HP and damage taken and grants immunity to most debuffs (Empowered state is buffed with more sacrifices)
+					Critical strikes in this state grant stacks (Up to 2)
+					With 2 stacks, right click to unleash a special attack that deals true damage based on foe HP
+					Pressing the Weapon Action Key prolongs empowered state, but consumes HP and prevents natural health regeneration
+					If empowered state is lost with a boss active, become weakened
+					'Be afraid, sinner.'
+					''' */
+				DisplayName: 大权在握
+			}
+
+			Umbra: {
+				Tooltip:
+					'''
+					使用该武器进行攻击会以弧形挥舞剑刃，并发射快速的[c/A75BD9:永恒之刃]刺穿敌人	
+					使用武器的剑刃命中敌人，会获得[c/AF32CF:永恒潜能]，持续4秒
+					[c/AF32CF:永恒潜能]会使未暴击的攻击有30%的几率变成暴击，且在激活时，有10%的概率闪避敌人攻击
+					此外，若你受到致命伤害即将死亡，[c/AF32CF:永恒潜能]会被消耗，将你复活并保留50点生命值，且获得2秒无敌
+					若[c/AF32CF:永恒潜能]将你复活，则复活后的2分钟之内无法再次获得[c/AF32CF:永恒潜能]
+					[c/A75BD9:永恒之刃]命中敌人会为你增加2%的[c/4A91FF:永恒计量]（当[c/4A91FF:永恒计量]大于50%时获取效率减半）
+					[c/A75BD9:永恒之刃]可以穿透最多3个敌人且没有伤害衰减
+					点击右键消耗50%的[c/4A91FF:永恒计量]来释放一个强化版的[c/A75BD9:永恒之刃]，这个[c/A75BD9:永恒之刃]不会填充[c/4A91FF:永恒计量]
+					强化[c/A75BD9:永恒之刃]的子弹速度更快，能最多穿透5个敌人，且伤害增加30%
+					强化[c/A75BD9:永恒之刃]产生暴击将会召唤出额外的[c/A75BD9:永恒之刃]攻击目标
+					额外的[c/A75BD9:永恒之刃]的数量取决于命中时强化[c/A75BD9:永恒之刃]剩余的可穿透数量
+					'''
+				/* ShortTooltip:
+					'''
+					Attacks unleash piercing blades that charge gauge
+					Right click to consume half gauge to unleash an empowered blade that causes follow up attacks on critical strike
+					Striking foes with the sword grants a buff that allows for non-critical strikes to become critical and some attacks to be dodged
+					Additionally, buff can be consumed to prevent lethal damage (2 minute cooldown if activated)
+					''' */
+				DisplayName: 本影
+			}
+
+			BuryTheLight: {
+				Tooltip:
+					'''
+					[c/8AC1F1:该武器有独特的伤害类型，会继承所有职业的加成]
+					手持该武器时，获得100%护甲穿透，但防御力减半
+					使用该武器进行攻击会向前方高速挥舞剑刃，攻击将会为敌人叠加[c/16DBF3:审判]（暴击将会叠加2层[c/16DBF3:审判]）
+					此外，在你的光标位置会出现造成50%伤害的远程攻击，且不会叠加[c/16DBF3:审判]
+					在目标拥有20层[c/16DBF3:审判]后，下一次叠加层数会清空其所有[c/16DBF3:审判]层数，同时爆发出一阵强烈斩击
+					点击右键消耗50点魔力值，在你的光标处召唤[c/88F2FF:幻影剑]，每个剑刃命中敌人会为你回复5点生命值
+					使用[c/88F2FF:幻影剑]攻击敌人或者[c/16DBF3:审判]爆发时会为你的[c/654D9C:真魔人槽]充能（切换武器时消耗所有充能）
+					按下武器技能键消耗所有[c/654D9C:真魔人槽]，使自身暂时无法攻击并释放[c/654D9C:次元斩绝]
+					释放[c/654D9C:次元斩绝]后，在短暂的延迟之后向前冲锋，同时留下大量的剑气
+					[c/654D9C:次元斩绝]的剑气将会在在延迟后爆发，立刻击杀所有非Boss敌人
+					Boss将会受到100倍的暴击伤害和其最大生命值的10%的伤害
+					[c/654D9C:次元斩绝]发动期间，你处于无敌状态
+					“现在，轮到你干劲十足了”
+					'''
+				/* ShortTooltip:
+					'''
+					[c/8AC1F1:This weapon has a unique damage type; inherits bonuses from all damage classes]
+					When held, ignore all armor but halve defense
+					Attacks inflict a stacking debuff and charge gauge; at 20 stacks, detonate stacks to unleash rapid slashes
+					Right click to consume 50 Mana and summon mirage blades, healing HP on hit
+					Press the Weapon Action Key to consume all gauge and unleash judgement while gaining Invincibility
+					'Now you're motivated'
+					''' */
+				DisplayName: 埋葬光明
+			}
+
+			DreamersInkwell: {
+				Tooltip:
+					'''
+					按下武器技能键打开[c/A75BD9:幻影墨水瓶]，并选择一种[c/E89CFD:催化墨水]
+					按住左键绘制有伤害的[c/E89CFD:催化墨水]，直到[c/A75BD9:幻影墨水瓶]被清空（[c/A75BD9:幻影墨水瓶]的容量取决于你的最大魔力值）
+					[c/E89CFD:催化墨水]存在时，[c/A75BD9:幻影墨水瓶]无法以任何方式再生
+					[c/E89CFD:催化墨水]最多存在5分钟，可以点击右键主动清理所有墨水，并填充[c/A75BD9:幻影墨水瓶]
+					根据所选择的[c/E89CFD:催化墨水]的颜色，[c/E89CFD:催化墨水]会呈现出各种把不同的效果
+					[c/FDE39C:催化墨水-大地]：在接触时击晕所有非Boss敌人，阻止他们移动，但会消耗更多魔力值且只造成一半的伤害
+					[c/C4FD9C:催化墨水-微风]：周期性的攻击玩家和非Boss敌人，并将它们送至空中
+					[c/FD9C9C:催化墨水-焚炎]：对敌人造成狱火，持续8秒，且会随机滴落火焰
+					[c/9CD4FD:催化墨水-渊洋]：定期治疗友方目标最大生命值的2%（8秒冷却），且在接触时获得8秒铁皮效果
+					'''
+				/* ShortTooltip:
+					'''
+					Right click to choose ink (Attack changes based on ink selected)
+					Hold left click to draw ink that lasts for 5 minutes; dispel ink with right click
+					''' */
+				DisplayName: 梦想家的墨水瓶
+			}
+
+			ShockAndAwe: {
+				DisplayName: 震惊&敬畏
+				Tooltip:
+					'''
+					使用该武器进行攻击会发射一枚强力的火箭，在命中敌人或物块时发生爆炸，并产生强力的击退
+					火箭的直击伤害和溅射伤害单独计算
+					直击处于空中的敌人直击伤害将必定暴击
+					火箭的爆炸将会击飞玩家和非Boss敌人，离爆炸中心越近，击退距离越远
+					击退自己将会受到最大生命值5%的伤害，同时获得4秒的[c/E74336:天降神兵]增益（落地后立刻移除该增益）
+					[c/E74336:天降神兵]期间，火箭造成的非暴击伤害增加20%，暴击伤害增加40%
+					点击右键挥舞[c/83D26E:市场花园铁锹]，对附近的敌人造成伤害（默认无法暴击）
+					[c/E74336:天降神兵]期间，用[c/83D26E:市场花园铁锹]从空中命中敌人将必定造成200%伤害的暴击
+					“咔-嘣！”
+					'''
+				/* ShortTooltip:
+					'''
+					Attacks fire a powerful rocket that has heavy knockback; deal critical strikes against airborne foes
+					Launching yourself deals self damage but grants an empowered state, strengthening rockets (Removed when landing)
+					Right click to swing a shovel; while empowered, shovel attacks become critical strikes and gain bonus damage
+					'Ka-boom!'
+					''' */
+			}
+
+			TrickspinTwoStep: {
+				DisplayName: 旋转技巧·两步舞曲
+				Tooltip:
+					'''
+					4召唤标记伤害
+					使用该武器命中敌人会获得3秒的敏捷增益
+					按下武器技能键向前方抛出一个悠悠球（悠悠球将在2秒后返回）
+					在悠悠球停下后，再次按下武器技能键将使你朝悠悠球的方向冲刺，同时回收悠悠球
+					此外，获得3秒的[c/B9F1FA:快速启动]增益，使该武器的下一次攻击造成200%的伤害，并消耗该增益
+					点击右键准备[c/E08738:杀戮熊熊]，获得[c/E03838:我和我的杀戮机器]增益，持续8秒（30秒冷却）
+					在此期间，使用该武器命中敌人会让[c/E08738:杀戮熊熊]进行追加攻击，（1秒冷却）
+					[c/E08738:杀戮熊熊]的追加攻击将使你获得2秒的[c/B9F1FA:快速启动]效果
+					'''
+				/* ShortTooltip:
+					'''
+					4 summon tag damage
+					Grants Swiftness on hit
+					Press the Weapon Action Key to sling a yo-yo; pressing the key again launches you towards the yo-yo while empowering the next attack
+					Right click to summon a bear for 8 seconds (30 second cooldown)
+					During this time, the bear follows up attacks on hit
+					''' */
+			}
+
+			GossamerNeedle: {
+				DisplayName: 柔丝针钉
+				Tooltip:
+					'''
+					[c/F592BF:该武器在近战和魔法伤害类型下不会受到伤害类型变换惩罚]
+					使用该武器进行攻击会向前刺穿敌人
+					点击右键会使你朝光标处冲刺（4秒冷却）
+					按下武器技能键将释放[c/B9F1FA:丝线风暴]，为你回复15点生命值并攻击附近所有敌人3次（10秒冷却）
+					若[c/B9F1FA:丝线风暴]造成暴击，则使你在5秒内提升攻击和移动速度
+					“太弱了，小幽灵”
+					'''
+				/* ShortTooltip:
+					'''
+					[c/F592BF:This weapon is unaffected by Aspected Damage Type penalty when aspected to Melee or Magic damage]
+					Right click to dash towards your cursor (4 second cooldown)
+					Press the Weapon Action Key to heal HP and strike nearby foes; on a critical strike, increase attack and movement speed briefly
+					'Too weak, little ghost...'
+					''' */
+			}
+
+			DraggedBelow: {
+				DisplayName: 拽入深渊
+				Tooltip:
+					'''
+					使用该武器进行攻击会释放[c/7444FF:溺亡]，发射一个有微弱穿透力的光束，会攻击2次，并对被暗影焰影响的敌人造成15%的额外伤害
+					点击右键释放[c/9036F5:腐化流]，发射一枚虚空子弹，子弹撞击后发生爆炸，造成400%的伤害，同时附加暗影焰，持续5秒（8秒冷却）
+					受到伤害或使用[c/9036F5:溺亡]会增加你的[c/7A1AE7:虚空腐化]（[c/7A1AE7:虚空腐化]会随着时间的推移而不断增加）
+					按下武器技能键将消耗25%[c/7A1AE7:虚空腐化]来激活[c/73C84E:抑制]，回复25点生命值和最大魔力值的25%（2秒冷却）
+					短时间内再次激活的[c/73C84E:抑制]只会为你回复5点生命值
+					当完全被[c/7A1AE7:虚空腐化]，自身将转化为更具侵略性的[c/E71A1A:腐化恶鬼]形态
+					在[c/E71A1A:腐化恶鬼]状态下，获得12点防御力，[c/7A1AE7:虚空腐化]会随着时间逐渐消耗
+					[c/7444FF:溺亡]转化为[c/CD1717:腐化溺亡]，变成持续发射一道激光，造成大量伤害，但不再为[c/7A1AE7:虚空腐化]充能，且释放时获得持续减速
+					[c/9036F5:腐化流]转化为[c/9036F5:腐化激流]，造成1000%的伤害，冷却时间减少至4秒，但不再附加暗影焰
+					[c/73C84E:抑制]转化为[c/C84EB6:腐化抑制]，改为消耗50点生命值来填充50%的魔力值和25%的[c/7A1AE7:虚空腐化]
+					“……所以祂来了……为了我们所有人”
+					'''
+				/* ShortTooltip:
+					'''
+					Attacks fire weak piercing bolts, dealing bonus damage to foes afflicted with Shadowflame
+					Right click to fire void energy, inflicting Shadowflame
+					Taking damage or using right click attack increases gauge (Gauge also increases over time)
+					Press the Weapon Action Key consumes 25% gauge to heal HP and restore MP (2 second cooldown)
+					When gauge reaches maximum, enter void corruption, altering attacks (Gauge drains while corrupted)
+					Press the Weapon Action Key while within void corruption to consume 50 HP to restore 50% MP and increase gauge by 25%
+					'..and so it comes... for all of us.'
+					''' */
+			}
+
+			GundbitStaves: {
+				DisplayName: GUND-BIT围攻
+				Tooltip:
+					'''
+					手持该武器召唤[c/B6E3F5:BIT STAVE]并给予[c/3899E1:立体攻防阵列]增益，根据当前的魔力值给予防御力（最多10点）
+					使用该武器进行攻击会发射穿透激光并标记目标，并让[c/B6E3F5:BIT STAVE]对其进行轨道攻击
+					按下武器技能键召回所有[c/B6E3F5:BIT STAVE]形成一个护盾，持续3秒（20秒冷却）
+					在此期间，护盾会持续朝向你的光标位置并摧毁所有接触到的敌方弹幕
+					此外，在护盾激活期间，[c/3899E1:立体攻防阵列]效果放大50%
+					点击右键召回所有[c/B6E3F5:BIT STAVE]并在短暂的延迟后将其转换为武器
+					在转换后，发射一道强力激光束，无视碰撞并造成多次伤害
+					上述利用[c/B6E3F5:BIT STAVE]产生的效果最多只能同时激活一个
+					'''
+				/* ShortTooltip:
+					'''
+					Gain defense based on current Mana; summons drones when held
+					Attacks fire piercing lasers and mark targets for follow-up attacks
+					Press the Weapon Action Key to transform drones into a shield, destroying hostile projectiles (20 second cooldown)
+					Right click to transform weapon with drones, then unleash a powerful beam (30 second cooldown)
+					''' */
+			}
+
+			DragaliaFound: {
+				DisplayName: 寻回的龙约
+				Tooltip:
+					'''
+					手持该武器获得[c/CAFF93:暴风龙之光]增益，每有一个召唤栏，为你增加2点防御
+					使用该武器进行攻击会进行一次近距离连击，在每次完成连击攻击后都会获得短暂的无敌
+					在完成连击攻击后，获得[c/FFF593:连结锻刃]，持续3秒，效果持续期间将会持续为[c/78F178:龙化能量]充能
+					一旦[c/78F178:龙化能量]达到50%或以上，可以按下武器技能键激活[c/9AFE35:碧龙状态]
+					[c/9AFE35:碧龙状态]会将自己变为强大的风暴之主，瞬间恢复100点生命值并持续消耗[c/78F178:龙化能量]
+					此外，在这期间受到伤害也会减少[c/78F178:龙化能量]
+					处于[c/9AFE35:碧龙状态]期间，攻击将会变为强力的爪击，在大范围内造成200%的伤害，并造成[c/CCEDAA:暴风一击]，持续3秒
+					[c/CCEDAA:暴风一击]在召唤物造成伤害后消耗，且每有一个召唤栏，增加1%的伤害
+					点击右键在所有敌方目标身上召唤强力龙卷风，且每次伤害造成1秒[c/CCEDAA:暴风一击]（6秒冷却）
+					[c/9AFE35:碧龙状态]会在所有[c/78F178:龙化能量]耗尽后结束
+					切换武器会立刻结束[c/9AFE35:碧龙状态]并重置所有[c/78F178:龙化能量]
+					该武器的伤害会随着世界进度的推进而增加
+					'''
+				/* ShortTooltip:
+					'''
+					Gain defense based on minion slots
+					Combo finishers charge gauge
+					Press the Weapon Action Key to consume 50% gauge to dragonshift, healing HP while draining gauge
+					Taking damage while dragonshifted drains gauge instead
+					While dragonshifted, attacks are transformed; right click to unleash powerful tornadoes
+					Damage scales with world progression
+					''' */
+			}
+
+			Wavedancer: {
+				DisplayName: 波浪舞者
+				Tooltip:
+					'''
+					召唤一把被海洋祝福的剑刃攻击敌人
+					该武器需要3个召唤栏才能使用，但不消耗召唤栏
+					手持该武器时，若武器已经被召唤，按住左键将允许使用光标手动操控剑刃攻击
+					此外，根据该武器速度的不同，会增加或减少至多150%的伤害，每个召唤栏会为该武器提高2%暴击率
+					此武器的暴击会造成[c/4A91FF:断流]2秒，并给予玩家4秒敏捷
+					[c/4A91FF:断流]使召唤物下一次对目标造成的伤害提高30%（该武器也可以触发该效果）
+					手动操控剑刃时，按下武器技能键，会让武器进行回旋切割，并使目标陷入[c/4A91FF:断流]2秒（4秒冷却）
+					“利用海洋风暴的速度和力量保护它的主人”
+					'''
+				/* ShortTooltip:
+					'''
+					Summons a oceanblessed blade
+					Requires 3 minion slots to be summoned, but does not consume minion slots
+					Hold left click to manually control the blade; deal more damage based on blade speed
+					Critical strikes inflict Riptide
+					Press the Weapon Action Key while in control to slash, inflicting Riptide
+					'Bends the swiftness and power of an ocean storm to the protection of its owner'
+					''' */
+			}
+
+			RebellionBloodArthur: {
+				DisplayName: 叛逆灾厄之魔剑
+				Tooltip:
+					'''
+					使用该武器时会向前挥砍，切割附近的敌人，并在命中时获得8秒怒气增益
+					手持该武器时，使怒气，暴怒和耐力增益的效果提升50%
+					造成或受到伤害时将为你叠加[c/D81919:叛逆]（叛逆会在脱离战斗后逐渐消失）
+					随着[c/D81919:叛逆]的叠加，身体会逐渐解放[c/EC2B65:猩红战甲]的部位，每个护甲部位为你提供5点防御力
+					一旦[c/D81919:叛逆]叠加至最大值，且解放全套[c/EC2B65:猩红战甲]，就会进一步增加防御，且可以使用[c/8D0404:对吾华丽父王的叛逆]
+					此外，现在武器攻击连段中会出现第三段攻击，这次攻击会释放多道猩红闪电攻击敌人
+					点击右键释放[c/8D0404:对吾华丽父王的叛逆]，在短暂延迟后对你光标处位置的敌人造成200%的伤害（1分钟冷却）
+					此外，本次攻击对Boss必定造成暴击
+					'''
+				/* ShortTooltip:
+					'''
+					Grants Rage on hit and makes Rage, Endurance and Ironskin stronger
+					After dealing enough damage, gain stacks which provide defense
+					At max stacks, gain extra attacks
+					Right click at max stacks for a special attack that deals bonus damage against bosses
+					''' */
+			}
+
+			SoliloquyOfSovereignSeas: {
+				DisplayName: 静水流涌之辉
+				Tooltip:
+					'''
+					[c/8AC1F1:该武器有独特的伤害类型，会继承魔法和召唤的伤害加成]
+					当前生命值超过60%时，增加30点基础伤害
+					按下武器技能键切换你的[c/A9D5F0:始基力属性]，可在[c/F0DFA9:芒性]和[c/6C5BE8:荒性]之间切换，并改变武器属性
+					处于[c/F0DFA9:芒性]状态下时，点击右键消耗1个召唤栏召唤1位[c/5BBFE8:众水的歌者]（一次最多只能召唤1个[c/5BBFE8:众水的歌者]）
+					[c/5BBFE8:众水的歌者]每5秒会治疗范围内的所有友军当前武器伤害的5%（生命值低于200时增加至10%）
+					处于[c/6C5BE8:荒性]状态下时，点击右键消耗1个召唤栏召唤3位[c/5BBFE8:沙龙成员]（一次最多只能召唤1组[c/5BBFE8:沙龙成员]）
+					[c/5BBFE8:沙龙成员]会自动攻击附近的敌人
+					进行召唤后，获得水上漂增益
+					在切换[c/A9D5F0:始基力属性]时，召唤物会消失
+					“永世领唱，无尽圆舞！”
+					'''
+				/* ShortTooltip:
+					'''
+					[c/8AC1F1:This weapon has a unique damage type; inherits bonuses from both Magic and Summon damage]
+					Right click to summon oceanic allies (Press Weapon Action Key to swap between damage and healing)
+					Gain Waterwalking when summons are active; gain bonus damage when at high HP
+					'Let the world come alive!'
+					''' */
+			}
+
+			DevotedHavoc: {
+				DisplayName: 专注哈沃克
+				Tooltip:
+					'''
+					该武器射速会越来越快
+					按下武器技能键让右键技能在投掷高爆手雷/电弧星/铝热剂手雷之间切换
+					点击右键消耗手榴弹/手里剑/莫洛托夫鸡尾酒来投掷对应投射物（4秒冷却）
+					使用该武器右键进行投掷时，投射物会被赋予特殊能力并可继承该武器的伤害
+					手榴弹升级为[c/FFB969:高爆手雷]，造成300%的伤害
+					手里剑升级为[c/91CED3:电弧星]，击晕击中的非Boss敌人1秒
+					莫洛托夫鸡尾酒升级为[c/FF5740:铝热剂手雷]，在一片密集的区域产生更多火焰
+					'''
+				/* ShortTooltip:
+					'''
+					Fires faster over time
+					Right click to throw empowered versions of Grenades, Shurikens or Molotov Cocktails (Press Weapon Action Key to swap type)
+					''' */
+			}
+
+			TwoCrownBow: {
+				DisplayName: 二王弓
+				Tooltip:
+					'''
+					手持该武器获得[c/F3ADF4:鸣弦之仪]，攻击者每有一层减益，你就获得1%闪避率
+					使用该武器进行攻击会释放[c/C39AFE:游星猎手]，发射一连串无视物块的箭矢，目标每有1层减益，就额外增加4%伤害
+					[c/C39AFE:游星猎手]释放时会持续为[c/E94DEC:繁星终结]充能
+					点击右键释放[c/8E4DEC:堕化]，立刻让一串箭矢从天而降，持续3秒，同时获得同样时间的敏捷增益
+					[c/8E4DEC:堕化]造成1/4伤害，且随机附加持续8秒的减益（不会为[c/E94DEC:繁星终结]充能）
+					一旦[c/E94DEC:繁星终结]充能完成，就可以按下武器动作键立刻释放[c/E94DEC:繁星终结]
+					[c/E94DEC:繁星终结]释放时，在短暂延迟之后，朝你光标处释放强大的能量光束，每段伤害将会延长目标身上存在的减益2秒
+					此外，给予附近队友[c/B6FADC:魔光]效果，使暴击伤害提高30%，持续15秒
+					若天体新星充能完成，则[c/B6FADC:魔光]还会使他们额外获得25%暴击率
+					[c/E94DEC:繁星终结]释放完毕时，所有被[c/E94DEC:繁星终结]命中过的敌人会受到一次爆炸，造成300%的伤害
+					'''
+				/* ShortTooltip:
+					'''
+					Gain a chance to dodge attacks based on debuffs on foes
+					Attacks deal bonus damage based on foe debuffs while charging gauge
+					Right click to fire a barrage of arrows, inflicting random debuffs
+					Press the Weapon Action Key to consume gauge to fire a powerful barrage that extends debuffs and buffs allies
+					''' */
+			}
+
+			OrbitalExpresswayPlush: {
+				DisplayName: 轨道高速玩偶
+				Tooltip:
+					'''
+					[c/F592BF:该武器不受星相武器切换伤害类型的伤害惩罚]
+					使用该武器会标记光标位置（1分钟冷却）
+					该武器冷却时，防御力和攻击力降低5%
+					3秒后，召唤轨道列车朝标记位置撞击，对沿途的目标造成足以致命的伤害
+					这次撞击无视物块且会摧毁沿途的弹幕
+					被此次撞击命中的第一个敌人受到50%额外伤害
+					会继承10%天体新星伤害
+					“曲奇驱动”
+					'''
+				/* ShortTooltip:
+					'''
+					[c/F592BF:This weapon is unaffected by Aspected Damage Type penalty]
+					Mark a location (1 minute cooldown; while on cooldown, attack and defense are slightly reduced)
+					After 3 seconds, a train will annihilate foes on the marked location, dealing partial bonus damage based on Stellar Nova damage
+					'Cookie powered'
+					''' */
+			}
+
+			CandiedSugarball: {
+				DisplayName: 糖糖球
+				Tooltip:
+					'''
+					使用该武器会消耗2个召唤栏来召唤3个[c/FAD1FE:糖可梦]（一次最多只能召唤1组[c/FAD1FE:糖可梦])
+					按下武器技能键在[c/FAD1FE:糖可梦]之间循环，强化它们
+					每个[c/FAD1FE:糖可梦]都使用不同的攻击方式
+					[c/FEB2D8:糖火龙]：使用近距离的喷射火焰攻击，命中后造成20秒的地狱火效果
+					本次攻击视为火焰喷射器的攻击，可造成暴击
+					强化后：攻击间隔缩短，且伤害增加15点
+					[c/B2F5FE:糖尼龟]：使用远距离的高压水枪攻击，有20%的概率在命中后造成4秒的[c/4A91FF:断流]效果
+					当召唤物命中处于[c/4A91FF:断流]状态的敌人时，会使敌人移除[c/4A91FF:断流]状态并使本次伤害增加30%
+					强化后：必定施加[c/4A91FF:断流]
+					[c/C4FEB2:喵糖种子]：站在原地不动发射追踪敌人的种子炸弹
+					再次使用该武器会移动它的位置，可以同时继承召唤伤害和哨兵伤害的加成
+					强化后：再发射3发种子炸弹，种子炸弹有10%的暴击率
+					“关注B站懿糖糖呀谢谢喵”
+					'''
+				/* ShortTooltip:
+					'''
+					Summons a trio of sweetened monsters, consuming 2 minion slots (Only one trio can be summoned at a time)
+					Press the Weapon Action Key to cycle between each monster, empowering them
+					Each monster utilizes different attacks
+					''' */
+			}
+
+			StarphoenixFunnel: {
+				DisplayName: 星之不死鸟浮游炮
+				Tooltip:
+					'''
+					2 召唤标记伤害
+					召唤标记伤害会随着世界进度的推进而发生变化
+					该武器的攻击速度很快，且会施加4秒的源星枯萎减益
+					此外，攻击命中后会叠加[c/F8FF8B:元素涌动]
+					点击右键召唤[c/FF5D93:催化密钥]，使用远程能量箭攻击敌人，忽略敌人25%的防御
+					[c/FF5D93:转变密钥]的攻击会叠加[c/F8FF8B:元素涌动]
+					[c/FF5D93:转变密钥]的攻击会叠加[c/F8FF8B:元素涌动]
+					在拥有6层[c/F8FF8B:元素涌动]时，下一次叠加时会引爆所有层数，造成额外伤害
+					每次[c/F8FF8B:元素涌动]以该方式移除时，为你叠加一层[c/F28C60:校准]（最多5层）
+					一旦[c/F28C60:校准]叠加至最大层数，按下武器技能键改变你的[c/FF5D93:转变密钥]4秒
+					变化后的[c/FF5D93:转变密钥]攻击改为用近距离的挥砍攻击敌人，并根据敌人的防御力造成额外伤害
+					变化后的[c/FF5D93:转变密钥]也可以叠加[c/F8FF8B:元素涌动]，但是变化期间无法叠加[c/F28C60:校准]
+					'''
+				/* ShortTooltip:
+					'''
+					2 summon tag damage; summon tag damage scales with world progression
+					Attacks inflict starblight and stacking elemental surge
+					Right click to summon catalyst keys which ignore a portion of foe defense while inflicting stacking elemental surge
+					At 6 stacks of elemental surge, the debuff is removed, dealing bonus damage and granting a stack
+					At 5 stacks, press the Weapon Action Key to transform catalyst keys, dealing bonus damage based on foe defense
+					''' */
+			}
+
+			LegendaryShield: {
+				DisplayName: 传说之盾
+				Tooltip:
+					'''
+					该武器可以无限制的吸收武器追忆，在不消耗槽位的情况下永久获得那些能力
+					可以作为饰品进行装备，使你获得当前持有武器追忆的效果，但是降低你40%伤害（你的原武器上的追忆会被忽略）
+					手持该武器时，获得生命上限1/6的防御力
+					使用该武器会使盾牌就绪2秒，使得你受到的下一次攻击根据你受到的伤害来治疗你
+					持续期间你仍然会受到伤害；持续的伤害会反弹到所有附近的敌人身上，反弹的效果会根据你的防御力而增加
+					当盾牌处于冷却的状态时，药水的治疗效果降低80%
+					当该武器作为饰品进行装备时，在对应的伤害型减益下获得[c/CAF795:英雄诅咒]
+					[c/CAF795:英雄诅咒]会抵消该武器作为饰品装备时的伤害惩罚，并额外增加10点防御力
+					当手持该武器或作为饰品装备时，你可以进行冲刺，敌人更有可能瞄准你
+					'''
+				/* ShortTooltip:
+					'''
+					Can absorb Weapon Memories without limit, permanently gaining their abilities without consuming slots
+					Can be equipped as an accessory, granting Weapon Memory effects to the currently held weapon, but reduces outgoing damage
+					Grants defense based on Max HP when held
+					Use this weapon to ready the shield, healing HP based on damage taken while reducing and reflecting damage taken (6 second cooldown)
+					While equipped as an accessory, certain damage over time debuffs empower the weapon, increasing defense and negating damage penalty
+					While held or equipped, gain a dash and enemies are more likely to target you
+					''' */
+			}
+
+			StringOfCurses: {
+				DisplayName: 邪恶符咒
+				Tooltip:
+					'''
+					使用该武器造成暴击时暴击伤害会减少50%，但是会叠加[c/62C29B:坏死]，持续4秒
+					陷入[c/62C29B:坏死]的敌人攻击力和防御力减少15%
+					击败敌人时掉落星光的概率增加10%，捡起星光会使你获得5点天体新星能量
+					当天体新星能量充满时，获敏捷、铁皮和拾心
+					使用该武器击败敌人会获得2点天体新星能量，且获得[c/8662C2:诅咒之绳]效果，持续7秒
+					[c/8662C2:诅咒之绳]使攻击速度提高20%，暴击率提高20%，且对具有[c/62C29B:坏死]的敌人造成的伤害提高20%
+					此外，在天体新星充能完毕时，获得敏捷、铁皮和拾心效果
+					[c/8662C2:诅咒之绳]状态下击败敌人会刷新[c/8662C2:诅咒之绳]持续时间，治疗10点生命值并额外获得2点天体新星能量
+					'''
+				/* ShortTooltip:
+					'''
+					Critical strikes deal less damage but inflict a weakening debuff
+					Defeating foes with this weapon charges Stellar Nova Energy and increases the drop chance of pickups that charge Stellar Nova Energy
+					Additionally, enter an empowered state, buffing attacks
+					Defeating foes while empowered prolongs the state, heals HP and charges Stellar Nova Energy further
+					Gain buffs when at max Stellar Nova Energy
+					''' */
+			}
+
+			CloakOfAnArbiter: {
+				DisplayName: 调律者的斗篷
+				Tooltip:
+					'''
+					20 召唤标记伤害
+					手持该武器可以获得[c/9C936F:劣化奇点]，使你对具有召唤标记的敌人增加10%暴击伤害（不包括[c/FAE88E:妖灵]）
+					使用该武器进行攻击会施加持续3秒的[c/FAE88E:妖灵]
+					[c/FAE88E:妖灵]视作召唤标记的变体，对所有伤害类型都会生效
+					点击右键按顺序激活[c/9C936F:劣化之锁]、[c/9C936F:劣化之链]和[c/9C936F:劣化之柱]之间的一个
+					[c/9C936F:劣化之锁]：对光标中心的敌人造成伤害，并使其攻击力降低90%，持续2秒
+					[c/9C936F:劣化之链]：对附近的所有敌人造成伤害，并施加[c/EEC152:封印]减益，击晕所有非Boss敌人，持续2秒
+					[c/9C936F:劣化之柱]：朝光标位置发射一根快速的柱子，必定造成暴击
+					在多人模式下，若有Boss处于活跃状态，且所有其他队友全部死亡，则进入[c/F9C9AB:奇点共鸣]状态
+					在单人模式下，若有Boss处于活跃状态，且你拥有400以上的最大生命值，则你的生命值低于100时，进入[c/F9C9AB:奇点共鸣]状态
+					处于[c/F9C9AB:奇点共鸣]状态时，按下武器动作键让[c/FFC558:具象化奇点]替代[c/9C936F:劣化奇点]
+					一旦激活，[c/FFC558:具象化奇点]会持续到你死亡、战斗结束或不再手持该武器
+					[c/FFC558:具象化奇点]会使你的所有伤害提高400%，暴击伤害提高150%，并为周围所有敌人施加[c/FAE88E:妖灵]，但是你的防御力降为0
+					此外，[c/9C936F:劣化]技能变得完整，冷却降低至2秒
+					在此期间，每6秒向周围释放[c/FFC558:具象化震击]
+					[c/FFC558:具象化震击]会施加[c/EEC152:封印]状态，并造成400%的暴击伤害，持续1秒，并获得1秒无敌
+					“愿你沉入永寂”
+					'''
+				/* ShortTooltip:
+					'''
+					20 summon tag damage
+					Attacks inflict special summon tag damage that affects all weapons
+					Right click to unleash an ability, cycling through Lock, Chain, and Pillar (6 second cooldown)
+					Gain access to a powerful empowered state if all allies are dead and a boss is active (in Multiplayer) or HP is below 100 HP and a boss is active (in Singleplayer)
+					Press the Weapon Action Key while under these conditions to enter the empowered state until death, combat ends, or this weapon is no longer held
+					Empowered state drastically increases damage output but reduces defense to 0; while empowered, periodically unleash damaging shockwaves that ensnare foes and grant Invincibility briefly
+					'Now, sink into everlasting quietude'
+					''' */
+			}
+
+			ParadiseLost: {
+				DisplayName: 失乐园
+				Tooltip:
+					'''
+					[c/8AC1F1:该武器有独特的伤害类型，会继承所有职业的70%伤害加成，但是会继承150%的暴击率加成]
+					手持该武器时获得[c/E2DEB5:疫医]增益（[c/E2DEB5:疫医]状态下，你无法使用该武器进行攻击）
+					在[c/E2DEB5:疫医]状态下，点击右键[c/F7D76A:洗礼]一位玩家或城镇NPC10分钟
+					在[c/E2DEB5:疫医]状态下，按下武器技能键飞升至[c/FFD23B:失乐园]状态
+					在[c/FFD23B:失乐园]状态下，不会受到伤害，但是生命值会随着时间的流逝不断消耗，且期间生命回复会被禁用（若生命值低于10则会提前结束）
+					此外，附近的所有敌人都被施加[c/D18888:！！！敬畏！！！]，使他们的伤害降低20%
+					   在飞升的瞬间，所有被[c/F7D76A:洗礼]的玩家和城镇NPC将会转变成[c/EC9797:使徒]并移动至你当前的位置（被[c/F7D76A:洗礼]的玩家不会移动）
+					[c/EC9797:使徒]会造成50点基础伤害，防御力提高400%；若[c/FFD23B:失乐园]状态结束，[c/EC9797:使徒]会失去加成
+					玩家[c/EC9797:使徒]的伤害提高15%，但是期间生命回复被禁用
+					在[c/FFD23B:失乐园]状态下，使用该武器进行攻击会在光标处产生爆发，在大范围内造成多次伤害
+					在[c/FFD23B:失乐园]期间，点击右键释放[c/EA1212:降临]，对附近所有敌人造成200%的必定暴击的伤害
+					[c/EA1212:降临]会根据当前[c/EC9797:使徒]的数量造成额外的伤害（上限为12名[c/EC9797:使徒]）
+					在[c/FFD23B:失乐园]状态下，按下武器技能键或切换武器将会结束[c/FFD23B:失乐园]状态
+					此外，当[c/FFD23B:失乐园]结束时，你获得1分钟的易伤，防御力减半（易伤状态下，无法飞升为[c/FFD23B:失乐园]状态）
+					“我不是拣选了你们12个么。起来吧，我的仆从，迎接我的到来。”
+					'''
+				/* ShortTooltip:
+					'''
+					[c/8AC1F1:This weapon has a unique damage type; inherits bonuses from all damage classes at 70% efficiency, but inherits 150% from critical strike chance modifiers]
+					Can not normally attack; right click to baptise a town NPC or player
+					Press the Weapon Action Key to ascend
+					While ascended, damage can not be taken, but health drains over time (Empowered state ends when health is low)
+					All nearby foes deal less damage and baptised town NPCs are drastically empowered and moved to your position
+					Baptised players gain bonus damage but health regeneration is disabled
+					Right click while ascended to unleash a critical strike upon all nearby foes
+					Press the Weapon Action Key to end ascension; when ascension ends, defense is reduced for 60 seconds and ascension is blocked
+					'Now rise, my servants- Rise and serve me'
+					''' */
+			}
+
+			InheritedCaseM4A1: {
+				DisplayName: 遗留武器库，M4A1
+				Tooltip:
+					'''
+					[c/F7D76A:按住左键来蓄力；如果武器完全蓄力，攻击会有所不同]
+					此外，该武器可以进行[c/F7D76A:过度蓄力]，产生额外的效果
+					蓄力后，从你的弹药库中发射子弹（火枪子弹变为快速且强力的子弹）
+					在第二阶段[c/F7D76A:过度蓄力]后会发射额外的激光弹幕
+					在[c/F7D76A:过度蓄力]到达最终阶段后，随机获得一把[c/C6F1AE:辅助武装]并返回[c/F7D76A:过度蓄力]的第二阶段
+					[c/C6F1AE:辅助武装]在战斗中会提供火力支援，但是在受到伤害的时候会被摧毁（脱离战斗后移除）
+					[c/F195F7:辅助型St-AR15]：快速发射精确的子弹
+					[c/F5F546:辅助型RO635]：发射密集的子弹追踪2个目标，会穿透第一个目标
+					[c/F54646:辅助型M4-Sop2]：朝光标位置发射一枚爆炸榴弹，造成300%的伤害；每4枚榴弹，会追踪目标，且飞行速度更快
+					[c/DA46F5:辅助型M16A1]：生产一个朝向光标位置的护盾，吸收6发弹幕；一旦被摧毁，发射子弹进行反击，在8秒后护盾恢复
+					点击右键在短暂延迟后装备[c/81C671:遗留武器库]，让攻击变为强大的火箭弹向光标处发射，但攻击速度大幅降低
+					此外，该武器在这个状态下无法进行蓄力，且激活的[c/C6F1AE:辅助武装]将会丢失
+					该攻击最多可以穿透3个敌人，且在命中时产生爆炸；最后一击会产生爆炸，造成300%的暴击伤害
+					被爆炸命中的敌人会在短时间内受到大量伤害
+					手持该武器时，无法进行闪避，伤害减免失效
+					“指挥官，我们在这”
+					'''
+				/* ShortTooltip:
+					'''
+					[c/F7D76A:Hold left click to charge the weapon; if the weapon is fully charged, the attack varies]
+					Hold left click to charge; fires while charged and upgrades musket balls into hypervelocity rounds
+					At max charge, consume charge to gain an auxiliary gun (Up to 4); auxiliary guns provide unique bonuses
+					Right click to swap to rocket launcher form (disables auxiliary guns)
+					When held, dodges are disabled and damage reduction is negated
+					''' */
+			}
+
+			DreadmotherDarkIdol: {
+				Tooltip:
+					'''
+					[c/F592BF:该武器不受星相武器切换伤害类型的惩罚]
+					当前你所选的[c/F592BF:星相伤害类型]会影响该武器的攻击效果（武器在没选择[c/F592BF:星相伤害类型]时无法使用）
+					该武器对处于暗影焰状态的敌人额外造成20%的伤害
+					[c/FFAB4D:近战]：武器变形为锋利的爪子，允许近距离连击
+					攻击会累计[c/D1AADF:恐惧]；[c/D1AADF:恐惧]达到最大时，下次连击结束后会产生一次爆发，伤害附近的敌人
+					击败敌人时获得短暂的无敌并回复2%的最大生命值
+					[c/EF4DFF:魔法]：武器变形为法杖，现在可以[c/F7D76A:蓄力]
+					未蓄力的攻击发射一串追踪能量
+					蓄力攻击会召唤两个围绕你旋转的能量球，持续6秒，命中后造成12秒暗影焰
+					能量球额外提高100%护甲穿透
+					[c/4DFF5B:远程]：武器变形为枪，发射中距离能量弹
+					能量弹会快速的向附近敌人发射电弧（电弧有20%护甲穿透）
+					击败敌人时获得8秒敏捷效果，提高攻击和移动速度
+					[c/00CDFF:召唤]：召唤[c/B66FD0:黑暗恐惧]和[c/B040D9:飞行恐惧]，消耗1个召唤栏（最多召唤一组）
+					伤害受未使用的召唤栏数量影响；此外，根据未使用的召唤栏数量增加防御
+					[c/B66FD0:黑暗恐惧]会在阴影中接近敌人，并进行快速的攻击；[c/B040D9:飞行恐惧]可以发射爆炸弹幕，造成4秒暗影焰
+					在任意一个召唤物攻击20次后，进入[c/F2CDFF:暗影壁障]状态，抵消你下一次受到的伤害
+					“它会同意你的”
+					'''
+				/* ShortTooltip:
+					'''
+					[c/F592BF:This weapon is unaffected by Aspected Damage Type penalty]
+					The current [c/F592BF:Aspected Damage Type] influences the weapon's attacks (Weapon can not be used without [c/F592BF:Aspected Damage Type])
+					Deal bonus damage to foes afflicted by Shadowflame
+					'It will agree with you'
+					''' */
+				DisplayName: 恐惧之母的黑暗圣像
+			}
+
+			Wolvesbane: {
+				Tooltip:
+					'''
+					[c/F592BF:该武器在近战和远程伤害类型下不会受到伤害类型变换惩罚]
+					使用该武器进行攻击时迅速开火造成爆炸（暴击后3秒内伤害增加20%）
+					点击右键发射[c/74EEFF:脉动冲击]，产生一次小爆炸，必定暴击且造成200%的暴击伤害（[c/F58668:狼之脉搏]充能下，爆炸造成的伤害提高50%）（4秒冷却）
+					命中敌人为[c/F58668:狼之脉搏]充能
+					当[c/F58668:狼之脉搏]充能达到50%时，按下武器动作键消耗50%[c/F58668:狼之脉搏]充能释放[c/D70300:狼嚎灾祸]
+					[c/D70300:狼嚎灾祸]将对附近的敌人造成伤害，必定暴击且造成300%的暴击伤害
+					弹幕的伤害每穿过一个敌人就会减半
+					此外，释放[c/D70300:狼嚎灾祸]后获得4秒怒气
+					'''
+				/* ShortTooltip:
+					'''
+					[c/F592BF:This weapon is unaffected by Aspected Damage Type penalty when aspected to Ranged or Melee damage]
+					Attacks charge gauge; Critical strike damage is increased after a critical strike
+					Right click to fire an explosive blast, charging gauge by 50%
+					Press Weapon Action Key above 50% gauge to unleash a slash, dealing a guaranteed critical strike while gaining Invincibility and Wrath briefly
+					''' */
+				DisplayName: 狼嚎灾祸
+			}
+
+			WolvesbaneRearmed: {
+				Tooltip:
+					'''
+					[c/F592BF:该武器在近战和远程伤害类型下不会受到伤害类型变换惩罚]
+					使用该武器进行攻击时迅速开火造成爆炸（暴击后6秒内伤害增加50%）
+					点击右键发射[c/74EEFF:脉动冲击]，产生一次小爆炸，必定暴击且造成200%的暴击伤害（[c/F58668:狼之脉搏]充能下，爆炸造成的伤害提高50%）（4秒冷却）
+					命中敌人为[c/F58668:狼之脉搏]充能
+					当[c/F58668:狼之脉搏]充能达到50%时，按下武器动作键消耗50%[c/F58668:狼之脉搏]充能获得短暂无敌并释放[c/D70300:狼嚎灾祸]
+					[c/D70300:狼嚎灾祸]将对附近的敌人造成伤害，必定暴击且造成300%的暴击伤害
+					弹幕伤害每穿过一个敌人就会减半
+					此外，手持该武器时获得怒气
+					'''
+				/* ShortTooltip:
+					'''
+					[c/F592BF:This weapon is unaffected by Aspected Damage Type penalty when aspected to Ranged or Melee damage]
+					Gain Wrath
+					Attacks charge gauge; Critical strike damage is increased after a critical strike
+					Right click to fire an explosive blast, charging gauge by 50%
+					Press Weapon Action Key above 50% gauge to unleash a slash, dealing a guaranteed critical strike while gaining Invincibility briefly
+					''' */
+				DisplayName: 狼嚎灾祸-重整
+			}
+
+			WolvesbaneAwakened: {
+				Tooltip:
+					'''
+					[c/F592BF:该武器在近战和远程伤害类型下不会受到伤害类型变换惩罚]
+					使用该武器进行攻击会向前发动数次大幅斩击，暴击伤害提高50%
+					点击右键朝光标位置发动刺击，产生爆炸并必定暴击，且进入短暂无敌状态
+					本次攻击命中后为[c/F58668:狼之脉搏]充能50%
+					命中敌人为[c/F58668:狼之脉搏]充能（暴击充能的速度更快）
+					当[c/F58668:狼之脉搏]充能达到100%时，按下武器动作键消耗100%[c/F58668:狼之脉搏]充能并向前冲锋，获得2秒无敌状态并释放[c/B00200:狼灾遗祸]
+					[c/B00200:狼灾遗祸]会发动数次强力斩击，并最后以爆炸弹幕收尾，必定暴击且造成400%暴击伤害
+					此外，手持该武器时获得怒气
+					'''
+				/* ShortTooltip:
+					'''
+					[c/F592BF:This weapon is unaffected by Aspected Damage Type penalty when aspected to Ranged or Melee damage]
+					Gain Wrath
+					Attacks charge gauge and deal bonus critical strike damage (Critical strikes charge gauge faster)
+					Right click to dash forward and stab, gaining Invincibility while charging gauge (8 second cooldown)
+					Press the Weapon Action Key to consume gauge, unleashing powerful slashes and an explosion
+					''' */
+				DisplayName: 狼嚎灾祸-觉醒
+			}
+
+			Phasmasaber: {
+				Tooltip:
+					'''
+					[c/F592BF:该武器在近战和远程伤害类型下不会受到伤害类型变换惩罚]
+					当前你所选的[c/F592BF:星相伤害类型]会影响这把武器的攻击方式（若你没有选择近战或远程[c/F592BF:星相伤害类型]，无法使用该武器）
+					该武器暴击命中会造成3秒暗影焰减益
+					点击右键激活[c/AAD7EE:幽影幻觉]，持续12秒，激活一个基于当前[c/F592BF:星相伤害类型]的独特效果（60秒冷却）
+					在[c/AAD7EE:幽影幻觉]期间，该武器的伤害类型变更为“超然”，以120%的效率继承近战和远程的伤害加成
+					此外，攻击处于暗影焰状态下的敌人会使暗影焰进化为[c/6A6EFF:魂灵焰]，并继承[c/AAD7EE:幽影幻觉]的持续时间
+					[c/FFAB4D:近战]：攻击时武器可以持续引导、环绕自身并近距离攻击敌人，并造成300%的伤害（环绕轨道大小可以用光标调整）
+					处于[c/AAD7EE:幽影幻觉]状态时，武器会跟随你的光标，持续旋转并发射暗影束
+					[c/4DFF5B:远程]：攻击时武器向前斩击，并发射有伤害的水晶
+					处于[c/AAD7EE:幽影幻觉]状态时，武器持续引导时将会轨道环绕光标运动，并持续朝光标处发射水晶
+					在[c/AAD7EE:幽影幻觉]期间按下武器技能键将移除该效果并立刻激活一个基于当前[c/F592BF:星相伤害类型]的独特效果
+					[c/FFAB4D:近战]：[c/3076EA:幽灵幻影]使武器在光标位置处产生一次爆炸，对周围所有敌人造成伤害，必定暴击且造成400%暴击伤害，同时造成10秒[c/6A6EFF:魂灵焰]
+					[c/4DFF5B:远程]：[c/3076EA:幽灵幻影]使武器在光标位置处进行一次横斩，对命中的所有敌人造成伤害，必定暴击且造成800%暴击伤害
+					“彩虹是很多的幻觉，但仅仅是幻觉”
+					'''
+				/* ShortTooltip:
+					'''
+					[c/F592BF:This weapon is unaffected by Aspected Damage Type penalty when aspected to Ranged or Melee damage]
+					The current [c/F592BF:Aspected Damage Type] influences this weapon's attacks (Can not be used if not Aspected to Ranged or Melee)
+					Critical strikes inflict Shadowflame
+					Right click to enter an empowered state based on Aspected Damage Type and hits transform Shadowflame into a stronger debuff
+					While empowered, press the Weapon Action Key to remove empowered state and unleash a powerful attack based on Aspected Damage Type
+					'Rainbows are visions, but only illusions'
+					''' */
+				DisplayName: 幻象之刃
+			}
+
+			QuisUtDeus: {
+				DisplayName: 孰与神似
+				Tooltip:
+					'''
+					使用该武器会发射快速的空间子弹，根据目标的最大生命值造成额外的伤害（最大增幅为基础伤害的130%）
+					空间子弹无法自然暴击
+					每5次命中后，下一次攻击召唤一颗坠星攻击敌人，造成额外伤害
+					进入战斗后，获得[c/FCD4FF:祝福]状态（受到攻击后失去10秒增益）
+					在[c/FCD4FF:祝福]状态下，空间子弹必定暴击
+					点击右键释放[c/FF65BB:星之呼唤]，持续8秒（3分钟冷却）
+					在此期间，攻击速度提高20%，暴击伤害提高30%，攻击无视目标20%的护甲
+					此外，抵消下一次受到的伤害（触发后该效果消失）
+					空间子弹产生暴击会使[c/FF65BB:星之呼唤]的冷却减少1秒
+					'''
+				/* ShortTooltip:
+					'''
+					Attacks deal bouns damage based on target Max HP; after every 5 hits, a falling star strikes
+					While in combat, guarantee critical strikes (Effect is lost for 10 seconds when taking damage)
+					Right click to enter an empowered state for 8 seconds (3 minute cooldown)
+					While empowered, attacks are buffed; on taking damage, negate damage but lose empowered state
+					Critical strikes with this weapon reduce empowered state cooldown
+					''' */
+			}
+
+			OriginInfinity: {
+				DisplayName: 起源，无垠
+				Tooltip:
+					'''
+					[c/F56BC9:该武器可以变更你的天体新星]
+					使用该武器进行攻击时，可以获得天体新星能量
+					持有该武器会将天体新星变更为[无尽之剑]
+					释放[无尽之剑]时，在短暂的延迟后，向前方的巨大范围发动一次十分强力的攻击，劈开你面前的空间
+					本次攻击会忽略目标任何形式的无敌效果，永久摧毁敌人30%的防御力，并造成真实伤害，且给予你20秒[无垠之剑]增益
+					[无垠之剑]会极大幅度增强该武器的能力
+					[无垠之剑]生效时，该武器攻击无视护甲，且有3%概率立刻击杀非Boss敌人
+					此外，该武器还会继承15%天体新星伤害和暴击率
+					点击右键可以释放[超光子连斩]，释放时，进行多次强力攻击，且在暴击时延长[无垠之剑]的持续时间（6秒冷却）
+					按下武器技能键会提前结束[无垠之剑]状态，并根据剩余时间返还一定比例的天体新星能量
+					“我们掌握了自己的命运！”
+					'''
+				// ShortTooltip: ""
+			}
+
 			AlienCoral: {
 				Tooltip:
 					'''
@@ -6943,106 +9942,6 @@ Mods: {
 					“你能侥幸过关吗？”
 					'''
 				DisplayName: “屠杀”
-			}
-
-			AegisDriver: {
-				Tooltip:
-					'''
-					当拥有40或以上的魔力值时，投掷出的武器会消耗40点魔力值，产生特殊效果
-					该武器会被赋能，造成更多的伤害，并使敌人受到灼烧
-					被灼烧的敌人被赋能的刀刃伤害时会受到更多伤害
-					若没有足够的魔力值，武器会失去赋能且只造成一半的伤害
-					赋能的武器命中敌人会向[c/FF5858:圣杯能量槽]充能
-					当[c/FF5858:圣杯能量槽]充能完成时，下一次命中敌人会清空[c/FF5858:圣杯能量槽]，并造成大量的暴击伤害
-					当手持该武器时，[c/FF5858:圣杯能量槽]也会缓缓充能
-					“这！就是天之圣杯的力量！”
-					'''
-				DisplayName: 天之圣杯
-			}
-
-			AncientBook: {
-				Tooltip:
-					'''
-					召唤[c/B875F0:虚空章鱼]用追踪激光攻击敌人
-					每召唤一个[c/B875F0:虚空章鱼]，所有[c/B875F0:虚空章鱼]的伤害都会提升1%
-					点击右键发射3秒[c/E752B3:怪异爆裂]，熔化你面前的敌人（1分钟冷却）
-					召唤了至少1只[c/B875F0:虚空章鱼]后，会出现[c/5652E7:深渊计量槽]
-					当[c/B875F0:虚空章鱼]或者[c/E752B3:怪异爆裂]造成伤害后，即其没有手持该武器，[c/5652E7:深渊计量槽]也会充能
-					当[c/5652E7:深渊计量槽]完全充能后，手持该武器时会激活[c/AC49F5:古神召唤]
-					[c/AC49F5:古神召唤]会召唤魔法之门包围最近的敌人
-					在短暂的延迟后，将会召唤触手对敌人进行攻击，并造成暗影焰减益，持续7秒
-					每多存在一个[c/B875F0:虚空章鱼]，[c/AC49F5:古神召唤]产生的传送门数量就会增加，且[c/E752B3:怪异爆裂]造成更多伤害
-					该武器的伤害会随着世界进度的推进而增加
-					“我们很开心，我们在这儿，我扪恨开腥，我们……”
-					'''
-				DisplayName: 异体学古书
-			}
-
-			Apalistik: {
-				Tooltip:
-					'''
-					5点召唤标记伤害
-					这把武器击中敌怪时对其造成4秒的[c/4A91FF:断流]
-					召唤物攻击处于[c/4A91FF:断流]状态的敌怪时消耗该效果并额外造成30%伤害
-					此外，手持该武器时，召唤物有10%的概率为敌人附加5秒[c/4776A7:渊洋围猎]
-					当你使用该武器命中处于[c/4776A7:渊洋围猎]状态的敌人时，敌人会被引爆，受到伤害并向周围释放气泡弹幕
-					气泡弹幕视作召唤伤害，且有30%的概率暴击
-					若气泡弹幕命中处于[c/4A91FF:断流]状态下的敌怪，则此次伤害必定暴击
-					该武器的伤害会随着世界进度的推进而增加
-					'''
-				DisplayName: 埃帕利斯克
-			}
-
-			ApalistikUpgraded: {
-				Tooltip:
-					'''
-					18点召唤标记伤害
-					这把武器击中敌怪时对其造成4秒的[c/4A91FF:断流]
-					召唤物攻击处于[c/4A91FF:断流]状态的敌怪时消耗该效果并额外造成30%伤害
-					此外，手持该武器时，召唤物有10%的概率为敌人附加5秒[c/4776A7:渊洋围猎]
-					当你使用该武器命中处于[c/4776A7:渊洋围猎]状态的敌人时，敌人会被引爆，受到伤害并向周围释放气泡弹幕
-					气泡弹幕视作召唤伤害，且有30%的概率暴击
-					若气泡弹幕命中处于[c/4A91FF:断流]状态下的敌怪，则此次伤害必定暴击
-					点击右键让自己浸入[c/00FFC1:源洋之怒]状态，持续8秒
-					处于[c/00FFC1:源洋之怒]状态下，使用该武器会发射扇形气泡弹幕
-					此外，你的召唤物将会造成双倍伤害
-					[c/00FFC1:源洋之怒]有30秒冷却时间
-					该武器的伤害会随着世界进度的推进而大幅增加
-					'''
-				DisplayName: 源洋·埃帕利斯克
-			}
-
-			ArachnidNeedlepoint: {
-				Tooltip:
-					'''
-					3点召唤标记伤害
-					该鞭子可以无视地形攻击敌人，并为目标施加标记
-					点击右键部署一台[c/83CAEB:蛛形纲机器]盘旋在你周围，并抓在敌人身上进行攻击
-					同一时间内一台[c/83CAEB:蛛形纲机器]只能抓住并攻击一个敌人
-					多台抓住敌人的[c/83CAEB:蛛形纲机器]之间会产生丝线，快速的对处于丝线上的敌人造成伤害
-					在召唤了至少一台非静态[c/83CAEB:蛛形纲机器]之后，双击DOWN部署静态[c/83CAEB:蛛形纲机器]
-					静态[c/83CAEB:蛛形纲机器]不会造成伤害，但会参与丝线连接
-					对被[c/83CAEB:蛛形纲机器]抓住的敌人使用鞭子形态攻击必定暴击，并获得4秒的[c/3A8BF3:针刺之网]增益
-					[c/3A8BF3:针刺之网]使所有召唤物的伤害提升30%
-					'''
-				DisplayName: 蛛形纲针鞭
-			}
-
-			ArchitectLuminance: {
-				Tooltip:
-					'''
-					[c/F592BF:该武器不受星相武器切换伤害类型的伤害惩罚]
-					手持该武器为你装备[c/6EF367:耀明械装]，增加30防御
-					点击右键在光标处召唤[c/70D38B:塞壬]持续15秒（2分钟冷却）
-					[c/70D38B:塞壬]会释放星尘爆发，使用高能光束抹除周围的敌人，且期间无需手持该武器
-					当前你所选的[c/F592BF:星相伤害类型]会影响该武器的攻击效果
-					[c/FFAB4D:近战]：武器挥舞速度加快，你的防御会增加其暴击伤害
-					[c/EF4DFF:魔法]：不挥舞武器，发射6股扇形分布的闪耀之焰，造成1/3基础伤害
-					[c/4DFF5B:远程]：不挥舞武器，快速发射穿透弹幕，造成1/3基础伤害但不消耗弹药
-					[c/00CDFF:召唤]：[c/6EF367:耀明械装]间接性攻击周围的敌人，且可造成暴击
-					“为了未来！”
-					'''
-				DisplayName: 创世纪之辉
 			}
 
 			UrgotLegs: {
@@ -7257,23 +10156,6 @@ Mods: {
 				DisplayName: 完美的休闲衣装
 			}
 
-			AshenAmbition: {
-				Tooltip:
-					'''
-					攻击会穿透敌人，且不能造成击退
-					点击右键使你消失，在你的光标位置发动[c/926AD9:灰烬行刑]（1分钟冷却）
-					在短暂的延迟后，传送至你的光标位置，并对周围的敌人造成伤害，且立刻处决周围生命值低于该武器基础伤害5倍的敌人
-					生命低于处决阈值的敌人会发光来提示你
-					以[c/926AD9:灰烬行刑]击败敌人会立刻大幅减少灰烬行刑的冷却时间（最低剩余2秒），并使你叠加1层[c/812ABA:虚空呼唤]
-					每层[c/812ABA:虚空呼唤]会为你增加5%的移动速度
-					在[c/812ABA:虚空呼唤]叠加至第五层时，移除所有[c/812ABA:虚空呼唤]层数，并让[c/926AD9:灰烬行刑]进入10秒冷却
-					同时，获得2秒[c/FF7EF3:灰烬之力]，显著的提升生命恢复并增加20%伤害
-					[c/926AD9:灰烬行刑]未能处决敌人时，你会返回到初始位置并清空所有[c/812ABA:虚空呼唤]
-					“抛弃你那愚昧的野心吧”
-					'''
-				DisplayName: 灰烬意识
-			}
-
 			Astral: {
 				Tooltip:
 					'''
@@ -7282,24 +10164,6 @@ Mods: {
 
 					'''
 				DisplayName: 星体物品
-			}
-
-			BloodBlade: {
-				Tooltip:
-					'''
-					该武器的攻击会朝光标方向进行大范围的快速斩击
-					用该攻击命中敌人会回复造成伤害的一小部分生命值（最多回复5点）
-					当手持该武器时，获得[c/A20000:渴血之刃]增益
-					[c/A20000:渴血之刃]会在你生命值降低时给予你强力的增益，但是会阻止生命自然恢复
-					伤害、暴击率和暴击伤害会随着你的生命值减少而增加
-					伤害加成的上限为200%
-					点击右键消耗当前生命值的20%释放[c/FF1B00:拔刀：炎龙]（20秒冷却）
-					在短暂的带有无敌帧的延迟后，你将释放[c/FF1B00:拔刀：炎龙]
-					[c/FF1B00:拔刀：炎龙]对你周围大范围内的敌人造成400%的伤害
-					使用[c/FF1B00:拔刀：炎龙]击杀敌人后，会立刻刷新冷却时间
-					“那么，让一切都变成灰烬吧!”
-					'''
-				DisplayName: 血刃
 			}
 
 			ArbitrationBossBag: {
@@ -7325,66 +10189,6 @@ Mods: {
 			WarriorBossBag: {
 				Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
 				DisplayName: 宝藏袋 （光之战士）
-			}
-
-			BurningDesire: {
-				Tooltip:
-					'''
-					以极快的速度进行连击，前两击造成多次伤害
-					第三击向下攻击，额外造成20%伤害并给予玩家一层[c/FFC84A:强力击]
-					每层[c/FFC84A:强力击]使玩家攻击力+5%、防御力+5（最多5层）
-					[c/FFC84A:强力击]积攒到五层后，右键消耗全部层数发动持续15秒的[c/FF3E00:沸腾之血]
-					[c/FF3E00:沸腾之血]期间玩家攻击力+30%，防御力+30，无法自然回复生命且自身生命会不断流失（该效果不会使生命降至0）
-					根据已损失的生命值，提高攻击速度，并且攻击会有爆炸追击
-					[c/FF3E00:沸腾之血]持续期间右键释放[c/DC0000:沸腾爆裂]并结束[c/FF3E00:沸腾之血]
-					[c/DC0000:沸腾爆裂]对大范围内敌人造成巨大伤害，伤害值取决于已损失生命和[c/FF3E00:沸腾之血]期间造成伤害的四分之一
-					[c/FF3E00:沸腾之血]结束时获得20秒的[c/DA9090:熄灭]，期间不能发动[c/FF3E00:沸腾之血]
-					“我洒下的血只会让气氛更加热烈！”
-					'''
-				DisplayName: 爆裂热忱
-			}
-
-			CaesuraOfDespair: {
-				Tooltip:
-					'''
-					手持该武器会将你变形为[c/E03166:法埃·拿非利]
-					攻击造成召唤伤害，且可以穿透敌人
-					处于[c/E03166:法埃·拿非利]期间获得无限的飞行时间
-					此外，3个[c/D36F6F:拿非利碎片]以及[c/D36F9C:IRys]将会围绕着你
-					每个[c/D36F6F:拿非利碎片]分别独立瞄准并攻击附近的敌人
-					[c/D36F9C:IRys]会自主凝视附近的敌人，使其获得[c/D7367F:IRys的凝视]
-					被[c/D7367F:IRys的凝视]影响的敌人受到的全来源伤害提升50%，且召唤物能对其以15%的几率造成暴击
-					“希望已经降临”
-					'''
-				DisplayName: 《绝望之苏拉》
-			}
-
-			CarianDarkMoon: {
-				Tooltip:
-					'''
-					造成暴击会使目标冻伤，持续3秒
-					点击右键消耗100点魔力值，在短暂的咏唱后，获得持续18秒的[c/92D7FF:月光大剑]增益，在咏唱期间无法攻击及切换武器
-					[c/92D7FF:月光大剑]增益会使该武器获得来自月亮的力量，额外造成10点伤害和12点盔甲穿透力
-					在增益持续时间内，攻击会发射可穿透的弹幕，且剑刃伤害敌人必定造成冻伤
-					弹幕有无限的穿透次数，但每命中一次弹幕伤害就将减半
-					[c/92D7FF:月光大剑]在激活时会阻止魔力自然恢复，该技能有8秒的冷却时间
-					“现在，步入群星时代……”
-					'''
-				DisplayName: 卡利亚的暗月
-			}
-
-			ClaimhSolais: {
-				Tooltip:
-					'''
-					使用该武器造成暴击后会获得一层[c/F1AF42:耀光] (Up to 10)
-					在拥有5层[c/F1AF42:耀光]时，点击右键释放[c/F35B43:耀光之魂]，消耗所有[c/F1AF42:耀光]
-					释放[c/F35B43:耀光之魂]后，你获得1秒无敌
-					[c/F35B43:耀光之魂]会对大范围内的敌人造成大量暴击伤害
-					[c/F35B43:耀光之魂]造成的伤害会受到部分防御值和[c/F1AF42:耀光]层数的影响
-					超过10层的[c/F1AF42:耀光]层数会转而提供4秒铁皮增益
-					“一把不败之剑——剑刃辉光闪耀”
-					'''
-				DisplayName: 克劳索拉斯
 			}
 
 			AncientShard: {
@@ -7785,169 +10589,6 @@ Mods: {
 
 					'''
 				DisplayName: 黄色信号球
-			}
-
-			CosmicDestroyer: {
-				Tooltip:
-					'''
-					[c/F592BF:该武器不受星相武器切换伤害类型的伤害惩罚]
-					发射大量超能弹幕
-					攻击敌人会累积[c/00B7FF:玛奇顿能量]
-					当[c/00B7FF:玛奇顿能量]充能完成，点击右键发动[c/FE3727:炽热玛奇顿]，持续8秒
-					在[c/FE3727:炽热玛奇顿]期间，接下来的十一发子弹将会变成强力的[c/CF1E1E:玛奇顿射击]
-					[c/CF1E1E:炽热玛奇顿]造成300%的伤害，且对生命值低于50%的敌人必定暴击
-					当[c/FE3727:炽热玛奇顿]子弹耗尽或者时间结束，你会获得1秒的[c/A56363:过热]，无法使用该武器
-					“这……并非常见之物”
-					'''
-				DisplayName: 宇宙毁灭者
-			}
-
-			CatalystMemory: {
-				Tooltip:
-					'''
-					手持该武器呼唤出剑刃，获得[c/EAC0ED:星媒之刃]增益，提升10%移动速度
-					使用该武器进行攻击时，有10%的概率发射一枚[c/F581FE:微光棱晶]，造成50%的基础伤害
-					[c/F581FE:微光棱晶]能穿透最多3个敌人，对生命值低于50%的敌人额外造成30%的伤害
-					点击右键在光标处召唤一枚[c/7B48CA:耀目棱晶]，持续20秒（1分钟冷却）
-					[c/7B48CA:耀目棱晶]若离你太远则会自动破碎
-					当[c/7B48CA:耀目棱晶]在场时，获得10点防御，提升10%的伤害和10%的移动速度
-					你受到伤害的80%会转移至[c/7B48CA:耀目棱晶]身上，[c/7B48CA:耀目棱晶]拥有250点生命值
-					一旦[c/7B48CA:耀目棱晶]生命值归零，则会破碎，并给予[c/484CCA:耀目咏叹]增益，持续2秒
-					[c/484CCA:耀目咏叹]使你获得大量生命恢复，并提升50点防御
-					当[c/7B48CA:耀目棱晶]在场时，点击武器技能键朝光标处发射武器，命中[c/7B48CA:耀目棱晶]可将其击碎
-					以此方法击碎[c/7B48CA:耀目棱晶]时，立刻获得70点生命值并额外获得[c/FF61CA:耀目剑舞]增益，持续5秒
-					[c/FF61CA:耀目剑舞]提升30%的近战攻击速度
-					[c/7B48CA:耀目棱晶]破碎后，会对其范围内的敌人造成伤害
-					'''
-				DisplayName: 触媒之忆
-			}
-
-			BlackSilenceWeapon: {
-				Tooltip:
-					'''
-					点击右键在9把不同的武器中随机选出3把武器，每把武器都有独特的攻击模式（5秒冷却）
-					在切换武器后，会获得该武器对应的独特增益，持续12秒
-					[c/6C6C6C:杜兰达尔]：进行大范围扇形斩击，有较高暴击率；对生命值低于50%的敌人额外造成50%的暴击伤害
-					[c/6C6C6C:榉树工坊]：交替挥舞手斧和页锤，造成的伤害的部分会治疗自身；对生命值低于50%的敌人额外造成30%的伤害
-					[c/6C6C6C:琅琊工坊]：朝光标位置冲锋一定距离，对敌人造成一半伤害（攻击后有冷却时间），若冲刺终点有物块阻挡，则不会发生位移；额外造成30%的暴击伤害
-					[c/6C6C6C:老男孩工坊]：投掷一柄锤子，可在最大射程处命中敌人2次，对生命值低于50%的敌人造成200%的伤害；获得20点防御力
-					[c/6C6C6C:阿拉斯工坊]：以中距离的刺击进行攻击，范围较广，没有击退力；提高30%的移动速度
-					[c/6C6C6C:墨工坊]：每次攻击都会在范围内进行处决斩击（攻击后有冷却时间）；命中敌人后对其造成流血，持续4秒
-					[c/6C6C6C:逻辑工作室]：使用枪械和子弹进行远程攻击（每第三次射击额外造成40%的伤害）；获得20%的护甲穿透
-					[c/6C6C6C:卡莉斯塔工作室]：进行中范围弧形斩击，每次攻击造成2次伤害；受到伤害的80%返还给敌人
-					[c/6C6C6C:轮盘重工]：使用武器猛击地面，对附近所有敌人造成25%的伤害；造成的伤害增加10%
-					当所有9种武器都被选中过后，使用武器技能键释放[c/525252:Furioso]，进入[c/323232:漆黑噤默]状态，持续12秒
-					[c/323232:漆黑噤默]状态下，进行攻击将会轮换使用所有武器进行攻击
-					在[c/525252:Furioso]未准备完成时，你选择武器时未选中过的武器旁边会出现一个图标来提示你
-					[c/323232:漆黑噤默]状态下，你会获得所有武器的独特增益，这使得你可以不用预先激活期望的增益
-					“我没有选择，一码，归一码。”
-					'''
-				DisplayName: 漆黑噤默的手套
-			}
-
-			CrimsonKey: {
-				Tooltip:
-					'''
-					唤起了你的反叛之心
-					释放绝对强力的子弹
-					根据最大生命值和最大魔力值来获得额外伤害
-					此外，所有伤害类型中的最高暴击率将转换为额外伤害
-					只能召唤一个
-					消耗5召唤栏
-					“蹂躏祂们”
-					'''
-				DisplayName: 罪人之钥
-			}
-
-			CrimsonOutbreak: {
-				Tooltip:
-					'''
-					每次射击发射3枚高精度的[c/C70039:纳米瘟疫]弹药
-					受到[c/C70039:纳米瘟疫]影响的敌人会在一段时间内持续受到伤害，且受到更多来自该武器的伤害
-					每造成一次[c/C70039:纳米瘟疫]都会叠加层数，且进一步提升受到来自该武器的伤害（最多叠加20层）
-					对处于[c/C70039:纳米瘟疫]英雄的敌人造成3倍暴击伤害
-					“~指令=击杀 当敌人=出现：执行（指令）~”
-					'''
-				DisplayName: 全面爆发
-			}
-
-			CrimsonSakuraAlpha: {
-				Tooltip:
-					'''
-					攻击敌人会掉落[c/B08FFC:信号球]
-					拾取[c/B08FFC:信号球]后点击右键释放一个特殊技能
-					[c/B08FFC:信号球]拾取后会持续20秒，再次拾取刷新冷却，不可叠加
-					拾取[c/FC8F8F:红色信号球]以释放[c/FC8F8F:赤渊-烁华]，攻击正前方范围内的敌人，造成双倍伤害
-					拾取[c/8FBFFC:蓝色信号球]以释放[c/8FBFFC:赤渊-碎光散]，释放后2秒之内你的近战攻击必定暴击
-					拾取[c/FCF08F:黄色信号球]以释放[c/FCF08F:赤渊-缭乱]，向前方长距离刺击，对路径上的敌人造成伤害
-					获得多个信号球时点击右键会按照你拾取的顺序依次释放相应技能
-					在快速连续使用3个不同的技能时，再次点击右键进入[c/F04040:剑意状态]
-					[c/F04040:剑意状态]期间持续流失魔力值，结束后有60秒的冷却时间
-					在[c/F04040:剑意状态]状态下，攻击速度增加，且攻击附带弹幕
-					[c/F04040:剑意状态]在魔力值为0时结束，期间禁用其他恢复魔力手段
-					你处于[c/F04040:剑意状态]下的时间越长，流失魔力值的速度就越快
-					此时你攻击敌人会掉落[c/A7A7A7:剑意球]来代替[c/B08FFC:信号球]，它会为你恢复部分魔力值，以维持[c/F04040:剑意状态]
-					[c/F04040:剑意状态]下产生的弹幕不会使敌人掉落[c/A7A7A7:剑意球]
-					在[c/F04040:剑意状态]下你无法使用该武器的特殊技能
-					“让深渊的业火，了结一切……”
-					'''
-				DisplayName: 红樱
-			}
-
-			DeathInFourActs: {
-				Tooltip:
-					'''
-					每第四次攻击必定造成暴击，且使你获得敏捷增益
-					在第四次射击后，需要花费2秒进行重新装填
-					“我于杀戮之中盛放，一如黎明中的花朵”
-					'''
-				DisplayName: 四幕之内的死亡
-			}
-
-			DerFreischutz: {
-				Tooltip:
-					'''
-					子弹将会从光标处射出
-					不需要视野，子弹将会沿着初始的运动方向行进
-					暴击率和伤害会随着射击次数的增加而增加
-					但第七次射击会伤害自己并可以击中友方
-					若这一次射击对自己致命，则该武器无法继续射击
-					“传说他永远不会脱靶，但是他的第七发子弹永远只会命中自己所爱之人”
-					'''
-				DisplayName: 《魔弹射手》
-			}
-
-			Drachenlance: {
-				Tooltip:
-					'''
-					点击右键发动跳跃跃入空中（12秒冷却），并为自己注入[c/6090EC:苍天龙血]，持续5秒
-					你还会获得持续1秒的羽落效果
-					[c/6090EC:苍天龙血]会为你带来以下效果：
-					处于[c/6090EC:苍天龙血]状态下，你的第一次攻击会使你朝光标位置冲刺
-					此外，你的伤害增加40%，移动速度增加，且不会受到摔落伤害
-					注入两次[c/6090EC:苍天龙血]后，你的下一次跳跃会为你注入[c/EC6060:红莲龙血]
-					[c/EC6060:红莲龙血]会为你带来以下效果：
-					处于[c/EC6060:红莲龙血]状态下，你的第一次攻击会朝光标位置发射龙火，并降低命中目标的防御力
-					此外，你的伤害和暴击率增加60%，且不会受到摔落伤害
-					在初次攻击之后，每次攻击都会使你朝光标位置冲刺，造成大量额外伤害并获得1秒无敌
-					苍天龙血使用次数会在你切换武器时重置
-					“诞生于人与龙持续不断的冲突中，锻造它是为了能更好的击穿他们死敌的厚实鳞片”
-					'''
-				DisplayName: 穿心枪盖博尔格
-			}
-
-			DreadnoughtChemtank: {
-				Tooltip:
-					'''
-					使用该武器进行攻击会发射短距离的霰弹弹药
-					手持该武器时你会被6枚[c/5ADC54:净除标记]包围
-					使用该武器朝[c/5ADC54:净除标记]的方向攻击将会激活该标记，并朝目标方向释放[c/28A223:回响烈焰]
-					[c/28A223:回响烈焰]会造成敌人最大生命值的5%的伤害（最多造成250点），并使目标获得诅咒焰减益，持续3秒
-					每个[c/5ADC54:净除标记]在激活后有独立的8秒的冷却时间
-					双击任意方向键可以释放[c/5CB068:鄙弃]，朝目标方向快速冲刺（1秒冷却）
-					激活[c/5CB068:鄙弃]会让你在短时间内获得20点防御力
-					'''
-				DisplayName: 无畏炼金罐
 			}
 
 			EssenceOfAdagium: {
@@ -8703,353 +11344,6 @@ Mods: {
 				DisplayName: 星海旅者之记忆
 			}
 
-			EternalStar: {
-				Tooltip:
-					'''
-					手持该武器会出现一个[c/C2A4AA:永恒计]
-					使用该武器会驱使随机的[c/FFB47A:纹章之星]从空中陨落
-					[c/FFB47A:纹章之星]在破碎前会造成5次伤害
-					破碎的[c/FFB47A:纹章之星]会根据其类型概率碎成[c/FF6988:纹星碎块]
-					当拾取[c/FF6988:纹星碎块]时，会根据种类给予你8秒种的强力增益
-					[c/FFDC59:黄晶碎块]使你增加20点防御和5%的伤害
-					[c/FF59CD:紫晶碎块]使你增加魔力恢复和5%的伤害
-					[c/59CFFF:海蓝碎块]使你获得120点魔力值并增加5%的伤害
-					[c/FF5959:朱砂碎块]使你增加50点护甲穿透并和5%的伤害
-					[c/59FF68:孔雀石碎块]使你增加10%的暴击率和5%的伤害
-					此外，蒐集[c/FF6988:纹星碎块]会为[c/C2A4AA:永恒计]充能
-					当[c/C2A4AA:永恒计]充满时，点击右键可消耗你的[c/C2A4AA:永恒计]充能并在光标处召唤[c/59FFCD:太古超星]
-					[c/59FFCD:太古超星]将会持续存在5秒，期间对其附近的所有敌人造成伤害
-					[c/59FFCD:太古超星]消逝时，会产生剧烈的爆炸，对周围的敌人造成500%的伤害
-					'''
-				DisplayName: 永恒之星
-			}
-
-			EverlastingPickaxe: {
-				Tooltip:
-					'''
-					可以快速开采任何矿石
-					点击右键在原地放置[c/82D1D5:无尽火药]粉尘，持续20秒
-					挥舞无尽锤摧毁[c/82D1D5:无尽火药]会产生以火药为中心的大范围连锁爆炸，并且会摧毁物块
-					按下武器技能键将[c/82D1D5:无尽火药]装入无尽锤
-					当装填[c/82D1D5:无尽火药]后，该物品的挖掘能力被禁用，并大幅度提升攻击能力
-					攻击变为在前方反复挥舞无尽锤，并向光标处发射[c/82D1D5:无尽火药]的一部分
-					一旦[c/82D1D5:无尽火药]与敌人或物块接触，则他会在消失前产生多次爆炸
-					当装填[c/82D1D5:无尽火药]后，按下武器技能键恢复成默认状态
-					“在奈落之底……等你”
-					'''
-				DisplayName: 无尽锤
-			}
-
-			EveryMomentMatters: {
-				Tooltip:
-					'''
-					每第四次攻击必定造成暴击，且使你获得敏捷增益
-					每次射击会增加伤害
-					每第八次攻击会造成3倍伤害
-					在第四次射击后，需要一定时间重新装填
-					“我，从污秽和淤泥中复苏，我是灼热的青莲，我是，独一的美！”
-					'''
-				DisplayName: 完美谢幕
-			}
-
-			ForceOfNature: {
-				Tooltip:
-					'''
-					向光标方向的大范围内发射弹幕
-					命中敌人会获得4秒的敏捷增益
-					攻击时会产生后坐力击退自身
-					在第二次射击后，需要重新装填（在没有子弹的情况下使用武器进行装填）
-					点击右键进行[c/EE582F:爆破装药]，使自身朝光标的相反方向发射（6秒冷却）
-					[c/EE582F:爆破装药]会瞬间为该武器重新装填
-					'''
-				DisplayName: 自然之力
-			}
-
-			Genocide: {
-				Tooltip:
-					'''
-					使用该武器进行攻击会发射一枚有强大击退能力的爆炸弹片
-					命中敌人会使你的移动速度和暴击率增加，持续4秒
-					每六次射击后需要重新装填武器
-					装填之前的最后一发弹片伤害半径更大，且造成200%的伤害
-					攻击时，武器会朝目标发射一枚导弹（3秒冷却）
-					在命中目标或者击中物块时，导弹会爆炸，造成300%的伤害
-					点击右键发射[c/4BF0DE:溅射等离子榴弹]（8秒冷却）
-					[c/4BF0DE:溅射等离子榴弹]会自动弹向附近的敌人（最多3次）
-					被[c/4BF0DE:溅射等离子榴弹]命中的敌人会进入重伤状态，使该武器对其造成的伤害提升50%
-					[c/4BF0DE:溅射等离子榴弹]不会弹射到处于重伤状态的敌人身上
-					“住嘴，眼睛瞪大～一点！”
-					'''
-				DisplayName: 无边绝望
-			}
-
-			Hawkmoon: {
-				Tooltip:
-					'''
-					[c/F592BF:该武器在远程和魔法伤害类型下不会受到伤害类型变换惩罚]
-					点击右键填装12发子弹
-					在完美的时击装填会获得[c/0059FF:超因果射击]，直到这12发子弹用完
-					[c/0059FF:超因果射击]会提升伤害，同时使得子弹必定暴击
-					“你所谓之暗影，就是你进化之路的终结。”
-					'''
-				DisplayName: 隼月
-			}
-
-			HollowheartAlbion: {
-				Tooltip:
-					'''
-					手持该武器会召唤[c/D66AAB:梅露辛]和[c/6AD6AF:阿隆戴特]环绕在你的身旁，并向光标攻击
-					点击左键使用[c/D66AAB:梅露辛]进行攻击
-					[c/D66AAB:梅露辛]的攻击会发射一枚有50%几率点燃敌人6秒的导弹
-					用[c/D66AAB:梅露辛]攻击被冻伤的敌人造成额外的暴击伤害并移除冻伤
-					点击右键使用[c/6AD6AF:阿隆戴特]进行攻击
-					[c/6AD6AF:阿隆戴特]的攻击会发射一枚有50%几率冻伤敌人6秒的导弹
-					用[c/6AD6AF:阿隆戴特]攻击被点燃的敌人造成额外的暴击伤害并移除点燃
-					此武器在以上条件之外的情况下无法造成暴击
-					“即便是短暂的梦，我的双翼也会为你而展”
-					'''
-				DisplayName: 无人知晓的无垢搏动
-			}
-
-			Hullwrought: {
-				Tooltip:
-					'''
-					[c/F7D76A:按住左键来蓄力；如果武器完全蓄力，攻击会有所不同]
-					点击右键使得该武器在[c/00CDFF:打击形态]和[c/FF7C00:爆裂形态]之间进行切换，且有1/3秒冷却
-					在[c/00CDFF:打击模式]下，攻击偏向近距离的近战攻击
-					未蓄力攻击会在扇形范围内挥舞武器
-					蓄力攻击会推动你向前冲刺，并在圆形范围内挥舞武器，造成双倍伤害
-					在[c/FF7C00:爆裂模式]下，攻击偏向远距离的缓慢而强力的攻击
-					未蓄力攻击被禁用
-					蓄力攻击需要进行长时间的蓄力才能发射，但是会发射一枚强大的炮弹，且会在暴击时击晕敌方1/3秒
-					保持蓄力状态下每1/2秒进行一次超蓄力，最多强化10次
-					当发射蓄力攻击时拥有5层或以上的超蓄力，则该次攻击必定暴击
-					'''
-				DisplayName: 厉战
-			}
-
-			HullwroughtMKII: {
-				Tooltip:
-					'''
-					[c/F7D76A:按住左键来蓄力；如果武器完全蓄力，攻击会有所不同]
-					点击右键使得该武器在[c/00CDFF:打击形态]、[c/FF7C00:爆裂形态]和[c/BE5CC8:神秘形态]之间进行切换，且有1/3秒冷却
-					在[c/00CDFF:打击模式]下，攻击偏向近距离的近战攻击
-					未蓄力攻击会在扇形范围内挥舞武器
-					蓄力攻击会推动你向前冲刺，并在圆形范围内挥舞武器，造成双倍伤害
-					在[c/FF7C00:爆裂模式]下，攻击偏向远距离的缓慢而强力的攻击
-					未蓄力攻击被禁用
-					蓄力攻击需要进行长时间的蓄力才能发射，但是会发射一枚强大的炮弹，且会在暴击时击晕敌方1/3秒
-					保持蓄力状态下每1/2秒进行一次超蓄力，最多强化10次
-					当发射蓄力攻击时拥有5层或以上的超蓄力，则该次攻击必定暴击
-					在[c/BE5CC8:神秘形态]下，攻击偏向魔法类爆发攻击，每次攻击消耗20魔力值
-					未蓄力攻击发射微弱的追踪弹幕
-					蓄力攻击发射强力而缓慢的星云能量，并会随着时间的推移造成更多伤害
-					蓄力攻击需要80点魔力值
-					未处于[c/BE5CC8:神秘形态]时获得魔力再生效果
-					'''
-				DisplayName: 厉战MKII
-			}
-
-			HunterSymphony: {
-				Tooltip:
-					'''
-					使用该武器进行攻击会朝前方挥舞武器
-					非演奏攻击时增加魔力恢复
-					按住方向键并点击右键来演奏[c/72D16A:猎人旋律]（20秒冷却，使用该武器攻击敌人会减少冷却）
-					[c/72D16A:猎人旋律]会根据你释放时所按的方向键给予你和附近的队友不同的独特增益
-					上：[c/49C0F0:激昂旋律]获得12点防御力并抵抗击退
-					下：[c/F04949:挑战旋律]增加6%的伤害
-					左：[c/49F059:活力旋律]增加15%的移动速度，激活时治疗40点生命值
-					右：[c/AC49F0:看破旋律]增加12%暴击率
-					在第3次演奏[c/72D16A:猎人旋律]时，还会同时获得[c/941818:炎火旋律]
-					[c/941818:炎火旋律]为你和附近队友提升20%的伤害
-					'''
-				DisplayName: 猎人的交响乐
-			}
-
-			IgnitionAstra: {
-				Tooltip:
-					'''
-					已 移 除 武 器 ！
-					挥动这把剑刃会使星光或本影能量在你周围弥漫
-					点击右键以切换星相（2秒冷却）
-					[c/5dc2e3:星体相位]期间，击中敌人会恢复部分魔力值
-					[c/5dc2e3:星体相位]期间，魔力再生会逐渐增加
-					[c/5dc2e3:星体相位]期间，攻击力将会减半，但防御力会提高
-					[c/b03fed:本影相位]期间，每次攻击会在弧形范围快速切割两次，并生成大量星光弹幕从天而降
-					[c/b03fed:本影相位]期间，被击中的敌人会永远受到源星枯萎减益直到死亡
-					[c/b03fed:本影相位]期间，魔力值将会持续减少且不会再生，但伤害增加
-					“宇宙于终结的边缘，宇宙中心，群星燃烬。”
-					'''
-				DisplayName: 群星燃烬
-			}
-
-			InugamiRipsaw: {
-				Tooltip:
-					'''
-					攻击会造成持续伤害，且在命中时获得3秒耐力
-					击败敌人会为你回复5点生命值
-					在生命值低于100点时击败敌人会立刻为你回复15点生命值
-					点击右键进入持续5秒的[c/b03fed:狂暴模式]，增加造成的伤害，但是期间持续受到伤害（20秒冷却）
-					“它会捕食迷路的手指”
-					'''
-				DisplayName: 面包狗链锯
-			}
-
-			IzanagiEdge: {
-				Tooltip:
-					'''
-					每第四次攻击必定造成暴击
-					该武器的所有暴击都将造成四倍而不是原先的两倍伤害
-					每次射击会增加伤害
-					在第四次射击后，需要一定时间重新装填
-					若射击命中了足够的次数，你的下一次装填会触发[c/66B2D1:砥砺刀锋]
-					[c/66B2D1:砥砺刀锋]触发后的下一次射击将造成500%的暴击伤害，并立刻重新装填
-					若[c/66B2D1:砥砺刀锋]命中敌人，则获得100魔力值
-					若该武器的伤害类型被变更为近战，则获得魔力值的增益不会生效，但武器攻击速度大幅提升
-					手持该武器时，你获得敏捷增益
-					“实现我们的目标，艾达！”
-					'''
-				DisplayName: 伊邪那岐的重担
-			}
-
-			KarlanTruesilver: {
-				Tooltip:
-					'''
-					释放强力的真银斩（无限穿透）
-					暴击时额外造成相当于玩家当前生命值十分之一的伤害
-					每次穿透会减半伤害
-					“——天空似乎暗了下来，要下雪了——”
-					'''
-				DisplayName: 喀兰之真银
-			}
-
-			KazimierzSeraphim: {
-				Tooltip:
-					'''
-					手持该武器会召唤围绕玩家的[c/FF8B00:慑敌辉光]，伤害与其接触的敌人
-					这把剑击中敌人时给予一层[c/F1AF42:耀光] （暴击时改为给予两层，最多10层）
-					当[c/FF8B00:慑敌辉光]攻击敌人时，消耗全部的[c/F1AF42:耀光]，每消耗一层伤害提高5点
-					持有5层以上[c/F1AF42:耀光]时，[c/FF8B00:慑敌辉光]的攻击必定暴击
-					“光芒将坚守此地！”
-					'''
-				DisplayName: 卡西米尔之耀
-			}
-
-			BrilliantSpectrum: {
-				Tooltip:
-					'''
-					[c/8AC1F1:该武器有独特的伤害类型，会继承所有职业的加成]
-					使用近距离的弹幕攻击敌人；点击右键可以向光标位置冲刺，在短时间内获得无敌（1秒冷却）
-					造成暴击使你获得轻快3秒，提高你的攻击和移动速度
-					按住武器技能键会放慢自身速度并进入[c/33FF93:吸势]状态，吸收所有到来的伤害同时持续消耗自身生命值（生命值的消耗速率随着时间推移增加）
-					激活[c/33FF93:吸势]需要消耗10点生命值，在低于50点生命值时无法生效
-					被吸收的伤害的一部分转化为[c/39EEB5:势能]，在攻击时会消耗一部分[c/39EEB5:势能]造成更多的伤害
-					[c/39EEB5:势能]会随着时间的流逝慢慢减少，且在脱离战斗后快速流逝
-					当受到特定减益时，根据受到的减益激活[c/B77CEC:热动力学]效果
-					着火了！，暗影焰，燃烧：消耗掉减益增加[c/33FF93:吸势]的效果，让自身获得的[c/39EEB5:势能]量增加，持续10秒
-					冰冻，冷冻，霜冻：[c/39EEB5:势能]以更快的速度消耗
-					该武器的伤害会随着世界进度的推进而增加
-					“我想，你可以借用我的力量，但这门大炮可不行。毕竟，这只是一场游戏……”
-					'''
-				DisplayName: Kariumu的青睐
-			}
-
-			KeyOfTheKingsLaw: {
-				Tooltip:
-					'''
-					22召唤标记伤害
-					向你瞄准的位置快速发射锐利的刀剑
-					召唤物攻击被标记的敌怪时为其附加一项随机减益，那个减益持续2秒
-					使用时获得一项随机的战斗相关增益，那个增益持续2秒
-					“你的好运也就到此为止了，杂修！”
-					'''
-				DisplayName: 王之宝钥
-			}
-
-			Kifrosse: {
-				Tooltip:
-					'''
-					使用后，消耗所有召唤栏（最多消耗9个），召唤一个[c/7AE1CE:妖狐灵冬]，每个召唤栏会为其增加5%的伤害
-					当[c/7AE1CE:妖狐灵冬]处于静止状态下，会向周围施加庇护光环，给予周围的队友[c/B8F7FC:伟岸之雪]增益，获得16点防御力
-					当[c/7AE1CE:妖狐灵冬]处于运动状态下，它会进行变身，给予召唤者敏捷增益
-					当消耗的召唤栏少于3时：
-					[c/7AE1CE:妖狐灵冬]会召唤[c/129BE4:飘渺狐火]，周期性的攻击周围的敌人并造成2秒的冻伤
-					当消耗的召唤栏大于等于3时：
-					召唤两个而不是一个[c/129BE4:飘渺狐火]
-					[c/7AE1CE:妖狐灵冬]会周期性的给予召唤者[c/88CEFF:天照大御命之恩]效果，使其对冻伤的敌人额外造成50%的伤害
-					当消耗的召唤栏大于等于6时：
-					召唤的两个[c/129BE4:飘渺狐火]会被[c/12DAE4:霜雪狐火]替代，后者的攻击速度更快且最多穿透3次
-					造成的冻伤减益会持续12秒
-					[c/88CEFF:天照大御命之恩]效果将会常驻
-					当消耗了9个召唤栏时：
-					召唤三个而不是两个[c/12DAE4:霜雪狐火]
-					庇护光环内的队友都会获得[c/88CEFF:天照大御命之恩]效果
-					双击DOWN获得[c/0464A7:天照大御命之冬]效果
-					[c/0464A7:天照大御命之冬]会使[c/12DAE4:霜雪狐火]的攻击速度大幅增加
-					[c/0464A7:天照大御命之冬]持续4秒，有40秒冷却
-					'''
-				DisplayName: 妖狐灵冬
-			}
-
-			KonpakuKatana: {
-				Tooltip:
-					'''
-					手持该武器会生成半灵攻击敌人
-					发射快速的远距弹幕，造成召唤伤害
-					接近敌方弹幕或具有接触伤害的敌人会提供亡舞增益（提高30%伤害），持续2秒
-					“如果有什么东西是搞不懂的，那就斩了再说！”
-					'''
-				DisplayName: 白楼剑
-			}
-
-			KroniicAccelerator: {
-				Tooltip:
-					'''
-					使用该武器会掷出穿透弹幕
-					手持该武器时额外召唤2个[c/0C65A7:时钟指针]环绕你
-					[c/0C65A7:时钟指针]击中敌人时，你会获得[c/97BCBB:时域热能]，并填充你的[c/EFCE38:时能槽]
-					若[c/EFCE38:时能槽]中的[c/97BCBB:时域热能]，你的武器和[c/0C65A7:时钟指针]都会额外造成60点伤害
-					[c/97BCBB:时域热能]会随着时间推移而逐渐流失
-					点击右键消耗50点魔力值和80点[c/97BCBB:时域热能]来准备[c/6764F9:时序构造]
-					3秒后，[c/EFCE38:时能槽]的指示灯亮起，代表[c/6764F9:时序构造]准备完成
-					此时点击右键释放[c/6764F9:时序构造]，在释放的瞬间你会返回你准备[c/6764F9:时序构造]时所在的位置
-					你的生命值与魔力值也将恢复至准备[c/6764F9:时序构造]时的数值
-					[c/6764F9:时序构造]在准备完成后6秒内会过期，且拥有1分钟的冷却时间
-					“时机……已至”
-					'''
-				DisplayName: Kronii的国度
-			}
-
-			LiberationBlazing: {
-				Tooltip:
-					'''
-					切换至该武器会获得进入20秒的“[c/FF2B2B:烈焰核心]”状态
-					当你获得[c/FF2B2B:烈焰核心]后，会进入2分钟的冷却
-					[c/FF2B2B:烈焰核心]状态下，该武器的攻击附带爆炸效果，并点燃命中的敌人3秒
-					若你未处在[c/FF2B2B:烈焰核心]状态下，你手持该武器会被持续灼烧直到收起该武器
-					点击右键释放[c/AD2500:轰霸斩]，在你周围释放强烈的爆炸，并给予你2秒无敌
-					[c/AD2500:轰霸斩]会使你流失50点生命值，并使点燃自身8秒
-					[c/AD2500:轰霸斩]当你生命值低于50点或者自身正在燃烧时无法使出
-					当你的生命值低于100，自身正在燃烧且处于[c/FF2B2B:烈焰核心]状态下时，你获得极高的生命恢复
-					这个生命恢复效果仅在你手持该武器时生效
-					“为了解放这个世界而战！”
-					'''
-				DisplayName: 解放烈焰
-			}
-
-			LightUnrelenting: {
-				Tooltip:
-					'''
-					若你当前的魔力值大于50，则发射一道可造成双倍伤害的光之刃灼烧敌人
-					点击右键激发你的无限潜能，进入[c/F1AF42:突破极限]状态，持续20秒（1分钟冷却）
-					[c/F1AF42:突破极限]状态下时，你的生命值会无限制地转换为魔力值直到魔力值充满
-					此外，你的所有伤害提升10%，魔法伤害额外提升100%
-					“我会超过你的！”
-					'''
-				DisplayName: 冷酷之光
-			}
-
 			DesertLootBag: {
 				Tooltip:
 					'''
@@ -9081,25 +11375,6 @@ Mods: {
 					也可以在商店高价出售
 					'''
 				DisplayName: 一位矿工的回忆·壹
-			}
-
-			LuminaryWand: {
-				Tooltip:
-					'''
-					手持该武器会召唤一个友好的[c/F1D671:星之子]
-					你的防御值会等量的为[c/F1D671:星之子]增加接触伤害
-					当[c/F1D671:星之子]对敌人造成伤害时，会有小概率掉落[c/71F1CA:星点]
-					当你手持该武器时，若你拾取[c/71F1CA:星点]，则会朝你光标位置发射一枚[c/E4559E:星星爆弹]
-					[c/E4559E:星星爆弹]视作召唤伤害
-					[c/E4559E:星星爆弹]会根据你所拾取的[c/71F1CA:星点]的颜色产生对应的独特效果
-					[c/E45555:红色星点]有着更高的基础伤害
-					[c/EC8B35:橙色星点]会使敌人燃烧4秒
-					[c/E4CE55:黄色星点]会束缚敌人1秒
-					[c/35EC43:绿色星点]有30%的几率造成暴击
-					[c/3596EC:蓝色星点]命中敌人时为你恢复10点魔力值
-					[c/9E35EC:紫色星点]会对敌人施加4秒的源星枯萎
-					'''
-				DisplayName: 群星魔棒
 			}
 
 			AegisOfHopesLegacyPrecursor: {
@@ -9208,162 +11483,6 @@ Mods: {
 					“黑色金属的捆扎板”
 					'''
 				DisplayName: 一捆黑渊板
-			}
-
-			MementoMuse: {
-				Tooltip:
-					'''
-					手持该武器会出现一个[c/D8305F:节拍器]
-					随着节拍挥舞该武器，会造成更多的伤害，并释放强力的弹幕
-					跟随正确的节拍挥舞会缓慢提升暴击率
-					最大Combo数为12
-					达到最大Combo后，你可以随时使用[c/FF749B:节奏爆发]
-					点击右键释放[c/FF749B:节奏爆发]，在2秒内你的攻击必定处于正确节拍
-					[c/FF749B:节奏爆发]会使你的Combo数归零
-					“我不会渴求太多，请你，为了我，去死，好吗？”
-					'''
-				DisplayName: 勿忘缪斯
-			}
-
-			Mercy: {
-				Tooltip:
-					'''
-					使用该武器进行攻击会向前方短距离快速挥舞
-					点击右键释放[c/DC3961:苦痛利刃]（12秒冷却）
-					[c/DC3961:苦痛利刃]会标记光标附近的敌人并朝它们冲刺
-					冲刺过程中获得无敌，且攻击敌人造成300%的伤害
-					一旦敌人被命中，则会受到[c/FF3200:流血地狱]效果，在短时间内受到大量伤害
-					此外，还会对敌人造成其已损失生命值的10%的真实伤害（最多2000点）
-					该武器的普通攻击产生暴击会立刻减少[c/DC3961:苦痛利刃]1秒的冷却时间
-					你的队友在攻击处于[c/FF3200:流血地狱]的敌人会获得持续8秒的怒气增益
-					此外，这些攻击还会对敌人造成其已损失生命值的2%的额外真实伤害（最多250点）
-					“从诺贤街的深处而来”
-					'''
-				DisplayName: 解脱
-			}
-
-			MiserysCompany: {
-				Tooltip:
-					'''
-					右键在[c/CE4A3F:重剑形态]、 [c/3FCCCE:战镰形态]和[c/CE3FAD:霰弹枪形态]之间切换（每次切换有2秒冷却）
-					[c/CE4A3F:重剑形态]：进行近距离的快速挥砍
-					[c/3FCCCE:战镰形态]：将可穿透物块的镰刀丢出
-					[c/CE3FAD:霰弹枪形态]：发射一束霰弹，每颗子弹的伤害为武器面板的一半（不消耗弹药）
-					'''
-				DisplayName: 厄运缠身
-			}
-
-			MorningStar: {
-				Tooltip:
-					'''
-					攻击时将圣鞭挥出，圣鞭晨星命中敌人时爆炸，造成四分之一的基础伤害并令其燃烧4秒
-					按下武器技能键召唤[c/CBA09A:阿鲁卡多之剑]，消耗最多3个随从栏召唤一把剑助你战斗
-					每一个消耗的随从栏都会使[c/CBA09A:阿鲁卡多之剑]获得强化，最强状态下剑的速度大幅提高并获得10%的暴击率
-					[c/CBA09A:阿鲁卡多之剑]对4秒内被圣鞭击中的敌人造成的伤害提高10%，消耗了3个随从栏的场合下，改为30%
-					右键消耗20魔力，在以下三个[c/3E7299:法术技艺]中随机选择一个发动（3秒冷却）
-					[c/8EE7E4:冰锥扇]: 发射一排冰锥，命中则造成3秒的霜冻
-					[c/B4E93A:咒炎爆]: 以自身为中心释放一次炎爆，命中则造成3秒的咒火
-					[c/F3E63E:闪电链]: 发射一枚闪电弹，命中时进行折射并造成3秒的灵液
-					“一个半吸血鬼，一个吸血鬼猎人，一个魔法师”
-					'''
-				DisplayName: 圣鞭晨星
-			}
-
-			Naganadel: {
-				Tooltip:
-					'''
-					点击右键消耗25点魔力值，召唤最多5柄剑刃
-					剑刃在闲置时也会造成少量接触伤害
-					使用剑刃攻击，会使召唤的剑刃朝光标处发射
-					当所有的剑刃都被召唤时，点击右键一次性发射所有剑刃，并产生随机的效果
-					每柄剑刃都有独特的效果：
-					[c/54AFDF:星尘之锋]只造成一半伤害，但命中敌人时会为你恢复20点魔力值
-					[c/54DF80:星旋之锋]发射的更远更快，可以使你获得敏捷，且暴击将会造成600%的伤害
-					[c/DF8454:日耀之锋]射速较慢，射程较短，但是会焚烧命中的敌人，且对处于燃烧的敌人造成双倍伤害
-					[c/C654DF:星云之锋]命中敌人时召唤落星协同攻击
-					[c/BDD5B5:纳甘纳德尔]的召唤需要50点魔力值，但是有以上4种剑刃的所有效果
-					若目标的距离超出了剑刃的射程，剑刃会在消失的过程中造成剩余的伤害
-					切换武器时召唤出来的剑刃会消失
-					“我不会后悔，这是唯一的路”
-					'''
-				DisplayName: 纳甘纳德尔
-			}
-
-			NeoDealmaker: {
-				Tooltip:
-					'''
-					[c/F7D76A:长按左键为武器蓄力；武器蓄力的时间越长，产生的攻击就越强]
-					使用该武器会发射一枚弹丸，且暴击会为敌人施加持续20秒的迈达斯减益
-					完全充能的攻击会发射一个[c/FBD63E:【大仁物】]，可以最多穿透8个敌人并穿透物块且造成200%的伤害
-					[c/FBD63E:【大仁物】]对处于迈达斯状态的敌人造成的伤害提高15%（暴击时改为25%）
-					被[c/FBD63E:【大仁物】]击败的敌人至少掉落5银币
-					“现在你即将成为一位……”
-					'''
-				DisplayName: 成交神器·NEO
-			}
-
-			Ozma: {
-				Tooltip:
-					'''
-					手持该武器召唤[c/6A6A6A:增幅器序列]跟随玩家
-					点击左键使用[c/6A6A6A:增幅器序列]进行独特的五次连击
-					点击右键消耗60魔力才能发动，按[c/CF2D2D:涡旋极星]、[c/E2BC3D:苦难咫尺]和[c/33AAE6:南十字星]的循环顺序发动信号球技能
-					[c/CF2D2D:涡旋极星]
-					发动时迅速在光标附近造成大量伤害
-					[c/CF2D2D:涡旋极星]发动时，获得2秒的怒气增益
-					[c/E2BC3D:苦难咫尺]
-					略微延迟后，对光标位置发动穿刺攻击
-					[c/E2BC3D:苦难咫尺]眩晕命中的敌怪2秒
-					[c/33AAE6:南十字星]
-					以光标为中心生成病毒区域，对其中的所有敌人造成伤害
-					[c/33AAE6:南十字星]造成伤害时，为玩家回复数值等同于那次伤害10%（最高5点）的生命值和魔力值
-					此武器任意攻击的暴击令玩家进入持续3秒的[c/AD0000:湮灭状态]
-					[c/AD0000:湮灭状态]持续时，玩家伤害+30%，暴击率+10%
-					在[c/AD0000:湮灭状态]中，右键发动[c/B98080:终焉降临]（2分钟冷却）
-					[c/B98080:终焉降临]持续杀伤其中的敌人，每次造成伤害时附加1秒的眩晕
-					“我是怪物……我……”
-					'''
-				DisplayName: 奥兹玛增幅器
-			}
-
-			PenthesileaMuse: {
-				Tooltip:
-					'''
-					使用该武器进行攻击会向前方挥舞剑刃
-					每经过15秒，离你最近的Boss敌人会被[c/E83D71:上色]并会滴落墨滴
-					点击右键查看所有的[c/889FCA:神秘颜料]
-					选择一个[c/889FCA:神秘颜料]会使你的攻击变为相应颜色
-					使用正确的[c/889FCA:神秘颜料]攻击被[c/E83D71:上色]的敌人必定造成暴击
-					使用错误的[c/889FCA:神秘颜料]攻击被[c/E83D71:上色]的敌人只会造成一半伤害，若是相反的颜色，则只会造成1/3的伤害
-					此外，每个[c/889FCA:神秘颜料]在攻击敌人时都会出现一个持续4秒的特殊减益
-					[c/E45555:红色颜料]使敌人燃烧/[c/35EC43:绿色颜料]施加诅咒狱火
-					[c/EC8B35:橙色颜料]施加灵液  /[c/3596EC:蓝色颜料]冻伤你的敌人
-					[c/E4CE55:黄色颜料]施加迈达斯/[c/9E35EC:紫色颜料]施加酸性毒液
-					'''
-				DisplayName: 彭忒希勒娅之灵感
-			}
-
-			ElCapitansHardware: {
-				Tooltip:
-					'''
-					使用该武器可发射能穿透敌人且能反弹最多4次的子弹
-					攻击敌人将会为[c/96BB7F:变节槽]充能（暴击会增加更多充能）
-					命中Boss敌人会额外为[c/96BB7F:变节槽]充能
-					一旦[c/96BB7F:变节槽]的充能满50%，点击右键消耗所有[c/96BB7F:变节槽]能量，切换武器并发射[c/F9CF49:陀螺碟]，持续4秒
-					[c/F9CF49:陀螺碟]会自动瞄准并攻击附近的敌人
-					若在激活该效果时[c/96BB7F:变节槽]高于50%，则会根据多出部分的比例为[c/F9CF49:陀螺碟]增加伤害
-					“游 戏 对 吧 ？！”
-					'''
-				DisplayName: 酋长岩硬件
-			}
-
-			Persephone: {
-				Tooltip:
-					'''
-					在地狱时，能发射冰弹且使被剑刃击中的敌人陷入霜冻
-					“这朵玫瑰只余荆棘”
-					'''
-				DisplayName: 帕尔塞福涅
 			}
 
 			AegisCrystal: {
@@ -9547,22 +11666,6 @@ Mods: {
 				DisplayName: 吞拿鱼麦克风
 			}
 
-			PhantomInTheMirror: {
-				Tooltip:
-					'''
-					8点召唤标记伤害
-					通常攻击对敌造成2秒的霜冻减益
-					在当前魔力值在100以上时右键在鼠标位置召唤[c/67B6D3:虚影之匕]（不消耗魔力）
-					[c/67B6D3:虚影之匕]存在时，你的魔力值不能自然回复且会迅速流失
-					此时，右键会将玩家与[c/67B6D3:虚影之匕]交换位置（半秒冷却）
-					与[c/67B6D3:虚影之匕]切换位置时，发动[c/AC5454:血色新月]
-					[c/AC5454:血色新月]对你自己和[c/67B6D3:虚影之匕]周围的所有敌怪造成伤害
-					[c/AC5454:血色新月]命中处于霜冻状态下的敌人会造成200点额外伤害并使其失去霜冻减益，同时玩家回复90魔力
-					“为了我——歌唱吧！歌唱吧！歌唱吧！”
-					'''
-				DisplayName: 镜中虚影
-			}
-
 			ArbitrationBossRelicItem: {
 				Tooltip: ""
 				DisplayName: 仲裁圣物
@@ -9740,19 +11843,6 @@ Mods: {
 					作曲：Masayoshi Soken
 					'''
 				DisplayName: 音乐盒（星海）
-			}
-
-			PleniluneGaze: {
-				Tooltip:
-					'''
-					[c/F7D76A:长按左键为武器蓄力；武器蓄力的时间越长，产生的攻击就越强]
-					完全蓄力后发射会使箭转化为独特的[c/8AE6EA:霜华矢]
-					[c/8AE6EA:霜华矢]后霜华绽发，且分裂为5支双倍伤害的寒气箭
-					点击右键消耗90魔力，迅速后退并在原地留下一朵[c/7ED0EA:冰莲]
-					一段时间后，[c/7ED0EA:冰莲]会绽放，并绽放出8支寒气箭
-					“如琉璃般飘落”
-					'''
-				DisplayName: 循循守月
 			}
 
 			AlchemicPrism: {
@@ -10086,283 +12176,9 @@ Mods: {
 				DisplayName: 空虚棱晶
 			}
 
-			RadGun: {
-				Tooltip:
-					'''
-					点击右键将40魔力值作为12发弹药装填至武器内
-					完美的装填会使你能造成6到8倍伤害，并额外返还20魔力值
-					若未能完美装填，则会重置增益
-					“老兄，你够坏吗？”
-					'''
-				DisplayName: 拉德枪
-			}
-
-			RedMage: {
-				Tooltip:
-					'''
-					该武器会在短暂延迟后进行攻击，左键使用和右键使用攻击略有不同
-					点击左键：释放[c/4E01FF:赤火炎]，使敌人燃烧，持续4秒，并增加5点[c/4E01FF:黑魔元]
-					点击右键：释放[c/FFE7BA:赤飞石]，暴击后恢复12点生命值，并增加5点[c/FFE7BA:白魔元]
-					攻击时，有50%的几率获得持续4秒的[c/FF74EC:连续咏唱]
-					[c/FF74EC:连续咏唱]会移除下次攻击的延迟并增幅下一次攻击
-					点击左键（[c/FF74EC:连续咏唱]）：释放[c/4E01FF:赤闪雷]，此次攻击必定暴击，并增加6点[c/4E01FF:黑魔元]
-					点击右键（[c/FF74EC:连续咏唱]）：释放[c/FFE7BA:赤疾风]，穿透敌人，并增加6点[c/FFE7BA:白魔元]
-					当[c/4E01FF:黑魔元]与[c/FFE7BA:白魔元]均累计拥有50点时，按下武器技能键获得一个持续20秒的独特Buff和3层[c/C36BD5:魔法剑效果提高]
-					你会进入[c/4E01FF:黑魔]抑或[c/FFE7BA:白魔]状态，取决于哪个魔元的积累更高（魔元平衡时随机获得一个增益，并减少一层[c/C36BD5:魔法剑效果提高]）
-					可以消耗[c/C36BD5:魔法剑效果提高]层数来代替魔力值释放瞬发的魔攻击（点击左键和右键均为释放魔攻击）
-					[c/4E01FF:黑魔]状态下魔攻击会循环使用以下技能：[c/FF1515:魔连攻]，[c/FF1515:赤核爆]和[c/FF1515:焦热]
-					[c/FF1515:魔连攻]在你前方扇形方向发动多次突刺攻击
-					[c/FF1515:赤核爆]会以你的光标为中心吟唱大范围的AOE伤害
-					[c/FF1515:焦热]造成500%的伤害，并增加11点[c/4E01FF:黑魔元]
-					[c/FFE7BA:白魔]状态下魔攻击会循环使用以下技能：[c/FF1515:魔续斩]，[c/FF1515:赤神圣]和[c/FF1515:决断]
-					[c/FF1515:魔续斩]使你朝光标处冲锋，并获得2秒无敌
-					[c/FF1515:赤神圣]会以你的光标为中心吟唱大范围的AOE伤害
-					[c/FF1515:决断]穿透敌人，每击中一个敌人恢复5点生命值，并增加11点[c/FFE7BA:白魔元]
-					'''
-				DisplayName: 赤红刺剑
-			}
-
-			RexLapis: {
-				Tooltip:
-					'''
-					使用该武器进行攻击会快速向前方刺击
-					每次攻击命中都会获得持续2秒的[c/F8D496:玉璋护盾]，为你增加30点防御
-					点击右键消耗150点魔力值，从天召唤一颗巨大的岩星，造成200%的伤害
-					此外，这次攻击会额外造成你最大生命值的50%的额外伤害
-					这颗流星使被命中的敌人陷入[c/CB8952:石化]3秒，大幅削减他们的移动速度
-					用该武器攻击陷入[c/CB8952:石化]的敌人会造成额外伤害
-					造成暴击将会[c/F1D078:击碎]被[c/CB8952:石化]的敌人
-					[c/F1D078:击碎][c/CB8952:石化]的敌人时会对其造成500%的伤害
-					“天动万象！”
-					'''
-				DisplayName: 贯虹之槊
-			}
-
-			RideTheBull: {
-				Tooltip:
-					'''
-					发射密集的强力子弹
-					击杀敌人为你恢复部分魔力值并使你获得怒气
-					“没有什么是30发子弹解决不了的”
-					'''
-				DisplayName: 越橘莓
-			}
-
-			RupturedHeaven: {
-				Tooltip:
-					'''
-					施 工 中 的 武 器 ！
-					使用该武器进行攻击会以弧形挥舞剑刃，命中敌人时获得2秒怒气
-					点击右键使用鞭武器攻击，造成的伤害减少20%，但是会在暴击时给予[战术家之眼]增益
-					[战术家之眼]使你和你附近的队友获得危险感，猎人和拾心效果，持续5秒
-					按下武器技能键在[教授的课程]之间切换，手持该武器时给予附近盟友增益
-					[c/8EE7E4:雄狮的课程]会提升18%的近战伤害和10%的攻击速度
-					[c/B4E93A:猎鹰的课程]会提升18%的魔法伤害并提升魔力恢复
-					[c/F3E63E:迅鹿的课程]会提升18%的远程伤害和8%的暴击率
-					“开始上课！”
-					'''
-				DisplayName: 破碎天堂
-			}
-
-			SakuraVengeance: {
-				Tooltip:
-					'''
-					每30秒，该武器都会循环变更4种[c/FF71D8:元素技能]
-					[c/55B168:崩裂大地]提升10点防御力并减少受到伤害的25%
-					攻击使敌人眩晕1秒（暴击使敌人眩晕4秒并使你获得1秒无敌）
-					[c/B0BEB3:天坠截击]提升20%的攻击和移动速度
-					攻击会呼唤落星协同攻击，并造成灵液减益，持续8秒
-					[c/8AD8E6:凛冽阴霾]增加生命和魔力恢复，且在命中敌人时造成2秒霜火
-					处于你附近的敌人会持续被霜火灼烧，直到他们离开你周围
-					[c/B9384E:火山暴怒]增加20%的伤害和暴击率，且在命中敌人时使其燃烧2秒
-					击杀敌人将会产生爆炸并生成火炎雨，造成诅咒炎减益，持续8秒
-					手持该武器会出现一个[c/CE8EBD:复仇计]
-					使用该武器击杀敌人会为[c/CE8EBD:复仇计]充能
-					点击右键消耗完全的[c/CE8EBD:复仇计]并进入[c/DF2AAE:元素混沌]状态，持续14秒
-					[c/DF2AAE:元素混沌]给予所有[c/FF71D8:元素技能]的增益且能为敌人施加所有相应的减益
-					[c/DF2AAE:元素混沌]不会赋予每个人独特的[c/FF71D8:元素技能]能力
-					“记住那些逝去的人，他们将会永远活着”
-					'''
-				DisplayName: 樱之复仇
-			}
-
-			ShadowlessCerulean: {
-				Tooltip:
-					'''
-					该武器的攻击会朝光标方向进行大范围的斩击，且命中后会为[c/3CC7FF:青色怒焰槽]充能
-					造成暴击会使[c/3CC7FF:青色怒焰槽]的充能更多
-					当[c/3CC7FF:青色怒焰槽]充能达到最大值时，可以点击右键释放 [c/007BEE:影霄·绝影]
-					[c/007BEE:影霄·绝影]会使你传送至光标位置，期间无敌且无法移动
-					在这段时间内，你会对你所处位置的周围持续的释放连续的强力斩击
-					被[c/007BEE:影霄·绝影]伤害的敌人会被束缚且受到20秒的冻伤
-					[c/007BEE:影霄·绝影]的最后一击会对范围内的一个敌人造成更高倍率的暴击
-					[c/007BEE:影霄·绝影]结束后，你会朝与你光标所在位置相反的方向被弹开，且进入持续8秒的[c/EE007E:青色怒焰]状态
-					[c/EE007E:青色怒焰]期间，你的攻击必定造成暴击且忽略敌人50点护甲
-					[c/EE007E:青色怒焰]结束时给予玩家20秒的[c/9E7F90:燃尽], 令玩家的攻击力和防御力减半
-					[c/9E7F90:燃尽]持续期间，[c/3CC7FF:青色怒焰槽]无法充能
-					“总有一天你会理解我的选择……原谅我”
-					'''
-				DisplayName: 影霄
-			}
-
-			Skofnung: {
-				Tooltip:
-					'''
-					这柄剑可以迅速的突刺并将敌人大幅度击退
-					手持该剑会召唤能够自行攻击敌人的[c/395A37:怨念之刃]
-					[c/395A37:怨念之刃]对接触的敌人每4秒造成玩家防御力一半的伤害 (每个敌人的接触时间单独计算)
-					当[c/395A37:怨念之刃]暴击时，给予玩家8秒的[c/7E2626:浴血奋战]增益（伤害增加10%）
-					'''
-				DisplayName: 斯科夫农
-			}
-
-			SkyStrikerArms: {
-				Tooltip:
-					'''
-					[c/F592BF:该武器不受星相武器切换伤害类型的伤害惩罚]
-					点击右键打开[c/90B1BE:闪刀模式]选择菜单（切换武器后解除闪刀模式并重置菜单）
-					每种[c/90B1BE:闪刀模式]会给予闪刀机独特的增益和攻击模式
-					[c/EC5656:闪灭模式：燎里·烈火再燃]
-					增加50%伤害，但是降低30点防御力
-					攻击变为快速挥舞战刃并使敌人灼烧8秒
-					暴击会使被灼烧的敌人失去灼烧，且造成更多的伤害
-					[c/56D1EC:刀卫模式：雫空·妨害波纹]
-					获得20点防御力，敌人更有可能以你为目标，所受伤害的80%反弹给攻击者
-					攻击变为举起波纹盾牌，并摧毁附近的弹幕（2秒冷却时间）
-					此外，举起盾牌时，在盾牌范围内的队友获得10点防御力
-					[c/ECCA56:斗闪模式：魁奈·剪斗交刃]
-					攻击生命值低于50%的敌人时获得持续2秒的愤怒增益
-					攻击变为近距离的急速拳击，造成120%的伤害
-					暴击会发射出能够穿透敌人的黑寡妇飞爪
-					[c/66EC56:击刀模式：飒天·爆风偏向]
-					暴击率提升20%
-					攻击变为极长距离的穿透性炮击，造成150%的伤害，具有一定的后坐力
-					暴击将造成400%的伤害
-					'''
-				DisplayName: 闪刀机关：闪刀机
-			}
-
-			SparkblossomBeacon: {
-				Tooltip:
-					'''
-					召唤[c/49EAFA:“浮标”]用追踪的电火花攻击敌怪
-					[c/49EAFA:“浮标”]会自动锁定敌人并忽略地型影响
-					手持时，获得15%护甲穿透
-					[c/49EAFA:“浮标”]攻击时有10%概率自爆，会对小范围敌怪造成200%的暴击伤害并返回玩家身边
-					[c/49EAFA:“浮标”]自爆时有50%概率生成一颗魔力星
-					[c/49EAFA:“浮标”]每次攻击后攻击力+2%(最多+10%，自爆后重置)
-					“控制好距离——嘿！”
-					'''
-				DisplayName: 火花绽放
-			}
-
 			Spatial: {
 				Tooltip: ""
 				DisplayName: 测试物品
-			}
-
-			StygianNymph: {
-				Tooltip:
-					'''
-					[c/F7D76A:按住左键来蓄力；如果武器完全蓄力，攻击会有所不同]
-					手持该武器会使[c/8BD1D1:双生意识]出现，开始为100%[c/C7FFFA:表意识]
-					未蓄力攻击会在大圆形范围内横扫，并使[c/8BD1D1:双生意识]向[c/C7FFFA:表意识]偏移
-					蓄力攻击向前方敌人造成多次伤害，并使[c/8BD1D1:双生意识]向[c/B60000:里意识]偏移
-					当[c/C7FFFA:表意识]超过50%时，可以施放[c/C7FFFA:永恒 = 一瞬]
-					当[c/B60000:里意识]超过50%时，获得[c/B60000:朝夕]增益
-					符合条件时，按下武器技能键释放[c/C7FFFA:永恒 = 一瞬]，向光标位置移动（8秒冷却）
-					[c/B60000:朝夕]可以提高40%伤害与20%暴击率
-					“拜托了，另一个我”
-					'''
-				DisplayName: 彼岸之扉
-			}
-
-			Suistrume: {
-				Tooltip:
-					'''
-					使用该武器会消耗魔力值并填充[c/c2f4ff:演唱能量]，随后你的[c/40b9ff:星际演唱会]就要开始了
-					[c/40b9ff:星际演唱会]将会提升15%全种类伤害
-					[c/40b9ff:星际演唱会]将会提升40%的移动速度
-					[c/40b9ff:星际演唱会]将会给附近的玩家（包括演奏者）增加5%的伤害以及额外的生命恢复和魔力恢复效果
-					[c/c2f4ff:演唱能量]会随着时间的推移而逐渐减少
-					在[c/40b9ff:星际演唱会]期间保持移动将会增加[c/c2f4ff:演唱能量]
-					[c/c2f4ff:演唱能量]会根据你受到的伤害而进一步消耗（每次受击最多损失30%的能量）
-					若[c/c2f4ff:演唱能量]归零，则[c/40b9ff:星际演唱会]会提前终止并进入2分钟的冷却
-					若[c/40b9ff:星际演唱会]完整演出，则你恢复所有的生命值和魔力值且[c/40b9ff:星际演唱会]进入1分钟的冷却
-					“不管你唱的是什么，都很可爱捏”
-					'''
-				DisplayName: 星声
-			}
-
-			Tartaglia: {
-				Tooltip:
-					'''
-					[c/F7D76A:长按左键为武器蓄力；武器蓄力的时间越长，产生的攻击就越强]
-					完全蓄力后发射会使箭转化为独特的[c/25ACF0:激流矢]
-					[c/25ACF0:激流矢]会对敌人施加12秒的[c/4A91FF:断流]
-					点击右键消耗200点魔力，进入持续8秒的[c/2361C1:狂澜]状态
-					[c/2361C1:狂澜]状态下，攻击会变为快速的短距离近战攻击，造成双倍伤害且魔力不会再生
-					此外，在该状态下获得额外的移动速度加成
-					该状态下，攻击受到[c/4A91FF:断流]影响的敌人会造成额外伤害
-					不消耗弹药
-					“破绽，稍纵即逝！”
-					'''
-				DisplayName: 达达利亚
-			}
-
-			TheOnlyThingIKnowForReal: {
-				Tooltip:
-					'''
-					[c/8AC1F1:该武器有独特的伤害类型，会继承所有职业的加成]
-					[c/F7D76A:长按左键为武器蓄力；武器蓄力的时间越长，产生的攻击就越强]
-					蓄力攻击将会释放[c/8D0404:扳机居合]，传送至光标位置（范围内），使你获得2秒无敌，并斩杀周围的敌人
-					当给武器蓄力时，你无法移动
-					当使用[c/8D0404:扳机居合]后，你会受到12秒的[c/B96B6B:后座反冲]减益
-					[c/B96B6B:后座反冲]会使[c/8D0404:扳机居合]的伤害减半，并移除无敌效果
-					在蓄力完成的一瞬间释放蓄力攻击将会增加50%的伤害
-					点击右键释放[c/FF7B7B:扳机招架]1秒（12秒冷却时间）
-					在此期间，你受到的所有伤害都将会被抵消并返还至敌人身上
-					成功进行招架将会移除[c/B96B6B:后座反冲]并使你进入[c/EC2B65:血脉偾张]状态
-					[c/EC2B65:血脉偾张]增加你30%的伤害，持续到你受到伤害或者切换武器
-					在你生命值低于100时，[c/FF7B7B:扳机招架]的冷却时间翻倍，但是成功招架会刷新冷却
-					此外，[c/EC2B65:血脉偾张]会变为为你增加50%的伤害
-					“让我们起舞吧”
-					'''
-				DisplayName: 心只一念
-			}
-
-			TwinStars: {
-				Tooltip:
-					'''
-					手持该武器时召唤双星环绕你，并提高你100点最大魔力
-					使用时双星会发射强大的穿透激光，同时急剧消耗魔力（无视魔力消耗减免）
-					此武器暴击时你会获得持续一小段时间的[c/47D9E7:二元星等]增益
-					[c/47D9E7:二元星等]生效期间，激光会在路径上留下燃烧弹
-					玩家现有魔力值在250以上时该武器伤害+50%
-					此外，此武器造成的伤害会提高相当于玩家八分之一现有魔力的那个数值
-					'''
-				DisplayName: 天鹅座双子星
-			}
-
-			UltimaThule: {
-				Tooltip:
-					'''
-					[c/F7D76A:按住左键来蓄力；如果武器完全蓄力，攻击会有所不同]
-					手持该武器会产生5颗[c/14E6FF:空间行星]环绕你
-					未蓄力攻击会劈砍一块极大区域造成极高空间伤害
-					蓄力攻击会从宇宙召唤星星和一颗[c/FF14A6:死星]坠向敌人
-					[c/14E6FF:空间行星]击中敌人时，它会爆炸成小行星并提供12秒的寰宇操纵增益
-					[c/14E6FF:空间行星]碰撞后会在2秒后重生
-					在寰宇操纵期间用未蓄力攻击击中敌人后，增益会变为12秒的[c/145BFF:不谐天音]
-					在[c/145BFF:不谐天音]期间用蓄力攻击时，会清除[c/145BFF:不谐天音]并使死星造成三倍伤害且更多星星从天而降
-					右键激活[c/FF9F14:寰宇构思]并使行星向你汇聚，提供[c/EBDD8D:超叠加态]增益（2分钟冷却）
-					此外，汇聚而来的天体会对进路径上的敌人造成伤害
-					[c/EBDD8D:超叠加态]会提供极大的生命再生与无敌
-					7秒后，[c/FF9F14:寰宇构思]会清除并爆发出寰宇能量
-					[c/FF9F14:寰宇构思]有两分钟的冷却
-					“你仍可砥砺前行”
-					'''
-				DisplayName: 天外天垓
 			}
 
 			Umbral: {
@@ -10372,137 +12188,6 @@ Mods: {
 					别用我
 					'''
 				DisplayName: 本影物品
-			}
-
-			Unforgotten: {
-				Tooltip:
-					'''
-					[c/F7D76A:按住左键来蓄力；如果武器完全蓄力，攻击会有所不同]
-					未蓄力的攻击会在[c/C2E6C1:风剑]与[c/F10079:亚扎卡纳之剑]之间切换
-					[c/C2E6C1:风剑]拥有固定的50%暴击率
-					[c/F10079:亚扎卡纳之剑]不能造成击退和暴击效果，但会额外追加一次数值为原伤害一半的真实伤害
-					蓄力攻击会消耗30魔力并会根据前一剑的效果而改变
-					若前一剑使用的是[c/C2E6C1:风剑]，则蓄力攻击会使用错玉切，这次攻击会造成错玉断骨减益，在10秒内持续对目标造成伤害
-					若前一剑使用的是[c/F10079:亚扎卡纳之剑]，则蓄力攻击会使用凌神斩，对具有错玉断骨减益的敌人造成2000%的暴击伤害并清除该减益
-					右键以消耗40点魔力使用[c/8E60D1:破障之锋]
-					[c/8E60D1:破障之锋]会使你并向前冲刺并进入灵体状态8秒，期间你的移动速度将得到提升
-					[c/8E60D1:破障之锋]效果结束时，你附近所有敌人受到你在灵体状态下使用该武器造成的总伤害1/3的伤害
-					[c/8E60D1:破障之锋]效果结束时，你会强制回到本体所在位置并在短时间内不能攻击
-					[c/8E60D1:破障之锋]有22秒冷却时间
-					“一剑诛恶，一剑镇魂”
-					'''
-				DisplayName: 封魔双剑
-			}
-
-			VenerationOfButterflies: {
-				Tooltip:
-					'''
-					向敌人发射阵阵扑动的蝴蝶能量，同时为蝴蝶能量槽充能
-					发射的弹幕会使敌人陷入混乱且对混乱的敌人造成额外的伤害
-					当蝴蝶能量槽完全充能后，点击右键使自身陷入[c/9B88D7:蝶之恍惚]5秒
-					在[c/9B88D7:蝶之恍惚]期间，该武器不消耗魔法且攻速加倍
-					期间你会获得5%的伤害减免和缓降效果
-					'''
-				DisplayName: 蝶之崇拜
-			}
-
-			VermillionDaemon: {
-				Tooltip:
-					'''
-					手持该武器会阻止魔力自然恢复
-					使用该武器进行攻击会向前进行三连击
-					连击的最后一击命中敌人会获得15点魔力值，并施加[c/B81E1E:赤红标记]，持续12秒
-					点击右键消耗30点魔力值释放[c/F13791:位移破击]，将武器朝光标处投掷，同时期间禁用普通攻击
-					使用[c/F13791:位移破击]命中物块时会将你传送至目标位置
-					使用[c/F13791:位移破击]命中敌人时会将你传送至敌人位置并造成200%的伤害
-					此外，这会使你获得1秒无敌
-					使用[c/F13791:位移破击]命中拥有[c/B81E1E:赤红标记]的敌人会使你获得一层[c/F48080:幻影武器]，最多拥有3层
-					此外，这将会移除敌人身上的[c/B81E1E:赤红标记]
-					每个[c/F48080:幻影武器]的武器在你进行普通攻击时会同步攻击敌人
-					当拥有3层[c/F48080:幻影武器]时，点击右键不消耗魔力释放[c/C80000:惩戒]
-					[c/C80000:惩戒]消耗所有[c/F48080:幻影武器]，朝你光标位置发射大量武器造成伤害，持续3秒
-					“恐怕你的运气到头了”
-					'''
-				DisplayName: 朱红恶魔
-			}
-
-			VirtuesEdge: {
-				Tooltip:
-					'''
-					使用该武器进行攻击会向前方挥舞剑刃
-					手持该武器会出现[c/4C3BB6:美德量谱]
-					该武器命中敌人后，[c/49C7EC:星体通量]将会填充[c/4C3BB6:美德量谱]
-					造成暴击将会更快填充[c/4C3BB6:美德量谱]
-					当[c/4C3BB6:美德量谱]填充完成，点击右键在位面中撕开空洞，释放[c/495DEC:天体虚空]，持续8秒（45秒冷却）
-					[c/495DEC:天体虚空]将持续对周围敌人造成大量伤害，并将它们吸入中心
-					在此期间使用武器命中敌人后，[c/4C3BB6:本影通量]将会填充[c/4C3BB6:美德量谱]
-					若[c/4C3BB6:美德量谱]在[c/495DEC:天体虚空]持续期间被填充满，则[c/495DEC:天体虚空]在结束后会产生坍缩，造成500%的伤害
-					[c/495DEC:天体虚空]在重新生效前有45秒的冷却时间
-					“穿透一切物质！”
-					'''
-				DisplayName: 美德之锋
-			}
-
-			VisionOfEuthymia: {
-				Tooltip:
-					'''
-					使用该物品会召唤持续40秒的[c/C341E9:雷罚恶曜之眼]
-					在[c/C341E9:雷罚恶曜之眼]持续期间再次使用该物品可以刷新持续时间
-					用弹幕暴击敌人时，[c/C341E9:雷罚恶曜之眼]会协同攻击并造成1/5的伤害，上限为100
-					协同攻击有2秒冷却
-					[c/C341E9:雷罚恶曜之眼]存在时，消耗的魔力值会被存入[c/8A71D6:永恒能量]，上限1000
-					[c/8A71D6:永恒能量]会随着时间逐渐增长到500
-					[c/8A71D6:永恒能量]越高，协同攻击的冷却越短
-					受到伤害会减少[c/8A71D6:永恒能量]，减少量与伤害值的一半成正比
-					[c/C341E9:雷罚恶曜之眼]消失时，会重置[c/8A71D6:永恒能量]
-					“此身应许臣民一梦，即是千世万代不变不移的永恒”
-					'''
-				DisplayName: 恶曜之眼
-			}
-
-			VoiceOfTheFallen: {
-				Tooltip:
-					'''
-					暴击造成1500%的伤害
-					每次射击增加4%的暴击率
-					造成暴击后，叠加的暴击率会重置
-					“那里的寄生物会让寄主……的牙齿比你的更加锋利”
-					'''
-				DisplayName: 蠕虫低语
-			}
-
-			Xenoblade: {
-				Tooltip:
-					'''
-					[c/F7D76A:按住左键来蓄力；如果武器完全蓄力，攻击会有所不同]
-					未蓄力的普通攻击会朝前方小范围挥砍，并为你恢复3点魔力值
-					蓄力攻击会造成双倍伤害，且具有强大的击退能力，并且挥舞范围变大
-					蓄力时会持续消耗魔力值
-					在连续两次普通攻击之后，下次蓄力攻击蓄力速度大幅提升
-					点击右键使[c/E35D5D:异度剑艺]在[c/C80000:擊]、[c/52BEF3:疾]、[c/E3D55D:盾]、[c/40EF28:翔]、[c/9923CD:斬]形态之间切换
-					当前的异度剑艺将会根据形式获得不同增益
-					[c/C80000:擊]形态使你获得泰坦增益，且蓄力攻击会变为[c/C80000:Mechon's Bane]，此次攻击必定暴击
-					[c/52BEF3:疾]形态使你获得敏捷增益，期间禁用蓄力攻击，普通攻击将变的更快和更强力
-					[c/E3D55D:盾]形态使你获得耐力增益，当你蓄力完成且未攻击时会停止后续魔力消耗，并额外获得18点防御力
-					[c/40EF28:翔]形态使你获得羽落增益，且你的蓄力攻击会额外消耗40点魔力值朝你的光标位置冲刺一小段距离（给予的羽落增益会在你当前魔力值低于100时消失）
-					[c/9923CD:斬]形态使你获得怒气增益，期间禁用普通攻击，蓄力攻击将变得更快
-					“这就是莫纳德的力量！”
-					'''
-				DisplayName: 异度之刃
-			}
-
-			YunlaiStiletto: {
-				Tooltip:
-					'''
-					右键消耗80魔力，在光标处放置[c/CB8EE3:雷楔]
-					[c/CB8EE3:雷楔]存在时，再次右键会传送到雷楔的位置
-					并且，你的下一次攻击会变成[c/B703FF:霆霓快雨]
-					[c/B703FF:霆霓快雨]会扫过宽弧形，造成300%的伤害
-					如果[c/B703FF:霆霓快雨]杀死了一个敌人，则返还放置雷楔消耗的魔力
-					如果尝试传送到无法到达的位置，雷楔会被消耗且不会传送，但仍然能使用[c/B703FF:霆霓快雨]
-					“剑光如我，斩尽芜杂！”
-					'''
-				DisplayName: 云来短剑
 			}
 
 			AnomalyByte: {
@@ -10531,34 +12216,6 @@ Mods: {
 					“帝国的女王沉睡了，等待永生……”
 					'''
 				DisplayName: 仙后座的胸针
-			}
-
-			AdornmentOfTheChaoticGod: {
-				Tooltip:
-					'''
-					召唤一个[c/6DE552:饰物灵]来攻击你的敌人（只能召唤一个）
-					[c/6DE552:饰物灵]会不断朝敌人发射无法预测效果的魔力[c/CAF5C1:混沌箭]
-					此外，有可能发射其他随机的东西
-					点击右键投掷骰子，让[c/6DE552:饰物灵]激活[c/2AFBA9:纯粹混沌]效果，持续6秒
-					有60%的几率获得[c/00D8AE:正向混沌]的其中一个效果：让你的攻击速度翻倍、[c/CAF5C1:混沌箭]必定暴击或者获得无敌
-					有30%的几率获得[c/B700D8:逆向混沌]的其中一个效果：在短时间内给予自己大量减益或者使所有发射的弹幕变为伤害减半的随机物品
-					有10%的几率获得持续时间减半的全部正面效果
-					召唤物发射弹幕的速度会根据召唤的次数少量增加
-					“混沌可以给予，混沌也可以索取”
-					'''
-				DisplayName: 混沌之神的饰物
-			}
-
-			AgnianFarewell: {
-				Tooltip:
-					'''
-					演奏此乐器使自身获得持续2分钟的[c/FFE86A:远离预言之计]
-					[c/FFE86A:远离预言之计]会增加自身的运气和最大运气，同时增加敌人的生成率（8分钟冷却时间）
-					在[c/FFE86A:远离预言之计]生效且物品栏内有阿格尼亚的永别时击败敌人会使你获得持续10秒的[c/FC6969:永别之炎]
-					[c/FC6969:永别之炎]额外增加你的运气
-					若在星体的力量下使用阿格尼亚的永别（多人模式下玩家交换），则会进一步增加[c/FFE86A:远离预言之计]提供运气的幅度
-					'''
-				DisplayName: 阿格尼亚的永别
 			}
 
 			BlackSilenceGloves: {
@@ -10599,21 +12256,6 @@ Mods: {
 			DioskouroiBossBag: {
 				Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
 				DisplayName: 宝藏袋（双子星力，狄俄斯库洛伊）
-			}
-
-			Chronoclock: {
-				Tooltip:
-					'''
-					召唤一个[c/EB9FDA:时间碎片]协助你战斗，给予你免疫减速的能力（只能召唤一个）
-					[c/EB9FDA:时间碎片]会周期性的创造一个以她为中心的[c/52BFDF:时间泡]，并随着时间的推移逐渐膨胀
-					[c/52BFDF:时间泡]会在与敌人接触时破裂，造成伤害并释放[c/9FD9EB:时间脉冲]
-					[c/9FD9EB:时间脉冲]会在大范围内造成伤害，伤害量与[c/52BFDF:时间泡]的大小相关，并造成18点召唤标记伤害
-					在[c/52BFDF:时间泡]达到最大的10秒之后，[c/52BFDF:时间泡]自动引爆（你也可以按下武器技能键手动引爆）
-					站在[c/52BFDF:时间泡]内，你将获得[c/E8579B:轻快]，使你提升20%的攻击速度和10%的移动速度
-					此外，站在[c/52BFDF:时间泡]内受到伤害会使[c/52BFDF:时间泡]过早破裂，同时消除此次伤害（20秒冷却）
-					“好吧，那听起来像在浪费时间”
-					'''
-				DisplayName: 克洛的时钟
 			}
 
 			EverlastingLightTester: {
@@ -10870,87 +12512,6 @@ Mods: {
 				DisplayName: 怀表之精华
 			}
 
-			GoldenKatana: {
-				Tooltip:
-					'''
-					[c/8AC1F1:该武器有独特的伤害类型，会继承近战和魔法的伤害加成]
-					[c/F7D76A:按住左键来蓄力；如果武器完全蓄力，攻击会有所不同]
-					此外，该武器可以进行[c/F7D76A:过量蓄力]，产生额外的效果
-					该武器未蓄力时无法攻击
-					该武器的蓄力攻击效果取决于[c/F7D76A:过量蓄力]的次数
-					每进到下一段[c/F7D76A:过量蓄力]会额外消耗一定量的生命值（不会使你的生命值降至1）
-					蓄力攻击向前方挥舞剑刃，造成4秒霜火效果
-					第二段[c/F7D76A:过量蓄力]会消耗20点生命值，造成200%的伤害，并附加4秒暗影焰效果
-					第三段[c/F7D76A:过量蓄力]会消耗30点生命值，必定暴击且附加4秒[c/FF4DF4:超燃烧]
-					[c/FF4DF4:超燃烧]会在一段时间内造成大量伤害并无视大部分抗性
-					'''
-				DisplayName: 至金之锋
-			}
-
-			IrminsulDream: {
-				Tooltip:
-					'''
-					点击左键并拖动可以绘制一个方框，松开左键将会释放[c/6CDA61:所闻遍计]（方框在达到最大尺寸后自动释放）
-					[c/6CDA61:所闻遍计]会对方框内的所有敌人造成伤害，并施加[c/2EB24A:蕴种印]，持续12秒
-					[c/2EB24A:蕴种印]会在一段时间内造成少量伤害
-					此外，拥有[c/2EB24A:蕴种印]的敌人受到包含着火了！、霜火、诅咒焰或暗影焰的伤害时，它会受到[c/94EF58:灭净三业]
-					[c/94EF58:灭净三业]将造成敌人最大生命值10%的伤害（最多造成120点，该伤害无法产生击杀）
-					但是，这样会导致[c/2EB24A:蕴种印]和触发[c/94EF58:灭净三业]的减益都会被消除
-					“知识，与你分享”
-					'''
-				DisplayName: 千夜浮梦
-			}
-
-			KevesiFarewell: {
-				Tooltip:
-					'''
-					演奏此乐器使自身获得持续2分钟的[c/69B5FC:远离预言之旅]
-					[c/69B5FC:远离预言之旅]会增加自身的运气和最大运气，同时增加敌人的生成率（8分钟冷却时间）
-					在[c/69B5FC:远离预言之旅]生效且物品栏内有克维希的永别时击败敌人会使你获得持续10秒的[c/FC6969:永别之炎]
-					[c/FC6969:永别之炎]额外增加你的运气
-					若在本影的力量下使用克维希的永别（多人模式下玩家交换），则会进一步增加[c/69B5FC:远离预言之旅]提供运气的幅度
-					'''
-				DisplayName: 克维希的永别
-			}
-
-			KissOfDeath: {
-				Tooltip:
-					'''
-					点击右键在[c/F54F0C:天鱼]、[c/CF3C32:雷鸟]和[c/CF1826:巨兽台风]之间切换，有短暂的延迟
-					[c/F54F0C:天鱼]会使用强力的速射机枪，快速发射穿透性弹药，且对生命值大于50%的敌人额外造成20%的伤害
-					每发子弹将消耗2点魔力值（此魔力消耗无法被减免）
-					子弹将会附加12秒[c/F3CE36:安保等级]，并标记目标
-					[c/CF3C32:雷鸟]会部署无视地形限制的追踪炸弹，命中目标产生爆炸并对生命值低于50%的敌人额外造成20%的伤害
-					爆炸将会附加12秒[c/F3CE36:安保等级]，并标记目标
-					[c/CF1826:巨兽台风]会摆动一个巨大的棺材，释放时造成300%的伤害
-					使用[c/CF1826:巨兽台风]释放的攻击命中[c/F3CE36:安保等级]的敌人，会增加你的[c/EB936A:瘫痪值]
-					按下武器技能键将发动一次强力的攻击，并消耗[c/EB936A:瘫痪值]
-					使用武器技能会朝前方发动一次强力的近战攻击，其伤害随着消耗[c/EB936A:瘫痪值]的量的增多而增加
-					若消耗了超过一半的[c/EB936A:瘫痪值]，则这次攻击必定暴击
-					“没什么大不了的”
-					'''
-				DisplayName: 死亡之吻
-			}
-
-			LevinstormAxe: {
-				Tooltip:
-					'''
-					[c/F592BF:该武器在近战和魔法伤害类型下不会受到伤害类型变换惩罚]
-					当前的[c/F592BF:星相伤害类型]会影响武器的攻击模式（若选择的伤害类型不是近战或魔法，则无法使用）
-					点击右键激活[c/FDD059:聚集雷暴]，增强武器的伤害，持续8秒（30秒冷却）
-					[c/FFAB4D:近战]：攻击会高速投掷斧头，无视地形，并在命中敌人时从敌人身上辐射出雷电
-					[c/FDD059:聚集雷暴]处于激活状态时，获得敏捷，并增加15%的暴击率
-					此外，[c/FDD059:聚集雷暴]期间，暴击会使目标产生爆炸，使敌人再次承受伤害
-					[c/EF4DFF:魔法]：挥舞武器并向敌人发射强力的中距离闪电束，对每个敌人造成一半的伤害
-					闪电束无视地形且没有穿透限制，但是分裂出的闪电束伤害为原始闪电的一半
-					[c/FDD059:聚集雷暴]处于激活状态时，增加15%的伤害和暴击率
-
-					此外，[c/FDD059:聚集雷暴]期间，闪电束暴击将会让闪电束从天而降，造成一半且必定暴击的伤害
-					从天而降的闪电无法触发该效果
-					'''
-				DisplayName: 雷电王斧
-			}
-
 			StellarFociGrabBagTier1: {
 				Tooltip:
 					'''
@@ -10974,47 +12535,6 @@ Mods: {
 				DisplayName: 星体聚焦战利品袋（等级3）
 			}
 
-			ManiacalJustice: {
-				Tooltip:
-					'''
-					使用该武器进行攻击会对近距离进行多次砍击
-					命中敌人获得1[c/FC578E:L V]（暴击会获得5[c/FC578E:L V]）
-					点击右键在短时间延迟后朝目标处释放[c/F4296D:屠杀挥砍]，造成300%的伤害（6秒冷却时间）
-					此外，[c/F4296D:屠杀挥砍]每命中一个目标给予你2[c/FC578E:L V]
-					[c/FC578E:L V]上限为100，且在脱离战斗会快速降低
-					受到伤害会重置[c/FC578E:L V]，但会根据[c/FC578E:L V]减少伤害
-					在20[c/FC578E:L V]时，攻击速度提升20%，且[c/F4296D:屠杀挥砍]的冷却时间减半
-					在50[c/FC578E:L V]时，攻击速度再提升10%，且所有攻击会为敌人附加10秒[c/DA11B5:业力报应]，随着时间造成伤害
-					在100[c/FC578E:L V]时，移除所有加成，但是按下武器技能键会释放[c/C91515:特殊攻击]，持续15秒，并清空[c/FC578E:L V]
-					在[c/C91515:特殊攻击]期间，攻击速度和伤害增加1倍，但是受到的伤害增加3倍
-					此外，获得无限的飞行时间和25%的闪避几率
-					一旦[c/C91515:特殊攻击]结束，该武器将在30秒内无法使用
-					'''
-				DisplayName: 狂乱裁定
-			}
-
-			Manifestation: {
-				Tooltip:
-					'''
-					[c/8AC1F1:该武器有独特的伤害类型，会继承所有职业的70%伤害加成，但是会继承150%的暴击率加成]
-					使用该武器进行攻击会快速扫过前方大范围的区域；所有暴击伤害提高20%
-					受到或造成伤害会获得[c/D53B3B:情感值]（在低于200点生命值时造成暴击会加倍给予[c/D53B3B:情感值]）
-					击败敌人会使你增加5%的[c/D53B3B:情感值]（在低于200点生命值时翻倍）
-					一旦你的[c/D53B3B:情感值]达到峰值，自动进入[c/AE0000:E.G.O.展现]状态，且获得2秒无敌
-					[c/AE0000:E.G.O.展现]会使你增加30%的伤害，40%的攻击速度，90%的移动速度，但是会减少30点防御
-					若处于[c/AE0000:E.G.O.展现]状态，可以执行特殊的[c/FF0046:E.G.O.攻击]
-					可以点击右键使用[c/FF0046:血雾弥漫]或者点击武器技能键使用[c/FF0046:尸横遍野]（两种攻击共享1分钟冷却）
-					[c/FF0046:血雾弥漫]使用后获得1秒无敌，并在短暂的延迟后对近距离目标造成800%的暴击伤害
-					[c/FF0046:尸横遍野]使用后会对屏幕中的所有敌人造成300%的必定暴击的伤害
-					两个[c/FF0046:E.G.O.攻击]的任何伤害都会直接击杀生命值低于30%的非Boss敌人，并在激活后立刻重新填满[c/D53B3B:情感值]
-					若处于[c/AE0000:E.G.O.展现]状态，[c/D53B3B:情感值]会随着时间推移而逐渐减少（切换武器会直接重置）
-					处于[c/AE0000:E.G.O.展现]状态越久，你的[c/D53B3B:情感值]消耗越快
-					若[c/D53B3B:情感值]维持在10%以下超过3秒，[c/AE0000:E.G.O.展现]状态将结束，你会受到10秒脆弱
-					“让我们正式开始吧，我会把你们全部碾碎……”
-					'''
-				DisplayName: 拟态
-			}
-
 			BandedTenebrium: {
 				Tooltip:
 					'''
@@ -11022,22 +12542,6 @@ Mods: {
 					“由冷到热”
 					'''
 				DisplayName: 绑扎阴影金属
-			}
-
-			Nanomachina: {
-				Tooltip:
-					'''
-					在魔力值为满的时候使用该物品会消耗所有魔力值并进入[c/FF0046:纳米机器展现]状态，持续20秒（12秒冷却时间）
-					处于[c/FF0046:纳米机器展现]状态时：获得等同于最大生命值的20%的屏障（屏障耐久最多100点），获得10%伤害减免，并免疫击退
-					此外，在进入状态的2秒内，额外获得40%的伤害减免
-					受到伤害将会优先消耗屏障耐久，抵消受到的伤害并给予1秒无敌
-					处于[c/FF0046:纳米机器展现]状态时，攻击敌人将会恢复5点生命值和魔力值（6秒冷却时间）
-					此外，击败敌人会增加[c/A00F0F:纳米机器能量]；一旦[c/A00F0F:纳米机器能量]充满，则会重置[c/FF0046:纳米机器展现]状态的持续时间和屏障耐久
-					击败敌人会增加5%的[c/A00F0F:纳米机器能量]
-					当退出[c/FF0046:纳米机器展现]状态时，也会清空所有的[c/A00F0F:纳米机器能量]
-					“纳米机器，小子！”
-					'''
-				DisplayName: 纳米机器反应堆
 			}
 
 			CelestriadRoot: {
@@ -11296,21 +12800,6 @@ Mods: {
 				DisplayName: 音乐盒（源初之星海旅者，月读——非专家模式）
 			}
 
-			PodZero42: {
-				Tooltip:
-					'''
-					召唤一个[c/EBD484:自动人形辅助机]（消耗2个召唤栏；只能同时召唤1个）
-					[c/EBD484:自动人形辅助机]会自主向周围敌人发射子弹
-					按下武器技能键操控[c/EBD484:自动人形辅助机]，并让其使用[c/E9C64A:机枪扫射]
-					[c/E9C64A:机枪扫射]会直接朝光标位置发射子弹
-					这些子弹的射速和弹速更快，且额外造成10%的伤害，但是每次射击消耗2点魔力值
-					这个魔力消耗无法被任何方式减免和抵消，但是会略微提升你魔力值开始回复的时间
-					在脱战状态下获得夜猫子增益，在战斗状态下获得猎人增益
-					“……愿人类荣光永存”
-					'''
-				DisplayName: 辅助机0-42
-			}
-
 			GeminiPrism: {
 				Tooltip:
 					'''
@@ -11321,135 +12810,6 @@ Mods: {
 
 					'''
 				DisplayName: 双子座棱晶
-			}
-
-			SaltwaterScourge: {
-				Tooltip:
-					'''
-					手持该武器会定期清除一些与移动能力相关的减益，且在击杀敌人时必定获得15银币
-					使用该武器进行攻击会在发射加农炮弹和使用刀刃挥砍两种攻击方式之间循环
-					刀刃命中敌人会使敌人燃烧2秒，造成50%的伤害，且额外获得4秒敏捷
-					点击右键消耗50点魔力值，在光标处放置一个[c/BB3B27:火药桶]
-					这个魔力消耗无法被任何方式减免和抵消
-					你最多可以同时放置2个[c/BB3B27:火药桶]，且[c/BB3B27:火药桶]会在放置20秒之后或者切换武器后消失
-					在短暂的延迟后，[c/BB3B27:火药桶]进入激活状态，此时使用该武器命中[c/BB3B27:火药桶]会让其发生爆炸
-					爆炸将会造成400%的伤害，且给予8秒敏捷效果
-					此外，处于[c/BB3B27:火药桶]爆炸范围内的其他[c/BB3B27:火药桶]也会发生爆炸，这次爆炸造成的伤害额外提升50%
-					按下武器技能键获得3层[c/E18121:加农炮幕]，持续12秒（1分钟冷却）
-					在拥有[c/E18121:加农炮幕]层数的情况下，按下武器技能键会在光标位置从天而降发射一轮加农炮弹幕
-					此外，在使用后，获得12秒的敏捷效果
-					在使用最后一层[c/E18121:加农炮幕]时，加农炮弹幕的中心还会额外发射一颗巨型炮弹，造成300%的伤害，且眩晕敌人2秒
-					“不管是烈火还是深海，都取不走我的命。”
-					'''
-				DisplayName: 海洋之灾
-			}
-
-			SanguineDespair: {
-				Tooltip:
-					'''
-					使用该武器还会额外消耗10点生命值，发射一枚可以跟随光标的子弹，且可以最多穿透3个敌人（消耗生命值可致死）
-					手持该武器会获得[c/EA6B69:阴郁绝望]效果，每失去一次生命值，伤害增加0.5%
-					点击右键释放[c/DA0300:吸血涌流]，发射一个不稳定的能量束，在命中敌人时产生巨大爆炸，造成大量伤害（30秒冷却）
-					[c/DA0300:吸血涌流]会根据已损失的生命值造成额外伤害（最多额外造成400%的伤害）
-					此外，[c/DA0300:吸血涌流]会为玩家恢复该技能对命中的第一个敌人造成的伤害的30%的生命值
-					[c/DA0300:吸血涌流]产生的爆炸若造成暴击则会额外为玩家恢复造成伤害的5%的生命值，并施加决死溃伤减益，使其不断流失生命，持续8秒
-					攻击对带有决死溃伤的敌人造成额外10%的伤害
-					且对带有决死溃伤的敌人造成的暴击伤害增加30%
-					'''
-				DisplayName: 血染绝望
-			}
-
-			SoulReaver: {
-				Tooltip:
-					'''
-					[c/F7D76A:按住左键来蓄力；如果武器完全蓄力，攻击会有所不同]
-					手持该武器会为你的光标附魔，对周围的敌人施加暗影焰，持续0.5秒
-					使用该武器进行攻击会在周围挥舞镰刀
-					点击右键发射远程弹幕，可以无视地形并穿透敌人，但仅造成50%的伤害
-					使用该武器进行蓄力攻击会释放[c/8361FF:灵魂收割]，将你传送至（范围内的）光标位置，并对周围的敌人造成大量伤害
-					[c/8361FF:灵魂收割]对受到暗影焰影响的敌人造成的伤害增加50%
-					释放[c/8361FF:灵魂收割]时，获得短暂的无敌，但同时自身会受到3秒脆弱，使自身防御力减半
-					使用[c/8361FF:灵魂收割]后，你会进入10秒的[c/966CA0:灵魂分裂]状态，期间[c/8361FF:灵魂收割]的伤害降低2/3，同时减少释放距离
-					若[c/8361FF:灵魂收割]产生暴击，则[c/966CA0:灵魂分裂]的持续时间会缩短至2秒
-					击杀一名敌人后，获得一层[c/8148C4:暗黑灵魂]，每层增加2%的伤害（最多叠加10层）
-					脱离战斗后失去所有[c/8148C4:暗黑灵魂]层数
-					'''
-				DisplayName: 夺魂
-			}
-
-			SunsetOfTheSunGod: {
-				Tooltip:
-					'''
-					[c/F592BF:该武器不受星相武器切换伤害类型的伤害惩罚]
-					点击右键释放[c/FFC500:日轮啊，顺从死亡]，跳至空中，并获得羽落和无敌，持续2秒（1分钟冷却）
-					[c/FFC500:日轮啊，顺从死亡]会朝你的光标引导一束强力光束，这个过程持续2秒
-					[c/FFC500:日轮啊，顺从死亡]会在光束结束后产生巨大的爆炸，造成200%的伤害且必定暴击，且会施加破晓减益，持续8秒
-					当前你所选的[c/F592BF:星相伤害类型]会影响这把武器的攻击方式（若你没有选择[c/F592BF:星相伤害类型]，无法使用该武器）
-					[c/FFAB4D:近战]：进行近距离的快速连刺；蓄力攻击会朝前方挥舞武器，并使敌人燃烧，持续8秒
-					[c/EF4DFF:魔法]：光枪在一段延迟之后在你的光标处汇聚，命中敌人会释放出电弧
-					[c/4DFF5B:远程]：快速投掷一柄高速长枪，造成200%的伤害，可无限穿透敌人和物块，并且没有伤害衰减
-					[c/00CDFF:召唤]：延伸出一条燃烧之鞭，在命中后造成破晓效果
-					“绝灭，即在此一刺。”
-					'''
-				DisplayName: 太阳神的落日
-			}
-
-			SupremeAuthority: {
-				Tooltip:
-					'''
-					使用该武器进行攻击会以弧形挥舞武器
-					对一个友好NPC点击右键，将其标记为[c/F1D761:牺牲]，持续5分钟
-					按下武器技能键击杀所有被[c/F1D761:牺牲]的目标，并使自身进入[c/DE8A2A:神威]状态，持续60秒（处于[c/DE8A2A:神威]状态时，无法标记[c/F1D761:牺牲]）
-					[c/DE8A2A:神威]状态下，最大生命值和伤害减半，免疫大多数减益
-					此外，根据[c/F1D761:牺牲]的数量，获得[c/7A17C8:暗影光环]的层数叠加
-					[c/DE8A2A:神威]状态下，造成暴击会叠加[c/BE60E7:蚕食]（最多2层）
-					点击右键消耗2层[c/BE60E7:蚕食]，在短暂延迟后于光标处释放[c/C100FF:灰飞烟灭],[c/7A17C8:暗影光环]能为你提升至多200点伤害
-					此外，[c/C100FF:灰飞烟灭]会对敌人造成最大生命值的1%的额外伤害，且会随着[c/7A17C8:暗影光环]的层数增加（每层[c/7A17C8:暗影光环]提升总伤害的0.1%）
-					[c/DE8A2A:神威]状态下，按下武器技能键会重置[c/DE8A2A:神威]的持续时间，但是会消耗当前生命值的50%
-					此外，你会被赋予[c/903F3F:神威衰退]，阻止生命值自然恢复
-					若你处于[c/903F3F:神威衰退]状态死亡，则会诅咒所有队友，持续2分钟
-					若[c/DE8A2A:神威]状态在Boss存活期间结束，你会获得[c/5E5050:终有一死]，减慢你的移动速度，且受到的伤害加倍，持续15秒
-					“恐惧吧，罪人。”
-					'''
-				DisplayName: 大权在握
-			}
-
-			Umbra: {
-				Tooltip:
-					'''
-					使用该武器进行攻击会以弧形挥舞剑刃，并发射快速的[c/A75BD9:永恒之刃]刺穿敌人	
-					使用武器的剑刃命中敌人，会获得[c/AF32CF:永恒潜能]，持续4秒
-					[c/AF32CF:永恒潜能]会使未暴击的攻击有30%的几率变成暴击，且在激活时，有10%的概率闪避敌人攻击
-					此外，若你受到致命伤害即将死亡，[c/AF32CF:永恒潜能]会被消耗，将你复活并保留50点生命值，且获得2秒无敌
-					若[c/AF32CF:永恒潜能]将你复活，则复活后的2分钟之内无法再次获得[c/AF32CF:永恒潜能]
-					[c/A75BD9:永恒之刃]命中敌人会为你增加2%的[c/4A91FF:永恒计量]（当[c/4A91FF:永恒计量]大于50%时获取效率减半）
-					[c/A75BD9:永恒之刃]可以穿透最多3个敌人且没有伤害衰减
-					点击右键消耗50%的[c/4A91FF:永恒计量]来释放一个强化版的[c/A75BD9:永恒之刃]，这个[c/A75BD9:永恒之刃]不会填充[c/4A91FF:永恒计量]
-					强化[c/A75BD9:永恒之刃]的子弹速度更快，能最多穿透5个敌人，且伤害增加30%
-					强化[c/A75BD9:永恒之刃]产生暴击将会召唤出额外的[c/A75BD9:永恒之刃]攻击目标
-					额外的[c/A75BD9:永恒之刃]的数量取决于命中时强化[c/A75BD9:永恒之刃]剩余的可穿透数量
-					'''
-				DisplayName: 本影
-			}
-
-			BuryTheLight: {
-				Tooltip:
-					'''
-					[c/8AC1F1:该武器有独特的伤害类型，会继承所有职业的加成]
-					手持该武器时，获得100%护甲穿透，但防御力减半
-					使用该武器进行攻击会向前方高速挥舞剑刃，攻击将会为敌人叠加[c/16DBF3:审判]（暴击将会叠加2层[c/16DBF3:审判]）
-					此外，在你的光标位置会出现造成50%伤害的远程攻击，且不会叠加[c/16DBF3:审判]
-					在目标拥有20层[c/16DBF3:审判]后，下一次叠加层数会清空其所有[c/16DBF3:审判]层数，同时爆发出一阵强烈斩击
-					点击右键消耗50点魔力值，在你的光标处召唤[c/88F2FF:幻影剑]，每个剑刃命中敌人会为你回复5点生命值
-					使用[c/88F2FF:幻影剑]攻击敌人或者[c/16DBF3:审判]爆发时会为你的[c/654D9C:真魔人槽]充能（切换武器时消耗所有充能）
-					按下武器技能键消耗所有[c/654D9C:真魔人槽]，使自身暂时无法攻击并释放[c/654D9C:次元斩绝]
-					释放[c/654D9C:次元斩绝]后，在短暂的延迟之后向前冲锋，同时留下大量的剑气
-					[c/654D9C:次元斩绝]的剑气将会在在延迟后爆发，立刻击杀所有非Boss敌人
-					Boss将会受到100倍的暴击伤害和其最大生命值的10%的伤害
-					[c/654D9C:次元斩绝]发动期间，你处于无敌状态
-					“现在，轮到你干劲十足了”
-					'''
-				DisplayName: 埋葬光明
 			}
 
 			TestArmorHead: {
@@ -11465,53 +12825,6 @@ Mods: {
 			DioskouroiTrophyItem: {
 				DisplayName: 狄俄斯库洛伊纪念章
 				Tooltip: ""
-			}
-
-			DreamersInkwell: {
-				Tooltip:
-					'''
-					按下武器技能键打开[c/A75BD9:幻影墨水瓶]，并选择一种[c/E89CFD:催化墨水]
-					按住左键绘制有伤害的[c/E89CFD:催化墨水]，直到[c/A75BD9:幻影墨水瓶]被清空（[c/A75BD9:幻影墨水瓶]的容量取决于你的最大魔力值）
-					[c/E89CFD:催化墨水]存在时，[c/A75BD9:幻影墨水瓶]无法以任何方式再生
-					[c/E89CFD:催化墨水]最多存在5分钟，可以点击右键主动清理所有墨水，并填充[c/A75BD9:幻影墨水瓶]
-					根据所选择的[c/E89CFD:催化墨水]的颜色，[c/E89CFD:催化墨水]会呈现出各种把不同的效果
-					[c/FDE39C:催化墨水-大地]：在接触时击晕所有非Boss敌人，阻止他们移动，但会消耗更多魔力值且只造成一半的伤害
-					[c/C4FD9C:催化墨水-微风]：周期性的攻击玩家和非Boss敌人，并将它们送至空中
-					[c/FD9C9C:催化墨水-焚炎]：对敌人造成狱火，持续8秒，且会随机滴落火焰
-					[c/9CD4FD:催化墨水-渊洋]：定期治疗友方目标最大生命值的2%（8秒冷却），且在接触时获得8秒铁皮效果
-					'''
-				DisplayName: 梦想家的墨水瓶
-			}
-
-			ShockAndAwe: {
-				DisplayName: 震惊&敬畏
-				Tooltip:
-					'''
-					使用该武器进行攻击会发射一枚强力的火箭，在命中敌人或物块时发生爆炸，并产生强力的击退
-					火箭的直击伤害和溅射伤害单独计算
-					直击处于空中的敌人直击伤害将必定暴击
-					火箭的爆炸将会击飞玩家和非Boss敌人，离爆炸中心越近，击退距离越远
-					击退自己将会受到最大生命值5%的伤害，同时获得4秒的[c/E74336:天降神兵]增益（落地后立刻移除该增益）
-					[c/E74336:天降神兵]期间，火箭造成的非暴击伤害增加20%，暴击伤害增加40%
-					点击右键挥舞[c/83D26E:市场花园铁锹]，对附近的敌人造成伤害（默认无法暴击）
-					[c/E74336:天降神兵]期间，用[c/83D26E:市场花园铁锹]从空中命中敌人将必定造成200%伤害的暴击
-					“咔-嘣！”
-					'''
-			}
-
-			TrickspinTwoStep: {
-				DisplayName: 旋转技巧·两步舞曲
-				Tooltip:
-					'''
-					4召唤标记伤害
-					使用该武器命中敌人会获得3秒的敏捷增益
-					按下武器技能键向前方抛出一个悠悠球（悠悠球将在2秒后返回）
-					在悠悠球停下后，再次按下武器技能键将使你朝悠悠球的方向冲刺，同时回收悠悠球
-					此外，获得3秒的[c/B9F1FA:快速启动]增益，使该武器的下一次攻击造成200%的伤害，并消耗该增益
-					点击右键准备[c/E08738:杀戮熊熊]，获得[c/E03838:我和我的杀戮机器]增益，持续8秒（30秒冷却）
-					在此期间，使用该武器命中敌人会让[c/E08738:杀戮熊熊]进行追加攻击，（1秒冷却）
-					[c/E08738:杀戮熊熊]的追加攻击将使你获得2秒的[c/B9F1FA:快速启动]效果
-					'''
 			}
 
 			LamentingPocketwatch: {
@@ -11723,19 +13036,6 @@ Mods: {
 				DisplayName: 宝藏袋（源初之星海旅者，月读）
 			}
 
-			GossamerNeedle: {
-				DisplayName: 柔丝针钉
-				Tooltip:
-					'''
-					[c/F592BF:该武器在近战和魔法伤害类型下不会受到伤害类型变换惩罚]
-					使用该武器进行攻击会向前刺穿敌人
-					点击右键会使你朝光标处冲刺（4秒冷却）
-					按下武器技能键将释放[c/B9F1FA:丝线风暴]，为你回复15点生命值并攻击附近所有敌人3次（10秒冷却）
-					若[c/B9F1FA:丝线风暴]造成暴击，则使你在5秒内提升攻击和移动速度
-					“太弱了，小幽灵”
-					'''
-			}
-
 			EssenceOfTheVoid: {
 				DisplayName: 虚空之精华
 				Tooltip:
@@ -11751,24 +13051,6 @@ Mods: {
 				Tooltip: ""
 			}
 
-			DraggedBelow: {
-				DisplayName: 拽入深渊
-				Tooltip:
-					'''
-					使用该武器进行攻击会释放[c/7444FF:溺亡]，发射一个有微弱穿透力的光束，会攻击2次，并对被暗影焰影响的敌人造成15%的额外伤害
-					点击右键释放[c/9036F5:腐化流]，发射一枚虚空子弹，子弹撞击后发生爆炸，造成400%的伤害，同时附加暗影焰，持续5秒（8秒冷却）
-					受到伤害或使用[c/9036F5:溺亡]会增加你的[c/7A1AE7:虚空腐化]（[c/7A1AE7:虚空腐化]会随着时间的推移而不断增加）
-					按下武器技能键将消耗25%[c/7A1AE7:虚空腐化]来激活[c/73C84E:抑制]，回复25点生命值和最大魔力值的25%（2秒冷却）
-					短时间内再次激活的[c/73C84E:抑制]只会为你回复5点生命值
-					当完全被[c/7A1AE7:虚空腐化]，自身将转化为更具侵略性的[c/E71A1A:腐化恶鬼]形态
-					在[c/E71A1A:腐化恶鬼]状态下，获得12点防御力，[c/7A1AE7:虚空腐化]会随着时间逐渐消耗
-					[c/7444FF:溺亡]转化为[c/CD1717:腐化溺亡]，变成持续发射一道激光，造成大量伤害，但不再为[c/7A1AE7:虚空腐化]充能，且释放时获得持续减速
-					[c/9036F5:腐化流]转化为[c/9036F5:腐化激流]，造成1000%的伤害，冷却时间减少至4秒，但不再附加暗影焰
-					[c/73C84E:抑制]转化为[c/C84EB6:腐化抑制]，改为消耗50点生命值来填充50%的魔力值和25%的[c/7A1AE7:虚空腐化]
-					“……所以祂来了……为了我们所有人”
-					'''
-			}
-
 			Poltergrasp5000: {
 				Tooltip:
 					'''
@@ -11776,55 +13058,6 @@ Mods: {
 					使用该物品将会传送更远的东西
 					'''
 				DisplayName: 情节掌控者5000
-			}
-
-			GundbitStaves: {
-				DisplayName: GUND-BIT围攻
-				Tooltip:
-					'''
-					手持该武器召唤[c/B6E3F5:BIT STAVE]并给予[c/3899E1:立体攻防阵列]增益，根据当前的魔力值给予防御力（最多10点）
-					使用该武器进行攻击会发射穿透激光并标记目标，并让[c/B6E3F5:BIT STAVE]对其进行轨道攻击
-					按下武器技能键召回所有[c/B6E3F5:BIT STAVE]形成一个护盾，持续3秒（20秒冷却）
-					在此期间，护盾会持续朝向你的光标位置并摧毁所有接触到的敌方弹幕
-					此外，在护盾激活期间，[c/3899E1:立体攻防阵列]效果放大50%
-					点击右键召回所有[c/B6E3F5:BIT STAVE]并在短暂的延迟后将其转换为武器
-					在转换后，发射一道强力激光束，无视碰撞并造成多次伤害
-					上述利用[c/B6E3F5:BIT STAVE]产生的效果最多只能同时激活一个
-					'''
-			}
-
-			DragaliaFound: {
-				DisplayName: 寻回的龙约
-				Tooltip:
-					'''
-					手持该武器获得[c/CAFF93:暴风龙之光]增益，每有一个召唤栏，为你增加2点防御
-					使用该武器进行攻击会进行一次近距离连击，在每次完成连击攻击后都会获得短暂的无敌
-					在完成连击攻击后，获得[c/FFF593:连结锻刃]，持续3秒，效果持续期间将会持续为[c/78F178:龙化能量]充能
-					一旦[c/78F178:龙化能量]达到50%或以上，可以按下武器技能键激活[c/9AFE35:碧龙状态]
-					[c/9AFE35:碧龙状态]会将自己变为强大的风暴之主，瞬间恢复100点生命值并持续消耗[c/78F178:龙化能量]
-					此外，在这期间受到伤害也会减少[c/78F178:龙化能量]
-					处于[c/9AFE35:碧龙状态]期间，攻击将会变为强力的爪击，在大范围内造成200%的伤害，并造成[c/CCEDAA:暴风一击]，持续3秒
-					[c/CCEDAA:暴风一击]在召唤物造成伤害后消耗，且每有一个召唤栏，增加1%的伤害
-					点击右键在所有敌方目标身上召唤强力龙卷风，且每次伤害造成1秒[c/CCEDAA:暴风一击]（6秒冷却）
-					[c/9AFE35:碧龙状态]会在所有[c/78F178:龙化能量]耗尽后结束
-					切换武器会立刻结束[c/9AFE35:碧龙状态]并重置所有[c/78F178:龙化能量]
-					该武器的伤害会随着世界进度的推进而增加
-					'''
-			}
-
-			Wavedancer: {
-				DisplayName: 波浪舞者
-				Tooltip:
-					'''
-					召唤一把被海洋祝福的剑刃攻击敌人
-					该武器需要3个召唤栏才能使用，但不消耗召唤栏
-					手持该武器时，若武器已经被召唤，按住左键将允许使用光标手动操控剑刃攻击
-					此外，根据该武器速度的不同，会增加或减少至多150%的伤害，每个召唤栏会为该武器提高2%暴击率
-					此武器的暴击会造成[c/4A91FF:断流]2秒，并给予玩家4秒敏捷
-					[c/4A91FF:断流]使召唤物下一次对目标造成的伤害提高30%（该武器也可以触发该效果）
-					手动操控剑刃时，按下武器技能键，会让武器进行回旋切割，并使目标陷入[c/4A91FF:断流]2秒（4秒冷却）
-					“利用海洋风暴的速度和力量保护它的主人”
-					'''
 			}
 
 			CosmoturgyStationItem: {
@@ -12199,72 +13432,6 @@ Mods: {
 				DisplayName: 有害药剂
 			}
 
-			RebellionBloodArthur: {
-				DisplayName: 叛逆灾厄之魔剑
-				Tooltip:
-					'''
-					使用该武器时会向前挥砍，切割附近的敌人，并在命中时获得8秒怒气增益
-					手持该武器时，使怒气，暴怒和耐力增益的效果提升50%
-					造成或受到伤害时将为你叠加[c/D81919:叛逆]（叛逆会在脱离战斗后逐渐消失）
-					随着[c/D81919:叛逆]的叠加，身体会逐渐解放[c/EC2B65:猩红战甲]的部位，每个护甲部位为你提供5点防御力
-					一旦[c/D81919:叛逆]叠加至最大值，且解放全套[c/EC2B65:猩红战甲]，就会进一步增加防御，且可以使用[c/8D0404:对吾华丽父王的叛逆]
-					此外，现在武器攻击连段中会出现第三段攻击，这次攻击会释放多道猩红闪电攻击敌人
-					点击右键释放[c/8D0404:对吾华丽父王的叛逆]，在短暂延迟后对你光标处位置的敌人造成200%的伤害（1分钟冷却）
-					此外，本次攻击对Boss必定造成暴击
-					'''
-				/* ShortTooltip:
-					'''
-					Grants Rage on hit and makes Rage, Endurance and Ironskin stronger
-					After dealing enough damage, gain defense
-					At max defense, gain extra attacks
-					Right click at max defense for a special attack that crits bosses
-					''' */
-			}
-
-			SoliloquyOfSovereignSeas: {
-				DisplayName: 静水流涌之辉
-				Tooltip:
-					'''
-					[c/8AC1F1:该武器有独特的伤害类型，会继承魔法和召唤的伤害加成]
-					当前生命值超过60%时，增加30点基础伤害
-					按下武器技能键切换你的[c/A9D5F0:始基力属性]，可在[c/F0DFA9:芒性]和[c/6C5BE8:荒性]之间切换，并改变武器属性
-					处于[c/F0DFA9:芒性]状态下时，点击右键消耗1个召唤栏召唤1位[c/5BBFE8:众水的歌者]（一次最多只能召唤1个[c/5BBFE8:众水的歌者]）
-					[c/5BBFE8:众水的歌者]每5秒会治疗范围内的所有友军当前武器伤害的5%（生命值低于200时增加至10%）
-					处于[c/6C5BE8:荒性]状态下时，点击右键消耗1个召唤栏召唤3位[c/5BBFE8:沙龙成员]（一次最多只能召唤1组[c/5BBFE8:沙龙成员]）
-					[c/5BBFE8:沙龙成员]会自动攻击附近的敌人
-					进行召唤后，获得水上漂增益
-					在切换[c/A9D5F0:始基力属性]时，召唤物会消失
-					“永世领唱，无尽圆舞！”
-					'''
-				/* ShortTooltip:
-					'''
-					Scales off of Magic and Summon damage
-					Right click to summon oceanic allies (Press Weapon Action Key to swap between damage and healing)
-					Gain Waterwalking when active
-					Gains bonus damage when at high HP
-					''' */
-			}
-
-			DevotedHavoc: {
-				DisplayName: 专注哈沃克
-				Tooltip:
-					'''
-					该武器射速会越来越快
-					按下武器技能键让右键技能在投掷高爆手雷/电弧星/铝热剂手雷之间切换
-					点击右键消耗手榴弹/手里剑/莫洛托夫鸡尾酒来投掷对应投射物（4秒冷却）
-					使用该武器右键进行投掷时，投射物会被赋予特殊能力并可继承该武器的伤害
-					手榴弹升级为[c/FFB969:高爆手雷]，造成300%的伤害
-					手里剑升级为[c/91CED3:电弧星]，击晕击中的非Boss敌人1秒
-					莫洛托夫鸡尾酒升级为[c/FF5740:铝热剂手雷]，在一片密集的区域产生更多火焰
-					'''
-				/* ShortTooltip:
-					'''
-					Fires faster over time
-					Right click to throw empowered versions of Grenades, Shurikens or Molotov Cocktails
-					Press Weapon Action Key to swap
-					''' */
-			}
-
 			RebellionBody: {
 				DisplayName: 叛逆胸甲
 				Tooltip: ""
@@ -12478,23 +13645,6 @@ Mods: {
 				Tooltip: ""
 			}
 
-			TwoCrownBow: {
-				DisplayName: 二王弓
-				Tooltip:
-					'''
-					手持该武器获得[c/F3ADF4:鸣弦之仪]，攻击者每有一层减益，你就获得1%闪避率
-					使用该武器进行攻击会释放[c/C39AFE:游星猎手]，发射一连串无视物块的箭矢，目标每有1层减益，就额外增加4%伤害
-					[c/C39AFE:游星猎手]释放时会持续为[c/E94DEC:繁星终结]充能
-					点击右键释放[c/8E4DEC:堕化]，立刻让一串箭矢从天而降，持续3秒，同时获得同样时间的敏捷增益
-					[c/8E4DEC:堕化]造成1/4伤害，且随机附加持续8秒的减益（不会为[c/E94DEC:繁星终结]充能）
-					一旦[c/E94DEC:繁星终结]充能完成，就可以按下武器动作键立刻释放[c/E94DEC:繁星终结]
-					[c/E94DEC:繁星终结]释放时，在短暂延迟之后，朝你光标处释放强大的能量光束，每段伤害将会延长目标身上存在的减益2秒
-					此外，给予附近队友[c/B6FADC:魔光]效果，使暴击伤害提高30%，持续15秒
-					若天体新星充能完成，则[c/B6FADC:魔光]还会使他们额外获得25%暴击率
-					[c/E94DEC:繁星终结]释放完毕时，所有被[c/E94DEC:繁星终结]命中过的敌人会受到一次爆炸，造成300%的伤害
-					'''
-			}
-
 			EssenceOfTheHuntress: {
 				DisplayName: 魔眼猎人之精华
 				Tooltip:
@@ -12502,21 +13652,6 @@ Mods: {
 					击败 拜月教邪教徒 后获得
 					你的星海旅者给予的礼物
 					用于创造“二王弓”（远程）
-					'''
-			}
-
-			OrbitalExpresswayPlush: {
-				DisplayName: 轨道高速玩偶
-				Tooltip:
-					'''
-					[c/F592BF:该武器不受星相武器切换伤害类型的伤害惩罚]
-					使用该武器会标记光标位置（1分钟冷却）
-					该武器冷却时，防御力和攻击力降低5%
-					3秒后，召唤轨道列车朝标记位置撞击，对沿途的目标造成足以致命的伤害
-					这次撞击无视物块且会摧毁沿途的弹幕
-					被此次撞击命中的第一个敌人受到50%额外伤害
-					会继承10%天体新星伤害
-					“曲奇驱动”
 					'''
 			}
 
@@ -12531,26 +13666,6 @@ Mods: {
 					'''
 			}
 
-			CandiedSugarball: {
-				DisplayName: 糖糖球
-				Tooltip:
-					'''
-					使用该武器会消耗2个召唤栏来召唤3个[c/FAD1FE:糖可梦]（一次最多只能召唤1组[c/FAD1FE:糖可梦])
-					按下武器技能键在[c/FAD1FE:糖可梦]之间循环，强化它们
-					每个[c/FAD1FE:糖可梦]都使用不同的攻击方式
-					[c/FEB2D8:糖火龙]：使用近距离的喷射火焰攻击，命中后造成20秒的地狱火效果
-					本次攻击视为火焰喷射器的攻击，可造成暴击
-					强化后：攻击间隔缩短，且伤害增加15点
-					[c/B2F5FE:糖尼龟]：使用远距离的高压水枪攻击，有20%的概率在命中后造成4秒的[c/4A91FF:断流]效果
-					当召唤物命中处于[c/4A91FF:断流]状态的敌人时，会使敌人移除[c/4A91FF:断流]状态并使本次伤害增加30%
-					强化后：必定施加[c/4A91FF:断流]
-					[c/C4FEB2:喵糖种子]：站在原地不动发射追踪敌人的种子炸弹
-					再次使用该武器会移动它的位置，可以同时继承召唤伤害和哨兵伤害的加成
-					强化后：再发射3发种子炸弹，种子炸弹有10%的暴击率
-					“关注B站懿糖糖呀谢谢喵”
-					'''
-			}
-
 			EssenceOfSugar: {
 				DisplayName: 糖糖的精华
 				Tooltip:
@@ -12558,25 +13673,6 @@ Mods: {
 					击败 炼金术戏剧，狄斯比斯 后获得
 					你的星海旅者给予的礼物
 					用于创造“糖糖球”（召唤）
-					'''
-			}
-
-			StarphoenixFunnel: {
-				DisplayName: 星之不死鸟浮游炮
-				Tooltip:
-					'''
-					2 召唤标记伤害
-					召唤标记伤害会随着世界进度的推进而发生变化
-					该武器的攻击速度很快，且会施加4秒的源星枯萎减益
-					此外，攻击命中后会叠加[c/F8FF8B:元素涌动]
-					点击右键召唤[c/FF5D93:催化密钥]，使用远程能量箭攻击敌人，忽略敌人25%的防御
-					[c/FF5D93:转变密钥]的攻击会叠加[c/F8FF8B:元素涌动]
-					[c/FF5D93:转变密钥]的攻击会叠加[c/F8FF8B:元素涌动]
-					在拥有6层[c/F8FF8B:元素涌动]时，下一次叠加时会引爆所有层数，造成额外伤害
-					每次[c/F8FF8B:元素涌动]以该方式移除时，为你叠加一层[c/F28C60:校准]（最多5层）
-					一旦[c/F28C60:校准]叠加至最大层数，按下武器技能键改变你的[c/FF5D93:转变密钥]4秒
-					变化后的[c/FF5D93:转变密钥]攻击改为用近距离的挥砍攻击敌人，并根据敌人的防御力造成额外伤害
-					变化后的[c/FF5D93:转变密钥]也可以叠加[c/F8FF8B:元素涌动]，但是变化期间无法叠加[c/F28C60:校准]
 					'''
 			}
 
@@ -12590,22 +13686,6 @@ Mods: {
 					'''
 			}
 
-			LegendaryShield: {
-				DisplayName: 传说之盾
-				Tooltip:
-					'''
-					该武器可以无限制的吸收武器追忆，在不消耗槽位的情况下永久获得那些能力
-					可以作为饰品进行装备，使你获得当前持有武器追忆的效果，但是降低你40%伤害（你的原武器上的追忆会被忽略）
-					手持该武器时，获得生命上限1/6的防御力
-					使用该武器会使盾牌就绪2秒，使得你受到的下一次攻击根据你受到的伤害来治疗你
-					持续期间你仍然会受到伤害；持续的伤害会反弹到所有附近的敌人身上，反弹的效果会根据你的防御力而增加
-					当盾牌处于冷却的状态时，药水的治疗效果降低80%
-					当该武器作为饰品进行装备时，在对应的伤害型减益下获得[c/CAF795:英雄诅咒]
-					[c/CAF795:英雄诅咒]会抵消该武器作为饰品装备时的伤害惩罚，并额外增加10点防御力
-					当手持该武器或作为饰品装备时，你可以进行冲刺，敌人更有可能瞄准你
-					'''
-			}
-
 			EssenceOfTheShield: {
 				DisplayName: 护盾之精华
 				Tooltip:
@@ -12616,21 +13696,6 @@ Mods: {
 					'''
 			}
 
-			StringOfCurses: {
-				DisplayName: 邪恶符咒
-				Tooltip:
-					'''
-					使用该武器造成暴击时暴击伤害会减少50%，但是会叠加[c/62C29B:坏死]，持续4秒
-					陷入[c/62C29B:坏死]的敌人攻击力和防御力减少15%
-					击败敌人时掉落星光的概率增加10%，捡起星光会使你获得5点天体新星能量
-					当天体新星能量充满时，获敏捷、铁皮和拾心
-					使用该武器击败敌人会获得2点天体新星能量，且获得[c/8662C2:诅咒之绳]效果，持续7秒
-					[c/8662C2:诅咒之绳]使攻击速度提高20%，暴击率提高20%，且对具有[c/62C29B:坏死]的敌人造成的伤害提高20%
-					此外，在天体新星充能完毕时，获得敏捷、铁皮和拾心效果
-					[c/8662C2:诅咒之绳]状态下击败敌人会刷新[c/8662C2:诅咒之绳]持续时间，治疗10点生命值并额外获得2点天体新星能量
-					'''
-			}
-
 			EssenceOfNecrosis: {
 				DisplayName: 坏死之精华
 				Tooltip:
@@ -12638,30 +13703,6 @@ Mods: {
 					击败 双子魔眼 后获得
 					你的星海旅者给予的礼物
 					用于创造“邪恶符咒”（远程）
-					'''
-			}
-
-			CloakOfAnArbiter: {
-				DisplayName: 调律者的斗篷
-				Tooltip:
-					'''
-					20 召唤标记伤害
-					手持该武器可以获得[c/9C936F:劣化奇点]，使你对具有召唤标记的敌人增加10%暴击伤害（不包括[c/FAE88E:妖灵]）
-					使用该武器进行攻击会施加持续3秒的[c/FAE88E:妖灵]
-					[c/FAE88E:妖灵]视作召唤标记的变体，对所有伤害类型都会生效
-					点击右键按顺序激活[c/9C936F:劣化之锁]、[c/9C936F:劣化之链]和[c/9C936F:劣化之柱]之间的一个
-					[c/9C936F:劣化之锁]：对光标中心的敌人造成伤害，并使其攻击力降低90%，持续2秒
-					[c/9C936F:劣化之链]：对附近的所有敌人造成伤害，并施加[c/EEC152:封印]减益，击晕所有非Boss敌人，持续2秒
-					[c/9C936F:劣化之柱]：朝光标位置发射一根快速的柱子，必定造成暴击
-					在多人模式下，若有Boss处于活跃状态，且所有其他队友全部死亡，则进入[c/F9C9AB:奇点共鸣]状态
-					在单人模式下，若有Boss处于活跃状态，且你拥有400以上的最大生命值，则你的生命值低于100时，进入[c/F9C9AB:奇点共鸣]状态
-					处于[c/F9C9AB:奇点共鸣]状态时，按下武器动作键让[c/FFC558:具象化奇点]替代[c/9C936F:劣化奇点]
-					一旦激活，[c/FFC558:具象化奇点]会持续到你死亡、战斗结束或不再手持该武器
-					[c/FFC558:具象化奇点]会使你的所有伤害提高400%，暴击伤害提高150%，并为周围所有敌人施加[c/FAE88E:妖灵]，但是你的防御力降为0
-					此外，[c/9C936F:劣化]技能变得完整，冷却降低至2秒
-					在此期间，每6秒向周围释放[c/FFC558:具象化震击]
-					[c/FFC558:具象化震击]会施加[c/EEC152:封印]状态，并造成400%的暴击伤害，持续1秒，并获得1秒无敌
-					“愿你沉入永寂”
 					'''
 			}
 
@@ -12852,60 +13893,6 @@ Mods: {
 				Tooltip: ""
 			}
 
-			ParadiseLost: {
-				DisplayName: 失乐园
-				Tooltip:
-					'''
-					[c/8AC1F1:该武器有独特的伤害类型，会继承所有职业的70%伤害加成，但是会继承150%的暴击率加成]
-					手持该武器时获得[c/E2DEB5:疫医]增益（[c/E2DEB5:疫医]状态下，你无法使用该武器进行攻击）
-					在[c/E2DEB5:疫医]状态下，点击右键[c/F7D76A:洗礼]一位玩家或城镇NPC10分钟
-					在[c/E2DEB5:疫医]状态下，按下武器技能键飞升至[c/FFD23B:失乐园]状态
-					在[c/FFD23B:失乐园]状态下，不会受到伤害，但是生命值会随着时间的流逝不断消耗，且期间生命回复会被禁用（若生命值低于10则会提前结束）
-					此外，附近的所有敌人都被施加[c/D18888:！！！敬畏！！！]，使他们的伤害降低20%
-					   在飞升的瞬间，所有被[c/F7D76A:洗礼]的玩家和城镇NPC将会转变成[c/EC9797:使徒]并移动至你当前的位置（被[c/F7D76A:洗礼]的玩家不会移动）
-					[c/EC9797:使徒]会造成50点基础伤害，防御力提高400%；若[c/FFD23B:失乐园]状态结束，[c/EC9797:使徒]会失去加成
-					玩家[c/EC9797:使徒]的伤害提高15%，但是期间生命回复被禁用
-					在[c/FFD23B:失乐园]状态下，使用该武器进行攻击会在光标处产生爆发，在大范围内造成多次伤害
-					在[c/FFD23B:失乐园]期间，点击右键释放[c/EA1212:降临]，对附近所有敌人造成200%的必定暴击的伤害
-					[c/EA1212:降临]会根据当前[c/EC9797:使徒]的数量造成额外的伤害（上限为12名[c/EC9797:使徒]）
-					在[c/FFD23B:失乐园]状态下，按下武器技能键或切换武器将会结束[c/FFD23B:失乐园]状态
-					此外，当[c/FFD23B:失乐园]结束时，你获得1分钟的易伤，防御力减半（易伤状态下，无法飞升为[c/FFD23B:失乐园]状态）
-					“我不是拣选了你们12个么。起来吧，我的仆从，迎接我的到来。”
-					'''
-			}
-
-			InheritedCaseM4A1: {
-				DisplayName: 遗留武器库，M4A1
-				Tooltip:
-					'''
-					[c/F7D76A:按住左键来蓄力；如果武器完全蓄力，攻击会有所不同]
-					此外，该武器可以进行[c/F7D76A:过度蓄力]，产生额外的效果
-					蓄力后，从你的弹药库中发射子弹（火枪子弹变为快速且强力的子弹）
-					在第二阶段[c/F7D76A:过度蓄力]后会发射额外的激光弹幕
-					在[c/F7D76A:过度蓄力]到达最终阶段后，随机获得一把[c/C6F1AE:辅助武装]并返回[c/F7D76A:过度蓄力]的第二阶段
-					[c/C6F1AE:辅助武装]在战斗中会提供火力支援，但是在受到伤害的时候会被摧毁（脱离战斗后移除）
-					[c/F195F7:辅助型St-AR15]：快速发射精确的子弹
-					[c/F5F546:辅助型RO635]：发射密集的子弹追踪2个目标，会穿透第一个目标
-					[c/F54646:辅助型M4-Sop2]：朝光标位置发射一枚爆炸榴弹，造成300%的伤害；每4枚榴弹，会追踪目标，且飞行速度更快
-					[c/DA46F5:辅助型M16A1]：生产一个朝向光标位置的护盾，吸收6发弹幕；一旦被摧毁，发射子弹进行反击，在8秒后护盾恢复
-					点击右键在短暂延迟后装备[c/81C671:遗留武器库]，让攻击变为强大的火箭弹向光标处发射，但攻击速度大幅降低
-					此外，该武器在这个状态下无法进行蓄力，且激活的[c/C6F1AE:辅助武装]将会丢失
-					该攻击最多可以穿透3个敌人，且在命中时产生爆炸；最后一击会产生爆炸，造成300%的暴击伤害
-					被爆炸命中的敌人会在短时间内受到大量伤害
-					手持该武器时，无法进行闪避，伤害减免失效
-					“指挥官，我们在这”
-					'''
-				/* ShortTooltip:
-					'''
-					Hold left click to charge; fires while charged
-					Upgrades musket balls into hypervelocity rounds
-					At max charge, consume charge to gain auxiliary gun (Up to 4)
-					Auxiliary guns provide unique bonuses
-					Right click to swap to rocket launcher form (disables auxiliary guns)
-					When held, dodges and damage reduction is disabled
-					''' */
-			}
-
 			LegendaryShieldAccessory: {
 				DisplayName: 传说之盾饰品
 				Tooltip: ""
@@ -12951,31 +13938,6 @@ Mods: {
 				Tooltip: ""
 			}
 
-			DreadmotherDarkIdol: {
-				Tooltip:
-					'''
-					[c/F592BF:该武器不受星相武器切换伤害类型的惩罚]
-					当前你所选的[c/F592BF:星相伤害类型]会影响该武器的攻击效果（武器在没选择[c/F592BF:星相伤害类型]时无法使用）
-					该武器对处于暗影焰状态的敌人额外造成20%的伤害
-					[c/FFAB4D:近战]：武器变形为锋利的爪子，允许近距离连击
-					攻击会累计[c/D1AADF:恐惧]；[c/D1AADF:恐惧]达到最大时，下次连击结束后会产生一次爆发，伤害附近的敌人
-					击败敌人时获得短暂的无敌并回复2%的最大生命值
-					[c/EF4DFF:魔法]：武器变形为法杖，现在可以[c/F7D76A:蓄力]
-					未蓄力的攻击发射一串追踪能量
-					蓄力攻击会召唤两个围绕你旋转的能量球，持续6秒，命中后造成12秒暗影焰
-					能量球额外提高100%护甲穿透
-					[c/4DFF5B:远程]：武器变形为枪，发射中距离能量弹
-					能量弹会快速的向附近敌人发射电弧（电弧有20%护甲穿透）
-					击败敌人时获得8秒敏捷效果，提高攻击和移动速度
-					[c/00CDFF:召唤]：召唤[c/B66FD0:黑暗恐惧]和[c/B040D9:飞行恐惧]，消耗1个召唤栏（最多召唤一组）
-					伤害受未使用的召唤栏数量影响；此外，根据未使用的召唤栏数量增加防御
-					[c/B66FD0:黑暗恐惧]会在阴影中接近敌人，并进行快速的攻击；[c/B040D9:飞行恐惧]可以发射爆炸弹幕，造成4秒暗影焰
-					在任意一个召唤物攻击20次后，进入[c/F2CDFF:暗影壁障]状态，抵消你下一次受到的伤害
-					“它会同意你的”
-					'''
-				DisplayName: 恐惧之母的黑暗圣像
-			}
-
 			DreadmotherClaw: {
 				DisplayName: 恐惧之母之爪
 				Tooltip: ""
@@ -12988,88 +13950,6 @@ Mods: {
 					“占位符”
 					'''
 				DisplayName: Luna y Sol
-			}
-
-			Wolvesbane: {
-				Tooltip:
-					'''
-					[c/F592BF:该武器在近战和远程伤害类型下不会受到伤害类型变换惩罚]
-					使用该武器进行攻击时迅速开火造成爆炸（暴击后3秒内伤害增加20%）
-					点击右键发射[c/74EEFF:脉动冲击]，产生一次小爆炸，必定暴击且造成200%的暴击伤害（[c/F58668:狼之脉搏]充能下，爆炸造成的伤害提高50%）（4秒冷却）
-					命中敌人为[c/F58668:狼之脉搏]充能
-					当[c/F58668:狼之脉搏]充能达到50%时，按下武器动作键消耗50%[c/F58668:狼之脉搏]充能释放[c/D70300:狼嚎灾祸]
-					[c/D70300:狼嚎灾祸]将对附近的敌人造成伤害，必定暴击且造成300%的暴击伤害
-					弹幕的伤害每穿过一个敌人就会减半
-					此外，释放[c/D70300:狼嚎灾祸]后获得4秒怒气
-					'''
-				DisplayName: 狼嚎灾祸
-			}
-
-			WolvesbaneRearmed: {
-				Tooltip:
-					'''
-					[c/F592BF:该武器在近战和远程伤害类型下不会受到伤害类型变换惩罚]
-					使用该武器进行攻击时迅速开火造成爆炸（暴击后6秒内伤害增加50%）
-					点击右键发射[c/74EEFF:脉动冲击]，产生一次小爆炸，必定暴击且造成200%的暴击伤害（[c/F58668:狼之脉搏]充能下，爆炸造成的伤害提高50%）（4秒冷却）
-					命中敌人为[c/F58668:狼之脉搏]充能
-					当[c/F58668:狼之脉搏]充能达到50%时，按下武器动作键消耗50%[c/F58668:狼之脉搏]充能获得短暂无敌并释放[c/D70300:狼嚎灾祸]
-					[c/D70300:狼嚎灾祸]将对附近的敌人造成伤害，必定暴击且造成300%的暴击伤害
-					弹幕伤害每穿过一个敌人就会减半
-					此外，手持该武器时获得怒气
-					'''
-				DisplayName: 狼嚎灾祸-重整
-			}
-
-			WolvesbaneAwakened: {
-				Tooltip:
-					'''
-					[c/F592BF:该武器在近战和远程伤害类型下不会受到伤害类型变换惩罚]
-					使用该武器进行攻击会向前发动数次大幅斩击，暴击伤害提高50%
-					点击右键朝光标位置发动刺击，产生爆炸并必定暴击，且进入短暂无敌状态
-					本次攻击命中后为[c/F58668:狼之脉搏]充能50%
-					命中敌人为[c/F58668:狼之脉搏]充能（暴击充能的速度更快）
-					当[c/F58668:狼之脉搏]充能达到100%时，按下武器动作键消耗100%[c/F58668:狼之脉搏]充能并向前冲锋，获得2秒无敌状态并释放[c/B00200:狼灾遗祸]
-					[c/B00200:狼灾遗祸]会发动数次强力斩击，并最后以爆炸弹幕收尾，必定暴击且造成400%暴击伤害
-					此外，手持该武器时获得怒气
-					'''
-				DisplayName: 狼嚎灾祸-觉醒
-			}
-
-			Phasmasaber: {
-				Tooltip:
-					'''
-					[c/F592BF:该武器在近战和远程伤害类型下不会受到伤害类型变换惩罚]
-					当前你所选的[c/F592BF:星相伤害类型]会影响这把武器的攻击方式（若你没有选择近战或远程[c/F592BF:星相伤害类型]，无法使用该武器）
-					该武器暴击命中会造成3秒暗影焰减益
-					点击右键激活[c/AAD7EE:幽影幻觉]，持续12秒，激活一个基于当前[c/F592BF:星相伤害类型]的独特效果（60秒冷却）
-					在[c/AAD7EE:幽影幻觉]期间，该武器的伤害类型变更为“超然”，以120%的效率继承近战和远程的伤害加成
-					此外，攻击处于暗影焰状态下的敌人会使暗影焰进化为[c/6A6EFF:魂灵焰]，并继承[c/AAD7EE:幽影幻觉]的持续时间
-					[c/FFAB4D:近战]：攻击时武器可以持续引导、环绕自身并近距离攻击敌人，并造成300%的伤害（环绕轨道大小可以用光标调整）
-					处于[c/AAD7EE:幽影幻觉]状态时，武器会跟随你的光标，持续旋转并发射暗影束
-					[c/4DFF5B:远程]：攻击时武器向前斩击，并发射有伤害的水晶
-					处于[c/AAD7EE:幽影幻觉]状态时，武器持续引导时将会轨道环绕光标运动，并持续朝光标处发射水晶
-					在[c/AAD7EE:幽影幻觉]期间按下武器技能键将移除该效果并立刻激活一个基于当前[c/F592BF:星相伤害类型]的独特效果
-					[c/FFAB4D:近战]：[c/3076EA:幽灵幻影]使武器在光标位置处产生一次爆炸，对周围所有敌人造成伤害，必定暴击且造成400%暴击伤害，同时造成10秒[c/6A6EFF:魂灵焰]
-					[c/4DFF5B:远程]：[c/3076EA:幽灵幻影]使武器在光标位置处进行一次横斩，对命中的所有敌人造成伤害，必定暴击且造成800%暴击伤害
-					“彩虹是很多的幻觉，但仅仅是幻觉”
-					'''
-				DisplayName: 幻象之刃
-			}
-
-			QuisUtDeus: {
-				DisplayName: 孰与神似
-				Tooltip:
-					'''
-					使用该武器会发射快速的空间子弹，根据目标的最大生命值造成额外的伤害（最大增幅为基础伤害的130%）
-					空间子弹无法自然暴击
-					每5次命中后，下一次攻击召唤一颗坠星攻击敌人，造成额外伤害
-					进入战斗后，获得[c/FCD4FF:祝福]状态（受到攻击后失去10秒增益）
-					在[c/FCD4FF:祝福]状态下，空间子弹必定暴击
-					点击右键释放[c/FF65BB:星之呼唤]，持续8秒（3分钟冷却）
-					在此期间，攻击速度提高20%，暴击伤害提高30%，攻击无视目标20%的护甲
-					此外，抵消下一次受到的伤害（触发后该效果消失）
-					空间子弹产生暴击会使[c/FF65BB:星之呼唤]的冷却减少1秒
-					'''
 			}
 
 			HologramPlinthBigTree: {
@@ -13444,24 +14324,6 @@ Mods: {
 			ThespianTrophyItem: {
 				DisplayName: 狄斯比斯纪念章
 				Tooltip: ""
-			}
-
-			OriginInfinity: {
-				DisplayName: 起源，无垠
-				Tooltip:
-					'''
-					[c/F56BC9:该武器可以变更你的天体新星]
-					使用该武器进行攻击时，可以获得天体新星能量
-					持有该武器会将天体新星变更为[无尽之剑]
-					释放[无尽之剑]时，在短暂的延迟后，向前方的巨大范围发动一次十分强力的攻击，劈开你面前的空间
-					本次攻击会忽略目标任何形式的无敌效果，永久摧毁敌人30%的防御力，并造成真实伤害，且给予你20秒[无垠之剑]增益
-					[无垠之剑]会极大幅度增强该武器的能力
-					[无垠之剑]生效时，该武器攻击无视护甲，且有3%概率立刻击杀非Boss敌人
-					此外，该武器还会继承15%天体新星伤害和暴击率
-					点击右键可以释放[超光子连斩]，释放时，进行多次强力攻击，且在暴击时延长[无垠之剑]的持续时间（6秒冷却）
-					按下武器技能键会提前结束[无垠之剑]状态，并根据剩余时间返还一定比例的天体新星能量
-					“我们掌握了自己的命运！”
-					'''
 			}
 
 			AsphodeneForkliftKey: {
@@ -17584,6 +18446,11 @@ Mods: {
 				// DisplayName: Marked for Expungence
 				// Description: Explode when this mark expires, dealing 200 damage to nearby allies
 			}
+
+			TheThirteenthArcana: {
+				// DisplayName: The Thirteenth Arcana
+				// Description: Mods.StarsAbove.Buffs.TheThirteenthArcana.Description
+			}
 		}
 
 		Bestiary: {
@@ -17823,6 +18690,11 @@ Mods: {
 				DisableWeaponCutIns: {
 					Label: 禁用武器切入特效
 					Tooltip: 禁用使用某些武器时播放的特效。
+				}
+
+				ShowShortTooltipsByDefault: {
+					// Label: Show Short Tooltips By Default
+					// Tooltip: ""
 				}
 
 				PromptLoc: {

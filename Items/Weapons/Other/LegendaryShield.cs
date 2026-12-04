@@ -47,26 +47,11 @@ namespace StarsAbove.Items.Weapons.Other
 			Item.value = Item.buyPrice(gold: 1);           //The value of the weapon
             Item.accessory = true;
 		}
-        //SoundEngine.PlaySound(StarsAboveAudio.SFX_electroSmack, Player.Center);
         public override void UpdateAccessory(Player player, bool hideVisual)
-        {
-            
-            base.UpdateAccessory(player, hideVisual);
-        }
-        public override void UpdateEquip(Player player)
         {
             player.aggro += 5;
             player.GetModPlayer<WeaponPlayer>().LegendaryShieldEquippedAsAccessory = true;
             player.GetModPlayer<LegendaryShieldDashPlayer>().DashAccessoryEquipped = true;
-            if (player.HasBuff(BuffType<HeroicCurse>()))
-            {
-
-            }
-            else
-            {
-                player.GetDamage(DamageClass.Generic) -= 0.4f;
-
-            }
             if (player.HasBuff(BuffID.OnFire) ||
                 player.HasBuff(BuffID.OnFire3) ||
                 player.HasBuff(BuffID.Burning) ||               
@@ -77,10 +62,13 @@ namespace StarsAbove.Items.Weapons.Other
                 player.HasBuff(BuffID.Frostburn2) ||
                 player.HasBuff(BuffID.Electrified))
             {
-
                 player.AddBuff(BuffType<HeroicCurse>(), 2);
             }
-            base.UpdateEquip(player);
+            if (!player.HasBuff(BuffType<HeroicCurse>()))
+            {
+                player.GetDamage(DamageClass.Generic) -= 0.4f;
+            }
+            base.UpdateAccessory(player, hideVisual);
         }
         int randomBuff;
         public override void HoldItem(Player player)
@@ -146,7 +134,7 @@ namespace StarsAbove.Items.Weapons.Other
                 Dust.NewDust(player.Center, 0, 0, DustID.GemEmerald, 0f + Main.rand.Next(-7, 7), 0f + Main.rand.Next(-7, 7), 150, default(Color), 0.7f);
             }
             player.AddBuff(BuffType<LegendaryShieldRaised>(), 120);
-            player.AddBuff(BuffType<LegendaryShieldRaisedCooldown>(), 10 * 60);
+            player.AddBuff(BuffType<LegendaryShieldRaisedCooldown>(), 6 * 60);
 			return base.UseItem(player);
         }
 

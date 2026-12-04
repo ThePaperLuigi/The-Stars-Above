@@ -1,9 +1,12 @@
 using Microsoft.Xna.Framework;
+using StarsAbove.Items.Consumables;
+using StarsAbove.NPCs.GoddessOfMemory;
 using StarsAbove.Subworlds;
 using SubworldLibrary;
 using System;
 using System.IO;
 using Terraria;
+using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -11,10 +14,32 @@ namespace StarsAbove.Systems
 {
     public class GoddessOfMemoryArenaSystem : ModSystem
     {
+        internal const byte EntrancePacketId = 5;
+        internal const int FocusTicks = 45;
+        internal const int FireworkTicks = 120;
+        internal const int ReleaseTicks = 30;
+        private const int SpawnTick = FocusTicks + FireworkTicks;
+        private const int EntranceTicks = SpawnTick + ReleaseTicks;
+
+        private enum Message : byte
+        {
+            Entrance = 1,
+            RequestSummon
+        }
+
+        internal static Vector2 FocusPosition { get; private set; }
+        internal static int ElapsedTicks { get; private set; } = -1;
+        internal static bool HasSpawned { get; private set; }
+
         public static bool IsActive => SubworldSystem.IsActive<GoddessOfMemorySubworld>();
         public static bool ActiveIsPhase { get; private set; }
         public static int ActiveArena { get; private set; } = 1;
         public static Vector2 ActiveCenter => GetArenaCenter(ActiveIsPhase, ActiveArena);
+
+        private static Vector2 GetInitialBossCenter()
+        {
+            return FindLandingCenter(GetArenaCenter(false, 1), GoddessOfMemoryBoss.HitboxSize, GoddessOfMemoryBoss.HitboxSize);
+        }
 
         public static Vector2 GetArenaCenter(bool isPhase, int arena)
         {
@@ -40,7 +65,7 @@ namespace StarsAbove.Systems
                 switch (arena)
                 {
                     case 2:
-                        centerY = Main.maxTilesY - 131;
+                        centerY = Main.maxTilesY - 131;//Maybe should not hardcode for other layers?
                         break;
                     case 3:
                         centerX -= 2400;
@@ -87,7 +112,7 @@ namespace StarsAbove.Systems
             UpdateSpawnPoint();
             ApplyArenaTime();
             SynchronizeArena();
-
+            //Teleport everonye to the arena
             for (int i = 0; i < Main.maxPlayers; i++)
             {
                 Player player = Main.player[i];
@@ -114,7 +139,7 @@ namespace StarsAbove.Systems
             {
                 RemoteClient.CheckSection(player.whoAmI, position);
             }
-
+            //Remove anything that might mess up the teleport. May add this to other boss teleports, but lazy
             player.RemoveAllGrapplingHooks();
             player.Teleport(position, TeleportationStyleID.RodOfDiscord);
             player.velocity = Vector2.Zero;
@@ -153,7 +178,7 @@ namespace StarsAbove.Systems
             bool dusk = ActiveIsPhase ? ActiveArena == 2 : ActiveArena == 4 || ActiveArena == 6;
             bool morning = !ActiveIsPhase && ActiveArena == 3;
             Main.dayTime = !midnight;
-            Main.time = midnight ? 16200 : dusk ? Main.dayLength - 1800 : morning ? 5400 : 27000;
+            Main.time = midnight ? 16200 : dusk ? Main.dayLength - 1800 : morning ? 5400 : 27000;//Is there a better way of doing this?
         }
 
         private static void UpdateSpawnPoint()
@@ -175,12 +200,14 @@ namespace StarsAbove.Systems
         {
             ActiveIsPhase = false;
             ActiveArena = 1;
+            ResetEntrance();
         }
 
         public override void OnWorldUnload()
         {
             ActiveIsPhase = false;
             ActiveArena = 1;
+            ResetEntrance();
         }
 
         public override void PreUpdateTime()
@@ -210,6 +237,146 @@ namespace StarsAbove.Systems
             {
                 UpdateSpawnPoint();
                 ApplyArenaTime();
+            }
+        }
+
+        private void ResetEntrance()
+        {
+            FocusPosition = Vector2.Zero;
+            ElapsedTicks = -1;
+            HasSpawned = false;
+        }
+
+        internal static void RequestSummon()
+        {
+            ModPacket packet = StarsAbove.Instance.GetPacket();
+            packet.Write(EntrancePacketId);
+            packet.Write((byte)Message.RequestSummon);
+            packet.Send();
+        }
+
+        public override void PostUpdateEverything()
+        {//In singleplayer, autospawn the boss. Multiplayer needs to use the boss item again (Remember to write that in the description)
+            if (!IsActive || Main.gameMenu)
+            {
+                return;
+            }
+
+            if (ElapsedTicks < 0)
+            {
+                if (Main.netMode == NetmodeID.SinglePlayer && !HasSpawned && !Main.LocalPlayer.dead && !Main.LocalPlayer.ghost)
+                {
+                    HasSpawned = NPC.AnyNPCs(ModContent.NPCType<GoddessOfMemoryBoss>());
+                    if (!HasSpawned)
+                    {
+                        StartEntrance();
+                    }
+                }
+
+                return;
+            }
+
+            if (++ElapsedTicks >= EntranceTicks)
+            {
+                ElapsedTicks = -1;
+            }
+            else if (ElapsedTicks == SpawnTick && Main.netMode != NetmodeID.MultiplayerClient)
+            {
+                SpawnBoss();
+            }
+        }
+
+        private void StartEntrance()
+        {
+            FocusPosition = GetInitialBossCenter();
+            ElapsedTicks = 0;
+            SendEntrance();
+        }
+
+        private void SpawnBoss()
+        {
+            int bossType = ModContent.NPCType<GoddessOfMemoryBoss>();
+            HasSpawned = NPC.AnyNPCs(bossType);
+            if (!HasSpawned)
+            {
+                Player target = FindSpawnTarget();
+                if (target != null)
+                {
+                    int npcIndex = NPC.NewNPC(new EntitySource_BossSpawn(target), (int)FocusPosition.X,
+                        (int)FocusPosition.Y + GoddessOfMemoryBoss.HitboxSize / 2, bossType, Target: target.whoAmI);
+                    HasSpawned = npcIndex < Main.maxNPCs;
+                    if (HasSpawned && Main.netMode == NetmodeID.Server)
+                    {
+                        NetMessage.SendData(MessageID.SyncNPC, number: npcIndex);
+                    }
+                }
+            }
+
+            SendEntrance();
+        }
+
+        private static Player FindSpawnTarget()
+        {
+            Player target = null;
+            float closestDistance = float.MaxValue;
+            for (int i = 0; i < Main.maxPlayers; i++)
+            {
+                Player player = Main.player[i];
+                if (!player.active || player.dead || player.ghost)
+                {
+                    continue;
+                }
+
+                float distance = Vector2.DistanceSquared(player.Center, FocusPosition);
+                if (distance < closestDistance)
+                {
+                    target = player;
+                    closestDistance = distance;
+                }
+            }
+
+            return target;
+        }
+
+        private void SendEntrance()
+        {
+            if (Main.netMode != NetmodeID.Server)
+            {
+                return;
+            }
+
+            ModPacket packet = Mod.GetPacket();
+            packet.Write(EntrancePacketId);
+            packet.Write((byte)Message.Entrance);
+            packet.Write((short)ElapsedTicks);
+            packet.Write(FocusPosition.X);
+            packet.Write(FocusPosition.Y);
+            packet.Send();
+        }
+
+        internal void HandleEntrancePacket(BinaryReader reader, int whoAmI)
+        {
+            if (!IsActive)
+            {
+                return;
+            }
+            //With help from other mods on github. I hate working with Terraria packets (Thank you unity for having multiplayer assets I can buy)
+            bool fromClient = (uint)whoAmI < Main.maxPlayers;
+            switch ((Message)reader.ReadByte())
+            {
+                case Message.Entrance when Main.netMode == NetmodeID.MultiplayerClient:
+                    ElapsedTicks = reader.ReadInt16();
+                    FocusPosition = new Vector2(reader.ReadSingle(), reader.ReadSingle());
+                    break;
+                case Message.RequestSummon when Main.netMode == NetmodeID.Server && fromClient:
+                    Player player = Main.player[whoAmI];
+                    if (ElapsedTicks < 0 && player.active && !player.dead && !player.ghost &&
+                        player.HasItem(ModContent.ItemType<GoddessOfMemorySubworldTestItem>()) &&
+                        !NPC.AnyNPCs(ModContent.NPCType<GoddessOfMemoryBoss>()))
+                    {
+                        StartEntrance();
+                    }
+                    break;
             }
         }
     }

@@ -113,6 +113,9 @@ namespace StarsAbove.Systems
 
         public bool DisableWeaponCutIns;
 
+        [DefaultValue(true)]
+        public bool ShowShortTooltipsByDefault;
+
         //[Label("Show mod origin in tooltip")]
         //public bool ShowModOriginTooltip;
 

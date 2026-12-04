@@ -12,6 +12,7 @@ using StarsAbove.Items.Weapons.Magic;
 using StarsAbove.Items.Essences;
 using StarsAbove.Prefixes;
 using SubworldLibrary;
+using System;
 using System.Collections.Generic;
 using Terraria;
 using Terraria.ID;
@@ -777,16 +778,64 @@ namespace StarsAbove.Systems
                 //
             }
 
-            if (item.ModItem?.Mod == ModLoader.GetMod("StarsAbove") && item.damage > 0)
+            ModifyWeaponDescription(item, tooltips);
+        }
+
+        private void ModifyWeaponDescription(Item item, List<TooltipLine> tooltips)
+        {
+            if (item.ModItem?.Mod != Mod)
             {
-
-
+                return;
             }
 
-            //if (tooltip.Name.Equals("Tooltip0"))
+            string shortTooltipKey = $"Items.{item.ModItem.Name}.ShortTooltip";
+            if (!Language.Exists(Mod.GetLocalizationKey(shortTooltipKey)))
+            {
+                return;
+            }
 
+            string shortTooltip = LangHelper.GetTextValue(shortTooltipKey);
+            if (string.IsNullOrWhiteSpace(shortTooltip))
+            {
+                return;
+            }
 
+            int descriptionIndex = tooltips.FindLastIndex(line => IsDescriptionLine(line) && line.Visible);
+            if (descriptionIndex < 0)
+            {
+                return;
+            }
 
+            int insertIndex = descriptionIndex + 1;
+            bool shortByDefault = GetInstance<StarsAboveConfigClient>().ShowShortTooltipsByDefault;
+            bool actionKeyHeld = StarsAbove.weaponActionKey?.Current == true;
+            if (shortByDefault != actionKeyHeld)
+            {
+                foreach (TooltipLine line in tooltips)
+                {
+                    if (IsDescriptionLine(line))
+                    {
+                        line.Hide();
+                    }
+                }
+
+                string[] shortLines = shortTooltip.Trim().ReplaceLineEndings("\n").Split('\n');
+                for (int i = 0; i < shortLines.Length; i++)
+                {
+                    tooltips.Insert(insertIndex++, new TooltipLine(Mod, $"TooltipShort{i}", shortLines[i]));
+                }
+            }
+
+            if (!actionKeyHeld)
+            {
+                string hintKey = shortByDefault ? "Common.ShowFullWeaponDescription" : "Common.ShowShortWeaponDescription";
+                tooltips.Insert(insertIndex, new TooltipLine(Mod, "TooltipWeaponDescriptionHint", LangHelper.GetTextValue(hintKey)) { OverrideColor = Color.LightYellow });
+            }
+
+            static bool IsDescriptionLine(TooltipLine line)
+            {
+                return line.Mod == "Terraria" && line.Name.StartsWith("Tooltip", StringComparison.Ordinal);
+            }
         }
 
         public DamageClass getOldDamageClass()

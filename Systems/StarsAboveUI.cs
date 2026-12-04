@@ -494,6 +494,11 @@ namespace StarsAbove.Systems
 
 
         }
+        public override void OnWorldUnload()
+        {
+            CutsceneUI?.ResetGoddessOfMemoryCutscene();
+        }
+
         public override void UpdateUI(GameTime gameTime)
         {
 

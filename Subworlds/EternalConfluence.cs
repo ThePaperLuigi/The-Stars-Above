@@ -4,7 +4,6 @@ using Terraria.WorldBuilding;
 using System.Collections.Generic;
 using Terraria.ModLoader;
 using Terraria.GameContent.Generation;
-using StarsAbove.Systems;
 using Terraria.IO;
 
 namespace StarsAbove.Subworlds
@@ -62,21 +61,6 @@ namespace StarsAbove.Subworlds
             Main.moonPhase = 4;
             base.OnEnter();
         }
-        public override void OnExit()
-        {
-            DownedBossSystem.downedTsuki = SubworldSystem.ReadCopiedWorldData<bool>(nameof(DownedBossSystem.downedTsuki));
-
-            base.OnExit();
-        }
-        public override void CopySubworldData()
-        {
-            SubworldSystem.CopyWorldData(nameof(DownedBossSystem.downedTsuki), DownedBossSystem.downedTsuki);
-        }
-        public override void ReadCopiedSubworldData()
-        {
-            DownedBossSystem.downedTsuki = SubworldSystem.ReadCopiedWorldData<bool>(nameof(DownedBossSystem.downedTsuki));
-        }
-
         public override void OnLoad()
         {
 

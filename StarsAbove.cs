@@ -234,6 +234,17 @@ namespace StarsAbove
 					}
 
 					break;
+				case DownedBossSystem.SubworldBossDefeatedPacket:
+					if (Main.netMode == NetmodeID.Server && SubworldSystem.Current == null && whoAmI >= Main.maxPlayers)
+					{
+						var boss = (DownedBossSystem.SubworldBoss)reader.ReadByte();
+						Main.QueueMainThreadAction(() => DownedBossSystem.ApplySubworldBossDefeatsAndSync(boss));
+					}
+
+					break;
+				case GoddessOfMemoryArenaSystem.EntrancePacketId:
+					ModContent.GetInstance<GoddessOfMemoryArenaSystem>().HandleEntrancePacket(reader, whoAmI);
+					break;
 				default:
 					Logger.WarnFormat("StarsAbove: Unknown Message type: {0}", msgType);
 					break;
@@ -287,6 +298,9 @@ namespace StarsAbove
 
 					case "downedTsukiyomi":
 						return DownedBossSystem.downedTsuki;
+
+					case "downedGoddessOfMemory":
+						return DownedBossSystem.downedGoddessOfMemory;
 
 				}
 			}

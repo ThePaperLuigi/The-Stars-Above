@@ -257,7 +257,7 @@ namespace StarsAbove.UI.Cosmoturgy
 					
 					if(atleastOneMemory)
                     {
-						if (_weaponSlot.Item.GetGlobalItem<ItemMemorySystem>().memoryCount > 0)//If the weapon already has a memory
+						if (_weaponSlot.Item.type != ItemType<LegendaryShield>() && _weaponSlot.Item.GetGlobalItem<ItemMemorySystem>().memoryCount > 0)
 						{
 							Main.LocalPlayer.GetModPlayer<CosmoturgyPlayer>().description = LangHelper.GetTextValue($"UIElements.Cosmoturgy.ConfirmImprintOverwrite", Main.LocalPlayer);
 							return;
@@ -293,29 +293,13 @@ namespace StarsAbove.UI.Cosmoturgy
 			{
                 if (_weaponSlot.Item.type == ModContent.ItemType<LegendaryShield>())
                 {
-                    if (!_affixSlot1.Item.IsAir)
+                    var shieldMemories = _weaponSlot.Item.GetGlobalItem<ItemMemorySystem>();
+                    bool absorbedMemory = AbsorbMemory(_affixSlot1.Item, shieldMemories);
+                    absorbedMemory |= AbsorbMemory(_affixSlot2.Item, shieldMemories);
+                    absorbedMemory |= AbsorbMemory(_affixSlot3.Item, shieldMemories);
+                    if (!absorbedMemory)
                     {
-                        if (_affixSlot1.Item.GetGlobalItem<ItemMemorySystem>().isMemory)
-                        {
-                            _weaponSlot.Item.GetGlobalItem<ItemMemorySystem>().legendaryShieldMemories.Add(GetMemoryID(_affixSlot1.Item));
-                            _affixSlot1.Item.TurnToAir();
-                        }
-                    }
-                    if (!_affixSlot2.Item.IsAir)
-                    {
-                        if (_affixSlot2.Item.GetGlobalItem<ItemMemorySystem>().isMemory)
-                        {
-                            _weaponSlot.Item.GetGlobalItem<ItemMemorySystem>().legendaryShieldMemories.Add(GetMemoryID(_affixSlot2.Item));
-                            _affixSlot2.Item.TurnToAir();
-                        }
-                    }
-                    if (!_affixSlot3.Item.IsAir)
-                    {
-                        if (_affixSlot3.Item.GetGlobalItem<ItemMemorySystem>().isMemory)
-                        {
-                            _weaponSlot.Item.GetGlobalItem<ItemMemorySystem>().legendaryShieldMemories.Add(GetMemoryID(_affixSlot3.Item));
-                            _affixSlot3.Item.TurnToAir();
-                        }
+                        return;
                     }
                     SoundEngine.PlaySound(SoundID.Item29);
                     Main.LocalPlayer.GetModPlayer<CosmoturgyPlayer>().imbueSuccessAnimationTimer = 1f;
@@ -354,6 +338,24 @@ namespace StarsAbove.UI.Cosmoturgy
                 
 			}
 		}
+        private bool AbsorbMemory(Item item, ItemMemorySystem shieldMemories)
+        {
+            if (item.IsAir)
+            {
+                return false;
+            }
+
+            int memory = GetMemoryID(item);
+            if (memory == 0 || !item.GetGlobalItem<ItemMemorySystem>().isMemory)
+            {
+                return false;
+            }
+
+            shieldMemories.legendaryShieldMemories.Add(memory);
+            item.TurnToAir();
+            return true;
+        }
+
 		private Dictionary<int, int> memoryIDs = new Dictionary<int, int>
 		{
 			{ItemType<ChoiceGlasses>(), 1 },

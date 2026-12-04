@@ -34,9 +34,19 @@ namespace StarsAbove.Items.Consumables
 
         public override bool CanUseItem(Player player)
         {
-            return GoddessOfMemoryArenaSystem.IsActive
-                ? !NPC.AnyNPCs(ModContent.NPCType<GoddessOfMemoryBoss>())
-                : GoddessOfMemorySubworld.SupportsArenaStructures;
+            if (!GoddessOfMemoryArenaSystem.IsActive)
+            {
+                return GoddessOfMemorySubworld.SupportsArenaStructures;
+            }
+
+            if (NPC.AnyNPCs(ModContent.NPCType<GoddessOfMemoryBoss>()))
+            {
+                return false;
+            }
+
+            return Main.netMode == NetmodeID.SinglePlayer
+                ? GoddessOfMemoryArenaSystem.HasSpawned
+                : GoddessOfMemoryArenaSystem.ElapsedTicks < 0;
         }
 
         public override bool? UseItem(Player player)
@@ -46,24 +56,22 @@ namespace StarsAbove.Items.Consumables
                 return true;
             }
 
+            if (!CanUseItem(player))
+            {
+                return false;
+            }
+
             if (!GoddessOfMemoryArenaSystem.IsActive)
             {
                 SubworldSystem.Enter<GoddessOfMemorySubworld>();
             }
+            else if (Main.netMode == NetmodeID.MultiplayerClient)
+            {
+                GoddessOfMemoryArenaSystem.RequestSummon();
+            }
             else
             {
-                int type = ModContent.NPCType<GoddessOfMemoryBoss>();
-                if (!NPC.AnyNPCs(type))
-                {
-                    if (Main.netMode == NetmodeID.MultiplayerClient)
-                    {
-                        NetMessage.SendData(MessageID.SpawnBossUseLicenseStartEvent, number: player.whoAmI, number2: type);
-                    }
-                    else
-                    {
-                        NPC.SpawnOnPlayer(player.whoAmI, type);
-                    }
-                }
+                NPC.SpawnOnPlayer(player.whoAmI, ModContent.NPCType<GoddessOfMemoryBoss>());
             }
 
             return true;

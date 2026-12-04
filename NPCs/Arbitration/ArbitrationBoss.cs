@@ -140,22 +140,15 @@ namespace StarsAbove.NPCs.Arbitration
 		}
         public override void BossLoot(ref string name, ref int potionType)
         {
-
             potionType = ItemID.GreaterHealingPotion;
-
-
-            if (!DownedBossSystem.downedArbiter)
-            {
-                DownedBossSystem.downedArbiter = true;
-                if (Main.netMode == NetmodeID.Server)
-                {
-                    NetMessage.SendData(MessageID.WorldData); // Immediately inform clients of new world state.
-                }
-            }
-
-
             base.BossLoot(ref name, ref potionType);
         }
+
+        public override void OnKill()
+        {
+            DownedBossSystem.RecordSubworldBossDefeat(DownedBossSystem.SubworldBoss.Arbitration);
+        }
+
         public override bool CheckDead()
 		{
 			if (NPC.ai[0] != (float)ActionState.Dying) //If the boss is defeated, but the death animation hasn't played yet, play the death animation.
@@ -440,11 +433,6 @@ namespace StarsAbove.NPCs.Arbitration
 				
 
 
-				DownedBossSystem.downedArbiter = true;				
-				if (Main.netMode == NetmodeID.Server)
-				{
-					NetMessage.SendData(MessageID.WorldData); // Immediately inform clients of new world state.
-				}
 				/*
 				if (modPlayer.tsukiyomiDialogue == 0)
 				{

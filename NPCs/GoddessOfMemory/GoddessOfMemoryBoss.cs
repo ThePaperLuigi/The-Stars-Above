@@ -29,6 +29,11 @@ namespace StarsAbove.NPCs.GoddessOfMemory
         private int lastIntermission;
         private bool onlyOnePlayerAlive;
 
+        internal const int CutsceneFadeTicks = 30;
+        internal const int IntroCutsceneDuration = 230;
+        internal int IntroCutsceneTicksRemaining { get; private set; }
+
+        internal const int HitboxSize = 100;
         public const int IdleFrameDuration = 10;
         public int AttackTimer = 120;
         public bool SuppressCastSprite;
@@ -79,8 +84,8 @@ namespace StarsAbove.NPCs.GoddessOfMemory
             NPC.damage = 20;
             NPC.defense = 125;
             NPC.knockBackResist = 0f;
-            NPC.width = 100;
-            NPC.height = 100;
+            NPC.width = HitboxSize;
+            NPC.height = HitboxSize;
             NPC.scale = 1f;
             NPC.npcSlots = 1f;
             NPC.aiStyle = -1;
@@ -117,7 +122,9 @@ namespace StarsAbove.NPCs.GoddessOfMemory
             {
                 GoddessOfMemoryArenaSystem.ChangeArena(NPC, false, 1);
             }
-
+            //start the OGV cutscene. Played here instead of on Subworld entry to try and fix desync issue
+            IntroCutsceneTicksRemaining = IntroCutsceneDuration;
+            NPC.dontTakeDamage = true;
             NPC.netUpdate = true;
         }
 
@@ -174,6 +181,29 @@ namespace StarsAbove.NPCs.GoddessOfMemory
 
             GoddessOfMemoryArenaSystem.ChangeArena(NPC, isPhase, arena);
             NPC.netUpdate = true;
+        }
+
+        private bool UpdateIntroCutscene()
+        {
+            if (IntroCutsceneTicksRemaining <= 0)
+            {
+                return false;
+            }
+
+            NPC.noGravity = true;
+            NPC.velocity = Vector2.Zero;
+            IntroCutsceneTicksRemaining--;
+
+            if (IntroCutsceneTicksRemaining == 0)
+            {
+                NPC.dontTakeDamage = false;
+                if (Main.netMode != NetmodeID.MultiplayerClient)
+                {
+                    NPC.netUpdate = true;
+                }
+            }
+
+            return true;
         }
 
         internal void BeginHammerOfRecognition()
@@ -270,6 +300,11 @@ namespace StarsAbove.NPCs.GoddessOfMemory
             return true;
         }
 
+        public override void OnKill()
+        {
+            DownedBossSystem.RecordSubworldBossDefeat(DownedBossSystem.SubworldBoss.GoddessOfMemory);
+        }
+
         public override void SendExtraAI(BinaryWriter writer)
         {
             writer.Write(AI_CastTimer);
@@ -277,6 +312,7 @@ namespace StarsAbove.NPCs.GoddessOfMemory
             writer.Write(SpearChargeDestination.X);
             writer.Write(SpearChargeDestination.Y);
             writer.Write(CandleOfPromiseSide);
+            writer.Write(IntroCutsceneTicksRemaining);
         }
 
         public override void ReceiveExtraAI(BinaryReader reader)
@@ -285,11 +321,16 @@ namespace StarsAbove.NPCs.GoddessOfMemory
             onlyOnePlayerAlive = reader.ReadBoolean();
             SpearChargeDestination = new Vector2(reader.ReadSingle(), reader.ReadSingle());
             CandleOfPromiseSide = reader.ReadInt32();
+            IntroCutsceneTicksRemaining = reader.ReadInt32();
+            NPC.dontTakeDamage = IntroCutsceneTicksRemaining > 0 || AI_State == (float)ActionState.Dying;
         }
 
         public override void AI()
         {
-            Lighting.AddLight(NPC.Center, Vector3.One);
+            if (IntroCutsceneTicksRemaining <= 0)
+            {
+                Lighting.AddLight(NPC.Center, Vector3.One);
+            }
 
             if (IsSpearCharging)
             {
@@ -316,7 +357,8 @@ namespace StarsAbove.NPCs.GoddessOfMemory
             }
 
             FindTargetPlayer();
-            if (IfAllPlayersAreDead())
+            bool noLivingTarget = IfAllPlayersAreDead();
+            if (!NPC.active || UpdateIntroCutscene() || noLivingTarget)
             {
                 return;
             }
@@ -541,6 +583,11 @@ namespace StarsAbove.NPCs.GoddessOfMemory
 
         public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
+            if (IntroCutsceneTicksRemaining > 0)
+            {
+                return false;
+            }
+
             Projectile sprite = FindActiveSprite();
             Texture2D godRays = ModContent.Request<Texture2D>("StarsAbove/Effects/GodRays").Value;
             Vector2 drawPosition = NPC.Center - screenPos;
@@ -622,7 +669,7 @@ namespace StarsAbove.NPCs.GoddessOfMemory
             NPC.spriteDirection = NPC.direction;
             bool isCasting = !SuppressCastSprite && (AI_State == (float)ActionState.Casting || AI_State == (float)ActionState.PersistentCast);
 
-            if (isCasting)
+            if (IntroCutsceneTicksRemaining > 0 || isCasting)
             {
                 NPC.frameCounter = 0;
                 NPC.frame.Y = (int)Frame.Casting * frameHeight;

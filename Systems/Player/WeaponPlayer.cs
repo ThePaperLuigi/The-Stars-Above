@@ -3557,7 +3557,7 @@ namespace StarsAbove.Systems
                     NPC npc = Main.npc[i];
                     if (npc.active && npc.Distance(Player.Center) < 1000 && npc.CanBeChasedBy())
                     {
-                        npc.SimpleStrikeNPC(info.Damage * (1 + Player.statDefense/150), 0, false, 0, DamageClass.Generic, false, 0);
+                        npc.SimpleStrikeNPC((int)(info.Damage * (1f + Player.statDefense / 150f)), 0, false, 0, DamageClass.Generic, false, 0);
                         for (int d = 0; d < 16; d++)
                         {
                             Dust.NewDust(npc.Center, 0, 0, DustID.GemEmerald, 0f + Main.rand.Next(-7, 7), 0f + Main.rand.Next(-7, 7), 150, default(Color), 0.7f);
@@ -3565,7 +3565,10 @@ namespace StarsAbove.Systems
                     }
                 }
                 SoundEngine.PlaySound(SoundID.DD2_MonkStaffGroundImpact, Player.Center);
-                Player.Heal(info.SourceDamage);
+                if (info.Damage >= Player.statLife)
+                {
+                    HealFromLegendaryShield(info.SourceDamage);
+                }
             }
             if (RebellionHeld)
             {
@@ -3609,6 +3612,19 @@ namespace StarsAbove.Systems
 
             }
             base.OnHurt(info);
+        }
+        public override void PostHurt(Player.HurtInfo info)
+        {
+            if (Player.HasBuff(BuffType<LegendaryShieldRaised>()))
+            {
+                HealFromLegendaryShield(info.SourceDamage);
+            }
+            base.PostHurt(info);
+        }
+        private void HealFromLegendaryShield(int sourceDamage)
+        {
+            Player.ClearBuff(BuffType<LegendaryShieldRaised>());
+            Player.Heal(sourceDamage);
         }
         public override bool ImmuneTo(PlayerDeathReason damageSource, int cooldownCounter, bool dodgeable)
         {

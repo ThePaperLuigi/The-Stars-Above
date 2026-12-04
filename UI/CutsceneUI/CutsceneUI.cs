@@ -3,6 +3,7 @@ using Microsoft.Xna.Framework.Media;
 using Terraria.UI;
 using Terraria.GameContent;
 using ReLogic.Content;
+using StarsAbove.NPCs.GoddessOfMemory;
 using StarsAbove.Systems;
 using static Terraria.ModLoader.ModContent;
 
@@ -27,6 +28,10 @@ namespace StarsAbove.UI.CutsceneUI
         private UIVideo _starfarerIntroVideo;
         private UIVideo _asphodeneFFVideo;
         private UIVideo _eridaniFFVideo;
+        private UIVideo _goddessOfMemoryIntroVideo;
+        private GoddessOfMemoryBoss _goddessOfMemoryCutsceneBoss;
+        private Color _goddessOfMemoryFadeColor;
+        private float _goddessOfMemoryFadeAlpha;
 
         // ----- Asset cache -----
         private readonly static Asset<Texture2D> _edinGenesisQuasarTransitionTexture = Request<Texture2D>("StarsAbove/UI/CutsceneUI/EdinGenesisQuasarTransition");
@@ -97,6 +102,10 @@ namespace StarsAbove.UI.CutsceneUI
             _eridaniFFVideo.Left.Set(0f, 0f);
             _eridaniFFVideo.Width.Set(0f, 1f);
             _eridaniFFVideo.Height.Set(0f, 1f);
+
+            _goddessOfMemoryIntroVideo = new UIVideo(Request<Video>("StarsAbove/Video/GoddessOfMemoryIntro")) { IntroColor = Color.White };
+            _goddessOfMemoryIntroVideo.Width.Set(0f, 1f);
+            _goddessOfMemoryIntroVideo.Height.Set(0f, 1f);
 		}
 
 		protected override void DrawSelf(SpriteBatch spriteBatch) 
@@ -182,6 +191,11 @@ namespace StarsAbove.UI.CutsceneUI
                     SpriteEffects.None,
                     0);
             }
+
+            if (_goddessOfMemoryFadeAlpha > 0f)
+            {
+                spriteBatch.Draw(TextureAssets.MagicPixel.Value, dimensions.ToRectangle(), _goddessOfMemoryFadeColor * _goddessOfMemoryFadeAlpha);
+            }
         }
 
         public override void Update(GameTime gameTime)
@@ -216,7 +230,69 @@ namespace StarsAbove.UI.CutsceneUI
             BossPlayer.WhiteAlpha -= 0.01f;
             BossPlayer.BlackAlpha -= 0.01f;
 
+            UpdateGoddessOfMemoryCutscene();
             base.Update(gameTime);
+        }
+
+        private void UpdateGoddessOfMemoryCutscene()
+        {
+            int bossIndex = NPC.FindFirstNPC(NPCType<GoddessOfMemoryBoss>());
+            var boss = bossIndex >= 0 ? Main.npc[bossIndex].ModNPC as GoddessOfMemoryBoss : null;
+            int remainingTicks = boss?.IntroCutsceneTicksRemaining ?? 0;
+            if (remainingTicks <= 0)
+            {
+                ResetGoddessOfMemoryCutscene();
+                return;
+            }
+
+            UIVideo video = _goddessOfMemoryIntroVideo;
+            int elapsedTicks = GoddessOfMemoryBoss.IntroCutsceneDuration - remainingTicks;
+            const int fadeTicks = GoddessOfMemoryBoss.CutsceneFadeTicks;
+            if (boss != _goddessOfMemoryCutsceneBoss)
+            {
+                ResetGoddessOfMemoryCutscene();
+                if (elapsedTicks >= fadeTicks)
+                {
+                    return;
+                }
+
+                _goddessOfMemoryCutsceneBoss = boss;
+                _area.Append(video);
+            }
+
+            if (remainingTicks <= fadeTicks || video.FinishedVideo || video.Parent == null)
+            {
+                RemoveGoddessOfMemoryIntroVideo();
+                _goddessOfMemoryFadeColor = Color.Black;
+                _goddessOfMemoryFadeAlpha = MathHelper.Clamp(_goddessOfMemoryFadeAlpha - 1f / fadeTicks, 0f, 1f);
+            }
+            else if (elapsedTicks < fadeTicks && !video.PlaybackRequested)
+            {
+                _goddessOfMemoryFadeColor = video.IntroColor;
+                _goddessOfMemoryFadeAlpha = MathHelper.Clamp(elapsedTicks / (float)fadeTicks, 0f, 1f);
+            }
+            else
+            {
+                video.PlaybackRequested = true;
+                _goddessOfMemoryFadeColor = Color.Black;
+                _goddessOfMemoryFadeAlpha = 1f;
+            }
+        }
+
+        internal void ResetGoddessOfMemoryCutscene()
+        {
+            RemoveGoddessOfMemoryIntroVideo();
+            _goddessOfMemoryCutsceneBoss = null;
+            _goddessOfMemoryFadeAlpha = 0f;
+        }
+
+        private void RemoveGoddessOfMemoryIntroVideo()
+        {
+            if (_goddessOfMemoryIntroVideo?.Parent != null)
+            {
+                _goddessOfMemoryIntroVideo.Remove();
+                _goddessOfMemoryIntroVideo.Deactivate();
+            }
         }
 
         private void AstarteDriver()
