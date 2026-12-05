@@ -39,7 +39,7 @@ namespace StarsAbove.Items.Consumables
                 return GoddessOfMemorySubworld.SupportsArenaStructures;
             }
 
-            if (NPC.AnyNPCs(ModContent.NPCType<GoddessOfMemoryBoss>()))
+            if (GoddessOfMemoryArenaSystem.IsWipeExitPending || NPC.AnyNPCs(ModContent.NPCType<GoddessOfMemoryBoss>()))
             {
                 return false;
             }

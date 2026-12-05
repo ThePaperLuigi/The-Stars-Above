@@ -87,6 +87,7 @@ Mods: {
 
 			Dioskouroi.Clash: 狄俄斯库洛伊互相碰撞，平衡了二者的生命力！
 			Tsukiyomi.FinalPhase: 在你面前的星海旅者解放了她真正的力量，增强了他的攻击能力，但这也让她的防守破绽百出！
+			// GoddessOfMemory.ArenaChange: A lost world is given form...
 			EasterEgg: 你花了不到10秒的时间击败了这个Boss！这也许是一个全新的记录！或者也有可能是你太强大了？
 
 			KissOfDeath: {
@@ -6768,11 +6769,12 @@ Mods: {
 			DeathInFourActs: 四幕之内的死亡
 			HypertunedDeathInFourActs: 超调谐·四幕之内的死亡
 			// GoddessOfMemoryTeleportToPlayer: Starskip
-			// ArenaChangeIntermission: Subspace Shift
-			// ArenaChangePhase: Subspace Shift
+			// ArenaChangeIntermission: A World Remembered
+			// ArenaChangePhase: A World Remembered
 			// Constellation: Constellation
 			// ChasingConstellation: Chasing Constellation
 			// StarryConstellation: Starry Constellation
+			// TheStarsAbove: The Stars Above
 			// SpreadOutWarning: Spread out!
 			// EdictOfTheEnd: Edict Of The End
 			// HammerOfRecognition: Hammer of Recognition
@@ -15494,6 +15496,7 @@ Mods: {
 			// GoddessOfMemorySpearCharge.DisplayName: Goddess Of Memory Spear Charge
 			// ThirteenthArcanaEvoker.DisplayName: Thirteenth Arcana Evoker
 			// ThirteenthArcanaThanatos.DisplayName: Thirteenth Arcana Thanatos
+			// GoddessOfMemoryBehindHeadEffect.DisplayName: Goddess Of Memory Behind Head Effect
 		}
 
 		Buffs: {

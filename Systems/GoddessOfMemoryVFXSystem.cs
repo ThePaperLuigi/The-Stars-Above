@@ -18,9 +18,23 @@ namespace StarsAbove.Systems
     public class GoddessOfMemoryVFXSystem : ModSystem
     {
         private const int ArenaSearchRadius = 160;
+        private const float FinalBackgroundScrollSeconds = 120f;
         private readonly List<Point> arenaTiles = new List<Point>();
+        private readonly List<Action> deferredFinalArenaDraws = new List<Action>();
         private GoddessOfMemoryScreenShaderData shader;
         private Asset<Texture2D> emptyTexture;
+        private Asset<Texture2D> finalBackgroundTexture;
+        private Asset<Texture2D> finalForegroundTexture;
+        private Asset<Effect> finalReflectionEffect;
+        private RenderTarget2D finalArenaTerrain;
+        private RenderTarget2D finalArenaActors;
+        private RenderTargetBinding[] finalArenaOutput;
+        private Viewport finalArenaViewport;
+        private Rectangle finalArenaScissor;
+        private Action deferredFinalArenaMap;
+        private bool finalArenaCompositeReady;
+        private bool drawingFinalArenaTerrain;
+        private bool drawingFinalArenaActors;
         private bool active;
         private Point lastSearchPosition;
         private int arenaSearchTimer;
@@ -38,6 +52,9 @@ namespace StarsAbove.Systems
 
             shader = new GoddessOfMemoryScreenShaderData(ModContent.Request<Effect>("StarsAbove/Effects/MiscEffectReverse", AssetRequestMode.ImmediateLoad), "ReversePass");
             emptyTexture = ModContent.Request<Texture2D>("StarsAbove/Projectiles/Empty", AssetRequestMode.ImmediateLoad);
+            finalBackgroundTexture = ModContent.Request<Texture2D>("StarsAbove/Projectiles/Bosses/GoddessOfMemory/GoddessOfMemoryBackground", AssetRequestMode.ImmediateLoad);
+            finalForegroundTexture = ModContent.Request<Texture2D>("StarsAbove/Projectiles/Bosses/GoddessOfMemory/MemoryPhaseFinalForegroundBG", AssetRequestMode.ImmediateLoad);
+            finalReflectionEffect = ModContent.Request<Effect>("StarsAbove/Effects/GoddessOfMemoryReflectionEffect", AssetRequestMode.ImmediateLoad);
             drawWaters = typeof(Main).GetMethod("DrawWaters", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null, new[] { typeof(bool) }, null)?.CreateDelegate<Action<Main, bool>>();
             if (drawWaters != null)
             {
@@ -45,11 +62,33 @@ namespace StarsAbove.Systems
             }
             else
             {
-                Mod.Logger.Warn("Goddess of Memory foreground water ordering was not enabled: Main.DrawWaters(bool) was not found.");
+                Mod.Logger.Warn("Goddess of Memory shader broke, check IL");
             }
 
+            IL_Main.DoDraw += AddFinalArenaComposite;
             On_Main.DoDraw += DrawFrame;
+            On_Main.DoDraw_WallsTilesNPCs += DrawArenaTilesAndNPCs;
+            On_Main.DoDraw_WallsAndBlacks += DrawFinalArenaBackground;
             On_Main.DoDraw_Tiles_Solid += DrawBackground;
+            On_Main.DrawCachedNPCs += DrawCachedNPCs;
+            On_Main.DoDraw_DrawNPCsBehindTiles += DrawNPCsBehindTiles;
+            On_Main.DrawMap += DrawMap;
+        }
+
+        private void AddFinalArenaComposite(ILContext il)
+        {
+            finalArenaCompositeReady = false;
+            ILCursor cursor = new ILCursor(il);
+            if (!cursor.TryGotoNext(MoveType.After,
+                instruction => instruction.MatchLdarg0(),
+                instruction => instruction.MatchCall<Main>("DrawInfernoRings")))
+            {
+                Mod.Logger.Warn("Final world draw stage was not found");
+                return;
+            }
+
+            cursor.EmitDelegate<Action>(CompositeFinalArena);
+            finalArenaCompositeReady = true;
         }
 
         private void MoveForegroundWater(ILContext il)
@@ -61,7 +100,7 @@ namespace StarsAbove.Systems
                 instruction => instruction.MatchLdcI4(0),
                 instruction => instruction.MatchCall<Main>("DrawWaters")))
             {
-                Mod.Logger.Warn("Goddess of Memory foreground water ordering was not enabled: the direct foreground water draw was not found in Main.DoDraw.");
+                Mod.Logger.Warn("Goddess of Memory water shader broken");
                 return;
             }
 
@@ -75,7 +114,7 @@ namespace StarsAbove.Systems
                 instruction => instruction.MatchCall<Color>("get_White"),
                 instruction => instruction.MatchCallvirt<SpriteBatch>(nameof(SpriteBatch.Draw))))
             {
-                Mod.Logger.Warn("Goddess of Memory foreground water ordering was not enabled: the cached foreground water draw was not found in Main.DoDraw.");
+                Mod.Logger.Warn("cached foreground water draw was not found in Main.DoDraw");
                 return;
             }
 
@@ -115,6 +154,8 @@ namespace StarsAbove.Systems
             finally
             {
                 foregroundWaterDrawn = false;
+                RestoreFinalArenaOutput();
+                deferredFinalArenaMap = null;
             }
         }
 
@@ -140,11 +181,241 @@ namespace StarsAbove.Systems
             foregroundWaterDrawn = true;
         }
 
+        private void DrawFinalArenaBackground(On_Main.orig_DoDraw_WallsAndBlacks orig, Main self)
+        {
+            orig(self);
+            if (!GoddessOfMemoryArenaSystem.IsFinalArena)
+            {
+                return;
+            }
+
+            SpriteBatch spriteBatch = Main.spriteBatch;
+            Vector2 viewSize = Main.ViewSize;
+            Vector2 viewOffset = Main.ViewPosition - Main.screenPosition;
+            Texture2D background = finalBackgroundTexture.Value;
+            float backgroundScale = GetFinalBackgroundScale(background, viewSize);
+            float backgroundWidth = background.Width * backgroundScale;
+            float scroll = FinalBackgroundScroll * backgroundWidth;
+            Vector2 backgroundPosition = viewOffset + new Vector2(scroll - backgroundWidth, (viewSize.Y - background.Height * backgroundScale) * 0.5f);
+            spriteBatch.Draw(background, backgroundPosition, null, Color.White, 0f, Vector2.Zero, backgroundScale, SpriteEffects.None, 0f);
+            backgroundPosition.X += backgroundWidth;
+            spriteBatch.Draw(background, backgroundPosition, null, Color.White, 0f, Vector2.Zero, backgroundScale, SpriteEffects.None, 0f);
+
+            Texture2D foreground = finalForegroundTexture.Value;
+            float floorY = GoddessOfMemoryArenaSystem.FinalArenaReflectionY - Main.screenPosition.Y;
+            Vector2 foregroundPosition = new Vector2(viewOffset.X, floorY);
+            Vector2 foregroundOrigin = new Vector2(0f, foreground.Height);
+            Vector2 foregroundScale = new Vector2(viewSize.X / foreground.Width, 1f);
+            spriteBatch.Draw(foreground, foregroundPosition, null, Color.White, 0f, foregroundOrigin, foregroundScale, SpriteEffects.None, 0f);
+        }
+
+        private static float FinalBackgroundScroll => Main.GlobalTimeWrappedHourly % FinalBackgroundScrollSeconds / FinalBackgroundScrollSeconds;
+
+        private static float GetFinalBackgroundScale(Texture2D texture, Vector2 viewSize)
+        {
+            return Math.Max(viewSize.X / texture.Width, viewSize.Y / texture.Height);
+        }
+
+        private void DrawArenaTilesAndNPCs(On_Main.orig_DoDraw_WallsTilesNPCs orig, Main self)
+        {
+            if (!finalArenaCompositeReady || !GoddessOfMemoryArenaSystem.IsFinalArena)
+            {
+                orig(self);
+                return;
+            }
+
+            BeginFinalArenaTerrain();
+            drawingFinalArenaTerrain = true;
+            try
+            {
+                orig(self);
+            }
+            finally
+            {
+                drawingFinalArenaTerrain = false;
+                deferredFinalArenaDraws.Clear();
+            }
+        }
+
+        private void BeginFinalArenaTerrain()
+        {
+            GraphicsDevice device = Main.graphics.GraphicsDevice;
+            Viewport viewport = device.Viewport;
+            if (finalArenaTerrain == null || finalArenaTerrain.IsDisposed || finalArenaTerrain.IsContentLost ||
+                finalArenaActors == null || finalArenaActors.IsDisposed || finalArenaActors.IsContentLost ||
+                finalArenaTerrain.Width != viewport.Width || finalArenaTerrain.Height != viewport.Height)
+            {
+                ReleaseFinalArenaTargets();
+                finalArenaTerrain = new RenderTarget2D(device, viewport.Width, viewport.Height);
+                finalArenaActors = new RenderTarget2D(device, viewport.Width, viewport.Height);
+            }
+
+            Main.spriteBatch.End();
+            finalArenaOutput = device.GetRenderTargets();
+            finalArenaViewport = viewport;
+            finalArenaScissor = device.ScissorRectangle;
+            device.SetRenderTarget(finalArenaTerrain);
+            device.Clear(Color.Black);
+            BeginWorldBatch();
+        }
+
+        private void BeginFinalArenaActors()
+        {
+            GraphicsDevice device = Main.graphics.GraphicsDevice;
+            device.SetRenderTarget(finalArenaActors);
+            device.Clear(Color.Transparent);
+            drawingFinalArenaActors = true;
+        }
+
+        private void DrawMap(On_Main.orig_DrawMap orig, Main self, GameTime gameTime)
+        {
+            if (drawingFinalArenaActors)
+            {
+                deferredFinalArenaMap = () => orig(self, gameTime);
+                return;
+            }
+
+            orig(self, gameTime);
+        }
+
+        private static void BeginWorldBatch()
+        {
+            Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, Main.Transform);
+        }
+
+        private void DrawCachedNPCs(On_Main.orig_DrawCachedNPCs orig, Main self, List<int> cache, bool behindTiles)
+        {
+            if (!drawingFinalArenaTerrain || cache.Count == 0)
+            {
+                orig(self, cache, behindTiles);
+                return;
+            }
+
+            deferredFinalArenaDraws.Add(() =>
+            {
+                BeginWorldBatch();
+                try
+                {
+                    orig(self, cache, behindTiles);
+                }
+                finally
+                {
+                    Main.spriteBatch.End();
+                }
+            });
+        }
+
+        private void DrawNPCsBehindTiles(On_Main.orig_DoDraw_DrawNPCsBehindTiles orig, Main self)
+        {
+            if (drawingFinalArenaTerrain)
+            {
+                deferredFinalArenaDraws.Add(() => orig(self));
+                return;
+            }
+
+            orig(self);
+        }
+
+        private void CompositeFinalArena()
+        {
+            if (finalArenaOutput == null)
+            {
+                return;
+            }
+
+            Main.spriteBatch.End();
+            bool actorsCaptured = drawingFinalArenaActors;
+            RestoreFinalArenaOutput();
+            try
+            {
+                DrawFinalArenaReflection(actorsCaptured);
+            }
+            finally
+            {
+                BeginWorldBatch();
+            }
+
+            Action drawMap = deferredFinalArenaMap;
+            deferredFinalArenaMap = null;
+            drawMap?.Invoke();
+        }
+
+        private void RestoreFinalArenaOutput()
+        {
+            if (finalArenaOutput == null)
+            {
+                return;
+            }
+
+            GraphicsDevice device = Main.graphics.GraphicsDevice;
+            device.SetRenderTargets(finalArenaOutput);
+            device.Viewport = finalArenaViewport;
+            device.ScissorRectangle = finalArenaScissor;
+            finalArenaOutput = null;
+            drawingFinalArenaActors = false;
+        }
+
+        private void DrawFinalArenaReflection(bool actorsCaptured)
+        {
+            GraphicsDevice device = Main.graphics.GraphicsDevice;
+            Viewport viewport = device.Viewport;
+            Texture previousActors = device.Textures[1];
+            SamplerState previousActorSampler = device.SamplerStates[1];
+            Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Opaque, SamplerState.LinearClamp, DepthStencilState.None, RasterizerState.CullNone, null, Matrix.Identity);
+            try
+            {
+                if (actorsCaptured)
+                {
+                    SetFinalArenaReflectionParameters(viewport);
+                    finalReflectionEffect.Value.CurrentTechnique.Passes[0].Apply();
+                    device.Textures[1] = finalArenaActors;
+                    device.SamplerStates[1] = SamplerState.LinearClamp;
+                }
+
+                Main.spriteBatch.Draw(finalArenaTerrain, new Rectangle(0, 0, viewport.Width, viewport.Height), Color.White);
+            }
+            finally
+            {
+                Main.spriteBatch.End();
+                device.Textures[1] = previousActors;
+                device.SamplerStates[1] = previousActorSampler;
+            }
+        }
+
+        private void SetFinalArenaReflectionParameters(Viewport viewport)
+        {
+            float reflectionY = GoddessOfMemoryArenaSystem.FinalArenaReflectionY;
+            float floorY = reflectionY - Main.screenPosition.Y;
+            float intensity = 1f - MathHelper.Clamp((Main.LocalPlayer.Center.Y - reflectionY) / 160f, 0f, 1f);
+            Matrix uvToWorld = Matrix.CreateScale(viewport.Width, viewport.Height, 1f) * Matrix.Invert(Main.Transform);
+            Matrix mirror = uvToWorld * Matrix.CreateScale(1f, -1f, 1f) * Matrix.CreateTranslation(0f, 2f * floorY, 0f)
+                * Main.Transform * Matrix.CreateScale(1f / viewport.Width, 1f / viewport.Height, 1f);
+
+            Effect reflection = finalReflectionEffect.Value;
+            reflection.Parameters["uFloorDistance"].SetValue(new Vector3(uvToWorld.M12, uvToWorld.M22, uvToWorld.M42 - floorY));
+            reflection.Parameters["uMirrorX"].SetValue(new Vector3(mirror.M11, mirror.M21, mirror.M41));
+            reflection.Parameters["uMirrorY"].SetValue(new Vector3(mirror.M12, mirror.M22, mirror.M42));
+            reflection.Parameters["uBlurStep"].SetValue(new Vector2(3f) / Main.ViewSize);
+            reflection.Parameters["uIntensity"].SetValue(intensity);
+        }
+
         private void DrawBackground(On_Main.orig_DoDraw_Tiles_Solid orig, Main self)
         {
             orig(self);
 
-            if (active && !Main.gameMenu)
+            if (drawingFinalArenaTerrain)
+            {
+                drawingFinalArenaTerrain = false;
+                BeginFinalArenaActors();
+                foreach (Action draw in deferredFinalArenaDraws)
+                {
+                    draw();
+                }
+
+                return;
+            }
+
+            if (active && !Main.gameMenu && !GoddessOfMemoryArenaSystem.IsFinalArena)
             {
                 if (waterDrawPatchReady && !foregroundWaterDrawn)
                 {
@@ -168,8 +439,9 @@ namespace StarsAbove.Systems
 
         public override void PostUpdateProjectiles()
         {
-            if (Main.dedServ)
+            if (Main.dedServ || GoddessOfMemoryArenaSystem.IsFinalArena)
             {
+                active = false;
                 return;
             }
 
@@ -210,7 +482,7 @@ namespace StarsAbove.Systems
             active = true;
             shader.UseGlobalOpacity(1f);
         }
-
+        //Hardcode grab the tile of the arena to spawn the arena vfx. Basically moving it out of the tiles and putting it here, the code is about the same
         private bool TryGetArenaTile(out Point position, out GoddessOfMemoryArenaTile arenaTile)
         {
             bool inArena = GoddessOfMemoryArenaSystem.IsActive;
@@ -312,6 +584,26 @@ namespace StarsAbove.Systems
             }
 
             shader.UseOpacity(0f);
+            ReleaseFinalArenaTargets();
+        }
+
+        private void ReleaseFinalArenaTargets()
+        {
+            if (Main.dedServ)
+            {
+                return;
+            }
+
+            if (!Program.IsMainThread)
+            {
+                Main.QueueMainThreadAction(ReleaseFinalArenaTargets);
+                return;
+            }
+
+            finalArenaTerrain?.Dispose();
+            finalArenaActors?.Dispose();
+            finalArenaTerrain = null;
+            finalArenaActors = null;
         }
 
         public override void Unload()
@@ -319,13 +611,23 @@ namespace StarsAbove.Systems
             if (!Main.dedServ)
             {
                 IL_Main.DoDraw -= MoveForegroundWater;
+                IL_Main.DoDraw -= AddFinalArenaComposite;
                 On_Main.DoDraw -= DrawFrame;
+                On_Main.DoDraw_WallsTilesNPCs -= DrawArenaTilesAndNPCs;
+                On_Main.DoDraw_WallsAndBlacks -= DrawFinalArenaBackground;
                 On_Main.DoDraw_Tiles_Solid -= DrawBackground;
+                On_Main.DrawCachedNPCs -= DrawCachedNPCs;
+                On_Main.DoDraw_DrawNPCsBehindTiles -= DrawNPCsBehindTiles;
+                On_Main.DrawMap -= DrawMap;
             }
 
+            ReleaseFinalArenaTargets();
             arenaTiles.Clear();
             shader = null;
             emptyTexture = null;
+            finalBackgroundTexture = null;
+            finalForegroundTexture = null;
+            finalReflectionEffect = null;
             active = false;
             drawWaters = null;
             waterDrawPatchReady = false;
@@ -395,6 +697,7 @@ namespace StarsAbove.Systems
         {
             if (maskTexture != null)
             {
+                //Reusing the Neon Veil shader here to make a cool final arena
                 Texture2D texture = maskTexture.Value;
                 int frameHeight = texture.Height / frameCount;
                 float maskScale = Math.Max(Math.Abs(scale), 0.0001f);

@@ -28,12 +28,21 @@ namespace StarsAbove.NPCs.GoddessOfMemory
         private int lastPhase;
         private int lastIntermission;
         private bool onlyOnePlayerAlive;
+        private bool playedPhase2TransitionOath;
+        private bool phaseTwoMusicStarted;
 
         internal const int CutsceneFadeTicks = 30;
         internal const int IntroCutsceneDuration = 230;
+        internal const int Phase2TransitionVideoDuration = 600;
+        internal const int Phase2TransitionCutsceneDuration = Phase2TransitionVideoDuration + CutsceneFadeTicks;
+        private const int Phase2TransitionMusicLeadTicks = 60;
+        private const int Phase2TransitionOathTick = 5 * 60;
         internal int IntroCutsceneTicksRemaining { get; private set; }
+        internal int Phase2TransitionCutsceneTicksRemaining { get; private set; }
+        private bool IsHiddenBeforeIntro => IntroCutsceneTicksRemaining > IntroCutsceneDuration - CutsceneFadeTicks;
 
         internal const int HitboxSize = 100;
+        private const int TestLifeMax = 100;
         public const int IdleFrameDuration = 10;
         public int AttackTimer = 120;
         public bool SuppressCastSprite;
@@ -63,6 +72,12 @@ namespace StarsAbove.NPCs.GoddessOfMemory
         public ref float AI_CastTimerMax => ref NPC.ai[3];
         public ref float AI_CastTimer => ref NPC.localAI[3];
         public bool IsCastingSubspaceShift => AI_State == (float)ActionState.Casting && SuppressCastSprite;
+        public bool IsPhaseTwo { get; private set; }
+        internal int Phase2TransitionStartingLife { get; private set; }
+        internal bool IsCastingPhase2Transition => Phase2TransitionStartingLife > 0;
+        //Should work in singleplayer and mp, different than how I did the other bosses but is cleaner?
+        private bool CanBeginPhase2Transition => Main.netMode != NetmodeID.MultiplayerClient && !IsPhaseTwo &&
+            AI_State == (float)ActionState.Idle && AI_Timer >= AttackTimer && NPC.life * 10L < NPC.lifeMax;
 
         public override void SetStaticDefaults()
         {
@@ -80,7 +95,9 @@ namespace StarsAbove.NPCs.GoddessOfMemory
         public override void SetDefaults()
         {
             NPC.boss = true;
-            NPC.lifeMax = 330000;
+            Music = MusicLoader.GetMusicSlot(Mod, "Sounds/Music/Boss/Tsukiyomi/EvenStarsMustFall");
+            //NPC.lifeMax = 330000;
+            NPC.lifeMax = TestLifeMax;
             NPC.damage = 20;
             NPC.defense = 125;
             NPC.knockBackResist = 0f;
@@ -111,30 +128,32 @@ namespace StarsAbove.NPCs.GoddessOfMemory
 
             remainingPhases.Clear();
             remainingIntermissions.Clear();
-            for (int i = 2; i <= 6; i++)
+            foreach (int arena in GoddessOfMemoryArenaSystem.GetArenaIds(false)[1..])
             {
-                remainingIntermissions.Add(i);
+                remainingIntermissions.Add(arena);
             }
 
             lastPhase = 0;
             lastIntermission = 1;
             if (GoddessOfMemoryArenaSystem.IsActive)
             {
-                GoddessOfMemoryArenaSystem.ChangeArena(NPC, false, 1);
+                NPC.Center = GoddessOfMemoryArenaSystem.GetBossSpawnCenter();
+                NPC.velocity = Vector2.Zero;
             }
             //start the OGV cutscene. Played here instead of on Subworld entry to try and fix desync issue
             IntroCutsceneTicksRemaining = IntroCutsceneDuration;
             NPC.dontTakeDamage = true;
             NPC.netUpdate = true;
+            GoddessOfMemoryArenaSystem.PlayVoice(GoddessOfMemoryVoice.FateItself);
         }
 
-        private static int DrawFromPool(List<int> pool, int count, int previous = 0)
+        private static int DrawFromPool(List<int> pool, ReadOnlySpan<int> arenas, int previous)
         {
             if (pool.Count == 0)
             {
-                for (int i = 1; i <= count; i++)
+                foreach (int arena in arenas)
                 {
-                    pool.Add(i);
+                    pool.Add(arena);
                 }
             }
 
@@ -158,11 +177,17 @@ namespace StarsAbove.NPCs.GoddessOfMemory
                 return;
             }
 
+            ReadOnlySpan<int> arenas = GoddessOfMemoryArenaSystem.GetArenaIds(isPhase);
+            if (arena != 0 && !arenas.Contains(arena))
+            {
+                return;
+            }
+
             if (isPhase)
             {
                 if (arena == 0)
                 {
-                    arena = DrawFromPool(remainingPhases, 4, lastPhase);
+                    arena = DrawFromPool(remainingPhases, arenas, lastPhase);
                 }
 
                 remainingPhases.Remove(arena);
@@ -172,7 +197,7 @@ namespace StarsAbove.NPCs.GoddessOfMemory
             {
                 if (arena == 0)
                 {
-                    arena = DrawFromPool(remainingIntermissions, 6, lastIntermission);
+                    arena = DrawFromPool(remainingIntermissions, arenas, lastIntermission);
                 }
 
                 remainingIntermissions.Remove(arena);
@@ -206,6 +231,95 @@ namespace StarsAbove.NPCs.GoddessOfMemory
             return true;
         }
 
+        internal void BeginPhase2TransitionCast()
+        {
+            Phase2TransitionStartingLife = NPC.life;
+            NPC.dontTakeDamage = true;
+            InitializePhase2TransitionCastAudio(playVoice: true);
+        }
+
+        internal void BeginPhase2TransitionCutscene()
+        {
+            Phase2TransitionStartingLife = 0;
+            IsPhaseTwo = true;
+            Phase2TransitionCutsceneTicksRemaining = Phase2TransitionCutsceneDuration;
+            GoddessOfMemoryArenaSystem.ChangeArena(NPC, true, GoddessOfMemoryArenaSystem.FinalArena);
+            if (Main.netMode != NetmodeID.MultiplayerClient)
+            {
+                Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, Vector2.Zero,
+                    ModContent.ProjectileType<GoddessOfMemoryBehindHeadEffect>(), 0, 0f, Main.myPlayer, NPC.whoAmI);
+            }
+
+            UpdatePhase2TransitionMusic();
+        }
+
+        private bool UpdatePhase2TransitionCutscene()
+        {
+            if (Phase2TransitionCutsceneTicksRemaining <= 0)
+            {
+                return false;
+            }
+
+            NPC.noGravity = true;
+            NPC.velocity = Vector2.Zero;
+            if (Main.netMode != NetmodeID.MultiplayerClient || Phase2TransitionCutsceneTicksRemaining > 1)
+            {
+                Phase2TransitionCutsceneTicksRemaining--;
+            }
+
+            int elapsedTicks = Phase2TransitionCutsceneDuration - Phase2TransitionCutsceneTicksRemaining;
+            if (!playedPhase2TransitionOath && elapsedTicks >= Phase2TransitionOathTick)
+            {
+                playedPhase2TransitionOath = true;
+                if (elapsedTicks < Phase2TransitionOathTick + CutsceneFadeTicks)
+                {
+                    GoddessOfMemoryArenaSystem.PlayVoiceLocally(StarsAboveAudio.GoddessOfMemory_MayTheStarsAboveBeMyWitness);
+                }
+            }
+
+            if (Phase2TransitionCutsceneTicksRemaining == 0)
+            {
+                NPC.dontTakeDamage = false;
+                NPC.netUpdate = true;
+            }
+
+            return true;
+        }
+
+        private void InitializePhase2TransitionCastAudio(bool playVoice)
+        {
+            if (Main.dedServ)
+            {
+                return;
+            }
+
+            UpdatePhase2TransitionMusic();
+            if (!phaseTwoMusicStarted)
+            {
+                Music = MusicLoader.GetMusicSlot(Mod, "Sounds/Music/silence");
+            }
+
+            if (playVoice)
+            {
+                GoddessOfMemoryArenaSystem.PlayVoiceLocally(StarsAboveAudio.GoddessOfMemory_SoItHasComeToThis);
+            }
+        }
+
+        private void UpdatePhase2TransitionMusic()
+        {
+            if (Main.dedServ || phaseTwoMusicStarted || (!IsPhaseTwo && AI_CastTimerMax - AI_CastTimer > Phase2TransitionMusicLeadTicks))
+            {
+                return;
+            }
+
+            Music = MusicLoader.GetMusicSlot(Mod, "Sounds/Music/Boss/GoddessOfMemory/SparkAgainstTheDark");
+            phaseTwoMusicStarted = true;
+            if (!IsPhaseTwo)
+            {
+                GoddessOfMemoryArenaSystem.PlayVoiceLocally(StarsAboveAudio.GoddessOfMemory_VeryWell);
+            }
+        }
+
         internal void BeginHammerOfRecognition()
         {
             hammerHitPlayers.Clear();
@@ -220,6 +334,7 @@ namespace StarsAbove.NPCs.GoddessOfMemory
         internal void HealFromHammerOfRecognition(int identity, int playerIndex, int damage)
         {
             if (Main.netMode == NetmodeID.MultiplayerClient || !NPC.active || NPC.life <= 0 || AI_State == (float)ActionState.Dying ||
+                IsCastingPhase2Transition || Phase2TransitionCutsceneTicksRemaining > 0 ||
                 playerIndex < 0 || playerIndex >= Main.maxPlayers || !Main.player[playerIndex].active || damage <= 0 ||
                 Main.GameUpdateCount > hammerHitDeadline || !hammerHitPlayers.TryGetValue(identity, out HashSet<int> hitPlayers) || !hitPlayers.Add(playerIndex))
             {
@@ -263,7 +378,7 @@ namespace StarsAbove.NPCs.GoddessOfMemory
 
         public override void ApplyDifficultyAndPlayerScaling(int numPlayers, float balance, float bossAdjustment)
         {
-            NPC.lifeMax = (int)(NPC.lifeMax * bossAdjustment * balance);
+            NPC.lifeMax = TestLifeMax;
         }
 
         public override void BossLoot(ref int potionType)
@@ -278,6 +393,13 @@ namespace StarsAbove.NPCs.GoddessOfMemory
 
         public override bool CheckDead()
         {
+            if (!IsPhaseTwo || Phase2TransitionCutsceneTicksRemaining > 0)
+            {
+                NPC.life = IsPhaseTwo ? NPC.lifeMax : 1;
+                NPC.netUpdate = true;
+                return false;
+            }
+
             if (AI_State != (float)ActionState.Dying)
             {
                 AI_State = (float)ActionState.Dying;
@@ -302,6 +424,11 @@ namespace StarsAbove.NPCs.GoddessOfMemory
 
         public override void OnKill()
         {
+            if (IsPhaseTwo)
+            {
+                GoddessOfMemoryArenaSystem.PlayVoice(GoddessOfMemoryVoice.GoddessOfMemoryDeathQuote);
+            }
+
             DownedBossSystem.RecordSubworldBossDefeat(DownedBossSystem.SubworldBoss.GoddessOfMemory);
         }
 
@@ -313,21 +440,42 @@ namespace StarsAbove.NPCs.GoddessOfMemory
             writer.Write(SpearChargeDestination.Y);
             writer.Write(CandleOfPromiseSide);
             writer.Write(IntroCutsceneTicksRemaining);
+            writer.Write(Phase2TransitionStartingLife);
+            writer.Write(IsPhaseTwo);
+            writer.Write(Phase2TransitionCutsceneTicksRemaining);
         }
 
         public override void ReceiveExtraAI(BinaryReader reader)
         {
+            bool wasCastingPhase2Transition = IsCastingPhase2Transition;
+            bool wasPhaseTwo = IsPhaseTwo;
             AI_CastTimer = reader.ReadSingle();
             onlyOnePlayerAlive = reader.ReadBoolean();
             SpearChargeDestination = new Vector2(reader.ReadSingle(), reader.ReadSingle());
             CandleOfPromiseSide = reader.ReadInt32();
             IntroCutsceneTicksRemaining = reader.ReadInt32();
-            NPC.dontTakeDamage = IntroCutsceneTicksRemaining > 0 || AI_State == (float)ActionState.Dying;
+            Phase2TransitionStartingLife = reader.ReadInt32();
+            IsPhaseTwo = reader.ReadBoolean();
+            Phase2TransitionCutsceneTicksRemaining = reader.ReadInt32();
+            NPC.dontTakeDamage = IntroCutsceneTicksRemaining > 0 || IsCastingPhase2Transition || Phase2TransitionCutsceneTicksRemaining > 0 || AI_State == (float)ActionState.Dying;
+
+            if (!wasPhaseTwo && IsPhaseTwo)
+            {
+                UpdatePhase2TransitionMusic();
+            }
+            else if (!wasCastingPhase2Transition && IsCastingPhase2Transition)
+            {
+                InitializePhase2TransitionCastAudio(AI_CastTimer < CutsceneFadeTicks);
+            }
+            else if (IsCastingPhase2Transition)
+            {
+                UpdatePhase2TransitionMusic();
+            }
         }
 
         public override void AI()
         {
-            if (IntroCutsceneTicksRemaining <= 0)
+            if (!IsHiddenBeforeIntro)
             {
                 Lighting.AddLight(NPC.Center, Vector3.One);
             }
@@ -356,15 +504,18 @@ namespace StarsAbove.NPCs.GoddessOfMemory
                 return;
             }
 
-            FindTargetPlayer();
-            bool noLivingTarget = IfAllPlayersAreDead();
-            if (!NPC.active || UpdateIntroCutscene() || noLivingTarget)
+            bool noLivingTarget = CheckForPartyWipe();
+            if (!NPC.active || UpdateIntroCutscene() || UpdatePhase2TransitionCutscene() || (noLivingTarget && !IsCastingPhase2Transition))
             {
                 return;
             }
 
             AttackTimer = Main.expertMode ? 100 : 120;
-            NPC.direction = Main.player[NPC.target].Center.X < NPC.Center.X ? -1 : 1;
+            if (!noLivingTarget)
+            {
+                NPC.direction = Main.player[NPC.target].Center.X < NPC.Center.X ? -1 : 1;
+            }
+
             SuppressCastSprite = false;
 
             switch (AI_State)
@@ -397,7 +548,32 @@ namespace StarsAbove.NPCs.GoddessOfMemory
 
                 onlyOnePlayerAlive = alivePlayers == 1;
             }
-            if (AI_Timer >= AttackTimer)
+            if (IsCastingPhase2Transition || CanBeginPhase2Transition)
+            {
+                Phase2Transition(NPC);
+            }
+            else if (AI_Timer >= AttackTimer && IsPhaseTwo)
+            {
+                switch (AI_RotationNumber)
+                {
+                    case 0:
+                        EdictOfTheEnd(Main.player[NPC.target], NPC);
+                        break;
+                    case 1:
+                        ConstellationCardinalFocusPlayers(Main.player[NPC.target], NPC);
+                        break;
+                    case 2:
+                        ConstellationCardinalIntercardinal(Main.player[NPC.target], NPC);
+                        break;
+                    case 3:
+                        CandleOfPromiseRandomSide(Main.player[NPC.target], NPC);
+                        break;
+                    default:
+                        AI_RotationNumber = 0;
+                        break;
+                }
+            }
+            else if (AI_Timer >= AttackTimer)
             {
                 switch (AI_RotationNumber)
                 {             
@@ -405,9 +581,12 @@ namespace StarsAbove.NPCs.GoddessOfMemory
                         ArenaChangePhase1(Main.player[NPC.target], NPC);
                         break;
                     case 1:
-                        EdictOfTheEnd(Main.player[NPC.target], NPC);
+                        ConstellationMirroredTarget(Main.player[NPC.target], NPC);
                         break;
                     case 2:
+                        EdictOfTheEnd(Main.player[NPC.target], NPC);
+                        break;
+                    case 3:
                         if (onlyOnePlayerAlive)
                         {
                             ConstellationTrailing(Main.player[NPC.target], NPC);
@@ -417,46 +596,46 @@ namespace StarsAbove.NPCs.GoddessOfMemory
                             Expungence(Main.player[NPC.target], NPC);
                         }
                         break;
-                    case 3:
+                    case 4:
                         CandleOfPromiseRandomSide(Main.player[NPC.target], NPC);
                         break;
-                    case 4:
-                        ConstellationCardinalFocusPlayers(Main.player[NPC.target], NPC);
-                        break;
                     case 5:
-                        SpearOfNavigation(Main.player[NPC.target], NPC);
+                        ConstellationCardinalFocusPlayers(Main.player[NPC.target], NPC);
                         break;
                     case 6:
                         SpearOfNavigation(Main.player[NPC.target], NPC);
                         break;
                     case 7:
-                        GoddessOfMemoryTeleportToArenaCenter(Main.player[NPC.target], NPC);
-                        break;
-                    case 8:
-                        ConstellationTrailing(Main.player[NPC.target], NPC);
-                        break;
-                    case 9:
-                        HammerOfRecognition(Main.player[NPC.target], NPC);
-                        break;
-                    case 10:
-                        CandleOfPromiseRandomSide(Main.player[NPC.target], NPC);
-                        break;
-                    case 11:
-                        ConstellationMirroredTarget(Main.player[NPC.target], NPC);
-                        break;
-                    case 12:
-                        ConstellationCardinalIntercardinal(Main.player[NPC.target], NPC);
-                        break;
-                    case 13:
                         SpearOfNavigation(Main.player[NPC.target], NPC);
                         break;
-                    case 14:
+                    case 8:
+                        GoddessOfMemoryTeleportToArenaCenter(Main.player[NPC.target], NPC);
+                        break;
+                    case 9:
+                        ConstellationTrailing(Main.player[NPC.target], NPC);
+                        break;
+                    case 10:
                         HammerOfRecognition(Main.player[NPC.target], NPC);
                         break;
+                    case 11:
+                        CandleOfPromiseRandomSide(Main.player[NPC.target], NPC);
+                        break;
+                    case 12:
+                        ConstellationMirroredTarget(Main.player[NPC.target], NPC);
+                        break;
+                    case 13:
+                        ConstellationCardinalIntercardinal(Main.player[NPC.target], NPC);
+                        break;
+                    case 14:
+                        SpearOfNavigation(Main.player[NPC.target], NPC);
+                        break;
                     case 15:
-                        HammerOfRecognitionFocusTarget(Main.player[NPC.target], NPC);
+                        HammerOfRecognition(Main.player[NPC.target], NPC);
                         break;
                     case 16:
+                        HammerOfRecognitionFocusTarget(Main.player[NPC.target], NPC);
+                        break;
+                    case 17:
                         ArenaChangeIntermission(Main.player[NPC.target], NPC);
                         break;
                     default:
@@ -533,7 +712,8 @@ namespace StarsAbove.NPCs.GoddessOfMemory
 
         private void MaintainCastSprite()
         {
-            if (Main.netMode == NetmodeID.MultiplayerClient || AI_State != (float)ActionState.Casting || SuppressCastSprite || FindActiveSprite() != null)
+            if (Main.netMode == NetmodeID.MultiplayerClient || AI_State != (float)ActionState.Casting ||
+                SuppressCastSprite || IsCastingPhase2Transition || FindActiveSprite() != null)
             {
                 return;
             }
@@ -583,7 +763,7 @@ namespace StarsAbove.NPCs.GoddessOfMemory
 
         public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
-            if (IntroCutsceneTicksRemaining > 0)
+            if (IsHiddenBeforeIntro)
             {
                 return false;
             }
@@ -599,7 +779,7 @@ namespace StarsAbove.NPCs.GoddessOfMemory
             spriteBatch.Draw(godRays, drawPosition, null, color * 0.45f, -rotation, origin, NPC.scale * 1.1f, SpriteEffects.None, 0f);
             if (sprite == null)
             {
-                Texture2D texture = TextureAssets.Npc[Type].Value;
+                Texture2D texture = IsPhaseTwo ? ModContent.Request<Texture2D>(Texture + "Phase2").Value : TextureAssets.Npc[Type].Value;
                 SpriteEffects effects = NPC.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
                 spriteBatch.Draw(texture, drawPosition, NPC.frame, NPC.GetAlpha(drawColor), NPC.rotation, NPC.frame.Size() * 0.5f, NPC.scale, effects, 0f);
             }
@@ -625,33 +805,24 @@ namespace StarsAbove.NPCs.GoddessOfMemory
             }
         }
 
-        private void FindTargetPlayer()
+        internal bool CheckForPartyWipe()
         {
+            if (!NPC.active || AI_State == (float)ActionState.Dying)
+            {
+                return false;
+            }
+
             if (!NPC.HasValidTarget)
             {
                 NPC.TargetClosest(false);
             }
-        }
 
-        private bool IfAllPlayersAreDead()
-        {
             if (NPC.HasValidTarget)
             {
                 return false;
             }
 
-            if (GoddessOfMemoryArenaSystem.IsActive && Main.netMode != NetmodeID.SinglePlayer)
-            {
-                for (int i = 0; i < Main.maxPlayers; i++)
-                {
-                    if (Main.player[i].active)
-                    {
-                        NPC.velocity = Vector2.Zero;
-                        return true;
-                    }
-                }
-            }
-
+            NPC.velocity = Vector2.Zero;
             if (Main.netMode != NetmodeID.MultiplayerClient)
             {
                 NPC.active = false;
@@ -659,6 +830,8 @@ namespace StarsAbove.NPCs.GoddessOfMemory
                 {
                     NetMessage.SendData(MessageID.SyncNPC, number: NPC.whoAmI);
                 }
+
+                GoddessOfMemoryArenaSystem.BeginWipeExit();
             }
 
             return true;
@@ -667,9 +840,10 @@ namespace StarsAbove.NPCs.GoddessOfMemory
         public override void FindFrame(int frameHeight)
         {
             NPC.spriteDirection = NPC.direction;
-            bool isCasting = !SuppressCastSprite && (AI_State == (float)ActionState.Casting || AI_State == (float)ActionState.PersistentCast);
+            bool isCasting = !SuppressCastSprite && !IsCastingPhase2Transition &&
+                (AI_State == (float)ActionState.Casting || AI_State == (float)ActionState.PersistentCast);
 
-            if (IntroCutsceneTicksRemaining > 0 || isCasting)
+            if (IsHiddenBeforeIntro || isCasting)
             {
                 NPC.frameCounter = 0;
                 NPC.frame.Y = (int)Frame.Casting * frameHeight;
@@ -731,6 +905,10 @@ namespace StarsAbove.NPCs.GoddessOfMemory
         private void Casting()
         {
             AI_CastTimer++;
+            if (IsCastingPhase2Transition)
+            {
+                UpdatePhase2TransitionMusic();
+            }
         }
 
         private void PersistentCast()

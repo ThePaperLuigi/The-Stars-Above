@@ -7,7 +7,7 @@ namespace StarsAbove.Projectiles.Bosses.GoddessOfMemory
 {
     public class GoddessOfMemoryBackgroundIntermission : ModProjectile
     {
-        public virtual string BackgroundTexture => "StarsAbove/Projectiles/Bosses/GoddessOfMemory/GoddessOfMemoryBackground";
+        public virtual string BackgroundTexture => "StarsAbove/Projectiles/Bosses/GoddessOfMemory/MemoryPhaseFinal";
         public virtual string BorderTexture => "StarsAbove/Projectiles/Bosses/GoddessOfMemory/GoddessOfMemoryArenaIntermissionBorder";
         public virtual float BorderScale => 0.95f;
 

@@ -46,22 +46,27 @@ namespace StarsAbove.Subworlds
             object generationFlags = Enum.ToObject(generationFlagsType, 0);
             var getDimensions = (Func<string, Mod, bool, Point16>)generatorType.GetMethod("GetStructureDimensions", new[] { typeof(string), typeof(Mod), typeof(bool) }).CreateDelegate(typeof(Func<string, Mod, bool, Point16>));
 
-            for (int i = 1; i <= 10; i++)
+            ReadOnlySpan<int> intermissionArenas = GoddessOfMemoryArenaSystem.GetArenaIds(false);
+            ReadOnlySpan<int> phaseArenas = GoddessOfMemoryArenaSystem.GetArenaIds(true);
+            int arenaCount = intermissionArenas.Length + phaseArenas.Length + 1;
+            for (int i = 0; i < arenaCount; i++)
             {
-                bool isPhase = i > 6;
-                int arena = isPhase ? i - 6 : i;
-                string path = "Structures/GoddessOfMemory/" + (isPhase ? "GoMPhase" : "GoMIntermissionArena") + arena;
+                bool isPhase = i >= intermissionArenas.Length;
+                bool isFinal = i == arenaCount - 1;
+                int arena = isFinal ? GoddessOfMemoryArenaSystem.FinalArena : isPhase ? phaseArenas[i - intermissionArenas.Length] : intermissionArenas[i];
+                string path = "Structures/GoddessOfMemory/" + (isFinal ? "GoMPhaseFinal" : (isPhase ? "GoMPhase" : "GoMIntermissionArena") + arena);
                 Point16 dimensions = getDimensions(path, Mod, false);
-                int expectedWidth = isPhase ? 299 : 99;
-                if (dimensions.X != expectedWidth || dimensions.Y != 99)
+                int expectedWidth = isFinal ? 301 : isPhase ? 299 : 99;
+                int expectedHeight = isFinal ? 101 : 99;
+                if (dimensions.X != expectedWidth || dimensions.Y != expectedHeight)
                 {
-                    throw new InvalidOperationException($"{path} must be {expectedWidth} by 99 tiles.");
+                    throw new InvalidOperationException($"{path} must be {expectedWidth} by {expectedHeight} tiles.");
                 }
 
                 Point center = GoddessOfMemoryArenaSystem.GetArenaCenter(isPhase, arena).ToTileCoordinates();
                 Point16 position = new Point16(center.X - dimensions.X / 2, center.Y - dimensions.Y / 2);
                 generateStructure.Invoke(null, new object[] { path, position, Mod, false, false, generationFlags });
-                progress.Set(i / 10f);
+                progress.Set((i + 1) / (float)arenaCount);
             }
 
             GoddessOfMemoryArenaSystem.ResetArena();

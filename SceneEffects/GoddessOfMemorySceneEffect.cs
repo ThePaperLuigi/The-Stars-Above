@@ -26,7 +26,7 @@ namespace StarsAbove.SceneEffects
         {
             if (GoddessOfMemoryArenaSystem.IsActive)
             {
-                return GoddessOfMemoryArenaSystem.ActiveArena == (GoddessOfMemoryArenaSystem.ActiveIsPhase ? 4 : 5);
+                return GoddessOfMemoryArenaSystem.IsFinalArena || GoddessOfMemoryArenaSystem.ActiveArena == (GoddessOfMemoryArenaSystem.ActiveIsPhase ? 4 : 5);
             }
 
             return player.HasBuff<GoddessOfMemoryPhase4Buff>() || player.HasBuff<GoddessOfMemoryFinalPhaseBuff>();

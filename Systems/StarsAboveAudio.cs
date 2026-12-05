@@ -1,9 +1,40 @@
+using System;
+using System.Collections.Generic;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ModLoader;
 
 namespace StarsAbove.Systems
 {
+    internal enum GoddessOfMemoryVoice : byte
+    {
+        None,
+        AReverieForAllWeHaveLost,
+        Attack,
+        BaskInWarmth,
+        Beginnings,
+        BeSilent,
+        FateItself,
+        FierceGrunt,
+        ForVictoryIRenderUpMyAll,
+        GoddessOfMemoryDeathQuote,
+        HeavyAttack,
+        HopeGrantMeStrength,
+        IHaveNoRegrets,
+        IWillRememberYou,
+        LongJourney,
+        LookToTheHeavens,
+        MayTheStarsAboveBeMyWitness,
+        MemoryCast,
+        SeeToYourEnd,
+        SoItHasComeToThis,
+        StrongAttack,
+        StruggleAllYoudLike,
+        TheBitterCold,
+        VeryWell,
+        WontLetYouStopMe
+    }
+
     public class StarsAboveAudio : ModSystem
     {
         public static float bossVoiceVolume = 1f;
@@ -1456,6 +1487,110 @@ namespace StarsAbove.Systems
 		};*/
         #endregion
 
+        #region Goddess Of Memory Voice Lines
+        public static readonly SoundStyle GoddessOfMemory_SoItHasComeToThis = new($"{nameof(StarsAbove)}/Sounds/VoiceLines/GoddessOfMemory/SoItHasComeToThis")
+        {
+            Volume = bossVoiceVolume
+        };
+
+        public static readonly SoundStyle GoddessOfMemory_VeryWell = new($"{nameof(StarsAbove)}/Sounds/VoiceLines/GoddessOfMemory/VeryWell")
+        {
+            Volume = bossVoiceVolume
+        };
+
+        public static readonly SoundStyle GoddessOfMemory_MayTheStarsAboveBeMyWitness = new($"{nameof(StarsAbove)}/Sounds/VoiceLines/GoddessOfMemory/MayTheStarsAboveBeMyWitness")
+        {
+            Volume = bossVoiceVolume
+        };
+
+        private static readonly Dictionary<GoddessOfMemoryVoice, SoundStyle[]> goddessOfMemoryVoiceVariants = new()
+        {
+            [GoddessOfMemoryVoice.AReverieForAllWeHaveLost] =
+            [
+                CreateGoddessOfMemoryVoice("AReverieForAllWeHaveLost"),
+                CreateGoddessOfMemoryVoice("AReverie2")
+            ],
+            [GoddessOfMemoryVoice.Attack] =
+            [
+                CreateGoddessOfMemoryVoice("Attack"),
+                CreateGoddessOfMemoryVoice("Attack2"),
+                CreateGoddessOfMemoryVoice("Attack3"),
+                CreateGoddessOfMemoryVoice("Attack4")
+            ],
+            [GoddessOfMemoryVoice.BaskInWarmth] = [CreateGoddessOfMemoryVoice("BaskInWarmth")],
+            [GoddessOfMemoryVoice.Beginnings] = [CreateGoddessOfMemoryVoice("Beginnings")],
+            [GoddessOfMemoryVoice.BeSilent] =
+            [
+                CreateGoddessOfMemoryVoice("BeSilent"),
+                CreateGoddessOfMemoryVoice("BeSilent2")
+            ],
+            [GoddessOfMemoryVoice.FateItself] =
+            [
+                CreateGoddessOfMemoryVoice("FateItself"),
+                CreateGoddessOfMemoryVoice("FateItself2")
+            ],
+            [GoddessOfMemoryVoice.FierceGrunt] =
+            [
+                CreateGoddessOfMemoryVoice("FierceGrunt"),
+                CreateGoddessOfMemoryVoice("FierceGrunt2")
+            ],
+            [GoddessOfMemoryVoice.ForVictoryIRenderUpMyAll] = [CreateGoddessOfMemoryVoice("ForVictoryIRenderUpMyAll")],
+            [GoddessOfMemoryVoice.GoddessOfMemoryDeathQuote] = [CreateGoddessOfMemoryVoice("GoddessOfMemoryDeathQuote")],
+            [GoddessOfMemoryVoice.HeavyAttack] = [CreateGoddessOfMemoryVoice("HeavyAttack3")],
+            [GoddessOfMemoryVoice.HopeGrantMeStrength] = [CreateGoddessOfMemoryVoice("HopeGrantMeStrength")],
+            [GoddessOfMemoryVoice.IHaveNoRegrets] = [CreateGoddessOfMemoryVoice("IHaveNoRegrets")],
+            [GoddessOfMemoryVoice.IWillRememberYou] =
+            [
+                CreateGoddessOfMemoryVoice("IWillRememberYou"),
+                CreateGoddessOfMemoryVoice("IWillRememberYou2")
+            ],
+            [GoddessOfMemoryVoice.LongJourney] = [CreateGoddessOfMemoryVoice("LongJourney")],
+            [GoddessOfMemoryVoice.LookToTheHeavens] =
+            [
+                CreateGoddessOfMemoryVoice("LookToTheHeavens"),
+                CreateGoddessOfMemoryVoice("LookToTheHeavens2")
+            ],
+            [GoddessOfMemoryVoice.MayTheStarsAboveBeMyWitness] = [GoddessOfMemory_MayTheStarsAboveBeMyWitness],
+            [GoddessOfMemoryVoice.MemoryCast] =
+            [
+                CreateGoddessOfMemoryVoice("MemoryWroughtByMyHand"),
+                CreateGoddessOfMemoryVoice("PowerFromBeyond"),
+                CreateGoddessOfMemoryVoice("TheseMemoriesAreMineToCommand")
+            ],
+            [GoddessOfMemoryVoice.SeeToYourEnd] = [CreateGoddessOfMemoryVoice("SeeToYourEnd")],
+            [GoddessOfMemoryVoice.SoItHasComeToThis] = [GoddessOfMemory_SoItHasComeToThis],
+            [GoddessOfMemoryVoice.StrongAttack] =
+            [
+                CreateGoddessOfMemoryVoice("StrongAttack"),
+                CreateGoddessOfMemoryVoice("StrongAttack2")
+            ],
+            [GoddessOfMemoryVoice.StruggleAllYoudLike] =
+            [
+                CreateGoddessOfMemoryVoice("StruggleAllYoudLike"),
+                CreateGoddessOfMemoryVoice("StruggleAllYoudLike2")
+            ],
+            [GoddessOfMemoryVoice.TheBitterCold] = [CreateGoddessOfMemoryVoice("TheBitterCold")],
+            [GoddessOfMemoryVoice.VeryWell] = [GoddessOfMemory_VeryWell],
+            [GoddessOfMemoryVoice.WontLetYouStopMe] =
+            [
+                CreateGoddessOfMemoryVoice("WontLetYouStopMe"),
+                CreateGoddessOfMemoryVoice("WontLetYouStopMe2")
+            ]
+        };
+
+        internal static ReadOnlySpan<SoundStyle> GetGoddessOfMemoryVoiceVariants(GoddessOfMemoryVoice voice)
+        {
+            return goddessOfMemoryVoiceVariants.TryGetValue(voice, out SoundStyle[] variants) ? variants : ReadOnlySpan<SoundStyle>.Empty;
+        }
+
+        private static SoundStyle CreateGoddessOfMemoryVoice(string name)
+        {
+            return new SoundStyle($"{nameof(StarsAbove)}/Sounds/VoiceLines/GoddessOfMemory/{name}")
+            {
+                Volume = bossVoiceVolume
+            };
+        }
+        #endregion
 
         #endregion
 

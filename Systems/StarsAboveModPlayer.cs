@@ -4338,6 +4338,19 @@ namespace StarsAbove
                 return;
             }
 
+            if (GoddessOfMemoryArenaSystem.IsFinalArena)
+            {
+                Filter reflectionFilter = Filters.Scene["NeonVeilReflectionEffect"];
+                reflectionFilter.GetShader().UseIntensity(0f);
+                if (reflectionFilter.IsActive())
+                {
+                    Filters.Scene.Deactivate("NeonVeilReflectionEffect");
+                }
+
+                _neonVeilOpacity = 0f;
+                return;
+            }
+
             // Fade in and fade out time of the shader effect
             const int FadeTime = 60;
 

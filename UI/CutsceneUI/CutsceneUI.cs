@@ -29,9 +29,12 @@ namespace StarsAbove.UI.CutsceneUI
         private UIVideo _asphodeneFFVideo;
         private UIVideo _eridaniFFVideo;
         private UIVideo _goddessOfMemoryIntroVideo;
+        private UIVideo _goddessOfMemoryPhase2TransitionVideo;
         private GoddessOfMemoryBoss _goddessOfMemoryCutsceneBoss;
         private Color _goddessOfMemoryFadeColor;
         private float _goddessOfMemoryFadeAlpha;
+        private Color _goddessOfMemoryPhase2TransitionFadeColor;
+        private float _goddessOfMemoryPhase2TransitionFadeAlpha;
 
         // ----- Asset cache -----
         private readonly static Asset<Texture2D> _edinGenesisQuasarTransitionTexture = Request<Texture2D>("StarsAbove/UI/CutsceneUI/EdinGenesisQuasarTransition");
@@ -106,6 +109,10 @@ namespace StarsAbove.UI.CutsceneUI
             _goddessOfMemoryIntroVideo = new UIVideo(Request<Video>("StarsAbove/Video/GoddessOfMemoryIntro")) { IntroColor = Color.White };
             _goddessOfMemoryIntroVideo.Width.Set(0f, 1f);
             _goddessOfMemoryIntroVideo.Height.Set(0f, 1f);
+
+            _goddessOfMemoryPhase2TransitionVideo = new UIVideo(Request<Video>("StarsAbove/Video/GoddessOfMemoryPhasechange")) { IntroColor = Color.White };
+            _goddessOfMemoryPhase2TransitionVideo.Width.Set(0f, 1f);
+            _goddessOfMemoryPhase2TransitionVideo.Height.Set(0f, 1f);
 		}
 
 		protected override void DrawSelf(SpriteBatch spriteBatch) 
@@ -198,6 +205,17 @@ namespace StarsAbove.UI.CutsceneUI
             }
         }
 
+        public override void Draw(SpriteBatch spriteBatch)
+        {
+            base.Draw(spriteBatch);
+
+            if (_goddessOfMemoryPhase2TransitionFadeAlpha > 0f)
+            {
+                spriteBatch.Draw(TextureAssets.MagicPixel.Value, _area.GetInnerDimensions().ToRectangle(),
+                    _goddessOfMemoryPhase2TransitionFadeColor * _goddessOfMemoryPhase2TransitionFadeAlpha);
+            }
+        }
+
         public override void Update(GameTime gameTime)
         {
             _cutsceneIntroAlpha = MathHelper.Clamp(_cutsceneIntroAlpha, 0f, 1f);
@@ -238,10 +256,16 @@ namespace StarsAbove.UI.CutsceneUI
         {
             int bossIndex = NPC.FindFirstNPC(NPCType<GoddessOfMemoryBoss>());
             var boss = bossIndex >= 0 ? Main.npc[bossIndex].ModNPC as GoddessOfMemoryBoss : null;
+            UpdateGoddessOfMemoryIntroCutscene(boss);
+            UpdateGoddessOfMemoryPhase2TransitionCutscene(boss);
+        }
+
+        private void UpdateGoddessOfMemoryIntroCutscene(GoddessOfMemoryBoss boss)
+        {
             int remainingTicks = boss?.IntroCutsceneTicksRemaining ?? 0;
             if (remainingTicks <= 0)
             {
-                ResetGoddessOfMemoryCutscene();
+                ResetGoddessOfMemoryIntroCutscene();
                 return;
             }
 
@@ -250,7 +274,7 @@ namespace StarsAbove.UI.CutsceneUI
             const int fadeTicks = GoddessOfMemoryBoss.CutsceneFadeTicks;
             if (boss != _goddessOfMemoryCutsceneBoss)
             {
-                ResetGoddessOfMemoryCutscene();
+                ResetGoddessOfMemoryIntroCutscene();
                 if (elapsedTicks >= fadeTicks)
                 {
                     return;
@@ -262,7 +286,7 @@ namespace StarsAbove.UI.CutsceneUI
 
             if (remainingTicks <= fadeTicks || video.FinishedVideo || video.Parent == null)
             {
-                RemoveGoddessOfMemoryIntroVideo();
+                RemoveGoddessOfMemoryVideo(video);
                 _goddessOfMemoryFadeColor = Color.Black;
                 _goddessOfMemoryFadeAlpha = MathHelper.Clamp(_goddessOfMemoryFadeAlpha - 1f / fadeTicks, 0f, 1f);
             }
@@ -279,19 +303,74 @@ namespace StarsAbove.UI.CutsceneUI
             }
         }
 
+        private void UpdateGoddessOfMemoryPhase2TransitionCutscene(GoddessOfMemoryBoss boss)
+        {
+            UIVideo video = _goddessOfMemoryPhase2TransitionVideo;
+            const int fadeTicks = GoddessOfMemoryBoss.CutsceneFadeTicks;
+            const int videoDuration = GoddessOfMemoryBoss.Phase2TransitionVideoDuration;
+            int remainingTicks = boss?.Phase2TransitionCutsceneTicksRemaining ?? 0;
+            if (remainingTicks <= 0)
+            {
+                float ticksBeforeVideo = boss?.IsCastingPhase2Transition == true ? boss.AI_CastTimerMax - boss.AI_CastTimer : fadeTicks;
+                if (ticksBeforeVideo >= fadeTicks)
+                {
+                    RemoveGoddessOfMemoryVideo(video);
+                    _goddessOfMemoryPhase2TransitionFadeAlpha = 0f;
+                    return;
+                }
+
+                if (video.Parent == null)
+                {
+                    _area.Append(video);
+                }
+
+                _goddessOfMemoryPhase2TransitionFadeColor = Color.White;
+                _goddessOfMemoryPhase2TransitionFadeAlpha = MathHelper.Clamp(1f - ticksBeforeVideo / fadeTicks, 0f, 1f);
+                return;
+            }
+
+            int elapsedTicks = GoddessOfMemoryBoss.Phase2TransitionCutsceneDuration - remainingTicks;
+            if (elapsedTicks >= videoDuration)
+            {
+                RemoveGoddessOfMemoryVideo(video);
+                _goddessOfMemoryPhase2TransitionFadeColor = Color.Black;
+                _goddessOfMemoryPhase2TransitionFadeAlpha = remainingTicks / (float)fadeTicks;
+                return;
+            }
+
+            if (video.Parent == null)
+            {
+                _area.Append(video);
+            }
+
+            video.PlaybackRequested = true;
+            float fadeFromWhite = 1f - elapsedTicks / (float)fadeTicks;
+            float fadeToBlack = 1f - (videoDuration - elapsedTicks) / (float)fadeTicks;
+            bool finishedVideo = video.FinishedVideo;
+            _goddessOfMemoryPhase2TransitionFadeColor = finishedVideo || fadeToBlack > 0f ? Color.Black : Color.White;
+            _goddessOfMemoryPhase2TransitionFadeAlpha = finishedVideo ? 1f : Math.Max(0f, Math.Max(fadeFromWhite, fadeToBlack));
+        }
+
         internal void ResetGoddessOfMemoryCutscene()
         {
-            RemoveGoddessOfMemoryIntroVideo();
+            ResetGoddessOfMemoryIntroCutscene();
+            RemoveGoddessOfMemoryVideo(_goddessOfMemoryPhase2TransitionVideo);
+            _goddessOfMemoryPhase2TransitionFadeAlpha = 0f;
+        }
+
+        private void ResetGoddessOfMemoryIntroCutscene()
+        {
+            RemoveGoddessOfMemoryVideo(_goddessOfMemoryIntroVideo);
             _goddessOfMemoryCutsceneBoss = null;
             _goddessOfMemoryFadeAlpha = 0f;
         }
 
-        private void RemoveGoddessOfMemoryIntroVideo()
+        private static void RemoveGoddessOfMemoryVideo(UIVideo video)
         {
-            if (_goddessOfMemoryIntroVideo?.Parent != null)
+            if (video?.Parent != null)
             {
-                _goddessOfMemoryIntroVideo.Remove();
-                _goddessOfMemoryIntroVideo.Deactivate();
+                video.Remove();
+                video.Deactivate();
             }
         }
 

@@ -6,9 +6,11 @@ using SubworldLibrary;
 using System;
 using System.IO;
 using Terraria;
+using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
+using static StarsAbove.NPCs.AttackLibrary.AttackLibrary;
 
 namespace StarsAbove.Systems
 {
@@ -18,40 +20,69 @@ namespace StarsAbove.Systems
         internal const int FocusTicks = 45;
         internal const int FireworkTicks = 120;
         internal const int ReleaseTicks = 30;
+        internal const int CameraReleaseTick = SpawnTick + 1;
+        internal const int FinalArena = 5;
+        private const int FinalArenaFloorOffset = 35;
+        private const int FinalArenaBossClearance = 192;
         private const int SpawnTick = FocusTicks + FireworkTicks;
-        private const int EntranceTicks = SpawnTick + ReleaseTicks;
+        private const int EntranceTicks = CameraReleaseTick + ReleaseTicks;
+        private const int WipeExitDelay = 3 * 60;
+        private const int WipeExitRetryDelay = 60;
+        private static ulong? wipeExitTick;
 
         private enum Message : byte
         {
             Entrance = 1,
-            RequestSummon
+            RequestSummon,
+            Voice,
+            WipeExit
         }
 
         internal static Vector2 FocusPosition { get; private set; }
         internal static int ElapsedTicks { get; private set; } = -1;
         internal static bool HasSpawned { get; private set; }
+        internal static bool IsWipeExitPending { get; private set; }
 
         public static bool IsActive => SubworldSystem.IsActive<GoddessOfMemorySubworld>();
         public static bool ActiveIsPhase { get; private set; }
         public static int ActiveArena { get; private set; } = 1;
+        internal static bool IsFinalArena => IsActive && ActiveIsPhase && ActiveArena == FinalArena;
         public static Vector2 ActiveCenter => GetArenaCenter(ActiveIsPhase, ActiveArena);
+        private static Vector2 ActiveSpawnCenter => IsFinalArena ? ActiveCenter + new Vector2(0f, FinalArenaFloorOffset * 16f) : ActiveCenter;
+        internal static float FinalArenaReflectionY => GetArenaCenter(true, FinalArena).Y + FinalArenaFloorOffset * 16f - 8f;
 
-        private static Vector2 GetInitialBossCenter()
+        internal static Vector2 GetBossSpawnCenter()
         {
-            return FindLandingCenter(GetArenaCenter(false, 1), GoddessOfMemoryBoss.HitboxSize, GoddessOfMemoryBoss.HitboxSize);
+            return GetBossSpawnCenter(ActiveCenter, GoddessOfMemoryBoss.HitboxSize, GoddessOfMemoryBoss.HitboxSize);
         }
+
+        private static Vector2 GetBossSpawnCenter(Vector2 center, int width, int height)
+        {
+            if (IsFinalArena)
+            {
+                center.Y = FinalArenaReflectionY - FinalArenaBossClearance - height / 2f;
+            }
+
+            return FindLandingCenter(center, width, height);
+        }
+
+        internal static ReadOnlySpan<int> GetArenaIds(bool isPhase) => isPhase ? [1, 2, 3, 4] : [1, 3, 4, 5, 6];
 
         public static Vector2 GetArenaCenter(bool isPhase, int arena)
         {
-            int maximum = isPhase ? 4 : 6;
-            if (arena < 1 || arena > maximum)
+            if (isPhase && arena == FinalArena)
+            {
+                return new Vector2(Main.maxTilesX / 2 * 16f + 8f, (Main.maxTilesY - 135) * 16f + 8f);
+            }
+
+            if (!GetArenaIds(isPhase).Contains(arena))
             {
                 throw new ArgumentOutOfRangeException(nameof(arena));
             }
 
             int centerX = Main.maxTilesX / 2;
             int centerY = Main.maxTilesY / 2;
-            if (isPhase || arena > 2)
+            if (isPhase || arena > 1)
             {
                 centerY += 50;
             }
@@ -64,9 +95,6 @@ namespace StarsAbove.Systems
             {
                 switch (arena)
                 {
-                    case 2:
-                        centerY = Main.maxTilesY - 131;//Maybe should not hardcode for other layers?
-                        break;
                     case 3:
                         centerX -= 2400;
                         break;
@@ -122,7 +150,7 @@ namespace StarsAbove.Systems
                 }
             }
 
-            boss.Center = FindLandingCenter(center, boss.width, boss.height);
+            boss.Center = GetBossSpawnCenter(center, boss.width, boss.height);
             boss.velocity = Vector2.Zero;
             boss.netUpdate = true;
         }
@@ -134,7 +162,7 @@ namespace StarsAbove.Systems
                 return;
             }
 
-            Vector2 position = FindLandingCenter(ActiveCenter, player.width, player.height) - player.Size / 2f;
+            Vector2 position = FindLandingCenter(ActiveSpawnCenter, player.width, player.height) - player.Size / 2f;
             if (Main.netMode == NetmodeID.Server)
             {
                 RemoteClient.CheckSection(player.whoAmI, position);
@@ -174,7 +202,7 @@ namespace StarsAbove.Systems
                 return;
             }
 
-            bool midnight = ActiveIsPhase ? ActiveArena == 1 || ActiveArena == 4 : ActiveArena == 5;
+            bool midnight = ActiveIsPhase ? ActiveArena == 1 || ActiveArena == 4 || ActiveArena == FinalArena : ActiveArena == 5;
             bool dusk = ActiveIsPhase ? ActiveArena == 2 : ActiveArena == 4 || ActiveArena == 6;
             bool morning = !ActiveIsPhase && ActiveArena == 3;
             Main.dayTime = !midnight;
@@ -183,7 +211,7 @@ namespace StarsAbove.Systems
 
         private static void UpdateSpawnPoint()
         {
-            Point center = ActiveCenter.ToTileCoordinates();
+            Point center = ActiveSpawnCenter.ToTileCoordinates();
             Main.spawnTileX = center.X;
             Main.spawnTileY = center.Y;
         }
@@ -200,14 +228,14 @@ namespace StarsAbove.Systems
         {
             ActiveIsPhase = false;
             ActiveArena = 1;
-            ResetEntrance();
+            ResetEncounter();
         }
 
         public override void OnWorldUnload()
         {
             ActiveIsPhase = false;
             ActiveArena = 1;
-            ResetEntrance();
+            ResetEncounter();
         }
 
         public override void PreUpdateTime()
@@ -227,12 +255,17 @@ namespace StarsAbove.Systems
         {
             writer.Write(ActiveIsPhase);
             writer.Write((byte)ActiveArena);
+            writer.Write(IsWipeExitPending);
         }
 
         public override void NetReceive(BinaryReader reader)
         {
             ActiveIsPhase = reader.ReadBoolean();
-            ActiveArena = Math.Clamp((int)reader.ReadByte(), 1, ActiveIsPhase ? 4 : 6);
+            ReadOnlySpan<int> arenas = GetArenaIds(ActiveIsPhase);
+            int arena = reader.ReadByte();
+            int regularArena = Math.Clamp(arena, arenas[0], arenas[^1]);
+            ActiveArena = ActiveIsPhase && arena == FinalArena ? FinalArena : arenas.Contains(regularArena) ? regularArena : arenas[0];
+            IsWipeExitPending = reader.ReadBoolean();
             if (IsActive)
             {
                 UpdateSpawnPoint();
@@ -240,25 +273,102 @@ namespace StarsAbove.Systems
             }
         }
 
-        private void ResetEntrance()
+        private static void ResetEncounter()
         {
             FocusPosition = Vector2.Zero;
             ElapsedTicks = -1;
             HasSpawned = false;
+            IsWipeExitPending = false;
+            wipeExitTick = null;
+        }
+
+        private static ModPacket CreateArenaPacket(Message message)
+        {
+            ModPacket packet = StarsAbove.Instance.GetPacket();
+            packet.Write(EntrancePacketId);
+            packet.Write((byte)message);
+            return packet;
         }
 
         internal static void RequestSummon()
         {
-            ModPacket packet = StarsAbove.Instance.GetPacket();
-            packet.Write(EntrancePacketId);
-            packet.Write((byte)Message.RequestSummon);
-            packet.Send();
+            CreateArenaPacket(Message.RequestSummon).Send();
+        }
+
+        internal static void PlayVoice(GoddessOfMemoryVoice voice)
+        {
+            if (!IsActive || Main.netMode == NetmodeID.MultiplayerClient)
+            {
+                return;
+            }
+
+            ReadOnlySpan<SoundStyle> variants = StarsAboveAudio.GetGoddessOfMemoryVoiceVariants(voice);
+            if (variants.IsEmpty)
+            {
+                return;
+            }
+
+            int variant = Main.rand.Next(variants.Length);
+            if (Main.netMode == NetmodeID.Server)
+            {
+                ModPacket packet = CreateArenaPacket(Message.Voice);
+                packet.Write((byte)voice);
+                packet.Write((byte)variant);
+                packet.Send();
+            }
+            else
+            {
+                PlayVoiceLocally(variants[variant]);
+            }
+        }
+
+        internal static void PlayVoiceLocally(SoundStyle voice)
+        {
+            if (Main.dedServ || disableBossVoiceLines)
+            {
+                return;
+            }
+
+            ulong endTick = Main.GameUpdateCount + 7UL * 60;
+            SoundEngine.PlaySound(voice, updateCallback: _ => Main.GameUpdateCount < endTick);
+        }
+
+        internal static void BeginWipeExit()
+        {
+            if (!IsActive || Main.netMode == NetmodeID.MultiplayerClient || IsWipeExitPending)
+            {
+                return;
+            }
+
+            IsWipeExitPending = true;
+            wipeExitTick = Main.GameUpdateCount + WipeExitDelay;
+            SynchronizeArena();
+            PlayVoice(GoddessOfMemoryVoice.IWillRememberYou);
         }
 
         public override void PostUpdateEverything()
         {//In singleplayer, autospawn the boss. Multiplayer needs to use the boss item again (Remember to write that in the description)
             if (!IsActive || Main.gameMenu)
             {
+                return;
+            }
+
+            if (IsWipeExitPending)
+            {
+                if (wipeExitTick is ulong exitTick && Main.GameUpdateCount >= exitTick)
+                {
+                    if (Main.netMode == NetmodeID.Server)
+                    {
+                        CreateArenaPacket(Message.WipeExit).Send();
+                        wipeExitTick = Main.GameUpdateCount + WipeExitRetryDelay;
+                    }
+                    else
+                    {
+                        wipeExitTick = null;
+                        SubworldSystem.Exit();
+                    }
+                }
+
                 return;
             }
 
@@ -276,6 +386,22 @@ namespace StarsAbove.Systems
                 return;
             }
 
+            if (ElapsedTicks == SpawnTick)
+            {
+                if (Main.netMode != NetmodeID.MultiplayerClient && !IsIntroCutscenePlaying())
+                {
+                    ElapsedTicks = CameraReleaseTick;
+                    SendEntrance();
+                }
+
+                return;
+            }
+
+            if (ElapsedTicks == CameraReleaseTick && Main.netMode == NetmodeID.MultiplayerClient && IsIntroCutscenePlaying())
+            {
+                return;
+            }
+
             if (++ElapsedTicks >= EntranceTicks)
             {
                 ElapsedTicks = -1;
@@ -286,9 +412,15 @@ namespace StarsAbove.Systems
             }
         }
 
+        private static bool IsIntroCutscenePlaying()
+        {
+            int bossIndex = NPC.FindFirstNPC(ModContent.NPCType<GoddessOfMemoryBoss>());
+            return bossIndex >= 0 && Main.npc[bossIndex].ModNPC is GoddessOfMemoryBoss { IntroCutsceneTicksRemaining: > 0 };
+        }
+
         private void StartEntrance()
         {
-            FocusPosition = GetInitialBossCenter();
+            FocusPosition = GetBossSpawnCenter();
             ElapsedTicks = 0;
             SendEntrance();
         }
@@ -345,9 +477,7 @@ namespace StarsAbove.Systems
                 return;
             }
 
-            ModPacket packet = Mod.GetPacket();
-            packet.Write(EntrancePacketId);
-            packet.Write((byte)Message.Entrance);
+            ModPacket packet = CreateArenaPacket(Message.Entrance);
             packet.Write((short)ElapsedTicks);
             packet.Write(FocusPosition.X);
             packet.Write(FocusPosition.Y);
@@ -365,17 +495,33 @@ namespace StarsAbove.Systems
             switch ((Message)reader.ReadByte())
             {
                 case Message.Entrance when Main.netMode == NetmodeID.MultiplayerClient:
-                    ElapsedTicks = reader.ReadInt16();
-                    FocusPosition = new Vector2(reader.ReadSingle(), reader.ReadSingle());
+                    int elapsed = reader.ReadInt16();
+                    Vector2 focusPosition = new Vector2(reader.ReadSingle(), reader.ReadSingle());
+                    if (elapsed != CameraReleaseTick || ElapsedTicks >= 0)
+                    {
+                        ElapsedTicks = elapsed;
+                        FocusPosition = focusPosition;
+                    }
                     break;
                 case Message.RequestSummon when Main.netMode == NetmodeID.Server && fromClient:
                     Player player = Main.player[whoAmI];
-                    if (ElapsedTicks < 0 && player.active && !player.dead && !player.ghost &&
+                    if (!IsWipeExitPending && ElapsedTicks < 0 && player.active && !player.dead && !player.ghost &&
                         player.HasItem(ModContent.ItemType<GoddessOfMemorySubworldTestItem>()) &&
                         !NPC.AnyNPCs(ModContent.NPCType<GoddessOfMemoryBoss>()))
                     {
                         StartEntrance();
                     }
+                    break;
+                case Message.Voice when Main.netMode == NetmodeID.MultiplayerClient:
+                    ReadOnlySpan<SoundStyle> variants = StarsAboveAudio.GetGoddessOfMemoryVoiceVariants((GoddessOfMemoryVoice)reader.ReadByte());
+                    int variant = reader.ReadByte();
+                    if ((uint)variant < (uint)variants.Length)
+                    {
+                        PlayVoiceLocally(variants[variant]);
+                    }
+                    break;
+                case Message.WipeExit when Main.netMode == NetmodeID.MultiplayerClient:
+                    SubworldSystem.Exit();
                     break;
             }
         }

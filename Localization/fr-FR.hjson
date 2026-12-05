@@ -87,6 +87,7 @@ Mods: {
 
 			Dioskouroi.Clash: Les Dioskouroi s'affrontent, égalisant leurs HP !
 			Tsukiyomi.FinalPhase: Le Starfarer devant vous libère sa véritable puissance, renforçant ses attaques mais laissant ses défenses ouvertes !
+			// GoddessOfMemory.ArenaChange: A lost world is given form...
 			EasterEgg: Vous avez vaincu le boss en moins de 10 secondes, probablement un nouveau record ! Peut-être êtes-vous un peu trop puissant ?
 
 			KissOfDeath: {
@@ -6768,11 +6769,12 @@ Mods: {
 			DeathInFourActs: Mort en quatre actes
 			HypertunedDeathInFourActs: Mort hypertunée en quatre actes
 			// GoddessOfMemoryTeleportToPlayer: Starskip
-			// ArenaChangeIntermission: Subspace Shift
-			// ArenaChangePhase: Subspace Shift
+			// ArenaChangeIntermission: A World Remembered
+			// ArenaChangePhase: A World Remembered
 			// Constellation: Constellation
 			// ChasingConstellation: Chasing Constellation
 			// StarryConstellation: Starry Constellation
+			// TheStarsAbove: The Stars Above
 			// SpreadOutWarning: Spread out!
 			// EdictOfTheEnd: Edict Of The End
 			// HammerOfRecognition: Hammer of Recognition
@@ -15510,6 +15512,7 @@ Mods: {
 			// GoddessOfMemorySpearCharge.DisplayName: Goddess Of Memory Spear Charge
 			// ThirteenthArcanaEvoker.DisplayName: Thirteenth Arcana Evoker
 			// ThirteenthArcanaThanatos.DisplayName: Thirteenth Arcana Thanatos
+			// GoddessOfMemoryBehindHeadEffect.DisplayName: Goddess Of Memory Behind Head Effect
 		}
 
 		Buffs: {

@@ -1,4 +1,5 @@
 using StarsAbove.Buffs.GoddessOfMemory;
+using StarsAbove.NPCs.GoddessOfMemory;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
@@ -53,7 +54,21 @@ namespace StarsAbove.Systems
 
         public override void Kill(double damage, int hitDirection, bool pvp, PlayerDeathReason damageSource)
         {
-            if (GoddessOfMemoryArenaSystem.IsActive && Main.netMode != NetmodeID.SinglePlayer)
+            if (!GoddessOfMemoryArenaSystem.IsActive)
+            {
+                return;
+            }
+
+            if (Main.netMode != NetmodeID.MultiplayerClient)
+            {
+                int bossIndex = NPC.FindFirstNPC(ModContent.NPCType<GoddessOfMemoryBoss>());
+                if (bossIndex >= 0 && Main.npc[bossIndex].ModNPC is GoddessOfMemoryBoss boss)
+                {
+                    boss.CheckForPartyWipe();
+                }
+            }
+
+            if (Main.netMode != NetmodeID.SinglePlayer)
             {
                 Player.respawnTimer = 0;
             }
@@ -81,6 +96,7 @@ namespace StarsAbove.Systems
                     2 => ModContent.BuffType<GoddessOfMemoryPhase2Buff>(),
                     3 => ModContent.BuffType<GoddessOfMemoryPhase3Buff>(),
                     4 => ModContent.BuffType<GoddessOfMemoryPhase4Buff>(),
+                    GoddessOfMemoryArenaSystem.FinalArena => ModContent.BuffType<GoddessOfMemoryFinalPhaseBuff>(),
                     _ => 0
                 }
                 : GoddessOfMemoryArenaSystem.ActiveArena == 1 ? ModContent.BuffType<MoiraesReflection>() : 0;

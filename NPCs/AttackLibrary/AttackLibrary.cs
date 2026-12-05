@@ -8,6 +8,7 @@ using Terraria.ModLoader;
 using static Terraria.ModLoader.ModContent;
 
 using Terraria.Audio;
+using Terraria.Chat;
 using Terraria.GameContent.Bestiary;
 using Terraria.GameContent.ItemDropRules;
 using Conditions = Terraria.GameContent.ItemDropRules.Conditions;
@@ -16573,6 +16574,7 @@ namespace StarsAbove.NPCs.AttackLibrary
                 npc.localAI[0] = Projectile.NewProjectile(npc.GetSource_FromAI(), npc.Center + new Vector2(side * 40f, -40f), Vector2.Zero,
                     ProjectileType<BossCandleOfPromise>(), damage, 0f, Main.myPlayer, npc.whoAmI, side) + 1;
                 npc.netUpdate = true;//NetUpdate for good measure.
+                TryPlayGoddessOfMemoryVoice(GoddessOfMemoryVoice.MemoryCast);
             }
 
             if (npc.ai[0] != (float)ActionState.Casting)
@@ -16668,6 +16670,7 @@ namespace StarsAbove.NPCs.AttackLibrary
                 }
 
                 npc.netUpdate = true;//NetUpdate for good measure.
+                TryPlayGoddessOfMemoryVoice(GoddessOfMemoryVoice.MemoryCast);
             }
 
             if (npc.ai[0] != (float)ActionState.Casting)
@@ -16834,7 +16837,7 @@ namespace StarsAbove.NPCs.AttackLibrary
                     modPlayer.NextAttack = LangHelper.GetTextValue($"BossAttacks.EdictOfTheEnd");//The name of the attack.
                 }
 
-                npc.ai[3] = 120f;//This is the time it takes for the cast to finish.
+                npc.ai[3] = 180f;//This is the time it takes for the cast to finish.
                 npc.localAI[3] = 0f;//This resets the cast time.
                 npc.ai[0] = (float)ActionState.Casting;//The boss is now in a "casting" state, and can run different animations, etc.
                 npc.localAI[0] = 0f;
@@ -16842,6 +16845,7 @@ namespace StarsAbove.NPCs.AttackLibrary
                 npc.localAI[2] = 0f;
                 npc.netUpdate = true;//NetUpdate for good measure.
                 PlayConstellationSound(npc.Center, false);
+                GoddessOfMemoryArenaSystem.PlayVoice(GoddessOfMemoryVoice.BaskInWarmth);
             }
 
             if (npc.ai[0] != (float)ActionState.Casting)
@@ -17076,6 +17080,15 @@ namespace StarsAbove.NPCs.AttackLibrary
             npc.localAI[2] = 0f;
             boss.ConstellationPaths.Clear();
             npc.netUpdate = true;//NetUpdate for good measure.
+            TryPlayGoddessOfMemoryVoice(GoddessOfMemoryVoice.Attack);
+        }
+
+        private static void TryPlayGoddessOfMemoryVoice(GoddessOfMemoryVoice cue)
+        {
+            if (Main.rand.NextBool())
+            {
+                GoddessOfMemoryArenaSystem.PlayVoice(cue);
+            }
         }
 
         internal static void SpawnConstellationStar(IEntitySource source, Vector2[] path, int starIndex, int damage, float detonationDelay)
@@ -17139,6 +17152,64 @@ namespace StarsAbove.NPCs.AttackLibrary
             return path;
         }
 
+        public static void Phase2Transition(NPC npc)
+        {
+            if (npc.ModNPC is not GoddessOfMemoryBoss boss)
+            {
+                return;
+            }
+
+            const int castDuration = 5 * 60;
+            var modPlayer = Main.netMode != NetmodeID.Server ? Main.LocalPlayer.GetModPlayer<BossPlayer>() : null;
+            string attackName = LangHelper.GetTextValue("BossAttacks.TheStarsAbove");
+            if (npc.ai[0] == (float)ActionState.Idle && Main.netMode != NetmodeID.MultiplayerClient)
+            {
+                if (modPlayer != null)
+                {
+                    modPlayer.NextAttack = attackName;//The name of the attack.
+                }
+
+                npc.ai[3] = castDuration;//This is the time it takes for the cast to finish.
+                npc.localAI[3] = 0f;//This resets the cast time.
+                npc.ai[0] = (float)ActionState.Casting;//The boss is now in a "casting" state, and can run different animations, etc.
+                boss.BeginPhase2TransitionCast();
+                npc.netUpdate = true;//NetUpdate for good measure.
+            }
+
+            if (!boss.IsCastingPhase2Transition)
+            {
+                return;
+            }
+
+            npc.noGravity = true;
+            npc.velocity = Vector2.Zero;
+            if (modPlayer != null)
+            {
+                modPlayer.NextAttack = attackName;//The name of the attack.
+            }
+
+            int elapsedTicks = Math.Min((int)npc.localAI[3], castDuration);
+            int startingLife = boss.Phase2TransitionStartingLife;
+            npc.life = startingLife + (int)((npc.lifeMax - (long)startingLife) * elapsedTicks / castDuration);
+            if (Main.netMode == NetmodeID.MultiplayerClient || elapsedTicks < castDuration)
+            {
+                return;
+            }
+
+            npc.ai[0] = (float)ActionState.Idle;//If the attack continues, change ActionState to PersistentCast instead
+            if (modPlayer != null)
+            {
+                modPlayer.NextAttack = "";//Empty the UI text.
+            }
+
+            npc.localAI[3] = 0f;//Reset the cast.
+            npc.ai[1] = 0f;//Reset the internal clock before the next attack. Higher values means less of a delay before the next attack.
+            npc.ai[2] = 0f;//Increment the rotation counter.
+            npc.ai[3] = 0f;
+            boss.BeginPhase2TransitionCutscene();
+            npc.netUpdate = true;//NetUpdate for good measure.
+        }
+
         public static void ArenaChangeIntermission(Player target, NPC npc)
         {
             GoddessOfMemoryArenaChange(npc, false);
@@ -17187,6 +17258,22 @@ namespace StarsAbove.NPCs.AttackLibrary
                 npc.ai[0] = (float)ActionState.Casting;//The boss is now in a "casting" state, and can run different animations, etc.
                 npc.localAI[0] = 0f;
                 npc.netUpdate = true;//NetUpdate for good measure.
+
+                if (isPhase && npc.ModNPC is GoddessOfMemoryBoss)
+                {
+                    GoddessOfMemoryArenaSystem.PlayVoice(GoddessOfMemoryVoice.IHaveNoRegrets);
+                }
+
+                const string flavorTextKey = "CombatText.GoddessOfMemory.ArenaChange";
+                Color flavorTextColor = new Color(239, 221, 106);
+                if (Main.netMode == NetmodeID.Server)
+                {
+                    ChatHelper.BroadcastChatMessage(NetworkText.FromKey($"Mods.StarsAbove.{flavorTextKey}"), flavorTextColor);
+                }
+                else
+                {
+                    Main.NewText(LangHelper.GetTextValue(flavorTextKey), flavorTextColor);
+                }
             }
 
             if (npc.ai[0] != (float)ActionState.Casting)
@@ -17265,6 +17352,7 @@ namespace StarsAbove.NPCs.AttackLibrary
                 boss.SpearChargeDestination = npc.Center + (target.Center - npc.Center).SafeNormalize(new Vector2(npc.direction, 0f)) * GoddessOfMemorySpearCharge.ChargeDistance;
                 npc.velocity = Vector2.Zero;
                 npc.netUpdate = true;//NetUpdate for good measure.
+                TryPlayGoddessOfMemoryVoice(GoddessOfMemoryVoice.MemoryCast);
             }
 
             if (npc.ai[0] == (float)ActionState.Casting)
