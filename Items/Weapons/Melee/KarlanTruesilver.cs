@@ -30,7 +30,7 @@ namespace StarsAbove.Items.Weapons.Melee
 
 		public override void SetDefaults()
 		{
-			Item.damage = 90;           //The damage of your weapon
+			Item.damage = 103;           //The damage of your weapon
 			Item.DamageType = DamageClass.Melee;          //Is your weapon a melee weapon?
 			Item.width = 82;            //Weapon's texture's width
 			Item.height = 84;           //Weapon's texture's height
@@ -63,6 +63,10 @@ namespace StarsAbove.Items.Weapons.Melee
 		}
 		public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
 		{
+			if (Main.myPlayer == player.whoAmI)
+			{
+				Projectile.NewProjectile(source, player.MountedCenter, new Vector2(player.direction, 0f), ProjectileType<KarlanTruesilverSlashEffect>(), 0, 0, player.whoAmI, player.direction, player.itemAnimationMax, player.GetAdjustedItemScale(Item));
+			}
 			SoundEngine.PlaySound(StarsAboveAudio.SFX_TruesilverSlash, player.Center);
 			return true;
 		}

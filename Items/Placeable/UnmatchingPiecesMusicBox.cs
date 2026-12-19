@@ -6,6 +6,7 @@ using StarsAbove.Systems;
 
 namespace StarsAbove.Items.Placeable
 {
+	[Autoload(false)]
 	public class UnmatchingPiecesMusicBox : ModItem
 	{
 		public override void SetStaticDefaults()
@@ -36,14 +37,6 @@ namespace StarsAbove.Items.Placeable
 			Item.rare = ModContent.GetInstance<StellarSpoilsRarity>().Type; // Custom Rarity
 			Item.value = 1;
 			Item.accessory = true;
-		}
-		public override void AddRecipes()
-		{
-			CreateRecipe(1)
-				.AddIngredient(ModContent.ItemType<Materials.StellarRemnant>(), 20)
-				.AddCustomShimmerResult(ModContent.ItemType<Materials.StellarRemnant>(), 3)
-				.AddTile(Terraria.ID.TileID.Anvils)
-				.Register();
 		}
 	}
 

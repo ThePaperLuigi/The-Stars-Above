@@ -23,10 +23,10 @@ namespace StarsAbove.Projectiles.Summon.CandiedSugarball
 
 		public override void SetDefaults()
 		{
-            Projectile.minion = true;
-            Projectile.DamageType = DamageClass.Summon;
-
             Projectile.CloneDefaults(ProjectileID.MiniMinotaur);
+
+            Projectile.DamageType = DamageClass.Summon;
+            Projectile.ContinuouslyUpdateDamageStats = true;
 			AIType = ProjectileID.MiniMinotaur;
 			DrawOriginOffsetY = -8;
 			//AnimationType = ProjectileID.BabyDino;

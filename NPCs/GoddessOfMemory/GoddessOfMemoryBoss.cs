@@ -6,13 +6,13 @@ using StarsAbove.Systems;
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.GameContent;
 using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
-using Terraria.Localization;
 using Terraria.ModLoader;
 using static StarsAbove.NPCs.AttackLibrary.AttackLibrary;
 
@@ -24,30 +24,31 @@ namespace StarsAbove.NPCs.GoddessOfMemory
         private readonly List<int> remainingPhases = new List<int>();
         private readonly List<int> remainingIntermissions = new List<int>();
         private readonly Dictionary<int, HashSet<int>> hammerHitPlayers = new Dictionary<int, HashSet<int>>();
-        private ulong hammerHitDeadline;
         private int lastPhase;
         private int lastIntermission;
-        private bool onlyOnePlayerAlive;
+        private int phaseCombatTimer;
+        private bool wasCasting;
         private bool playedPhase2TransitionOath;
         private bool phaseTwoMusicStarted;
+        private bool checkedPostBattleReward;
 
-        internal const int CutsceneFadeTicks = 30;
+        internal const int CutsceneFadeDuration = 30;
         internal const int IntroCutsceneDuration = 230;
         internal const int Phase2TransitionVideoDuration = 600;
-        internal const int Phase2TransitionCutsceneDuration = Phase2TransitionVideoDuration + CutsceneFadeTicks;
-        private const int Phase2TransitionMusicLeadTicks = 60;
-        private const int Phase2TransitionOathTick = 5 * 60;
-        internal int IntroCutsceneTicksRemaining { get; private set; }
-        internal int Phase2TransitionCutsceneTicksRemaining { get; private set; }
-        private bool IsHiddenBeforeIntro => IntroCutsceneTicksRemaining > IntroCutsceneDuration - CutsceneFadeTicks;
+        internal const int Phase2TransitionCutsceneDuration = Phase2TransitionVideoDuration + CutsceneFadeDuration;
+        private const int Phase2TransitionOathTime = 5 * 60;
+        internal int IntroCutsceneTimeLeft { get; private set; }
+        internal int Phase2TransitionCutsceneTimeLeft { get; private set; }
+        private bool IsHiddenBeforeIntro => IntroCutsceneTimeLeft > IntroCutsceneDuration - CutsceneFadeDuration;
 
-        internal const int HitboxSize = 100;
-        private const int TestLifeMax = 100;
         public const int IdleFrameDuration = 10;
         public int AttackTimer = 120;
         public bool SuppressCastSprite;
+        internal bool KeepCastSprite;
         public bool IsSpearCharging;
         public Vector2 SpearChargeDestination;
+        internal Vector2 Phase2MoveDestination;
+        internal float SkullSpawnX;
         public int CandleOfPromiseSide;
         public readonly List<Vector2[]> ConstellationPaths = new List<Vector2[]>();
 
@@ -64,20 +65,20 @@ namespace StarsAbove.NPCs.GoddessOfMemory
             Idle8
         }
 
-        public override LocalizedText DisplayName => this.GetLocalization(nameof(DisplayName), () => "Goddess of Memory");
-
         public ref float AI_State => ref NPC.ai[0];
         public ref float AI_Timer => ref NPC.ai[1];
         public ref float AI_RotationNumber => ref NPC.ai[2];
         public ref float AI_CastTimerMax => ref NPC.ai[3];
         public ref float AI_CastTimer => ref NPC.localAI[3];
-        public bool IsCastingSubspaceShift => AI_State == (float)ActionState.Casting && SuppressCastSprite;
+        internal bool ShowCastStart => Main.netMode == NetmodeID.SinglePlayer && AI_State == (float)ActionState.Idle ||
+            Main.netMode == NetmodeID.MultiplayerClient && AI_State == (float)ActionState.Casting && !wasCasting;
+        internal bool IsPlayingCastAnimation => AI_State == (float)ActionState.Casting || KeepCastSprite;
         public bool IsPhaseTwo { get; private set; }
         internal int Phase2TransitionStartingLife { get; private set; }
         internal bool IsCastingPhase2Transition => Phase2TransitionStartingLife > 0;
         //Should work in singleplayer and mp, different than how I did the other bosses but is cleaner?
         private bool CanBeginPhase2Transition => Main.netMode != NetmodeID.MultiplayerClient && !IsPhaseTwo &&
-            AI_State == (float)ActionState.Idle && AI_Timer >= AttackTimer && NPC.life * 10L < NPC.lifeMax;
+            AI_State == (float)ActionState.Idle && AI_Timer >= AttackTimer && NPC.life < NPC.lifeMax * 0.1;
 
         public override void SetStaticDefaults()
         {
@@ -95,23 +96,27 @@ namespace StarsAbove.NPCs.GoddessOfMemory
         public override void SetDefaults()
         {
             NPC.boss = true;
-            Music = MusicLoader.GetMusicSlot(Mod, "Sounds/Music/Boss/Tsukiyomi/EvenStarsMustFall");
-            //NPC.lifeMax = 330000;
-            NPC.lifeMax = TestLifeMax;
+            Music = MusicLoader.GetMusicSlot(Mod, "Sounds/Music/Boss/GoddessOfMemory/EvenStarsMustFallRemix");
+            NPC.lifeMax = 330000;
             NPC.damage = 20;
-            NPC.defense = 125;
+            NPC.defense = 500;
             NPC.knockBackResist = 0f;
-            NPC.width = HitboxSize;
-            NPC.height = HitboxSize;
+            NPC.width = 100;
+            NPC.height = 100;
             NPC.scale = 1f;
             NPC.npcSlots = 1f;
             NPC.aiStyle = -1;
             NPC.lavaImmune = true;
             NPC.noGravity = true;
-            NPC.noTileCollide = false;
+            NPC.noTileCollide = true;
             NPC.value = 0f;
             NPC.netAlways = true;
             DrawOffsetY = 0;
+        }
+
+        public override void ResetEffects()
+        {
+            NPC.defense = NPC.defDefense;
         }
 
         public override bool CanHitPlayer(Player target, ref int cooldownSlot)
@@ -119,18 +124,25 @@ namespace StarsAbove.NPCs.GoddessOfMemory
             return IsSpearCharging && AI_State == (float)ActionState.PersistentCast;
         }
 
+        public override void ModifyIncomingHit(ref NPC.HitModifiers modifiers)
+        {
+            if (IsPhaseTwo)//Damage reduction so the phase better lines up with its intended 2 min duration (and so the enrage isn't unbeatable, theres HP drain too)
+            {
+                int elapsedSeconds = phaseCombatTimer / 60;
+                const int slowDecaySeconds = 100;
+                float damageTakenPercent = 1f + 0.5f * Math.Min(elapsedSeconds, slowDecaySeconds) + Math.Max(0, elapsedSeconds - slowDecaySeconds);
+                modifiers.FinalDamage *= Math.Min(damageTakenPercent, 100f) / 100f;
+            }
+        }
+
         public override void OnSpawn(IEntitySource source)
         {
-            if (Main.netMode == NetmodeID.MultiplayerClient)
-            {
-                return;
-            }
-
             remainingPhases.Clear();
             remainingIntermissions.Clear();
-            foreach (int arena in GoddessOfMemoryArenaSystem.GetArenaIds(false)[1..])
+            int[] intermissionArenas = GoddessOfMemoryArenaSystem.GetArenaIds(false);
+            for (int i = 1; i < intermissionArenas.Length; i++)
             {
-                remainingIntermissions.Add(arena);
+                remainingIntermissions.Add(intermissionArenas[i]);
             }
 
             lastPhase = 0;
@@ -141,13 +153,12 @@ namespace StarsAbove.NPCs.GoddessOfMemory
                 NPC.velocity = Vector2.Zero;
             }
             //start the OGV cutscene. Played here instead of on Subworld entry to try and fix desync issue
-            IntroCutsceneTicksRemaining = IntroCutsceneDuration;
+            IntroCutsceneTimeLeft = IntroCutsceneDuration;
             NPC.dontTakeDamage = true;
             NPC.netUpdate = true;
-            GoddessOfMemoryArenaSystem.PlayVoice(GoddessOfMemoryVoice.FateItself);
         }
 
-        private static int DrawFromPool(List<int> pool, ReadOnlySpan<int> arenas, int previous)
+        private static int DrawFromPool(List<int> pool, int[] arenas, int previous)
         {
             if (pool.Count == 0)
             {
@@ -177,7 +188,7 @@ namespace StarsAbove.NPCs.GoddessOfMemory
                 return;
             }
 
-            ReadOnlySpan<int> arenas = GoddessOfMemoryArenaSystem.GetArenaIds(isPhase);
+            int[] arenas = GoddessOfMemoryArenaSystem.GetArenaIds(isPhase);
             if (arena != 0 && !arenas.Contains(arena))
             {
                 return;
@@ -204,22 +215,33 @@ namespace StarsAbove.NPCs.GoddessOfMemory
                 lastIntermission = arena;
             }
 
+            if (!IsPhaseTwo && GoddessOfMemoryArenaSystem.IsActive &&
+                (GoddessOfMemoryArenaSystem.ActiveIsPhase != isPhase || GoddessOfMemoryArenaSystem.ActiveArena != arena))
+            {
+                NPC.defDefense = Math.Max(0, NPC.defDefense - 100);
+                NPC.defense = NPC.defDefense;
+            }
+
             GoddessOfMemoryArenaSystem.ChangeArena(NPC, isPhase, arena);
             NPC.netUpdate = true;
         }
 
         private bool UpdateIntroCutscene()
         {
-            if (IntroCutsceneTicksRemaining <= 0)
+            if (IntroCutsceneTimeLeft <= 0)
             {
                 return false;
             }
 
             NPC.noGravity = true;
             NPC.velocity = Vector2.Zero;
-            IntroCutsceneTicksRemaining--;
+            if (IntroCutsceneTimeLeft == IntroCutsceneDuration)
+            {
+                PlayVoice(StarsAboveAudio.GoddessOfMemory_FateItself);
+            }
+            IntroCutsceneTimeLeft--;
 
-            if (IntroCutsceneTicksRemaining == 0)
+            if (IntroCutsceneTimeLeft == 0)
             {
                 NPC.dontTakeDamage = false;
                 if (Main.netMode != NetmodeID.MultiplayerClient)
@@ -235,49 +257,52 @@ namespace StarsAbove.NPCs.GoddessOfMemory
         {
             Phase2TransitionStartingLife = NPC.life;
             NPC.dontTakeDamage = true;
-            InitializePhase2TransitionCastAudio(playVoice: true);
+            InitializePhase2TransitionCast(playVoice: true);
         }
 
         internal void BeginPhase2TransitionCutscene()
         {
             Phase2TransitionStartingLife = 0;
             IsPhaseTwo = true;
-            Phase2TransitionCutsceneTicksRemaining = Phase2TransitionCutsceneDuration;
+            NPC.defDefense = 0;
+            NPC.defense = 0;
+            phaseCombatTimer = 0;
+            Phase2TransitionCutsceneTimeLeft = Phase2TransitionCutsceneDuration;
             GoddessOfMemoryArenaSystem.ChangeArena(NPC, true, GoddessOfMemoryArenaSystem.FinalArena);
             if (Main.netMode != NetmodeID.MultiplayerClient)
             {
                 Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, Vector2.Zero,
-                    ModContent.ProjectileType<GoddessOfMemoryBehindHeadEffect>(), 0, 0f, Main.myPlayer, NPC.whoAmI);
+                    ModContent.ProjectileType<GoddessOfMemoryBehindHeadEffect>(), 0, 0f, Main.myPlayer);
             }
 
-            UpdatePhase2TransitionMusic();
+            InitializePhase2TransitionCutsceneAudio();
         }
 
         private bool UpdatePhase2TransitionCutscene()
         {
-            if (Phase2TransitionCutsceneTicksRemaining <= 0)
+            if (Phase2TransitionCutsceneTimeLeft <= 0)
             {
                 return false;
             }
 
             NPC.noGravity = true;
             NPC.velocity = Vector2.Zero;
-            if (Main.netMode != NetmodeID.MultiplayerClient || Phase2TransitionCutsceneTicksRemaining > 1)
+            if (Main.netMode != NetmodeID.MultiplayerClient || Phase2TransitionCutsceneTimeLeft > 1)
             {
-                Phase2TransitionCutsceneTicksRemaining--;
+                Phase2TransitionCutsceneTimeLeft--;
             }
 
-            int elapsedTicks = Phase2TransitionCutsceneDuration - Phase2TransitionCutsceneTicksRemaining;
-            if (!playedPhase2TransitionOath && elapsedTicks >= Phase2TransitionOathTick)
+            int cutsceneTimer = Phase2TransitionCutsceneDuration - Phase2TransitionCutsceneTimeLeft;
+            if (!playedPhase2TransitionOath && cutsceneTimer >= Phase2TransitionOathTime)
             {
                 playedPhase2TransitionOath = true;
-                if (elapsedTicks < Phase2TransitionOathTick + CutsceneFadeTicks)
+                if (cutsceneTimer < Phase2TransitionOathTime + CutsceneFadeDuration)
                 {
-                    GoddessOfMemoryArenaSystem.PlayVoiceLocally(StarsAboveAudio.GoddessOfMemory_MayTheStarsAboveBeMyWitness);
+                    PlayVoice(StarsAboveAudio.GoddessOfMemory_MayTheStarsAboveBeMyWitness);
                 }
             }
 
-            if (Phase2TransitionCutsceneTicksRemaining == 0)
+            if (Phase2TransitionCutsceneTimeLeft == 0)
             {
                 NPC.dontTakeDamage = false;
                 NPC.netUpdate = true;
@@ -286,11 +311,19 @@ namespace StarsAbove.NPCs.GoddessOfMemory
             return true;
         }
 
-        private void InitializePhase2TransitionCastAudio(bool playVoice)
+        private void InitializePhase2TransitionCast(bool playVoice)
         {
-            if (Main.dedServ)
+            if (Main.netMode == NetmodeID.Server)
             {
                 return;
+            }
+
+            Player player = Main.LocalPlayer;
+            if (player.active && player.dead)
+            {
+                player.respawnTimer = 0;
+                player.ghost = false;
+                player.Spawn(PlayerSpawnContext.ReviveFromDeath);
             }
 
             UpdatePhase2TransitionMusic();
@@ -301,29 +334,37 @@ namespace StarsAbove.NPCs.GoddessOfMemory
 
             if (playVoice)
             {
-                GoddessOfMemoryArenaSystem.PlayVoiceLocally(StarsAboveAudio.GoddessOfMemory_SoItHasComeToThis);
+                PlayVoice(StarsAboveAudio.GoddessOfMemory_SoItHasComeToThis);
+            }
+        }
+
+        private void InitializePhase2TransitionCutsceneAudio()
+        {
+            UpdatePhase2TransitionMusic();
+            if (!Main.dedServ && Phase2TransitionCutsceneTimeLeft > Phase2TransitionCutsceneDuration - CutsceneFadeDuration)
+            {
+                SoundEngine.PlaySound(StarsAboveAudio.SFX_GoddessOfMemoryPhaseChange);
             }
         }
 
         private void UpdatePhase2TransitionMusic()
         {
-            if (Main.dedServ || phaseTwoMusicStarted || (!IsPhaseTwo && AI_CastTimerMax - AI_CastTimer > Phase2TransitionMusicLeadTicks))
+            if (Main.dedServ || phaseTwoMusicStarted || (!IsPhaseTwo && AI_CastTimerMax - AI_CastTimer > 60))
             {
                 return;
             }
 
-            Music = MusicLoader.GetMusicSlot(Mod, "Sounds/Music/Boss/GoddessOfMemory/SparkAgainstTheDark");
+            Music = MusicLoader.GetMusicSlot(Mod, "Sounds/Music/Boss/GoddessOfMemory/StarThatWontLookBack");
             phaseTwoMusicStarted = true;
             if (!IsPhaseTwo)
             {
-                GoddessOfMemoryArenaSystem.PlayVoiceLocally(StarsAboveAudio.GoddessOfMemory_VeryWell);
+                PlayVoice(StarsAboveAudio.GoddessOfMemory_VeryWell);
             }
         }
 
         internal void BeginHammerOfRecognition()
         {
             hammerHitPlayers.Clear();
-            hammerHitDeadline = Main.GameUpdateCount + 270UL;
         }
 
         internal void RegisterHammerOfRecognition(int identity)
@@ -334,9 +375,9 @@ namespace StarsAbove.NPCs.GoddessOfMemory
         internal void HealFromHammerOfRecognition(int identity, int playerIndex, int damage)
         {
             if (Main.netMode == NetmodeID.MultiplayerClient || !NPC.active || NPC.life <= 0 || AI_State == (float)ActionState.Dying ||
-                IsCastingPhase2Transition || Phase2TransitionCutsceneTicksRemaining > 0 ||
+                IsCastingPhase2Transition || Phase2TransitionCutsceneTimeLeft > 0 ||
                 playerIndex < 0 || playerIndex >= Main.maxPlayers || !Main.player[playerIndex].active || damage <= 0 ||
-                Main.GameUpdateCount > hammerHitDeadline || !hammerHitPlayers.TryGetValue(identity, out HashSet<int> hitPlayers) || !hitPlayers.Add(playerIndex))
+                !hammerHitPlayers.TryGetValue(identity, out HashSet<int> hitPlayers) || !hitPlayers.Add(playerIndex))
             {
                 return;
             }
@@ -353,11 +394,6 @@ namespace StarsAbove.NPCs.GoddessOfMemory
             {
                 NetMessage.SendData(MessageID.CombatTextInt, number: unchecked((int)Color.LightGreen.PackedValue), number2: NPC.Center.X,
                     number3: NPC.Top.Y - 20f, number4: heal);
-                ModPacket packet = Mod.GetPacket();
-                packet.Write((byte)2);
-                packet.Write(NPC.Center.X);
-                packet.Write(NPC.Center.Y);
-                packet.Send();
             }
             else
             {
@@ -378,7 +414,7 @@ namespace StarsAbove.NPCs.GoddessOfMemory
 
         public override void ApplyDifficultyAndPlayerScaling(int numPlayers, float balance, float bossAdjustment)
         {
-            NPC.lifeMax = TestLifeMax;
+            NPC.lifeMax = (int)(NPC.lifeMax * bossAdjustment * balance);
         }
 
         public override void BossLoot(ref int potionType)
@@ -389,11 +425,15 @@ namespace StarsAbove.NPCs.GoddessOfMemory
         public override void ModifyNPCLoot(NPCLoot npcLoot)
         {
             npcLoot.RemoveWhere(rule => true);
+            npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<Items.Materials.StellarRemnant>(), 1, 120, 120));
+            npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<Items.Materials.CelestialPrincessGenesisPrecursor>(), 1));
+            npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<Items.Placeable.EvenStarsMustFallRemixMusicBox>(), 1));
+            npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<Items.Placeable.StarThatWontLookBackMusicBox>(), 1));
         }
 
         public override bool CheckDead()
         {
-            if (!IsPhaseTwo || Phase2TransitionCutsceneTicksRemaining > 0)
+            if (!IsPhaseTwo || Phase2TransitionCutsceneTimeLeft > 0)
             {
                 NPC.life = IsPhaseTwo ? NPC.lifeMax : 1;
                 NPC.netUpdate = true;
@@ -422,27 +462,36 @@ namespace StarsAbove.NPCs.GoddessOfMemory
             return true;
         }
 
-        public override void OnKill()
+        internal static bool PlayVoice(SoundStyle voice)
         {
-            if (IsPhaseTwo)
+            if (!Main.dedServ && ModContent.GetInstance<StarsAboveConfigClient>().OriginalBossVoices)
             {
-                GoddessOfMemoryArenaSystem.PlayVoice(GoddessOfMemoryVoice.GoddessOfMemoryDeathQuote);
+                return SoundEngine.PlaySound(voice).IsValid;
             }
 
+            return false;
+        }
+
+        public override void OnKill()
+        {
             DownedBossSystem.RecordSubworldBossDefeat(DownedBossSystem.SubworldBoss.GoddessOfMemory);
         }
 
         public override void SendExtraAI(BinaryWriter writer)
         {
             writer.Write(AI_CastTimer);
-            writer.Write(onlyOnePlayerAlive);
             writer.Write(SpearChargeDestination.X);
             writer.Write(SpearChargeDestination.Y);
+            writer.Write(Phase2MoveDestination.X);
+            writer.Write(Phase2MoveDestination.Y);
+            writer.Write(SkullSpawnX);
             writer.Write(CandleOfPromiseSide);
-            writer.Write(IntroCutsceneTicksRemaining);
+            writer.Write(IntroCutsceneTimeLeft);
             writer.Write(Phase2TransitionStartingLife);
             writer.Write(IsPhaseTwo);
-            writer.Write(Phase2TransitionCutsceneTicksRemaining);
+            writer.Write(Phase2TransitionCutsceneTimeLeft);
+            writer.Write(phaseCombatTimer);
+            writer.Write(NPC.defDefense);
         }
 
         public override void ReceiveExtraAI(BinaryReader reader)
@@ -450,22 +499,31 @@ namespace StarsAbove.NPCs.GoddessOfMemory
             bool wasCastingPhase2Transition = IsCastingPhase2Transition;
             bool wasPhaseTwo = IsPhaseTwo;
             AI_CastTimer = reader.ReadSingle();
-            onlyOnePlayerAlive = reader.ReadBoolean();
             SpearChargeDestination = new Vector2(reader.ReadSingle(), reader.ReadSingle());
+            Phase2MoveDestination = new Vector2(reader.ReadSingle(), reader.ReadSingle());
+            SkullSpawnX = reader.ReadSingle();
             CandleOfPromiseSide = reader.ReadInt32();
-            IntroCutsceneTicksRemaining = reader.ReadInt32();
+            IntroCutsceneTimeLeft = reader.ReadInt32();
             Phase2TransitionStartingLife = reader.ReadInt32();
             IsPhaseTwo = reader.ReadBoolean();
-            Phase2TransitionCutsceneTicksRemaining = reader.ReadInt32();
-            NPC.dontTakeDamage = IntroCutsceneTicksRemaining > 0 || IsCastingPhase2Transition || Phase2TransitionCutsceneTicksRemaining > 0 || AI_State == (float)ActionState.Dying;
+            Phase2TransitionCutsceneTimeLeft = reader.ReadInt32();
+            phaseCombatTimer = reader.ReadInt32();
+            int defense = reader.ReadInt32();
+            if (NPC.defDefense != defense)
+            {
+                NPC.defDefense = defense;
+                NPC.defense = defense;
+            }
+
+            NPC.dontTakeDamage = IntroCutsceneTimeLeft > 0 || IsCastingPhase2Transition || Phase2TransitionCutsceneTimeLeft > 0 || AI_State == (float)ActionState.Dying;
 
             if (!wasPhaseTwo && IsPhaseTwo)
             {
-                UpdatePhase2TransitionMusic();
+                InitializePhase2TransitionCutsceneAudio();
             }
             else if (!wasCastingPhase2Transition && IsCastingPhase2Transition)
             {
-                InitializePhase2TransitionCastAudio(AI_CastTimer < CutsceneFadeTicks);
+                InitializePhase2TransitionCast(AI_CastTimer < CutsceneFadeDuration);
             }
             else if (IsCastingPhase2Transition)
             {
@@ -480,11 +538,6 @@ namespace StarsAbove.NPCs.GoddessOfMemory
                 Lighting.AddLight(NPC.Center, Vector3.One);
             }
 
-            if (IsSpearCharging)
-            {
-                NPC.noTileCollide = false;
-            }
-
             IsSpearCharging = false;
 
             for (int i = 0; i < Main.maxPlayers; i++)
@@ -493,6 +546,10 @@ namespace StarsAbove.NPCs.GoddessOfMemory
                 if (player.active)
                 {
                     player.AddBuff(ModContent.BuffType<CelestialAugury>(), 2, quiet: true);
+                    if (Phase2TransitionCutsceneTimeLeft > 0 && !player.dead && !player.ghost)
+                    {
+                        player.AddBuff(ModContent.BuffType<Buffs.Invincibility>(), Math.Max(2, Phase2TransitionCutsceneTimeLeft), quiet: true);
+                    }
                 }
             }
 
@@ -510,6 +567,25 @@ namespace StarsAbove.NPCs.GoddessOfMemory
                 return;
             }
 
+            if (!IsCastingPhase2Transition)
+            {
+                phaseCombatTimer++;
+                if (phaseCombatTimer % 60 == 0 && Main.netMode != NetmodeID.MultiplayerClient)
+                {
+                    long elapsedSeconds = phaseCombatTimer / 60;
+                    int drainPerThousand = IsPhaseTwo ? 2 : 3;
+                    long totalDrain = NPC.lifeMax * elapsedSeconds * drainPerThousand / 1000;
+                    long previousDrain = NPC.lifeMax * (elapsedSeconds - 1) * drainPerThousand / 1000;
+                    NPC.life = Math.Max(IsPhaseTwo ? 0 : 1, NPC.life - (int)(totalDrain - previousDrain));
+                    NPC.netUpdate = true;
+                    if (NPC.life == 0)
+                    {
+                        NPC.checkDead();
+                        return;
+                    }
+                }
+            }
+
             AttackTimer = Main.expertMode ? 100 : 120;
             if (!noLivingTarget)
             {
@@ -517,6 +593,7 @@ namespace StarsAbove.NPCs.GoddessOfMemory
             }
 
             SuppressCastSprite = false;
+            KeepCastSprite = false;
 
             switch (AI_State)
             {
@@ -533,21 +610,7 @@ namespace StarsAbove.NPCs.GoddessOfMemory
                     PersistentCast();
                     break;
             }
-            //Replace some mechanics if only one player is active.
-            if (AI_State == (float)ActionState.Idle && Main.netMode != NetmodeID.MultiplayerClient)
-            {
-                int alivePlayers = 0;
-                for (int i = 0; i < Main.maxPlayers; i++)
-                {
-                    Player player = Main.player[i];
-                    if (player.active && !player.dead && !player.ghost)
-                    {
-                        alivePlayers++;
-                    }
-                }
 
-                onlyOnePlayerAlive = alivePlayers == 1;
-            }
             if (IsCastingPhase2Transition || CanBeginPhase2Transition)
             {
                 Phase2Transition(NPC);
@@ -556,20 +619,124 @@ namespace StarsAbove.NPCs.GoddessOfMemory
             {
                 switch (AI_RotationNumber)
                 {
+                    default:
                     case 0:
-                        EdictOfTheEnd(Main.player[NPC.target], NPC);
+                        AI_RotationNumber = 0;
+                        ChaoticConstellation(Main.player[NPC.target], NPC);
                         break;
                     case 1:
-                        ConstellationCardinalFocusPlayers(Main.player[NPC.target], NPC);
+                        ScytheOfCausalityTrio(Main.player[NPC.target], NPC);
                         break;
                     case 2:
-                        ConstellationCardinalIntercardinal(Main.player[NPC.target], NPC);
+                        ConstellationCardinalFocusPlayers(Main.player[NPC.target], NPC);
                         break;
                     case 3:
-                        CandleOfPromiseRandomSide(Main.player[NPC.target], NPC);
+                        AuthorityOfMemories1(Main.player[NPC.target], NPC);
                         break;
-                    default:
-                        AI_RotationNumber = 0;
+                    case 4:
+                        ConstellationCardinalIntercardinal(Main.player[NPC.target], NPC);
+                        break;
+                    case 5:
+                        GoddessOfMemoryPhase2Move(Main.player[NPC.target], NPC);
+                        break;
+                    case 6:
+                        CandleOfPromiseRandomSidePhase2(Main.player[NPC.target], NPC);
+                        break;
+                    case 7:
+                        ScytheOfCausalityBigButterfly(Main.player[NPC.target], NPC);
+                        break;
+                    case 8:
+                        GoddessOfMemoryPhase2Move(Main.player[NPC.target], NPC);
+                        break;
+                    case 9:
+                        TomeOfStorms(Main.player[NPC.target], NPC);
+                        break;
+                    case 10:
+                        PistolsOfGravity(Main.player[NPC.target], NPC);
+                        break;
+                    case 11:
+                        GoddessOfMemoryPhase2MoveToCenter(Main.player[NPC.target], NPC);
+                        break;
+                    case 12:
+                        LyreOfNature(Main.player[NPC.target], NPC);
+                        break;
+                    case 13:
+                        GoddessOfMemoryPhase2Move(Main.player[NPC.target], NPC);
+                        break;
+                    case 14:
+                        SpearOfNavigationThrown(Main.player[NPC.target], NPC);
+                        break;
+                    case 15:
+                        RailgunOfSymphonics(Main.player[NPC.target], NPC);
+                        break;
+                    case 16:
+                        ConstellationTrailing(Main.player[NPC.target], NPC);
+                        break;
+                    case 17:
+                        HammerOfRecognition(Main.player[NPC.target], NPC);
+                        break;
+                    case 18:
+                        AuthorityOfMemories2(Main.player[NPC.target], NPC);
+                        break;
+                    case 19:
+                        TerminusAxiomLaser(Main.player[NPC.target], NPC);
+                        break;
+                    case 20:
+                        EndlessLamentPhase2(Main.player[NPC.target], NPC);
+                        break;
+                    case 21:
+                        ConstellationMirroredTarget(Main.player[NPC.target], NPC);
+                        break;
+                    case 22:
+                        TerminusAxiomSlash(Main.player[NPC.target], NPC);
+                        break;
+                    case 23:
+                        EndlessLamentPhase2(Main.player[NPC.target], NPC);
+                        break;
+                    case 24:
+                        HammerOfRecognitionFocusTarget(Main.player[NPC.target], NPC);
+                        break;
+                    case 25:
+                        StarRainCenter(Main.player[NPC.target], NPC);
+                        break;
+                    case 26:
+                        ScytheOfCausality(Main.player[NPC.target], NPC);
+                        break;
+                    case 27:
+                        GoddessOfMemoryPhase2MoveToCenter(Main.player[NPC.target], NPC);
+                        break;
+                    case 28:
+                        AuthorityOfMemories3(Main.player[NPC.target], NPC);
+                        break;
+                    case 29:
+                        ChaoticConstellation(Main.player[NPC.target], NPC);
+                        break;
+                    case 30:
+                        TomeOfStorms(Main.player[NPC.target], NPC);
+                        break;
+                    case 31:
+                        RailgunOfSymphonics(Main.player[NPC.target], NPC);
+                        break;
+                    case 32:
+                        TerminusAxiomLaser(Main.player[NPC.target], NPC);
+                        break;
+                    case 33:
+                        RailgunOfSymphonics(Main.player[NPC.target], NPC);
+                        break;
+                    case 34:
+                        CandleOfPromiseRandomSidePhase2(Main.player[NPC.target], NPC);
+                        break;
+                    case 35:
+                        ConstellationTrailing(Main.player[NPC.target], NPC);
+                        break;
+                    case 36:
+                        StarRainCenter(Main.player[NPC.target], NPC);
+                        break;
+                    case 37:
+                        TerminusAxiomSlash(Main.player[NPC.target], NPC);
+                        break;
+                    case 38:
+                        TerminusAxiomLaser(Main.player[NPC.target], NPC);
                         break;
                 }
             }
@@ -587,14 +754,7 @@ namespace StarsAbove.NPCs.GoddessOfMemory
                         EdictOfTheEnd(Main.player[NPC.target], NPC);
                         break;
                     case 3:
-                        if (onlyOnePlayerAlive)
-                        {
-                            ConstellationTrailing(Main.player[NPC.target], NPC);
-                        }
-                        else
-                        {
-                            Expungence(Main.player[NPC.target], NPC);
-                        }
+                        ConstellationTrailing(Main.player[NPC.target], NPC);
                         break;
                     case 4:
                         CandleOfPromiseRandomSide(Main.player[NPC.target], NPC);
@@ -637,6 +797,189 @@ namespace StarsAbove.NPCs.GoddessOfMemory
                         break;
                     case 17:
                         ArenaChangeIntermission(Main.player[NPC.target], NPC);
+                        break;
+                    case 18:
+                        SpearOfNavigation(Main.player[NPC.target], NPC);
+                        break;
+                    case 19:
+                        RailgunOfSymphonics(Main.player[NPC.target], NPC);
+                        break;
+                    case 20:
+                        StarRainCenter(Main.player[NPC.target], NPC);
+                        break;
+                    case 21:
+                        RailgunOfSymphonics(Main.player[NPC.target], NPC);
+                        break;
+                    case 22:
+                        ArenaChangePhase2(Main.player[NPC.target], NPC);
+                        break;
+                    case 23:
+                        TerminusAxiomLaser(Main.player[NPC.target], NPC);
+                        break;
+                    case 24:
+                        FirstAndFinalStarfarerRandomWall(Main.player[NPC.target], NPC);
+                        break;
+                    case 25:
+                        GoddessOfMemoryTeleportToPlayer(Main.player[NPC.target], NPC);
+                        break;
+                    case 26:
+                        RailgunOfSymphonics(Main.player[NPC.target], NPC);
+                        break;
+                    case 27:
+                        HungeringVoid(Main.player[NPC.target], NPC);
+                        break;
+                    case 28:
+                        TerminusAxiomSlash(Main.player[NPC.target], NPC);
+                        break;
+                    case 29:
+                        SpearOfNavigationThrown(Main.player[NPC.target], NPC);
+                        break;
+                    case 30:
+                        TomeOfStorms(Main.player[NPC.target], NPC);
+                        break;
+                    case 31:
+                        HammerOfRecognitionFocusTarget(Main.player[NPC.target], NPC);
+                        break;
+                    case 32:
+                        SpearOfNavigation(Main.player[NPC.target], NPC);
+                        break;
+                    case 33:
+                        SpearOfNavigation(Main.player[NPC.target], NPC);
+                        break;
+                    case 34:
+                        ArenaChangeIntermission(Main.player[NPC.target], NPC);
+                        break;
+                    case 35:
+                        HungeringVoid(Main.player[NPC.target], NPC);
+                        break;
+                    case 36:
+                        FirstAndFinalStarfarerEye(Main.player[NPC.target], NPC);
+                        break;
+                    case 37:
+                        SpearOfNavigation(Main.player[NPC.target], NPC);
+                        break;
+                    case 38:
+                        GoddessOfMemoryTeleportToArenaCenter(Main.player[NPC.target], NPC);
+                        break;
+                    case 39:
+                        PistolsOfGravity(Main.player[NPC.target], NPC);
+                        break;
+                    case 40:
+                        ConstellationCardinalIntercardinal(Main.player[NPC.target], NPC);
+                        break;
+                    case 41:
+                        ConstellationMirroredTarget(Main.player[NPC.target], NPC);
+                        break;
+                    case 42:
+                        ArenaChangePhase3(Main.player[NPC.target], NPC);
+                        break;
+                    case 43:
+                        TerminusAxiomConstantBeam(Main.player[NPC.target], NPC);
+                        break;
+                    case 44:
+                        ScytheOfCausality(Main.player[NPC.target], NPC);
+                        break;
+                    case 45:
+                        FirstAndFinalStarfarerPlantera(Main.player[NPC.target], NPC);
+                        break;
+                    case 46:
+                        RailgunOfSymphonics(Main.player[NPC.target], NPC);
+                        break;
+                    case 47:
+                        StarRainCenter(Main.player[NPC.target], NPC);
+                        break;
+                    case 48:
+                        GoddessOfMemoryTeleportToPlayer(Main.player[NPC.target], NPC);
+                        break;
+                    case 49:
+                        ScytheOfCausalityTrio(Main.player[NPC.target], NPC);
+                        break;
+                    case 50:
+                        SpearOfNavigation(Main.player[NPC.target], NPC);
+                        break;
+                    case 51:
+                        ArenaChangeIntermission(Main.player[NPC.target], NPC);
+                        break;
+                    case 52:
+                        HammerOfRecognition(Main.player[NPC.target], NPC);
+                        break;
+                    case 53:
+                        EndlessLamentPhase1(Main.player[NPC.target], NPC);
+                        break;
+                    case 54:
+                        CandleOfPromiseRandomSide(Main.player[NPC.target], NPC);
+                        break;
+                    case 55:
+                        ConstellationMirroredTarget(Main.player[NPC.target], NPC);
+                        break;
+                    case 56:
+                        CandleOfPromiseRandomSide(Main.player[NPC.target], NPC);
+                        break;
+                    case 57:
+                        TerminusAxiomLaser(Main.player[NPC.target], NPC);
+                        break;
+                    case 58:
+                        SpearOfNavigation(Main.player[NPC.target], NPC);
+                        break;
+                    case 59:
+                        ArenaChangePhase4(Main.player[NPC.target], NPC);
+                        break;
+                    case 60:
+                        CurseOfTheArdor(Main.player[NPC.target], NPC);
+                        break;
+                    case 61:
+                        ConstellationTrailing(Main.player[NPC.target], NPC);
+                        break;
+                    case 62:
+                        SpearOfNavigation(Main.player[NPC.target], NPC);
+                        break;
+                    case 63:
+                        TerminusAxiomSlash(Main.player[NPC.target], NPC);
+                        break;
+                    case 64:
+                        SpearOfNavigationThrown(Main.player[NPC.target], NPC);
+                        break;
+                    case 65:
+                        GoddessOfMemoryTeleportToArenaCenter(Main.player[NPC.target], NPC);
+                        break;
+                    case 66:
+                        TerminusAxiomLaser(Main.player[NPC.target], NPC);
+                        break;
+                    case 67:
+                        HammerOfRecognition(Main.player[NPC.target], NPC);
+                        break;
+                    case 68:
+                        RailgunOfSymphonics(Main.player[NPC.target], NPC);
+                        break;
+                    case 69:
+                        ConstellationCardinalIntercardinal(Main.player[NPC.target], NPC);
+                        break;
+                    case 70:
+                        ArenaChangeIntermission(Main.player[NPC.target], NPC);
+                        break;
+                    case 71:
+                        TomeOfStorms(Main.player[NPC.target], NPC);
+                        break;
+                    case 72:
+                        TerminusAxiomLaser(Main.player[NPC.target], NPC);
+                        break;
+                    case 73:
+                        EndlessLamentPhase1(Main.player[NPC.target], NPC);
+                        break;
+                    case 74:
+                        FirstAndFinalStarfarerSkeletron(Main.player[NPC.target], NPC);
+                        break;
+                    case 75:
+                        ConstellationCardinalFocusPlayers(Main.player[NPC.target], NPC);
+                        break;
+                    case 76:
+                        TerminusAxiomLaser(Main.player[NPC.target], NPC);
+                        break;
+                    case 77:
+                        StarRainCenter(Main.player[NPC.target], NPC);
+                        break;
+                    case 78:
+                        SpearOfNavigation(Main.player[NPC.target], NPC);
                         break;
                     default:
                         AI_RotationNumber = 0;
@@ -712,7 +1055,7 @@ namespace StarsAbove.NPCs.GoddessOfMemory
 
         private void MaintainCastSprite()
         {
-            if (Main.netMode == NetmodeID.MultiplayerClient || AI_State != (float)ActionState.Casting ||
+            if (Main.netMode == NetmodeID.MultiplayerClient || !IsPlayingCastAnimation ||
                 SuppressCastSprite || IsCastingPhase2Transition || FindActiveSprite() != null)
             {
                 return;
@@ -747,7 +1090,7 @@ namespace StarsAbove.NPCs.GoddessOfMemory
             }
         }
 
-        private static Projectile FindActiveSprite()
+        private Projectile FindActiveSprite()
         {
             for (int i = 0; i < Main.maxProjectiles; i++)
             {
@@ -799,7 +1142,8 @@ namespace StarsAbove.NPCs.GoddessOfMemory
             bossPlayer.CastTime = AI_State == (float)ActionState.Casting ? (int)AI_CastTimer : 0;
             bossPlayer.CastTimeMax = AI_State == (float)ActionState.Casting ? (int)AI_CastTimerMax : 0;
 
-            if (AI_State == (float)ActionState.Spawning || AI_State == (float)ActionState.Idle)
+            wasCasting = AI_State == (float)ActionState.Casting;
+            if (!wasCasting)
             {
                 bossPlayer.NextAttack = "";
             }
@@ -861,20 +1205,64 @@ namespace StarsAbove.NPCs.GoddessOfMemory
 
         private void DeathAnimation()
         {
+            if (AI_Timer == 0f && IsPhaseTwo)
+            {
+                PlayVoice(StarsAboveAudio.GoddessOfMemory_GoddessOfMemoryDeathQuote);
+            }
+
             NPC.dontTakeDamage = true;
             NPC.noGravity = true;
             NPC.velocity *= 0.95f;
             AI_Timer++;
             NPC.alpha = (int)(255f * MathHelper.Clamp(AI_Timer / 20f, 0f, 1f));
 
-            if (AI_Timer >= 20f && Main.netMode != NetmodeID.MultiplayerClient)
+            if (!Main.dedServ && !checkedPostBattleReward && Main.LocalPlayer.active && !Main.LocalPlayer.dead)
             {
-                NPC.life = 0;
-                NPC.HitEffect(0, 0);
-                NPC.checkDead();
-                if (Main.netMode == NetmodeID.Server)
+                checkedPostBattleReward = true;
+                var modPlayer = Main.LocalPlayer.GetModPlayer<StarsAbovePlayer>();
+                if (modPlayer.goddessOfMemoryPostBattleDialogue == 2 && !Main.LocalPlayer.HasItemInAnyInventory(ModContent.ItemType<Items.Consumables.SpatialMemoriam>()))
                 {
-                    NetMessage.SendData(MessageID.SyncNPC, number: NPC.whoAmI);
+                    Main.LocalPlayer.QuickSpawnItem(Main.LocalPlayer.GetSource_GiftOrReward(), ModContent.ItemType<Items.Consumables.SpatialMemoriam>());
+                }
+            }
+
+            if (AI_Timer >= 20f)
+            {
+                if (!Main.dedServ && Main.LocalPlayer.active && !Main.LocalPlayer.dead)
+                {
+                    var modPlayer = Main.LocalPlayer.GetModPlayer<StarsAbovePlayer>();
+                    if (modPlayer.goddessOfMemoryPostBattleDialogue != 2 && !modPlayer.VNDialogueActive && !modPlayer.starfarerDialogue)
+                    {
+                        if (modPlayer.chosenStarfarer == 1)
+                        {
+                            modPlayer.dialogueScrollTimer = 0;
+                            modPlayer.dialogueScrollNumber = 0;
+                            modPlayer.sceneProgression = 0;
+                            modPlayer.sceneID = 39;
+                            modPlayer.VNDialogueActive = true;
+                            modPlayer.goddessOfMemoryPostBattleDialogue = 1;
+                        }
+                        if (modPlayer.chosenStarfarer == 2)
+                        {
+                            modPlayer.dialogueScrollTimer = 0;
+                            modPlayer.dialogueScrollNumber = 0;
+                            modPlayer.sceneProgression = 0;
+                            modPlayer.sceneID = 40;
+                            modPlayer.VNDialogueActive = true;
+                            modPlayer.goddessOfMemoryPostBattleDialogue = 1;
+                        }
+                    }
+                }
+
+                if (Main.netMode != NetmodeID.MultiplayerClient)
+                {
+                    NPC.life = 0;
+                    NPC.HitEffect(0, 0);
+                    NPC.checkDead();
+                    if (Main.netMode == NetmodeID.Server)
+                    {
+                        NetMessage.SendData(MessageID.SyncNPC, number: NPC.whoAmI);
+                    }
                 }
             }
         }

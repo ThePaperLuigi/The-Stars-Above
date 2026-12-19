@@ -1,6 +1,7 @@
 using Microsoft.Xna.Framework.Media;
 using ReLogic.Content;
 using System;
+using Terraria.Audio;
 using Terraria.GameContent;
 using Terraria.UI;
 
@@ -8,20 +9,19 @@ namespace StarsAbove.Systems;
 
 public class UIVideo(Asset<Video> video) : UIElement
 {
-    private const int StartupTimeoutTicks = 120;
-
     private VideoPlayer videoPlayer;
     private Texture2D firstFrame;
     private bool playbackPrepared;
-    private int startupTicks;
+    private int startupTimer;
 
     internal bool PlaybackRequested { get; set; }
     internal bool WaitingForFirstFrame => PlaybackRequested && videoPlayer?.State != MediaState.Playing;
     internal bool FinishedVideo => StartupTimedOut || PlaybackStopped;
     internal Color IntroColor { get; init; } = Color.Black;
+    internal SoundStyle? StartSound { get; init; }
     public Color BackgroundColor { get; set; } = Color.Black;
 
-    private bool StartupTimedOut => startupTicks >= StartupTimeoutTicks;
+    private bool StartupTimedOut => startupTimer >= 120;
     private bool PlaybackStopped => playbackPrepared && videoPlayer.State == MediaState.Stopped;
 
     public override void OnDeactivate()
@@ -36,7 +36,7 @@ public class UIVideo(Asset<Video> video) : UIElement
         videoPlayer?.Stop();
         firstFrame = null;
         playbackPrepared = false;
-        startupTicks = 0;
+        startupTimer = 0;
         PlaybackRequested = false;
     }
 
@@ -53,7 +53,7 @@ public class UIVideo(Asset<Video> video) : UIElement
 
         if (WaitingForFirstFrame)
         {
-            startupTicks++;
+            startupTimer++;
         }
     }
 //If the video doesn't load right away (first load, etc) waits
@@ -110,6 +110,7 @@ public class UIVideo(Asset<Video> video) : UIElement
             firstFrame = null;
             videoPlayer.IsMuted = false;
             videoPlayer.Resume();
+            SoundEngine.PlaySound(StartSound);
         }
     }
 }

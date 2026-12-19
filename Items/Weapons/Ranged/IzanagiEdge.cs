@@ -35,7 +35,7 @@ namespace StarsAbove.Items.Weapons.Ranged
 		}
 
 		public override void SetDefaults() {
-			Item.damage = 80;
+			Item.damage = 124;
 			Item.DamageType = DamageClass.Ranged;
 			Item.width = 106;
 			Item.height = 40;
@@ -94,7 +94,7 @@ namespace StarsAbove.Items.Weapons.Ranged
 
 				}
 
-				Item.damage = 120 + shotCount * 5;
+				Item.damage = 186 + shotCount * 5;
 					for (int d = 0; d < 40; d++)
 					{
 						Dust.NewDust(player.position, player.width, player.height, 244, 0f, 0f, 150, default(Color), 1.5f);
@@ -154,14 +154,14 @@ namespace StarsAbove.Items.Weapons.Ranged
 			if (shotCount == 3)
 			{
 
-				Item.damage = 120 + shotCount * 20;
+				Item.damage = 186 + shotCount * 20;
 
 				Item.reuseDelay = 70;
 				Item.shootSpeed = 86f;
 			}
 			else
 			{
-				Item.damage = 120 + shotCount * 20;
+				Item.damage = 186 + shotCount * 20;
 				Item.crit = 10;
 
 				Item.reuseDelay = 40;

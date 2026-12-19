@@ -31,15 +31,15 @@ namespace StarsAbove.Subworlds.ThirdRegion
             Main.rockLayer = Main.maxTilesY / 2;
 
             //variantWorld = Main.rand.Next(3);
-            StructureHelper.Generator.GenerateStructure("Structures/Tucana/Tucana1a", new Terraria.DataStructures.Point16(Main.maxTilesX / 2 - 400, Main.maxTilesY / 2 - 80), StarsAbove.Instance);
-            StructureHelper.Generator.GenerateStructure("Structures/Tucana/Tucana2a", new Terraria.DataStructures.Point16(Main.maxTilesX / 2 - 200, Main.maxTilesY / 2 - 80), StarsAbove.Instance);
+            StructureHelper.API.Generator.GenerateStructure("Structures/Tucana/Tucana1a", new Terraria.DataStructures.Point16(Main.maxTilesX / 2 - 400, Main.maxTilesY / 2 - 80), StarsAbove.Instance);
+            StructureHelper.API.Generator.GenerateStructure("Structures/Tucana/Tucana2a", new Terraria.DataStructures.Point16(Main.maxTilesX / 2 - 200, Main.maxTilesY / 2 - 80), StarsAbove.Instance);
             //The player will spawn on the leftmost side of this structure below
-            StructureHelper.Generator.GenerateStructure("Structures/Tucana/Tucana3a", new Terraria.DataStructures.Point16(Main.maxTilesX / 2, Main.maxTilesY / 2 - 80), StarsAbove.Instance);
-            StructureHelper.Generator.GenerateStructure("Structures/Tucana/Tucana4", new Terraria.DataStructures.Point16(Main.maxTilesX / 2 + 200, Main.maxTilesY / 2 - 80), StarsAbove.Instance);
+            StructureHelper.API.Generator.GenerateStructure("Structures/Tucana/Tucana3a", new Terraria.DataStructures.Point16(Main.maxTilesX / 2, Main.maxTilesY / 2 - 80), StarsAbove.Instance);
+            StructureHelper.API.Generator.GenerateStructure("Structures/Tucana/Tucana4", new Terraria.DataStructures.Point16(Main.maxTilesX / 2 + 200, Main.maxTilesY / 2 - 80), StarsAbove.Instance);
 
-            StructureHelper.Generator.GenerateStructure("Structures/Tucana/TucanaTop1", new Terraria.DataStructures.Point16(Main.maxTilesX / 2 - 400, Main.maxTilesY / 2 - 278), StarsAbove.Instance);
-            StructureHelper.Generator.GenerateStructure("Structures/Tucana/TucanaTop2", new Terraria.DataStructures.Point16(Main.maxTilesX / 2 - 200, Main.maxTilesY / 2 - 278), StarsAbove.Instance);
-            StructureHelper.Generator.GenerateStructure("Structures/Tucana/TucanaTop3", new Terraria.DataStructures.Point16(Main.maxTilesX / 2, Main.maxTilesY / 2 - 278), StarsAbove.Instance);
+            StructureHelper.API.Generator.GenerateStructure("Structures/Tucana/TucanaTop1", new Terraria.DataStructures.Point16(Main.maxTilesX / 2 - 400, Main.maxTilesY / 2 - 278), StarsAbove.Instance);
+            StructureHelper.API.Generator.GenerateStructure("Structures/Tucana/TucanaTop2", new Terraria.DataStructures.Point16(Main.maxTilesX / 2 - 200, Main.maxTilesY / 2 - 278), StarsAbove.Instance);
+            StructureHelper.API.Generator.GenerateStructure("Structures/Tucana/TucanaTop3", new Terraria.DataStructures.Point16(Main.maxTilesX / 2, Main.maxTilesY / 2 - 278), StarsAbove.Instance);
 
             for (int i = 0; i < Main.maxTilesX; i++)
             {

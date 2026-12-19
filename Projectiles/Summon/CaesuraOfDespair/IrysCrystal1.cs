@@ -103,9 +103,10 @@ namespace StarsAbove.Projectiles.Summon.CaesuraOfDespair
                     Vector2 direction = Vector2.Normalize(targetCenter - Projectile.Center);
                     Vector2 velocity = direction * launchSpeed;
 
-                    int index = Projectile.NewProjectile(Projectile.GetSource_FromThis(), position.X, position.Y, velocity.X, velocity.Y, type, Projectile.damage, 0f, player.whoAmI);
+                    int index = Projectile.NewProjectile(Projectile.GetSource_FromThis(), position.X, position.Y, velocity.X, velocity.Y, type, Projectile.originalDamage, 0f, player.whoAmI);
 
-                    Main.projectile[index].originalDamage = Projectile.damage;
+                    Main.projectile[index].originalDamage = Projectile.originalDamage;
+                    Main.projectile[index].DamageType = Projectile.DamageType;
 
                 }
             }

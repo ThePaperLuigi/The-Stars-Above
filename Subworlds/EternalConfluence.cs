@@ -22,9 +22,9 @@ namespace StarsAbove.Subworlds
             SubworldSystem.hideUnderworld = true;
             //variantWorld = Main.rand.Next(3);
 
-            StructureHelper.Generator.GenerateStructure("Structures/FinalBossArena", new Terraria.DataStructures.Point16(Main.maxTilesX / 2 - 40, Main.maxTilesY / 2), StarsAbove.Instance);
+            StructureHelper.API.Generator.GenerateStructure("Structures/FinalBossArena", new Terraria.DataStructures.Point16(Main.maxTilesX / 2 - 40, Main.maxTilesY / 2), StarsAbove.Instance);
 
-            StructureHelper.Generator.GenerateStructure("Structures/MoonArena", new Terraria.DataStructures.Point16(Main.maxTilesX / 2 + 150, Main.maxTilesY / 2 - 26), StarsAbove.Instance);
+            StructureHelper.API.Generator.GenerateStructure("Structures/MoonArena", new Terraria.DataStructures.Point16(Main.maxTilesX / 2 + 150, Main.maxTilesY / 2 - 26), StarsAbove.Instance);
 
 
 

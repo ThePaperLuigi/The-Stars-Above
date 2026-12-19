@@ -31,8 +31,8 @@ namespace StarsAbove.Subworlds.ThirdRegion
             Main.rockLayer = Main.maxTilesY + 200; //Hides the cavern layer way out of bounds
 
             //variantWorld = Main.rand.Next(3);
-            StructureHelper.Generator.GenerateStructure("Structures/Serpens/Serpens1", new Terraria.DataStructures.Point16(Main.maxTilesX / 2 - 200, Main.maxTilesY / 2 - 80), StarsAbove.Instance);
-            StructureHelper.Generator.GenerateStructure("Structures/Serpens/Serpens2", new Terraria.DataStructures.Point16(Main.maxTilesX / 2, Main.maxTilesY / 2 - 80), StarsAbove.Instance);
+            StructureHelper.API.Generator.GenerateStructure("Structures/Serpens/Serpens1", new Terraria.DataStructures.Point16(Main.maxTilesX / 2 - 200, Main.maxTilesY / 2 - 80), StarsAbove.Instance);
+            StructureHelper.API.Generator.GenerateStructure("Structures/Serpens/Serpens2", new Terraria.DataStructures.Point16(Main.maxTilesX / 2, Main.maxTilesY / 2 - 80), StarsAbove.Instance);
 
             for (int i = 0; i < Main.maxTilesX; i++)
             {

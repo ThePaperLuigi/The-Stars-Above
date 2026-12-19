@@ -30,7 +30,7 @@ namespace StarsAbove.Items.Weapons.Summon
 
 		public override void SetDefaults()
 		{
-			Item.damage = 42;           //The damage of your weapon
+			Item.damage = 7;           //The damage of your weapon
 			Item.DamageType = DamageClass.Summon;          //Is your weapon a melee weapon?
 			Item.width = 74;            //Weapon's texture's width
 			Item.height = 74;           //Weapon's texture's height
@@ -101,13 +101,18 @@ namespace StarsAbove.Items.Weapons.Summon
 							player.GetModPlayer<WeaponPlayer>().phantomKill = true;
 							player.GetModPlayer<WeaponPlayer>().phantomSavedPosition = new Vector2(player.Center.X, player.Center.Y - 5);
 							Vector2 teleportPosition = new Vector2(player.Center.X, player.Center.Y - 5);
-							Projectile.NewProjectile(player.GetSource_ItemUse(player.HeldItem),player.Center.X, player.Center.Y, 0, 0, ProjectileType<Projectiles.Summon.PhantomInTheMirror.BloodstainedCrescent>(), player.GetWeaponDamage(Item), 0, player.whoAmI, 0f);
+							StarsAboveGlobalItem.ApplyWeaponDamage(Item, player, out int originalDamage, out DamageClass damageType);
+							int index = Projectile.NewProjectile(player.GetSource_ItemUse(player.HeldItem),player.Center.X, player.Center.Y, 0, 0, ProjectileType<Projectiles.Summon.PhantomInTheMirror.BloodstainedCrescent>(), originalDamage, 0, player.whoAmI, 0f);
+							Main.projectile[index].originalDamage = originalDamage;
+							Main.projectile[index].DamageType = damageType;
 
 
 							
 							player.Teleport(vector32, 1, 0);
 							NetMessage.SendData(MessageID.TeleportEntity, -1, -1, null, 0, (float)player.whoAmI, vector32.X, vector32.Y, 1, 0, 0);
-							Projectile.NewProjectile(player.GetSource_ItemUse(player.HeldItem),player.Center.X, player.Center.Y, 0, 0, ProjectileType<Projectiles.Summon.PhantomInTheMirror.BloodstainedCrescent>(), player.GetWeaponDamage(Item), 0, player.whoAmI, 0f);
+							index = Projectile.NewProjectile(player.GetSource_ItemUse(player.HeldItem),player.Center.X, player.Center.Y, 0, 0, ProjectileType<Projectiles.Summon.PhantomInTheMirror.BloodstainedCrescent>(), originalDamage, 0, player.whoAmI, 0f);
+							Main.projectile[index].originalDamage = originalDamage;
+							Main.projectile[index].DamageType = damageType;
 
 							teleportCooldown = 30;
 							vector32 = teleportPosition;

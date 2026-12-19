@@ -43,7 +43,7 @@ namespace StarsAbove.Items.Weapons.Summon
 
 		public override void SetDefaults()
 		{
-			Item.damage = 3;
+			Item.damage = 9;
 			Item.DamageType = DamageClass.Summon;
 			Item.mana = 10;
 			Item.width = 21;
@@ -61,32 +61,24 @@ namespace StarsAbove.Items.Weapons.Summon
 		}
         public override void ModifyWeaponDamage(Player player, ref StatModifier damage)
         {
-            bool slimeKing = NPC.downedSlimeKing;
-            bool eye = NPC.downedBoss1;
             bool evilboss = NPC.downedBoss2;
-            bool queenBee = NPC.downedQueenBee;
             bool skeletron = NPC.downedBoss3;
             bool hardmode = Main.hardMode;
             bool anyMech = NPC.downedMechBossAny;
             bool allMechs = NPC.downedMechBoss3 && NPC.downedMechBoss2 && NPC.downedMechBoss1;
             bool plantera = NPC.downedPlantBoss;
             bool golem = NPC.downedGolemBoss;
-            bool cultist = NPC.downedAncientCultist;
-            bool moonLord = NPC.downedMoonlord;
+            bool stardust = NPC.downedTowerStardust;
 
             float damageMult = 1f +
-                (slimeKing ? 0.1f : 0f) +
-                (eye ? 0.12f : 0f) +
-                (evilboss ? 0.14f : 0f) +
-                (queenBee ? 0.36f : 0f) +
-                (skeletron ? 0.58f : 0f) +
-                (hardmode ? 1.2f : 0f) +
-                (anyMech ? 1.23f : 0f) +
-                (allMechs ? 1.3f : 0f) +
-                (plantera ? 2.4f : 0f) +
-                (golem ? 3.45f : 0f) +
-                (cultist ? 4f : 0f) +
-                (moonLord ? 5f : 0f);
+                (evilboss ? 1.4f : 0f) +
+                (skeletron ? -0.4f : 0f) +
+                (hardmode ? 4.1f : 0f) +
+                (anyMech ? -1.7f : 0f) +
+                (allMechs ? 0.2f : 0f) +
+                (plantera ? 5.3f : 0f) +
+                (golem ? 3.5f : 0f) +
+                (stardust ? 6.9f : 0f);
 
             damage *= damageMult;
         }
@@ -155,12 +147,14 @@ namespace StarsAbove.Items.Weapons.Summon
 					Vector2 velocity = direction * launchSpeed;
 					Vector2 targetPosition = new Vector2(player.GetModPlayer<WeaponPlayer>().takoMinionTarget.X , player.GetModPlayer<WeaponPlayer>().takoMinionTarget.Y + Main.rand.Next(-70, 70));
 
+					StarsAboveGlobalItem.ApplyWeaponDamage(Item, player, out int originalDamage, out DamageClass damageType);
 					for (int l = 0; l < player.ownedProjectileCounts[Item.shoot]; l++)
 					{
 						
 						
-						int index = Projectile.NewProjectile(player.GetSource_ItemUse(player.HeldItem), targetPosition.X + Main.rand.Next(-170, 170), targetPosition.Y + Main.rand.Next(-170, 170), velocity.X, velocity.Y, ProjectileType<TentacleCircle>(), player.GetWeaponDamage(Item), 2f, player.whoAmI);
-						Main.projectile[index].originalDamage = player.GetWeaponDamage(Item);
+						int index = Projectile.NewProjectile(player.GetSource_ItemUse(player.HeldItem), targetPosition.X + Main.rand.Next(-170, 170), targetPosition.Y + Main.rand.Next(-170, 170), velocity.X, velocity.Y, ProjectileType<TentacleCircle>(), originalDamage, 2f, player.whoAmI);
+						Main.projectile[index].originalDamage = originalDamage;
+						Main.projectile[index].DamageType = damageType;
 					}
 					SoundEngine.PlaySound(StarsAboveAudio.SFX_summoning, player.Center);
 
@@ -216,10 +210,12 @@ namespace StarsAbove.Items.Weapons.Summon
 					SoundEngine.PlaySound(StarsAboveAudio.SFX_summoning, player.Center);
 					
 					
-					int index = Projectile.NewProjectile(player.GetSource_ItemUse(player.HeldItem), player.Center, Vector2.Zero, Mod.Find<ModProjectile>("TakonomiconLaser").Type, player.GetWeaponDamage(Item), 0, player.whoAmI);
-					Main.projectile[index].originalDamage = player.GetWeaponDamage(Item);
+					StarsAboveGlobalItem.ApplyWeaponDamage(Item, player, out int originalDamage, out DamageClass damageType);
+					int index = Projectile.NewProjectile(player.GetSource_ItemUse(player.HeldItem), player.Center, Vector2.Zero, Mod.Find<ModProjectile>("TakonomiconLaser").Type, originalDamage, 0, player.whoAmI);
+					Main.projectile[index].originalDamage = originalDamage;
+					Main.projectile[index].DamageType = damageType;
 					int index2 = Projectile.NewProjectile(player.GetSource_ItemUse(player.HeldItem), player.Center, Vector2.Zero, Mod.Find<ModProjectile>("MagicCircle").Type, 0, 0, player.whoAmI);
-					Main.projectile[index2].originalDamage = player.GetWeaponDamage(Item);
+					Main.projectile[index2].originalDamage = 0;
 					player.GetModPlayer<StarsAbovePlayer>().screenShakeTimerGlobal = -80;
 
 					return false;
@@ -258,7 +254,9 @@ namespace StarsAbove.Items.Weapons.Summon
 			position = Main.MouseWorld;
 			
 
-			player.SpawnMinionOnCursor(source, player.whoAmI, type, damage, knockback);
+			StarsAboveGlobalItem.ApplyWeaponDamage(Item, player, out int originalDamage, out DamageClass damageType);
+			int index = player.SpawnMinionOnCursor(source, player.whoAmI, type, originalDamage, knockback);
+			Main.projectile[index].DamageType = damageType;
 			return false;
 
 		}

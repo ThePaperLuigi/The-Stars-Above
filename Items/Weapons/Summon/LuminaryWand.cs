@@ -1,3 +1,4 @@
+using StarsAbove.Systems;
 using Microsoft.Xna.Framework;
 using StarsAbove.Items.Essences;
 using StarsAbove.Items.Prisms;
@@ -35,7 +36,7 @@ namespace StarsAbove.Items.Weapons.Summon
 
 		public override void SetDefaults()
 		{
-			Item.damage = 50;           //The damage of your weapon
+			Item.damage = 58;           //The damage of your weapon
 			Item.DamageType = DamageClass.Summon;          //Is your weapon a melee weapon?
 			Item.width = 52;            //Weapon's texture's width
 			Item.height = 52;           //Weapon's texture's height
@@ -80,10 +81,12 @@ namespace StarsAbove.Items.Weapons.Summon
 			{
 				player.AddBuff(BuffType<StarchildBuff>(), 999);
 				
-				int index = Projectile.NewProjectile(player.GetSource_ItemUse(player.HeldItem), player.position.X, player.position.Y, 0, 0, ProjectileType<Starchild>(), Item.damage, 4, player.whoAmI, 0f);
+				StarsAboveGlobalItem.ApplyWeaponDamage(Item, player, out int originalDamage, out DamageClass damageType);
+				int index = Projectile.NewProjectile(player.GetSource_ItemUse(player.HeldItem), player.position.X, player.position.Y, 0, 0, ProjectileType<Starchild>(), originalDamage, 4, player.whoAmI, 0f);
 
 
-				Main.projectile[index].originalDamage = Item.damage;
+				Main.projectile[index].originalDamage = originalDamage;
+				Main.projectile[index].DamageType = damageType;
 
 			}
 			base.HoldItem(player);

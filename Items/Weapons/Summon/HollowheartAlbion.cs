@@ -35,7 +35,7 @@ namespace StarsAbove.Items.Weapons.Summon
 
 		public override void SetDefaults()
 		{
-			Item.damage = 80;           //The damage of your weapon
+			Item.damage = 26;           //The damage of your weapon
 			Item.DamageType = DamageClass.Summon;
 			Item.width = 220;            //Weapon's texture's width
 			Item.height = 68;           //Weapon's texture's height
@@ -54,8 +54,6 @@ namespace StarsAbove.Items.Weapons.Summon
 			Item.value = Item.buyPrice(gold: 1);           //The value of the weapon
 		}
 		 
-		int type;
-		Vector2 position;
 		public override bool AltFunctionUse(Player player)
 		{
 			return true;
@@ -85,102 +83,60 @@ namespace StarsAbove.Items.Weapons.Summon
 
 			}
 		}
-		public override bool? UseItem(Player player)
+		public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
 		{
-			int damage = player.GetWeaponDamage(Item);
-
 			if (player.altFunctionUse == 2)
 			{
 
 				type = ProjectileType<Projectiles.Summon.HollowheartAlbion.ArondightBeam>();
 				position = player.GetModPlayer<WeaponPlayer>().arondightPosition;
 
-				float Speed = 28f;  //projectile speed
+				float launchSpeed = 36f;  //projectile speed
+				Vector2 mousePosition = Main.MouseWorld;
+				Vector2 direction = (mousePosition - position).SafeNormalize(Vector2.UnitX * player.direction);
+				velocity = direction * launchSpeed;
+				Projectile.NewProjectile(source, position.X, position.Y, velocity.X, velocity.Y, type, damage, 0f, player.whoAmI);
 
-				Vector2 vector8 = player.GetModPlayer<WeaponPlayer>().arondightPosition;
-				float launchSpeed = 36f;
-				Vector2 mousePosition = player.GetModPlayer<StarsAbovePlayer>().playerMousePos;
-				Vector2 direction = Vector2.Normalize(mousePosition - player.GetModPlayer<WeaponPlayer>().arondightPosition);
-				Vector2 velocity = direction * launchSpeed;
-				int index = Projectile.NewProjectile(player.GetSource_ItemUse(player.HeldItem), position.X, position.Y, velocity.X, velocity.Y, type, damage, 0f, player.whoAmI);
-
-
-				Main.projectile[index].originalDamage = Item.damage;
-				float rotation = (float)Math.Atan2(vector8.Y - (player.GetModPlayer<StarsAbovePlayer>().playerMousePos.Y), vector8.X - (player.GetModPlayer<StarsAbovePlayer>().playerMousePos.X));
-
-				for (int d = 0; d < 25; d++)
-				{
-					float Speed2 = Main.rand.NextFloat(10, 18);  //projectile speed
-					Vector2 perturbedSpeed = new Vector2((float)((Math.Cos(rotation) * Speed2) * -1), (float)((Math.Sin(rotation) * Speed2) * -1)).RotatedByRandom(MathHelper.ToRadians(15)); // 30 degree spread.
-					int dustIndex = Dust.NewDust(vector8, 0, 0, 221, perturbedSpeed.X, perturbedSpeed.Y, 150, default(Color), 1f);
-					Main.dust[dustIndex].noGravity = true;
-				}
-				for (int d = 0; d < 45; d++)
-				{
-					float Speed3 = Main.rand.NextFloat(8, 14);  //projectile speed
-					Vector2 perturbedSpeed = new Vector2((float)((Math.Cos(rotation) * Speed3) * -1), (float)((Math.Sin(rotation) * Speed3) * -1)).RotatedByRandom(MathHelper.ToRadians(30)); // 30 degree spread.
-					int dustIndex = Dust.NewDust(vector8, 0, 0, 88, perturbedSpeed.X, perturbedSpeed.Y, 150, default(Color), 2f);
-					Main.dust[dustIndex].noGravity = true;
-				}
-				//Projectile.NewProjectile(player.GetSource_ItemUse(player.HeldItem),vector8.X, vector8.Y, (float)((Math.Cos(rotation) * Speed) * -1), (float)((Math.Sin(rotation) * Speed) * -1), type, damage, 0f, 0);
-				SoundEngine.PlaySound(StarsAboveAudio.SFX_AlbionBlast, player.Center);
-				return true;
+				return false;
 			}
 			else
 			{
 				type = ProjectileType<Projectiles.Summon.HollowheartAlbion.MelusineBeam>();
-				float Speed = 28f;
 
 				position = player.GetModPlayer<WeaponPlayer>().melusinePosition;//Synced from the projectile
-				float rotation = (float)Math.Atan2(position.Y - (Main.MouseWorld.Y), position.X - (Main.MouseWorld.X));//Aim towards mouse
 
 				float launchSpeed = 36f;
-				Vector2 mousePosition = player.GetModPlayer<StarsAbovePlayer>().playerMousePos;
-				Vector2 direction = Vector2.Normalize(mousePosition - player.GetModPlayer<WeaponPlayer>().melusinePosition);
-				Vector2 velocity = direction * launchSpeed;
+				Vector2 mousePosition = Main.MouseWorld;
+				Vector2 direction = (mousePosition - position).SafeNormalize(Vector2.UnitX * player.direction);
+				velocity = direction * launchSpeed;
 
-				int index = Projectile.NewProjectile(player.GetSource_ItemUse(player.HeldItem), position.X, position.Y, velocity.X, velocity.Y, type, damage, 0f, player.whoAmI);
+				Projectile.NewProjectile(source, position.X, position.Y, velocity.X, velocity.Y, type, damage, 0f, player.whoAmI);
 
-
-				Main.projectile[index].originalDamage = Item.damage;
-
-				for (int d = 0; d < 25; d++)
-				{
-					float Speed2 = Main.rand.NextFloat(10, 18);  //projectile speed
-					Vector2 perturbedSpeed = new Vector2((float)((Math.Cos(rotation) * Speed2) * -1), (float)((Math.Sin(rotation) * Speed2) * -1)).RotatedByRandom(MathHelper.ToRadians(15)); // 30 degree spread.
-					int dustIndex = Dust.NewDust(position, 0, 0, 219, perturbedSpeed.X, perturbedSpeed.Y, 150, default(Color), 1f);
-					Main.dust[dustIndex].noGravity = true;
-				}//Dust
-				for (int d = 0; d < 45; d++)
-				{
-					float Speed3 = Main.rand.NextFloat(8, 14);  //projectile speed
-					Vector2 perturbedSpeed = new Vector2((float)((Math.Cos(rotation) * Speed3) * -1), (float)((Math.Sin(rotation) * Speed3) * -1)).RotatedByRandom(MathHelper.ToRadians(60)); // 30 degree spread.
-					int dustIndex = Dust.NewDust(position, 0, 0, 86, perturbedSpeed.X, perturbedSpeed.Y, 150, default(Color), 2f);
-					Main.dust[dustIndex].noGravity = true;
-				}//Dust
-
-				SoundEngine.PlaySound(StarsAboveAudio.SFX_AlbionBlast, player.Center);
-
-				return true;
+				return false;
 			}
-
-
-
-			return true;
 		}
+
 		public override void HoldItem(Player player)
 		{
 			
 			player.GetModPlayer<WeaponPlayer>().albionHeld = 10;
 			if (player.ownedProjectileCounts[ProjectileType<Projectiles.Summon.HollowheartAlbion.Melusine>()] < 1)
 			{
-				Projectile.NewProjectile(player.GetSource_ItemUse(player.HeldItem), player.position.X, player.position.Y, 0, 0, ProjectileType<Projectiles.Summon.HollowheartAlbion.Melusine>(), 0, 4, player.whoAmI, 0f);
+				player.GetModPlayer<WeaponPlayer>().melusinePosition = player.Center + Vector2.UnitX * 168f;
+				if (player.whoAmI == Main.myPlayer)
+				{
+					Projectile.NewProjectile(player.GetSource_ItemUse(player.HeldItem), player.GetModPlayer<WeaponPlayer>().melusinePosition, Vector2.Zero, ProjectileType<Projectiles.Summon.HollowheartAlbion.Melusine>(), 0, 4, player.whoAmI, 0f);
+				}
 
 
 			}
 			if (player.ownedProjectileCounts[ProjectileType<Projectiles.Summon.HollowheartAlbion.Arondight>()] < 1)
 			{
-				Projectile.NewProjectile(player.GetSource_ItemUse(player.HeldItem), player.position.X, player.position.Y, 0, 0, ProjectileType<Projectiles.Summon.HollowheartAlbion.Arondight>(), 0, 4, player.whoAmI, 0f);
+				player.GetModPlayer<WeaponPlayer>().arondightPosition = player.Center - Vector2.UnitX * 168f;
+				if (player.whoAmI == Main.myPlayer)
+				{
+					Projectile.NewProjectile(player.GetSource_ItemUse(player.HeldItem), player.GetModPlayer<WeaponPlayer>().arondightPosition, Vector2.Zero, ProjectileType<Projectiles.Summon.HollowheartAlbion.Arondight>(), 0, 4, player.whoAmI, 0f);
+				}
 
 
 			}
@@ -210,11 +166,9 @@ namespace StarsAbove.Items.Weapons.Summon
 
 		}
 
-		public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
+		public override bool? UseItem(Player player)
 		{
-			 
-			position = player.GetModPlayer<WeaponPlayer>().melusinePosition;
-			return false;
+			return true;
 		}
 
 		public override void AddRecipes()

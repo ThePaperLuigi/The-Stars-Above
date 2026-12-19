@@ -32,11 +32,11 @@ namespace StarsAbove.Items.Weapons.Celestial
 			
 			if (ModLoader.TryGetMod("CalamityMod", out Mod calamityMod))
 			{
-				Item.damage = 599;
+				Item.damage = 600;
 			}
 			else
 			{
-				Item.damage = 222;
+				Item.damage = 225;
 			}
 			Item.DamageType = ModContent.GetInstance<CelestialDamageClass>(); // Makes our item use our custom damage type.
 

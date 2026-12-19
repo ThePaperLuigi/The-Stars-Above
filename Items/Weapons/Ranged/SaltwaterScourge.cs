@@ -43,7 +43,7 @@ namespace StarsAbove.Items.Weapons.Ranged
 		public override void SetDefaults()
 		{
 			
-			Item.damage = 65;           //The damage of your weapon
+			Item.damage = 85;           //The damage of your weapon
 			Item.DamageType = DamageClass.Ranged;         //Is your weapon a melee weapon?
 			Item.width = 108;            //Weapon's texture's width
 			Item.height = 108;           //Weapon's texture's height
@@ -183,7 +183,7 @@ namespace StarsAbove.Items.Weapons.Ranged
 				else
                 {
 					//SoundEngine.PlaySound(StarsAboveAudio.SFX_HullwroughtLoad, player.Center);
-					player.AddBuff(BuffType<CannonfireDelugeCooldown>(), 3600);
+					player.AddBuff(BuffType<CannonfireDelugeCooldown>(), 1800);
 
 					player.AddBuff(BuffType<CannonfireDeluge3>(), 720);
 					player.AddBuff(BuffID.Swiftness, 720);
@@ -310,7 +310,7 @@ namespace StarsAbove.Items.Weapons.Ranged
 					if (altSwing)
 					{
 						//Shoot gun
-						Projectile.NewProjectile(source, player.Center.X, player.Center.Y, 0, 0, ProjectileType<SaltwaterGun>(), 0, knockback, player.whoAmI, 0f);
+						Projectile.NewProjectile(source, player.Center.X, player.Center.Y, 0, 0, ProjectileType<SaltwaterGun>(), 0, knockback, player.whoAmI, 0f, velocity.X, velocity.Y);
 						//Projectile.NewProjectile(source, position.X, position.Y, velocity.X, velocity.Y, ProjectileID.CannonballFriendly, damage, knockback, player.whoAmI, 0f);
 						Projectile.NewProjectile(source, position.X, position.Y, velocity.X, velocity.Y, ProjectileType<SaltwaterCannonball>(), damage, knockback, player.whoAmI, 0f);
 
@@ -319,7 +319,7 @@ namespace StarsAbove.Items.Weapons.Ranged
 					else
 					{
 						//Swing sword
-						Projectile.NewProjectile(source, player.Center.X, player.Center.Y, 0, 0, ProjectileType<SaltwaterSlash1>(), (int)(damage*1.5f), knockback, player.whoAmI, 0f);
+						Projectile.NewProjectile(source, player.Center.X, player.Center.Y, 0, 0, ProjectileType<SaltwaterSlash1>(), (int)(damage*1.5f), knockback, player.whoAmI, 0, 0, player.direction);
 
 						altSwing = true;
 					}
@@ -330,7 +330,7 @@ namespace StarsAbove.Items.Weapons.Ranged
 					if (altSwing)
 					{
 						//Shoot gun
-						Projectile.NewProjectile(source, player.Center.X, player.Center.Y, 0, 0, ProjectileType<SaltwaterGun>(), 0, knockback, player.whoAmI, 0f);
+						Projectile.NewProjectile(source, player.Center.X, player.Center.Y, 0, 0, ProjectileType<SaltwaterGun>(), 0, knockback, player.whoAmI, 0f, velocity.X, velocity.Y);
 						Projectile.NewProjectile(source, position.X, position.Y, velocity.X, velocity.Y, ProjectileType<SaltwaterCannonball>(), damage, knockback, player.whoAmI, 0f);
 
 						altSwing = false;
@@ -338,7 +338,7 @@ namespace StarsAbove.Items.Weapons.Ranged
 					else
 					{
 						//Swing sword
-						Projectile.NewProjectile(source, player.Center.X, player.Center.Y, 0, 0, ProjectileType<SaltwaterSlash2>(), (int)(damage * 1.5f), knockback, player.whoAmI, 0f);
+						Projectile.NewProjectile(source, player.Center.X, player.Center.Y, 0, 0, ProjectileType<SaltwaterSlash2>(), (int)(damage * 1.5f), knockback, player.whoAmI, 0, 0, player.direction);
 
 						altSwing = true;
 					}

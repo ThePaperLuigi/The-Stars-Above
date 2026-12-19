@@ -44,7 +44,7 @@ namespace StarsAbove.Items.Weapons.Summon
 
 		public override void SetDefaults()
 		{
-			Item.damage = 30;
+			Item.damage = 83;
 			Item.DamageType = DamageClass.Summon;
 			Item.mana = 60;
 			Item.width = 21;
@@ -108,6 +108,7 @@ namespace StarsAbove.Items.Weapons.Summon
 
 			
 			position = Main.MouseWorld;
+			StarsAboveGlobalItem.ApplyWeaponDamage(Item, player, out int originalDamage, out DamageClass damageType);
 
 			if (player.GetModPlayer<WeaponPlayer>().activeMinions + 9 <= player.maxMinions)
 			{
@@ -116,8 +117,10 @@ namespace StarsAbove.Items.Weapons.Summon
 				player.AddBuff(BuffType<Buffs.Summon.Kifrosse.KifrosseBuff9>(), 2);
 				
 				type = ProjectileType<Kifrosse9>();
-				int index = Projectile.NewProjectile(source, position, velocity, type, damage, knockback, player.whoAmI, 0f);
-				Main.projectile[index].originalDamage = damage;
+				originalDamage = (int)(originalDamage * 1.4f);
+				int index = Projectile.NewProjectile(source, position, velocity, type, originalDamage, knockback, player.whoAmI, 0f);
+				Main.projectile[index].originalDamage = originalDamage;
+				Main.projectile[index].DamageType = damageType;
 				return false;
 			}
 			if (player.GetModPlayer<WeaponPlayer>().activeMinions + 8 == player.maxMinions)
@@ -125,8 +128,10 @@ namespace StarsAbove.Items.Weapons.Summon
 				player.AddBuff(BuffType<Buffs.Summon.Kifrosse.KifrosseBuff8>(), 2);
 				
 				type = ProjectileType<Kifrosse8>();
-				int index = Projectile.NewProjectile(source, position, velocity, type, damage, knockback, player.whoAmI, 0f);
-				Main.projectile[index].originalDamage = damage;
+				originalDamage = (int)(originalDamage * 1.7f);
+				int index = Projectile.NewProjectile(source, position, velocity, type, originalDamage, knockback, player.whoAmI, 0f);
+				Main.projectile[index].originalDamage = originalDamage;
+				Main.projectile[index].DamageType = damageType;
 				return false;
 			}
 			if(player.GetModPlayer<WeaponPlayer>().activeMinions + 7 == player.maxMinions)
@@ -134,8 +139,10 @@ namespace StarsAbove.Items.Weapons.Summon
 				player.AddBuff(BuffType<Buffs.Summon.Kifrosse.KifrosseBuff7>(), 2);
 				
 				type = ProjectileType<Kifrosse7>();
-				int index = Projectile.NewProjectile(source, position, velocity, type, damage, knockback, player.whoAmI, 0f);
-				Main.projectile[index].originalDamage = damage;
+				originalDamage = (int)(originalDamage * 1.5f);
+				int index = Projectile.NewProjectile(source, position, velocity, type, originalDamage, knockback, player.whoAmI, 0f);
+				Main.projectile[index].originalDamage = originalDamage;
+				Main.projectile[index].DamageType = damageType;
 				return false;
 			}
 			if(player.GetModPlayer<WeaponPlayer>().activeMinions + 6 == player.maxMinions)
@@ -143,8 +150,10 @@ namespace StarsAbove.Items.Weapons.Summon
 				player.AddBuff(BuffType<Buffs.Summon.Kifrosse.KifrosseBuff6>(), 2);
 				
 				type = ProjectileType<Kifrosse6>();
-				int index = Projectile.NewProjectile(source, position, velocity, type, damage, knockback, player.whoAmI, 0f);
-				Main.projectile[index].originalDamage = damage;
+				originalDamage = (int)(originalDamage * 1.4f);
+				int index = Projectile.NewProjectile(source, position, velocity, type, originalDamage, knockback, player.whoAmI, 0f);
+				Main.projectile[index].originalDamage = originalDamage;
+				Main.projectile[index].DamageType = damageType;
 				return false;
 			}
 			if(player.GetModPlayer<WeaponPlayer>().activeMinions + 5 == player.maxMinions)
@@ -152,8 +161,10 @@ namespace StarsAbove.Items.Weapons.Summon
 				player.AddBuff(BuffType<Buffs.Summon.Kifrosse.KifrosseBuff5>(), 2);
 				
 				type = ProjectileType<Kifrosse5>();
-				int index = Projectile.NewProjectile(source, position, velocity, type, damage, knockback, player.whoAmI, 0f);
-				Main.projectile[index].originalDamage = damage;
+				originalDamage = (int)(originalDamage * 2.4f);
+				int index = Projectile.NewProjectile(source, position, velocity, type, originalDamage, knockback, player.whoAmI, 0f);
+				Main.projectile[index].originalDamage = originalDamage;
+				Main.projectile[index].DamageType = damageType;
 				return false;
 			}
 			if (player.GetModPlayer<WeaponPlayer>().activeMinions + 4 == player.maxMinions)
@@ -161,8 +172,10 @@ namespace StarsAbove.Items.Weapons.Summon
 				player.AddBuff(BuffType<Buffs.Summon.Kifrosse.KifrosseBuff4>(), 2);
 				
 				type = ProjectileType<Kifrosse4>();
-				int index = Projectile.NewProjectile(source, position, velocity, type, damage, knockback, player.whoAmI, 0f);
-				Main.projectile[index].originalDamage = damage;
+				originalDamage = (int)(originalDamage * 2.1f);
+				int index = Projectile.NewProjectile(source, position, velocity, type, originalDamage, knockback, player.whoAmI, 0f);
+				Main.projectile[index].originalDamage = originalDamage;
+				Main.projectile[index].DamageType = damageType;
 				return false;
 			}
 			if (player.GetModPlayer<WeaponPlayer>().activeMinions + 3 == player.maxMinions)
@@ -170,8 +183,10 @@ namespace StarsAbove.Items.Weapons.Summon
 				player.AddBuff(BuffType<Buffs.Summon.Kifrosse.KifrosseBuff3>(), 2);
 				
 				type = ProjectileType<Kifrosse3>();
-				int index = Projectile.NewProjectile(source, position, velocity, type, damage, knockback, player.whoAmI, 0f);
-				Main.projectile[index].originalDamage = damage;
+				originalDamage = (int)(originalDamage * 1.6f);
+				int index = Projectile.NewProjectile(source, position, velocity, type, originalDamage, knockback, player.whoAmI, 0f);
+				Main.projectile[index].originalDamage = originalDamage;
+				Main.projectile[index].DamageType = damageType;
 				return false;
 			}
 			if (player.GetModPlayer<WeaponPlayer>().activeMinions + 2 == player.maxMinions)
@@ -181,8 +196,10 @@ namespace StarsAbove.Items.Weapons.Summon
 				player.AddBuff(BuffType<Buffs.Summon.Kifrosse.KifrosseBuff2>(), 2);
 				
 				type = ProjectileType<Kifrosse2>();
-				int index = Projectile.NewProjectile(source, position, velocity, type, damage, knockback, player.whoAmI, 0f);
-				Main.projectile[index].originalDamage = damage;
+				originalDamage = (int)(originalDamage * 2.4f);
+				int index = Projectile.NewProjectile(source, position, velocity, type, originalDamage, knockback, player.whoAmI, 0f);
+				Main.projectile[index].originalDamage = originalDamage;
+				Main.projectile[index].DamageType = damageType;
 				return false;
 			}
 			if (player.GetModPlayer<WeaponPlayer>().activeMinions + 1 == player.maxMinions)
@@ -191,8 +208,10 @@ namespace StarsAbove.Items.Weapons.Summon
 
 				player.AddBuff(BuffType<Buffs.Summon.Kifrosse.KifrosseBuff1>(), 2);
 				type = ProjectileType<Kifrosse1>();
-				int index = Projectile.NewProjectile(source, position, velocity, type, damage, knockback, player.whoAmI, 0f);
-				Main.projectile[index].originalDamage = damage;
+				originalDamage = (int)(originalDamage * 1.6f);
+				int index = Projectile.NewProjectile(source, position, velocity, type, originalDamage, knockback, player.whoAmI, 0f);
+				Main.projectile[index].originalDamage = originalDamage;
+				Main.projectile[index].DamageType = damageType;
 				return false;
 			}
 			return false;

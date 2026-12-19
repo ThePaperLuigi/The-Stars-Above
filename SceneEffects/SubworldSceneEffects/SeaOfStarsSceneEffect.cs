@@ -70,7 +70,9 @@ namespace StarsAbove.SceneEffects.SubworldSceneEffects
 
         }
 
-        public override int Music => MusicLoader.GetMusicSlot(Mod, "Sounds/Music/MareLamentorum");
+        public override int Music => SubworldSystem.IsActive<UltraPlant>()
+            ? Terraria.ID.MusicID.TheTowers
+            : MusicLoader.GetMusicSlot(Mod, "Sounds/Music/MareLamentorum");
         public override SceneEffectPriority Priority => setPriority;
 
 

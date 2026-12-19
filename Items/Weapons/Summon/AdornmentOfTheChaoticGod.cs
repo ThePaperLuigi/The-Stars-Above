@@ -6,6 +6,7 @@ using StarsAbove.Items.Essences;
 using StarsAbove.Projectiles.Summon.Adornment;
 using StarsAbove.Utilities;
 using Terraria;
+using StarsAbove.Systems;
 using Terraria.DataStructures;
 using Terraria.GameContent.Creative;
 using Terraria.ID;
@@ -41,7 +42,7 @@ namespace StarsAbove.Items.Weapons.Summon
 
         public override void SetDefaults()
         {
-            Item.damage = 22;
+            Item.damage = 40;
             Item.DamageType = DamageClass.Summon;
             Item.mana = 10;
             Item.width = 21;
@@ -245,7 +246,9 @@ namespace StarsAbove.Items.Weapons.Summon
             position = Main.MouseWorld;
 
 
-            player.SpawnMinionOnCursor(source, player.whoAmI, type, damage, knockback);
+            StarsAboveGlobalItem.ApplyWeaponDamage(Item, player, out int originalDamage, out DamageClass damageType);
+            int index = player.SpawnMinionOnCursor(source, player.whoAmI, type, originalDamage, knockback);
+            Main.projectile[index].DamageType = damageType;
             return false;
 
         }

@@ -11,6 +11,7 @@ using Terraria.Audio;
 using StarsAbove.Subworlds;
 using StarsAbove.Utilities;
 using System;
+using System.Collections.Generic;
 using StarsAbove.Systems;
 using StarsAbove.Systems;
 using StarsAbove.Dialogue;
@@ -47,11 +48,73 @@ namespace StarsAbove.Items.Consumables
 			Item.consumable = false;
 		}
 
+		public override void PostUpdate()
+		{
+			bool goldenRecord = !Main.dedServ && Main.LocalPlayer.GetModPlayer<StarsAbovePlayer>().goddessOfMemoryPostBattleDialogue == 2;
+			if (goldenRecord)
+			{
+				Item.SetNameOverride(LangHelper.GetTextValue("Items.SpatialDisk.GoldenRecord"));
+			}
+			else
+			{
+				Item.ClearNameOverride();
+			}
+
+			// Spawn some light and dust when dropped in the world
+			Lighting.AddLight(Item.Center, (goldenRecord ? Color.Gold : Color.DodgerBlue).ToVector3() * 1.3f);
+
+			if (Item.timeSinceItemSpawned % 12 == 0)
+			{
+				Vector2 center = Item.Center + new Vector2(0f, Item.height * -0.1f);
+
+				// This creates a randomly rotated vector of length 1, which gets it's components multiplied by the parameters
+				Vector2 direction = Main.rand.NextVector2CircularEdge(Item.width * 0.6f, Item.height * 0.6f);
+				float distance = 0.3f + Main.rand.NextFloat() * 0.5f;
+				Vector2 velocity = new Vector2(0f, -Main.rand.NextFloat() * 0.3f - 1.5f);
+
+				Dust dust = Dust.NewDustPerfect(center + direction * distance, goldenRecord ? DustID.GemTopaz : DustID.GemSapphire, velocity);
+				dust.scale = 0.5f;
+				dust.fadeIn = 1.1f;
+				dust.noGravity = true;
+				dust.alpha = 0;
+			}
+		}
+
+		public override bool PreDrawInWorld(SpriteBatch spriteBatch, Color lightColor, Color alphaColor, ref float rotation, ref float scale, int whoAmI)
+		{
+			if (Main.LocalPlayer.GetModPlayer<StarsAbovePlayer>().goddessOfMemoryPostBattleDialogue != 2)
+			{
+				return true;
+			}
+
+			Texture2D texture = (Texture2D)ModContent.Request<Texture2D>("StarsAbove/Items/Consumables/GoldenRecord");
+			Rectangle frame = Main.itemAnimations[Item.type].GetFrame(texture, Main.itemFrameCounter[whoAmI]);
+			Vector2 frameOrigin = frame.Size() / 2f;
+			Vector2 offset = new Vector2(Item.width / 2 - frameOrigin.X, Item.height - frame.Height);
+			Vector2 drawPos = Item.position - Main.screenPosition + frameOrigin + offset;
+			spriteBatch.Draw(texture, drawPos, frame, alphaColor, rotation, frameOrigin, scale, SpriteEffects.None, 0f);
+			return false;
+		}
+
+		public override bool PreDrawInInventory(SpriteBatch spriteBatch, Vector2 position, Rectangle frame, Color drawColor, Color itemColor, Vector2 origin, float scale)
+		{
+			if (Main.LocalPlayer.GetModPlayer<StarsAbovePlayer>().goddessOfMemoryPostBattleDialogue != 2)
+			{
+				return true;
+			}
+
+			Texture2D texture = (Texture2D)ModContent.Request<Texture2D>("StarsAbove/Items/Consumables/GoldenRecord");
+			spriteBatch.Draw(texture, position, frame, drawColor, 0f, origin, scale, SpriteEffects.None, 0f);
+			return false;
+		}
+
 		public override void PostDrawInInventory(SpriteBatch spriteBatch, Vector2 position, Rectangle frame, Color drawColor, Color itemColor, Vector2 origin, float scale)
 		{// Draw the periodic glow effect
 
 			// Get the initial draw parameters
-			Texture2D texture = (Texture2D)ModContent.Request<Texture2D>("StarsAbove/Items/Consumables/SpatialDisk");
+			Texture2D texture = Main.LocalPlayer.GetModPlayer<StarsAbovePlayer>().goddessOfMemoryPostBattleDialogue == 2
+				? (Texture2D)ModContent.Request<Texture2D>("StarsAbove/Items/Consumables/GoldenRecord")
+				: (Texture2D)ModContent.Request<Texture2D>("StarsAbove/Items/Consumables/SpatialDisk");
 
 			const float TwoPi = (float)Math.PI * 2f;
 			float offset = (float)Math.Sin(Main.GlobalTimeWrappedHourly * TwoPi / 5f);
@@ -370,6 +433,51 @@ namespace StarsAbove.Items.Consumables
 
                 }
                 
+                if (modPlayer.tsukiyomiPostBattleDialogue == 1)
+                {
+                    if (modPlayer.chosenStarfarer == 1)
+                    {
+                        modPlayer.sceneID = 49;
+                    }
+                    if (modPlayer.chosenStarfarer == 2)
+                    {
+                        modPlayer.sceneID = 50;
+                    }
+
+                    activateVNDialogue(player);
+
+                    return true;
+                }
+                if (modPlayer.goddessOfMemoryPostBattleDialogue == 1)
+                {
+                    if (modPlayer.chosenStarfarer == 1)
+                    {
+                        modPlayer.sceneID = 39;
+                    }
+                    if (modPlayer.chosenStarfarer == 2)
+                    {
+                        modPlayer.sceneID = 40;
+                    }
+
+                    activateVNDialogue(player);
+
+                    return true;
+                }
+                if (modPlayer.andyerHallowDialogue == 1)
+                {
+                    if (modPlayer.chosenStarfarer == 1)
+                    {
+                        modPlayer.sceneID = 41;
+                    }
+                    if (modPlayer.chosenStarfarer == 2)
+                    {
+                        modPlayer.sceneID = 42;
+                    }
+
+                    activateVNDialogue(player);
+
+                    return true;
+                }
                 if (modPlayer.ActiveDialogues.Count > 0)
                 {
                     for (int i = 0; i < modPlayer.ActiveDialogues.Count; i++)
@@ -546,6 +654,15 @@ namespace StarsAbove.Items.Consumables
 		{
 			var modPlayer = player.GetModPlayer<StarsAbovePlayer>();
 
+			if (modPlayer.goddessOfMemoryPostBattleDialogue == 2)
+			{
+				Item.SetNameOverride(LangHelper.GetTextValue("Items.SpatialDisk.GoldenRecord"));
+			}
+			else
+			{
+				Item.ClearNameOverride();
+			}
+
 			if (modPlayer.NewDiskDialogue)
 			{
 				//ItemID.Sets.ItemIconPulse[Item.type] = true;
@@ -561,6 +678,20 @@ namespace StarsAbove.Items.Consumables
 
 
 
+
+		public override void ModifyTooltips(List<TooltipLine> tooltips)
+		{
+			if (Main.LocalPlayer.GetModPlayer<StarsAbovePlayer>().goddessOfMemoryPostBattleDialogue == 2)
+			{
+				foreach (TooltipLine line in tooltips)
+				{
+					if (line.Name == "ItemName" && line.Mod == "Terraria")
+					{
+						line.Text = LangHelper.GetTextValue("Items.SpatialDisk.GoldenRecord");
+					}
+				}
+			}
+		}
 
 		public override void AddRecipes()
 		{

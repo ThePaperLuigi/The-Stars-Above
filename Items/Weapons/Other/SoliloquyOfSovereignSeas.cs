@@ -182,10 +182,14 @@ namespace StarsAbove.Items.Weapons.Other
                     player.AddBuff(BuffType<SoliloquyMinionBuff>(), 2);
                     if (player.ownedProjectileCounts[ProjectileType<SoliloquyJellySummon>()] <= 0)
                     {
-                        player.SpawnMinionOnCursor(source, player.whoAmI, ProjectileType<SoliloquyJellySummon>(), damage/3, knockback);
+                        StarsAboveGlobalItem.ApplyWeaponDamage(Item, player, out int originalDamage, out DamageClass damageType);
+                        int index = player.SpawnMinionOnCursor(source, player.whoAmI, ProjectileType<SoliloquyJellySummon>(), originalDamage/3, knockback);
+                        Main.projectile[index].DamageType = damageType;
 
-                        player.SpawnMinionOnCursor(source, player.whoAmI, ProjectileType<SoliloquyCrabSummon>(), damage/3, knockback);
-                        player.SpawnMinionOnCursor(source, player.whoAmI, ProjectileType<SoliloquySeahorseSummon>(), damage/3, knockback);
+                        int index1 = player.SpawnMinionOnCursor(source, player.whoAmI, ProjectileType<SoliloquyCrabSummon>(), originalDamage/3, knockback);
+                        Main.projectile[index1].DamageType = damageType;
+                        int index2 = player.SpawnMinionOnCursor(source, player.whoAmI, ProjectileType<SoliloquySeahorseSummon>(), originalDamage/3, knockback);
+                        Main.projectile[index2].DamageType = damageType;
                     }
                 }
 				

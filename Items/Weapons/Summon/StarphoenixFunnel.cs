@@ -30,7 +30,7 @@ namespace StarsAbove.Items.Weapons.Summon
 		}
 
 		public override void SetDefaults() {
-			Item.damage = 40;
+			Item.damage = 68;
 			Item.DamageType = DamageClass.Summon;
 			Item.width = 40;
 			Item.height = 20;
@@ -159,7 +159,9 @@ namespace StarsAbove.Items.Weapons.Summon
 			if (player.altFunctionUse == 2)
 			{
                 player.AddBuff(BuffType<CatalystKeyBuff>(), 2);
-                player.SpawnMinionOnCursor(source, player.whoAmI, ProjectileType<CatalystKey>(), damage, knockback);
+                StarsAboveGlobalItem.ApplyWeaponDamage(Item, player, out int originalDamage, out DamageClass damageType);
+                int index = player.SpawnMinionOnCursor(source, player.whoAmI, ProjectileType<CatalystKey>(), originalDamage, knockback);
+                Main.projectile[index].DamageType = damageType;
                 SoundEngine.PlaySound(SoundID.Item15, Main.MouseWorld);
 
                 for (int d = 0; d < 28; d++)

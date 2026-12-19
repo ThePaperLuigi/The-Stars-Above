@@ -17,7 +17,7 @@ namespace StarsAbove.Subworlds.ThirdRegion
 {
     public class UltraPlant : Subworld
     {
-        public override int Width => 1600;
+        public override int Width => 2400;
         public override int Height => 800;
 
         //public override ModWorld modWorld => ModContent.GetInstance < your modworld here>();
@@ -28,7 +28,7 @@ namespace StarsAbove.Subworlds.ThirdRegion
         {
             progress.Message = "Loading"; //Sets the text above the worldgen progress bar
 
-            Main.spawnTileX = 609;
+            Main.spawnTileX = 1009;
             Main.spawnTileY = 208;
 
 
@@ -39,7 +39,7 @@ namespace StarsAbove.Subworlds.ThirdRegion
             int tileAdjustmentX = 300 + 459;
 
 
-            StructureHelper.Generator.GenerateStructure("Structures/UltraPlant/UltraPlant", new Terraria.DataStructures.Point16(Main.maxTilesX / 2 - tileAdjustmentX, Main.maxTilesY / 2 - tileAdjustment), StarsAbove.Instance);
+            StructureHelper.API.Generator.GenerateStructure("Structures/UltraPlant/UltraPlant", new Terraria.DataStructures.Point16(Main.maxTilesX / 2 - tileAdjustmentX, Main.maxTilesY / 2 - tileAdjustment), StarsAbove.Instance);
 
             for (int i = 0; i < Main.maxTilesX; i++)
             {

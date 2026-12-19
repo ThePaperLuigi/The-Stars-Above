@@ -47,6 +47,7 @@ namespace StarsAbove.UI.StellarNova
 		private UIImageButton guardianslight;
         private UIImageButton fireflytypeiv;
         private UIImageButton thirteentharcana;
+        private UIImageButton lamentmourndespair;
         private UIImageButton origininfinity;
 
         private UIText abilityName;
@@ -129,7 +130,7 @@ namespace StarsAbove.UI.StellarNova
 			prototokia.Width.Set(98, 0f);
 			prototokia.Height.Set(52, 0f);
 			prototokia.Left.Set(864, 0f);
-			prototokia.Top.Set(266, 0f);
+			prototokia.Top.Set(241, 0f);
 			prototokia.OnMouseOver += prototokiaHover;
 			prototokia.OnMouseOut += HoverOff;
 
@@ -138,7 +139,7 @@ namespace StarsAbove.UI.StellarNova
 			laevateinn.Width.Set(98, 0f);
 			laevateinn.Height.Set(52, 0f);
 			laevateinn.Left.Set(864, 0f);
-			laevateinn.Top.Set(266, 0f);
+			laevateinn.Top.Set(241, 0f);
 			laevateinn.OnMouseOver += LaevateinnHover;
 			laevateinn.OnMouseOut += HoverOff;
 
@@ -147,7 +148,7 @@ namespace StarsAbove.UI.StellarNova
 			kiwamiryuken.Width.Set(98, 0f);
 			kiwamiryuken.Height.Set(52, 0f);
 			kiwamiryuken.Left.Set(864, 0f);
-			kiwamiryuken.Top.Set(266, 0f);
+			kiwamiryuken.Top.Set(241, 0f);
 			kiwamiryuken.OnMouseOver += kiwamiryukenHover;
 			kiwamiryuken.OnMouseOut += HoverOff;
 
@@ -156,7 +157,7 @@ namespace StarsAbove.UI.StellarNova
 			gardenofavalon.Width.Set(98, 0f);
 			gardenofavalon.Height.Set(52, 0f);
 			gardenofavalon.Left.Set(864, 0f);
-			gardenofavalon.Top.Set(266, 0f);
+			gardenofavalon.Top.Set(241, 0f);
 			gardenofavalon.OnMouseOver += gardenofavalonHover;
 			gardenofavalon.OnMouseOut += HoverOff;
 
@@ -165,7 +166,7 @@ namespace StarsAbove.UI.StellarNova
 			edingenesisquasar.Width.Set(98, 0f);
 			edingenesisquasar.Height.Set(52, 0f);
 			edingenesisquasar.Left.Set(864, 0f);
-			edingenesisquasar.Top.Set(266, 0f);
+			edingenesisquasar.Top.Set(241, 0f);
 			edingenesisquasar.OnMouseOver += edingenesisquasarHover;
 			edingenesisquasar.OnMouseOut += HoverOff;
 
@@ -174,7 +175,7 @@ namespace StarsAbove.UI.StellarNova
 			unlimitedbladeworks.Width.Set(98, 0f);
 			unlimitedbladeworks.Height.Set(52, 0f);
 			unlimitedbladeworks.Left.Set(864, 0f);
-			unlimitedbladeworks.Top.Set(266, 0f);
+			unlimitedbladeworks.Top.Set(241, 0f);
 			unlimitedbladeworks.OnMouseOver += unlimitedbladeworksHover;
 			unlimitedbladeworks.OnMouseOut += HoverOff;
 
@@ -183,7 +184,7 @@ namespace StarsAbove.UI.StellarNova
 			guardianslight.Width.Set(98, 0f);
 			guardianslight.Height.Set(52, 0f);
 			guardianslight.Left.Set(864, 0f);
-			guardianslight.Top.Set(266, 0f);
+			guardianslight.Top.Set(241, 0f);
 			guardianslight.OnMouseOver += guardianslightHover;
 			guardianslight.OnMouseOut += HoverOff;
 
@@ -192,7 +193,7 @@ namespace StarsAbove.UI.StellarNova
             fireflytypeiv.Width.Set(98, 0f);
             fireflytypeiv.Height.Set(52, 0f);
             fireflytypeiv.Left.Set(864, 0f);
-            fireflytypeiv.Top.Set(266, 0f);
+            fireflytypeiv.Top.Set(241, 0f);
             fireflytypeiv.OnMouseOver += fireflytypeivHover;
             fireflytypeiv.OnMouseOut += HoverOff;
 
@@ -201,16 +202,25 @@ namespace StarsAbove.UI.StellarNova
             thirteentharcana.Width.Set(98, 0f);
             thirteentharcana.Height.Set(52, 0f);
             thirteentharcana.Left.Set(864, 0f);
-            thirteentharcana.Top.Set(266, 0f);
+            thirteentharcana.Top.Set(241, 0f);
             thirteentharcana.OnMouseOver += thirteentharcanaHover;
             thirteentharcana.OnMouseOut += HoverOff;
+
+            lamentmourndespair = new UIImageButton(Request<Texture2D>("StarsAbove/UI/StellarNova/LamentMournDespair"));
+            lamentmourndespair.OnLeftClick += lamentmourndespairSelected;
+            lamentmourndespair.Width.Set(98, 0f);
+            lamentmourndespair.Height.Set(52, 0f);
+            lamentmourndespair.Left.Set(864, 0f);
+            lamentmourndespair.Top.Set(241, 0f);
+            lamentmourndespair.OnMouseOver += lamentmourndespairHover;
+            lamentmourndespair.OnMouseOut += HoverOff;
 
             origininfinity = new UIImageButton(Request<Texture2D>("StarsAbove/UI/StellarNova/origininfinity"));
             origininfinity.OnLeftClick += origininfinitySelected;
             origininfinity.Width.Set(98, 0f);
             origininfinity.Height.Set(52, 0f);
             origininfinity.Left.Set(864, 0f);
-            origininfinity.Top.Set(266, 0f);
+            origininfinity.Top.Set(241, 0f);
             origininfinity.OnMouseOver += origininfinityHover;
             origininfinity.OnMouseOut += HoverOff;
             /*Asphodene = new UIImage(Request<Texture2D>("StarsAbove/UI/Starfarers/Eridani"));
@@ -592,6 +602,32 @@ namespace StarsAbove.UI.StellarNova
             if (player.thirteentharcana == 1)
             {
                 player.chosenStellarNova = 10;
+            }
+            else
+            {
+
+
+            }
+
+
+            // We can do stuff in here!
+        }
+        private void lamentmourndespairSelected(UIMouseEvent evt, UIElement listeningElement)
+        {
+            var player = Main.LocalPlayer.GetModPlayer<StarsAbovePlayer>();
+
+            if (player.chosenStarfarer == 0 || !player.novaUIActive)
+                return;
+
+
+            player.description = "";
+            player.textVisible = false;
+            //player.animatedDescription = "";
+            player.novaDialogueScrollNumber = 0;
+            player.novaDialogueScrollTimer = 0;
+            if (player.lamentmourndespair == 1)
+            {
+                player.chosenStellarNova = 11;
             }
             else
             {
@@ -998,6 +1034,41 @@ namespace StarsAbove.UI.StellarNova
 
             // We can do stuff in here!
         }
+        private void lamentmourndespairHover(UIMouseEvent evt, UIElement listeningElement)
+        {
+            var player = Main.LocalPlayer.GetModPlayer<StarsAbovePlayer>();
+
+            if (player.chosenStarfarer == 0 || !player.novaUIActive)
+                return;
+            if (player.chosenStarfarer == 1)
+            {
+                if (player.lamentmourndespair != 0)
+                {
+                    player.description = LangHelper.GetTextValue($"StellarNova.StellarNovaDialogue.LamentMournDespair.Unlocked.Asphodene", Main.LocalPlayer);
+
+                }
+                else
+                {
+                    player.description = LangHelper.GetTextValue($"StellarNova.StellarNovaDialogue.LamentMournDespair.Locked.Asphodene", Main.LocalPlayer);
+
+                }
+
+            }
+            if (player.chosenStarfarer == 2)
+            {
+                if (player.lamentmourndespair != 0)
+                {
+                    player.description = LangHelper.GetTextValue($"StellarNova.StellarNovaDialogue.LamentMournDespair.Unlocked.Eridani", Main.LocalPlayer);
+                }
+                else
+                {
+                    player.description = LangHelper.GetTextValue($"StellarNova.StellarNovaDialogue.LamentMournDespair.Locked.Eridani", Main.LocalPlayer);
+
+                }
+
+            }
+            player.textVisible = true;
+        }
         private void origininfinityHover(UIMouseEvent evt, UIElement listeningElement)
         {
             var player = Main.LocalPlayer.GetModPlayer<StarsAbovePlayer>();
@@ -1180,6 +1251,7 @@ namespace StarsAbove.UI.StellarNova
             Rectangle guardianslightArea = guardianslight.GetInnerDimensions().ToRectangle();
             Rectangle fireflytypeIVArea = fireflytypeiv.GetInnerDimensions().ToRectangle();
             Rectangle thirteentharcanaArea = thirteentharcana.GetInnerDimensions().ToRectangle();
+            Rectangle lamentmourndespairArea = lamentmourndespair.GetInnerDimensions().ToRectangle();
             Rectangle origininfinityArea = origininfinity.GetInnerDimensions().ToRectangle();
 
 
@@ -1189,7 +1261,7 @@ namespace StarsAbove.UI.StellarNova
 
             spriteBatch.Draw((Texture2D)Request<Texture2D>("StarsAbove/UI/StellarNova/description"), dialogue, Color.White * (modPlayer.descriptionOpacity));
 
-            Localization(spriteBatch, modPlayer, hitbox, prototokiaArea, laevateinnArea, kiwamiryukenArea, gardenofavalonArea, edingenesisquasarArea, unlimitedbladeworksArea, guardianslightArea, fireflytypeIVArea, thirteentharcanaArea, origininfinityArea);
+            Localization(spriteBatch, modPlayer, hitbox, prototokiaArea, laevateinnArea, kiwamiryukenArea, gardenofavalonArea, edingenesisquasarArea, unlimitedbladeworksArea, guardianslightArea, fireflytypeIVArea, thirteentharcanaArea, origininfinityArea, lamentmourndespairArea);
           
             if (_affixSlot1.Item != null)
             {
@@ -1304,7 +1376,7 @@ namespace StarsAbove.UI.StellarNova
             }
         }
 
-        private static void Localization(SpriteBatch spriteBatch, StarsAbovePlayer modPlayer, Rectangle hitbox, Rectangle prototokiaArea, Rectangle laevateinnArea, Rectangle kiwamiryukenArea, Rectangle gardenofavalonArea, Rectangle edingenesisquasarArea, Rectangle unlimitedbladeworksArea, Rectangle guardianslightArea, Rectangle fireflytypeIVArea, Rectangle thirteentharcanaArea, Rectangle origininfinityArea)
+        private static void Localization(SpriteBatch spriteBatch, StarsAbovePlayer modPlayer, Rectangle hitbox, Rectangle prototokiaArea, Rectangle laevateinnArea, Rectangle kiwamiryukenArea, Rectangle gardenofavalonArea, Rectangle edingenesisquasarArea, Rectangle unlimitedbladeworksArea, Rectangle guardianslightArea, Rectangle fireflytypeIVArea, Rectangle thirteentharcanaArea, Rectangle origininfinityArea, Rectangle lamentmourndespairArea)
         {
             if (Language.ActiveCulture.LegacyId == ((int)GameCulture.CultureName.Chinese))
             {
@@ -1345,6 +1417,10 @@ namespace StarsAbove.UI.StellarNova
                     case 10:
                         spriteBatch.Draw((Texture2D)Request<Texture2D>("StarsAbove/UI/StellarNova/ThirteenthArcana"), thirteentharcanaArea, Color.White * (modPlayer.novaUIOpacity));
                         spriteBatch.Draw((Texture2D)Request<Texture2D>("StarsAbove/UI/StellarNova/CN/ThirteenthArcanaIconCN"), hitbox, Color.White * (modPlayer.novaUIOpacity));
+                        break;
+                    case 11:
+                        spriteBatch.Draw((Texture2D)Request<Texture2D>("StarsAbove/UI/StellarNova/LamentMournDespair"), lamentmourndespairArea, Color.White * (modPlayer.novaUIOpacity));
+                        spriteBatch.Draw((Texture2D)Request<Texture2D>("StarsAbove/UI/StellarNova/CN/LamentMournDespairIconCN"), hitbox, Color.White * (modPlayer.novaUIOpacity));
                         break;
                     case 9:
                         spriteBatch.Draw((Texture2D)Request<Texture2D>("StarsAbove/UI/StellarNova/origininfinity"), origininfinityArea, Color.White * (modPlayer.novaUIOpacity));
@@ -1393,6 +1469,10 @@ namespace StarsAbove.UI.StellarNova
                     case 10:
                         spriteBatch.Draw((Texture2D)Request<Texture2D>("StarsAbove/UI/StellarNova/ThirteenthArcana"), thirteentharcanaArea, Color.White * (modPlayer.novaUIOpacity));
                         spriteBatch.Draw((Texture2D)Request<Texture2D>("StarsAbove/UI/StellarNova/ThirteenthArcanaIcon"), hitbox, Color.White * (modPlayer.novaUIOpacity));
+                        break;
+                    case 11:
+                        spriteBatch.Draw((Texture2D)Request<Texture2D>("StarsAbove/UI/StellarNova/LamentMournDespair"), lamentmourndespairArea, Color.White * (modPlayer.novaUIOpacity));
+                        spriteBatch.Draw((Texture2D)Request<Texture2D>("StarsAbove/UI/StellarNova/LamentMournDespairIcon"), hitbox, Color.White * (modPlayer.novaUIOpacity));
                         break;
                     case 9:
                         spriteBatch.Draw((Texture2D)Request<Texture2D>("StarsAbove/UI/StellarNova/origininfinity"), origininfinityArea, Color.White * (modPlayer.novaUIOpacity));
@@ -1446,9 +1526,9 @@ namespace StarsAbove.UI.StellarNova
 			var modPlayer = player;
 			//prototokia is unlocked at base, so there's always 1 available Nova
 			availableNovas = 0;
-			topStatic = 240;
+			topStatic = 215;
 			int topAdjustment = 25;
-			int multiplierAdjustment = 70;
+			int multiplierAdjustment = modPlayer.lamentmourndespair > 0 ? 68 : 70;
 			if (modPlayer.prototokia > 0)
 			{
 				topStatic -= topAdjustment;
@@ -1482,6 +1562,19 @@ namespace StarsAbove.UI.StellarNova
 			else
 			{
 				guardianslight.Remove();
+            }
+            if (modPlayer.lamentmourndespair > 0)
+            {
+                topStatic -= topAdjustment;
+
+                area.Append(lamentmourndespair);
+                lamentmourndespair.Top.Set(topStatic + (availableNovas * multiplierAdjustment), 0f);
+
+                availableNovas++;
+            }
+            else
+            {
+                lamentmourndespair.Remove();
             }
             if (modPlayer.kiwamiryuken > 0)
             {

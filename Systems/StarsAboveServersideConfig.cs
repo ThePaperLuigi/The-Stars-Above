@@ -25,6 +25,12 @@ namespace StarsAbove.Systems
         //public new string Name => "Stars Above Config (Server)";
         public override ConfigScope Mode => ConfigScope.ServerSide;
 
+        [DefaultValue(true)]
+        public bool StarstruckMode;
+
+        [DefaultValue(false)]
+        public bool UseLegacyStellarArrayEnergy;
+
         [Label("$Mods.StarsAbove.Config.DisableTypePenalty.Label")]
         [Tooltip("$Mods.StarsAbove.Config.DisableTypePenalty.Tooltip")]
         public bool DisableTypePenalty;
@@ -79,6 +85,8 @@ namespace StarsAbove.Systems
             StarsAboveGlobalItem.disableWeaponRestriction = DisableWeaponRestrictions;
             StarsAbovePlayer.inCombatMax = CombatTimer * 60;
             StarsAbovePlayer.BossEnemySpawnModDisabled = DisableBossEnemySpawnMod;
+            StarsAbovePlayer.StarstruckMode = StarstruckMode;
+            StarsAbovePlayer.UseLegacyStellarArrayEnergy = UseLegacyStellarArrayEnergy;
             StarsAboveGlobalBuff.DisableManaSicknessChange = DisableManaSicknessChange;
             BossPlayer.disableBossAggro = DisableBossAggro;
             AttackLibrary.ColorblindEnabled = ColorblindBoss;

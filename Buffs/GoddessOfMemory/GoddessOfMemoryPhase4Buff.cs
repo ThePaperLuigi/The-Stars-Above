@@ -1,9 +1,14 @@
+using Terraria;
+using Terraria.ModLoader;
+
 namespace StarsAbove.Buffs.GoddessOfMemory
 {
-    public class GoddessOfMemoryPhase4Buff : GoddessOfMemoryBuff
+    public class GoddessOfMemoryPhase4Buff : ModBuff
     {
-        public override string Texture => "StarsAbove/Buffs/SubworldModifiers/ArdorInfluence";
-        protected override string BuffName => "Reflective Turmoil";
-        protected override string BuffDescription => "Your surroundings reflect the Sea of Stars";
+        public override void SetStaticDefaults()
+        {
+            Main.buffNoTimeDisplay[Type] = true;
+            Main.debuff[Type] = false;
+        }
     }
 }

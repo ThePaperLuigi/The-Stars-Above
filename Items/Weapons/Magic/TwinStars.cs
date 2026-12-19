@@ -32,7 +32,7 @@ namespace StarsAbove.Items.Weapons.Magic
 
 		public override void SetDefaults()
 		{
-			Item.damage = 35;          
+			Item.damage = 41;
 			Item.DamageType = DamageClass.Magic;          
 			Item.width = 40;            
 			Item.mana = 5;

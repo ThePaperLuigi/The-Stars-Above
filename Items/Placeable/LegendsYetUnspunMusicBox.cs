@@ -6,6 +6,7 @@ using StarsAbove.Systems;
 
 namespace StarsAbove.Items.Placeable
 {
+    [LegacyName("FleetingMomentMusicBox")]
     public class LegendsYetUnspunMusicBox : ModItem
 	{
 		public override void SetStaticDefaults()

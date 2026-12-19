@@ -64,6 +64,15 @@ namespace StarsAbove.Systems
         public override void PreUpdate()
         {
             var player = Player.GetModPlayer<StarsAbovePlayer>();
+            string starfarerName = "Asphodene";
+            if (player.chosenStarfarer == 1)
+            {
+                starfarerName = "Asphodene";
+            }
+            else if (player.chosenStarfarer == 2)
+            {
+                starfarerName = "Eridani";
+            }
             #region archive
             /////////////////////////////////////////////////////ARCHIVE//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
             ///
@@ -1151,6 +1160,84 @@ namespace StarsAbove.Systems
                        player.garridineIntroDialogue == 2, //Unlock requirements.
                        00,
                        "Meet Garridine during a Cosmic Voyage. (Eridani)")); //Corresponding dialogue ID.
+                VNArchiveList.Add(new ArchiveListing(
+                       LangHelper.GetTextValue($"Archive.TsukiyomiPostBattle.Asphodene"), //Name of the archive listing.
+                       LangHelper.GetTextValue($"Items.OneTrueMemory.DisplayName"), //Description of the listing.
+                       player.chosenStarfarer == 1 && player.tsukiyomiPostBattleDialogue == 2, //Unlock requirements.
+                       49,
+                       LangHelper.GetTextValue($"Archive.UnlockConditions.Tsukiyomi"))); //Corresponding dialogue ID.
+                VNArchiveList.Add(new ArchiveListing(
+                       LangHelper.GetTextValue($"Archive.TsukiyomiPostBattle.Eridani"), //Name of the archive listing.
+                       LangHelper.GetTextValue($"Items.OneTrueMemory.DisplayName"), //Description of the listing.
+                       player.chosenStarfarer == 2 && player.tsukiyomiPostBattleDialogue == 2, //Unlock requirements.
+                       50,
+                       LangHelper.GetTextValue($"Archive.UnlockConditions.Tsukiyomi"))); //Corresponding dialogue ID.
+                VNArchiveList.Add(new ArchiveListing(
+                       LangHelper.GetTextValue($"Archive.GoddessOfMemoryPostBattle.Asphodene"), //Name of the archive listing.
+                       LangHelper.GetTextValue($"Items.SpatialDisk.GoldenRecord"), //Description of the listing.
+                       player.chosenStarfarer == 1 && player.goddessOfMemoryPostBattleDialogue == 2, //Unlock requirements.
+                       39,
+                       LangHelper.GetTextValue($"Archive.UnlockConditions.GoddessOfMemory.Asphodene"))); //Corresponding dialogue ID.
+                VNArchiveList.Add(new ArchiveListing(
+                       LangHelper.GetTextValue($"Archive.GoddessOfMemoryPostBattle.Eridani"), //Name of the archive listing.
+                       LangHelper.GetTextValue($"Items.SpatialDisk.GoldenRecord"), //Description of the listing.
+                       player.chosenStarfarer == 2 && player.goddessOfMemoryPostBattleDialogue == 2, //Unlock requirements.
+                       40,
+                       LangHelper.GetTextValue($"Archive.UnlockConditions.GoddessOfMemory.Eridani"))); //Corresponding dialogue ID.
+                VNArchiveList.Add(new ArchiveListing(
+                       LangHelper.GetTextValue($"Archive.AndyerInvestigation.Asphodene", "I"), //Name of the archive listing.
+                       LangHelper.GetTextValue($"Archive.AndyerInvestigation.IntroDescription"), //Description of the listing.
+                       player.chosenStarfarer == 1 && player.andyerIntroDialogue > 0, //Unlock requirements.
+                       25,
+                       "")); //Corresponding dialogue ID.
+                VNArchiveList.Add(new ArchiveListing(
+                       LangHelper.GetTextValue($"Archive.AndyerInvestigation.Eridani", "I"), //Name of the archive listing.
+                       LangHelper.GetTextValue($"Archive.AndyerInvestigation.IntroDescription"), //Description of the listing.
+                       player.chosenStarfarer == 2 && player.andyerIntroDialogue > 0, //Unlock requirements.
+                       26,
+                       "")); //Corresponding dialogue ID.
+                VNArchiveList.Add(new ArchiveListing(
+                       LangHelper.GetTextValue($"Archive.AndyerInvestigation.Asphodene", "II"), //Name of the archive listing.
+                       LangHelper.GetTextValue($"Archive.AndyerInvestigation.ConfluxDescription"), //Description of the listing.
+                       player.chosenStarfarer == 1 && player.andyerQuestProgress >= 2, //Unlock requirements.
+                       28,
+                       "")); //Corresponding dialogue ID.
+                VNArchiveList.Add(new ArchiveListing(
+                       LangHelper.GetTextValue($"Archive.AndyerInvestigation.Eridani", "II"), //Name of the archive listing.
+                       LangHelper.GetTextValue($"Archive.AndyerInvestigation.ConfluxDescription"), //Description of the listing.
+                       player.chosenStarfarer == 2 && player.andyerQuestProgress >= 2, //Unlock requirements.
+                       29,
+                       "")); //Corresponding dialogue ID.
+                VNArchiveList.Add(new ArchiveListing(
+                       LangHelper.GetTextValue($"Archive.AndyerInvestigation.{starfarerName}", "III"), //Name of the archive listing.
+                       LangHelper.GetTextValue($"Archive.AndyerInvestigation.PrismDescription"), //Description of the listing.
+                       player.andyerQuestProgress >= 4, //Unlock requirements.
+                       30,
+                       "")); //Corresponding dialogue ID.
+                VNArchiveList.Add(new ArchiveListing(
+                       LangHelper.GetTextValue($"Archive.AndyerInvestigation.Asphodene", "IV"), //Name of the archive listing.
+                       LangHelper.GetTextValue($"Archive.AndyerInvestigation.NeonVeilDescription"), //Description of the listing.
+                       player.chosenStarfarer == 1 && player.andyerStellaglyphQuestProgress >= 1, //Unlock requirements.
+                       43,
+                       "")); //Corresponding dialogue ID.
+                VNArchiveList.Add(new ArchiveListing(
+                       LangHelper.GetTextValue($"Archive.AndyerInvestigation.Eridani", "IV"), //Name of the archive listing.
+                       LangHelper.GetTextValue($"Archive.AndyerInvestigation.NeonVeilDescription"), //Description of the listing.
+                       player.chosenStarfarer == 2 && player.andyerStellaglyphQuestProgress >= 1, //Unlock requirements.
+                       44,
+                       "")); //Corresponding dialogue ID.
+                VNArchiveList.Add(new ArchiveListing(
+                       LangHelper.GetTextValue($"Archive.AndyerInvestigation.Asphodene", "V"), //Name of the archive listing.
+                       LangHelper.GetTextValue($"Archive.AndyerInvestigation.StellaglyphDescription"), //Description of the listing.
+                       player.chosenStarfarer == 1 && player.andyerStellaglyphQuestProgress == 3, //Unlock requirements.
+                       46,
+                       "")); //Corresponding dialogue ID.
+                VNArchiveList.Add(new ArchiveListing(
+                       LangHelper.GetTextValue($"Archive.AndyerInvestigation.Eridani", "V"), //Name of the archive listing.
+                       LangHelper.GetTextValue($"Archive.AndyerInvestigation.StellaglyphDescription"), //Description of the listing.
+                       player.chosenStarfarer == 2 && player.andyerStellaglyphQuestProgress == 3, //Unlock requirements.
+                       47,
+                       "")); //Corresponding dialogue ID.
                                                                              
                 
                 archivePopulated = true;
@@ -1230,6 +1317,59 @@ namespace StarsAbove.Systems
                 }
                 if (archiveChosenList == 3)
                 {
+                    if (VNArchiveList[archiveListNumber].DialogueID == 49)
+                    {
+                        VNArchiveList[archiveListNumber].IsViewable = player.chosenStarfarer == 1 && player.tsukiyomiPostBattleDialogue == 2;
+                    }
+                    if (VNArchiveList[archiveListNumber].DialogueID == 50)
+                    {
+                        VNArchiveList[archiveListNumber].IsViewable = player.chosenStarfarer == 2 && player.tsukiyomiPostBattleDialogue == 2;
+                    }
+                    if (VNArchiveList[archiveListNumber].DialogueID == 39)
+                    {
+                        VNArchiveList[archiveListNumber].IsViewable = player.chosenStarfarer == 1 && player.goddessOfMemoryPostBattleDialogue == 2;
+                    }
+                    if (VNArchiveList[archiveListNumber].DialogueID == 40)
+                    {
+                        VNArchiveList[archiveListNumber].IsViewable = player.chosenStarfarer == 2 && player.goddessOfMemoryPostBattleDialogue == 2;
+                    }
+                    if (VNArchiveList[archiveListNumber].DialogueID == 25)
+                    {
+                        VNArchiveList[archiveListNumber].IsViewable = player.chosenStarfarer == 1 && player.andyerIntroDialogue > 0;
+                    }
+                    if (VNArchiveList[archiveListNumber].DialogueID == 26)
+                    {
+                        VNArchiveList[archiveListNumber].IsViewable = player.chosenStarfarer == 2 && player.andyerIntroDialogue > 0;
+                    }
+                    if (VNArchiveList[archiveListNumber].DialogueID == 28)
+                    {
+                        VNArchiveList[archiveListNumber].IsViewable = player.chosenStarfarer == 1 && player.andyerQuestProgress >= 2;
+                    }
+                    if (VNArchiveList[archiveListNumber].DialogueID == 29)
+                    {
+                        VNArchiveList[archiveListNumber].IsViewable = player.chosenStarfarer == 2 && player.andyerQuestProgress >= 2;
+                    }
+                    if (VNArchiveList[archiveListNumber].DialogueID == 30)
+                    {
+                        VNArchiveList[archiveListNumber].Name = LangHelper.GetTextValue($"Archive.AndyerInvestigation.{starfarerName}", "III");
+                        VNArchiveList[archiveListNumber].IsViewable = player.andyerQuestProgress >= 4;
+                    }
+                    if (VNArchiveList[archiveListNumber].DialogueID == 43)
+                    {
+                        VNArchiveList[archiveListNumber].IsViewable = player.chosenStarfarer == 1 && player.andyerStellaglyphQuestProgress >= 1;
+                    }
+                    if (VNArchiveList[archiveListNumber].DialogueID == 44)
+                    {
+                        VNArchiveList[archiveListNumber].IsViewable = player.chosenStarfarer == 2 && player.andyerStellaglyphQuestProgress >= 1;
+                    }
+                    if (VNArchiveList[archiveListNumber].DialogueID == 46)
+                    {
+                        VNArchiveList[archiveListNumber].IsViewable = player.chosenStarfarer == 1 && player.andyerStellaglyphQuestProgress == 3;
+                    }
+                    if (VNArchiveList[archiveListNumber].DialogueID == 47)
+                    {
+                        VNArchiveList[archiveListNumber].IsViewable = player.chosenStarfarer == 2 && player.andyerStellaglyphQuestProgress == 3;
+                    }
                     if (VNArchiveList[archiveListNumber].IsViewable)
                     {
                         canViewArchive = true;

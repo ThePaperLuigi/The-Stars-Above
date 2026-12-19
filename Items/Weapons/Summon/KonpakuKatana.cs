@@ -1,6 +1,8 @@
+using StarsAbove.Systems;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.DataStructures;
+using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 using static Terraria.ModLoader.ModContent;
@@ -30,7 +32,7 @@ namespace StarsAbove.Items.Weapons.Summon
 		}
 
 		public override void SetDefaults() {
-			Item.damage = 12;
+			Item.damage = 7;
 			Item.DamageType = DamageClass.Summon;
 			Item.width = 40;
 			Item.height = 20;
@@ -53,11 +55,13 @@ namespace StarsAbove.Items.Weapons.Summon
 			{
 				player.AddBuff(BuffType<PhantomMinion>(), 999);
 				
-				int index = Projectile.NewProjectile(player.GetSource_ItemUse(player.HeldItem), player.position.X, player.position.Y, 0, 0, ProjectileType<YoumuSpirit>(), Item.damage, 4, player.whoAmI, 0f);
+				StarsAboveGlobalItem.ApplyWeaponDamage(Item, player, out int originalDamage, out DamageClass damageType);
+				int index = Projectile.NewProjectile(player.GetSource_ItemUse(player.HeldItem), player.position.X, player.position.Y, 0, 0, ProjectileType<YoumuSpirit>(), originalDamage, 4, player.whoAmI, 0f);
 				//Projectile.NewProjectile(player.GetSource_ItemUse(player.HeldItem), player.position.X, player.position.Y, 0, 0, ProjectileType<YoumuHeld>(), 0, 0, player.whoAmI, 0f);
 
 
-				Main.projectile[index].originalDamage = Item.damage;
+				Main.projectile[index].originalDamage = originalDamage;
+				Main.projectile[index].DamageType = damageType;
 
 			}
 
@@ -143,10 +147,17 @@ namespace StarsAbove.Items.Weapons.Summon
 			return base.CanUseItem(player);
 		}
 
+		public override void UseAnimation(Player player)
+		{
+			SoundEngine.PlaySound(SoundID.Item1, player.position);
+		}
+
 		public override Vector2? HoldoutOffset()
 		{
 			return new Vector2(0, 5);
 		}
+
+		bool altSwing;
 
 		// How can I make the shots appear out of the muzzle exactly?
 		// Also, when I do this, how do I prevent shooting through tiles?
@@ -158,12 +169,27 @@ namespace StarsAbove.Items.Weapons.Summon
 				position += muzzleOffset;
 			}
 			
-			int index = Projectile.NewProjectile(source, position, velocity, type, Item.damage, 4, player.whoAmI, 0f);
+			StarsAboveGlobalItem.ApplyWeaponDamage(Item, player, out int originalDamage, out DamageClass damageType);
+			int index = Projectile.NewProjectile(source, position, velocity, type, originalDamage, 4, player.whoAmI, 0f);
 			ParticleOrchestraSettings particleOrchestraSettings = default(ParticleOrchestraSettings);
 			particleOrchestraSettings.PositionInWorld = position;
 			ParticleOrchestrator.RequestParticleSpawn(false, ParticleOrchestraType.Excalibur, particleOrchestraSettings, player.whoAmI);
 
-			Main.projectile[index].originalDamage = Item.damage;
+			Main.projectile[index].originalDamage = originalDamage;
+			Main.projectile[index].DamageType = damageType;
+			if (Main.myPlayer == player.whoAmI)
+			{
+				if (altSwing)
+				{
+					Projectile.NewProjectile(source, player.Center, Vector2.Zero, ProjectileType<YoumuSword>(), damage, knockback, player.whoAmI, 0, 0, player.direction);
+					altSwing = false;
+				}
+				else
+				{
+					Projectile.NewProjectile(source, player.Center, Vector2.Zero, ProjectileType<YoumuSword>(), damage, knockback, player.whoAmI, 0, 1, player.direction);
+					altSwing = true;
+				}
+			}
 			return false;
 		}
 

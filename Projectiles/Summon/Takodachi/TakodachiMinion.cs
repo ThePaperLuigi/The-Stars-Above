@@ -84,9 +84,10 @@ namespace StarsAbove.Projectiles.Summon.Takodachi
                     Vector2 direction = Vector2.Normalize(targetCenter - Projectile.Center);
                     Vector2 velocity = direction * launchSpeed;
 
-                    int index = Projectile.NewProjectile(Projectile.GetSource_FromThis(), position.X, position.Y, velocity.X, velocity.Y, type, Projectile.damage, 0f, owner.whoAmI);
+                    int index = Projectile.NewProjectile(Projectile.GetSource_FromThis(), position.X, position.Y, velocity.X, velocity.Y, type, Projectile.originalDamage, 0f, owner.whoAmI);
 
-                    Main.projectile[index].originalDamage = Projectile.damage;
+                    Main.projectile[index].originalDamage = Projectile.originalDamage;
+                    Main.projectile[index].DamageType = Projectile.DamageType;
 
                 }
             }

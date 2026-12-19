@@ -44,7 +44,7 @@ namespace StarsAbove.Items.Weapons.Other
 		public override void SetDefaults()
 		{
 			
-			Item.damage = 99;           //The damage of your weapon
+			Item.damage = 146;           //The damage of your weapon
 			Item.DamageType = ModContent.GetInstance<Systems.PsychomentDamageClass>();
 			Item.width = 108;            //Weapon's texture's width
 			Item.height = 108;           //Weapon's texture's height
@@ -153,7 +153,7 @@ namespace StarsAbove.Items.Weapons.Other
 
 				player.GetModPlayer<ManifestationPlayer>().greatSplitHorizontalTimer = 40;
 				SoundEngine.PlaySound(StarsAboveAudio.SFX_BlackSilenceGreatsword, player.Center);
-				player.AddBuff(BuffType<GreatSplitCooldown>(), 3600);
+				player.AddBuff(BuffType<GreatSplitCooldown>(), 1800);
 
 			}
 
@@ -208,7 +208,7 @@ namespace StarsAbove.Items.Weapons.Other
 					//Great Split: Vertical
 					player.GetModPlayer<ManifestationPlayer>().greaterSplitTimer = 25;
 					player.GetModPlayer<ManifestationPlayer>().greaterSplitAlpha = 1;
-					player.AddBuff(BuffType<GreatSplitCooldown>(), 3600);
+					player.AddBuff(BuffType<GreatSplitCooldown>(), 1800);
 
 					SoundEngine.PlaySound(StarsAboveAudio.SFX_BlackSilenceGreatsword, player.Center);
 				}

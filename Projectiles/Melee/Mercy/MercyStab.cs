@@ -88,11 +88,12 @@ namespace StarsAbove.Projectiles.Melee.Mercy
         }
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
-            if (target.life - Math.Min(-(target.life - target.lifeMax) / 10, 2000) > 1)
+            int bleedDamage = Math.Min(-(target.life - target.lifeMax) / 10, 2000);
+            if (target.life - bleedDamage > 1)
             {
-                target.life -= Math.Min(-(target.life - target.lifeMax) / 10, 2000);
+                target.life -= bleedDamage;
                 Rectangle textPos = new Rectangle((int)target.position.X, (int)target.position.Y - 20, target.width, target.height);
-                CombatText.NewText(textPos, new Color(234, 0, 0, 100), $"{Math.Min(-(target.life - target.lifeMax) / 10, 2000)}", false, false);
+                CombatText.NewText(textPos, new Color(234, 0, 0, 100), $"{bleedDamage}", false, false);
             }
 
             target.AddBuff(BuffType<InfernalBleed>(), 180);

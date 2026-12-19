@@ -57,7 +57,7 @@ namespace StarsAbove.Items.Weapons.Melee
 
 		public override void SetDefaults()
 		{
-			Item.damage = 88;           //The damage of your weapon
+			Item.damage = 720;           //The damage of your weapon
 			Item.DamageType = DamageClass.Melee;          //Is your weapon a melee weapon?
 			Item.width = 68;            //Weapon's texture's width
 			Item.height = 68;           //Weapon's texture's height
@@ -92,25 +92,25 @@ namespace StarsAbove.Items.Weapons.Melee
 			{
 				if ((bool)calamityMod.Call("GetBossDowned", "providence"))
 				{
-					Item.damage = 222;
+					Item.damage = 755;
 				}
 				if ((bool)calamityMod.Call("GetBossDowned", "allsentinel"))
 				{
-					Item.damage = 592;
+					Item.damage = 1120;
 				}
 				if ((bool)calamityMod.Call("GetBossDowned", "devourerofgods"))
 				{
 
-					Item.damage = 890;
+					Item.damage = 1420;
 					
 				}
 				if ((bool)calamityMod.Call("GetBossDowned", "yharon"))
 				{
-					Item.damage = 1333;
+					Item.damage = 1860;
 				}
 				if ((bool)calamityMod.Call("GetBossDowned", "supremecalamitas"))
 				{
-					Item.damage = 3100;
+					Item.damage = 3630;
 				}
 			}
 			base.UpdateInventory(player);

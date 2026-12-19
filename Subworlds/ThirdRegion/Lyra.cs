@@ -36,23 +36,23 @@ namespace StarsAbove.Subworlds.ThirdRegion
             int tileAdjustment = 200;
 
             //variantWorld = Main.rand.Next(3);
-            StructureHelper.Generator.GenerateStructure("Structures/Lyra/Lyra1", new Terraria.DataStructures.Point16(Main.maxTilesX / 2 - 1200, Main.maxTilesY / 2 - tileAdjustment), StarsAbove.Instance);
-            StructureHelper.Generator.GenerateStructure("Structures/Lyra/Lyra2", new Terraria.DataStructures.Point16(Main.maxTilesX / 2 - 1000, Main.maxTilesY / 2 - tileAdjustment), StarsAbove.Instance);
-            StructureHelper.Generator.GenerateStructure("Structures/Lyra/Lyra3", new Terraria.DataStructures.Point16(Main.maxTilesX / 2 - 800, Main.maxTilesY / 2 - tileAdjustment), StarsAbove.Instance);
+            StructureHelper.API.Generator.GenerateStructure("Structures/Lyra/Lyra1", new Terraria.DataStructures.Point16(Main.maxTilesX / 2 - 1200, Main.maxTilesY / 2 - tileAdjustment), StarsAbove.Instance);
+            StructureHelper.API.Generator.GenerateStructure("Structures/Lyra/Lyra2", new Terraria.DataStructures.Point16(Main.maxTilesX / 2 - 1000, Main.maxTilesY / 2 - tileAdjustment), StarsAbove.Instance);
+            StructureHelper.API.Generator.GenerateStructure("Structures/Lyra/Lyra3", new Terraria.DataStructures.Point16(Main.maxTilesX / 2 - 800, Main.maxTilesY / 2 - tileAdjustment), StarsAbove.Instance);
 
-            StructureHelper.Generator.GenerateStructure("Structures/Lyra/Lyra4", new Terraria.DataStructures.Point16(Main.maxTilesX / 2 - 600, Main.maxTilesY / 2 - tileAdjustment), StarsAbove.Instance);
+            StructureHelper.API.Generator.GenerateStructure("Structures/Lyra/Lyra4", new Terraria.DataStructures.Point16(Main.maxTilesX / 2 - 600, Main.maxTilesY / 2 - tileAdjustment), StarsAbove.Instance);
 
-            StructureHelper.Generator.GenerateStructure("Structures/Lyra/Lyra5", new Terraria.DataStructures.Point16(Main.maxTilesX / 2 - 400, Main.maxTilesY / 2 - tileAdjustment), StarsAbove.Instance);
-            StructureHelper.Generator.GenerateStructure("Structures/Lyra/Lyra5Extra", new Terraria.DataStructures.Point16(Main.maxTilesX / 2 - 200, Main.maxTilesY / 2 - tileAdjustment), StarsAbove.Instance);
+            StructureHelper.API.Generator.GenerateStructure("Structures/Lyra/Lyra5", new Terraria.DataStructures.Point16(Main.maxTilesX / 2 - 400, Main.maxTilesY / 2 - tileAdjustment), StarsAbove.Instance);
+            StructureHelper.API.Generator.GenerateStructure("Structures/Lyra/Lyra5Extra", new Terraria.DataStructures.Point16(Main.maxTilesX / 2 - 200, Main.maxTilesY / 2 - tileAdjustment), StarsAbove.Instance);
 
-            StructureHelper.Generator.GenerateStructure("Structures/Lyra/Lyra6a", new Terraria.DataStructures.Point16(Main.maxTilesX / 2 - 200, Main.maxTilesY / 2 - tileAdjustment), StarsAbove.Instance);
+            StructureHelper.API.Generator.GenerateStructure("Structures/Lyra/Lyra6a", new Terraria.DataStructures.Point16(Main.maxTilesX / 2 - 200, Main.maxTilesY / 2 - tileAdjustment), StarsAbove.Instance);
             //The player will spawn on the leftmost side of this structure below
 
-            StructureHelper.Generator.GenerateStructure("Structures/Lyra/Lyra7", new Terraria.DataStructures.Point16(Main.maxTilesX / 2, Main.maxTilesY / 2 - tileAdjustment), StarsAbove.Instance);
-            StructureHelper.Generator.GenerateStructure("Structures/Lyra/Lyra8", new Terraria.DataStructures.Point16(Main.maxTilesX / 2 + 200, Main.maxTilesY / 2 - tileAdjustment), StarsAbove.Instance);
-            StructureHelper.Generator.GenerateStructure("Structures/Lyra/Lyra9", new Terraria.DataStructures.Point16(Main.maxTilesX / 2 + 400, Main.maxTilesY / 2 - tileAdjustment), StarsAbove.Instance);
-            StructureHelper.Generator.GenerateStructure("Structures/Lyra/Lyra10", new Terraria.DataStructures.Point16(Main.maxTilesX / 2 + 600, Main.maxTilesY / 2 - tileAdjustment), StarsAbove.Instance);
-            StructureHelper.Generator.GenerateStructure("Structures/Lyra/Lyra11", new Terraria.DataStructures.Point16(Main.maxTilesX / 2 + 800, Main.maxTilesY / 2 - tileAdjustment), StarsAbove.Instance);
+            StructureHelper.API.Generator.GenerateStructure("Structures/Lyra/Lyra7", new Terraria.DataStructures.Point16(Main.maxTilesX / 2, Main.maxTilesY / 2 - tileAdjustment), StarsAbove.Instance);
+            StructureHelper.API.Generator.GenerateStructure("Structures/Lyra/Lyra8", new Terraria.DataStructures.Point16(Main.maxTilesX / 2 + 200, Main.maxTilesY / 2 - tileAdjustment), StarsAbove.Instance);
+            StructureHelper.API.Generator.GenerateStructure("Structures/Lyra/Lyra9", new Terraria.DataStructures.Point16(Main.maxTilesX / 2 + 400, Main.maxTilesY / 2 - tileAdjustment), StarsAbove.Instance);
+            StructureHelper.API.Generator.GenerateStructure("Structures/Lyra/Lyra10", new Terraria.DataStructures.Point16(Main.maxTilesX / 2 + 600, Main.maxTilesY / 2 - tileAdjustment), StarsAbove.Instance);
+            StructureHelper.API.Generator.GenerateStructure("Structures/Lyra/Lyra11", new Terraria.DataStructures.Point16(Main.maxTilesX / 2 + 800, Main.maxTilesY / 2 - tileAdjustment), StarsAbove.Instance);
 
             for (int i = 0; i < Main.maxTilesX; i++)
             {

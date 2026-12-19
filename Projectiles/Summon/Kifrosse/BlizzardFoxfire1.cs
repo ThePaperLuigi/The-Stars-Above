@@ -27,6 +27,7 @@ namespace StarsAbove.Projectiles.Summon.Kifrosse
             Projectile.aiStyle = 0;             //The ai style of the projectile, please reference the source code of Terraria
             Projectile.friendly = true;         //Can the projectile deal damage to enemies?
             Projectile.hostile = false;         //Can the projectile deal damage to the player?
+            Projectile.DamageType = DamageClass.Summon;
             Projectile.minion = true;
             Projectile.penetrate = -1;           //How many monsters the projectile can penetrate. (OnTileCollide below also decrements penetrate for bounces as well)
             Projectile.timeLeft = 999;          //The live time for the projectile (60 = 1 second, so 600 is 10 seconds)
@@ -145,9 +146,10 @@ namespace StarsAbove.Projectiles.Summon.Kifrosse
                     {
                         Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, 221, 0f + Main.rand.Next(-2, 2), 0f + Main.rand.Next(-2, 2), 150, default, 1.5f);
                     }
-                    int index = Projectile.NewProjectile(Projectile.GetSource_FromThis(), position.X, position.Y, velocity.X, velocity.Y, type, Projectile.damage, 0f, player.whoAmI);
+                    int index = Projectile.NewProjectile(Projectile.GetSource_FromThis(), position.X, position.Y, velocity.X, velocity.Y, type, Projectile.originalDamage, 0f, player.whoAmI);
 
-                    Main.projectile[index].originalDamage = Projectile.damage;
+                    Main.projectile[index].originalDamage = Projectile.originalDamage;
+                    Main.projectile[index].DamageType = Projectile.DamageType;
 
                 }
             }

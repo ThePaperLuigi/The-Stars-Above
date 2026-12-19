@@ -37,7 +37,7 @@ namespace StarsAbove.Items.Weapons.Other
 
 		public override void SetDefaults()
 		{
-			Item.damage = 222;           //The damage of your weapon
+			Item.damage = 245;           //The damage of your weapon
 			Item.DamageType = DamageClass.Melee;          //Is your weapon a melee weapon?
 			Item.width = 158;            //Weapon's texture's width
 			Item.height = 158;           //Weapon's texture's height
@@ -357,9 +357,12 @@ namespace StarsAbove.Items.Weapons.Other
                 player.AddBuff(BuffType<DreadmotherMinionBuff>(), 2);
                 if (player.ownedProjectileCounts[ProjectileType<DreadmotherFlyingMinion>()] <= 0)
                 {
-                    player.SpawnMinionOnCursor(source, player.whoAmI, ProjectileType<DreadmotherFlyingMinion>(), damage, knockback);
+                    StarsAboveGlobalItem.ApplyWeaponDamage(Item, player, out int originalDamage, out DamageClass damageType);
+                    int index = player.SpawnMinionOnCursor(source, player.whoAmI, ProjectileType<DreadmotherFlyingMinion>(), originalDamage, knockback);
+                    Main.projectile[index].DamageType = damageType;
 
-                    player.SpawnMinionOnCursor(source, player.whoAmI, ProjectileType<DreadmotherMeleeSummon>(), damage, knockback);
+                    int index1 = player.SpawnMinionOnCursor(source, player.whoAmI, ProjectileType<DreadmotherMeleeSummon>(), originalDamage, knockback);
+                    Main.projectile[index1].DamageType = damageType;
                 }
 
             }

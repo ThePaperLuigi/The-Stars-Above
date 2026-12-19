@@ -21,6 +21,7 @@ using Terraria.Audio;
 using StarsAbove.Systems;
 using StarsAbove.Items.Placeable.Cosmoturgy;
 using StarsAbove.Items.Memories;
+using StarsAbove.Items.Memories.SecondStellarMemories;
 using StarsAbove.Items.Memories.TarotCard;
 using StarsAbove.Items.Consumables;
 
@@ -411,6 +412,8 @@ namespace StarsAbove.NPCs.TownNPCs
                 .Add<ChoiceGlasses>(Condition.InExpertMode)
                 .Add<ReprintedBlueprint>(Condition.DownedEyeOfCthulhu)
                 .Add<MatterManipulator>(Condition.DownedEarlygameBoss)
+                .Add<FirstAndFinalSpark>(Condition.DownedEowOrBoc)
+                .Add<EtherealJudgement>(Condition.DownedEowOrBoc)
                 .Add<AetherBarrel>(Condition.DownedSkeletron)
                 .Add<BlackLightbulb>(Condition.DownedSkeletron)
                 .Add<Aeonseal>(Condition.DownedSkeletron)
@@ -425,6 +428,7 @@ namespace StarsAbove.NPCs.TownNPCs
                 .Add<StrangeScrap>(Condition.DownedMechBossAny)
                 .Add<SimulacraShifter>(Condition.DownedDestroyer)
                 .Add<ArgentumShard>(Condition.DownedSkeletronPrime)//Fragment of Lost Memory
+                .Add<RogueLastResort>(Condition.DownedMechBossAll)
                 .Add<NookMilesTicket>(Condition.DownedPlantera)
 				.Add<SigilOfHope>(Condition.DownedMoonLord)
 				;

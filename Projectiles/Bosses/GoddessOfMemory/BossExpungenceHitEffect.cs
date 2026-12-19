@@ -8,8 +8,6 @@ namespace StarsAbove.Projectiles.Bosses.GoddessOfMemory
     {
         private bool particlesSpawned;
 
-        public override string Texture => "StarsAbove/Projectiles/Bosses/GoddessOfMemory/BossConstellationAttackStar";
-
         public override void SetDefaults()
         {
             Projectile.width = 1;
@@ -22,7 +20,6 @@ namespace StarsAbove.Projectiles.Bosses.GoddessOfMemory
             Projectile.ignoreWater = true;
             Projectile.hide = true;
             Projectile.timeLeft = 12;
-            Projectile.netImportant = true;
         }
 
         public override bool ShouldUpdatePosition()

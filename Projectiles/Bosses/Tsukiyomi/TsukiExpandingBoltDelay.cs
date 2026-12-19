@@ -1,5 +1,5 @@
 using Microsoft.Xna.Framework;
-using StarsAbove.NPCs.Nalhaun;
+using StarsAbove.NPCs.GoddessOfMemory;
 using StarsAbove.NPCs.Tsukiyomi;
 using StarsAbove.Utilities;
 using System;
@@ -66,13 +66,19 @@ namespace StarsAbove.Projectiles.Bosses.Tsukiyomi
 
 				firstSpawn = false;
 			}
-			if (!NPC.AnyNPCs(ModContent.NPCType<TsukiyomiBoss>()))
+			int bossType = Projectile.ai[2] == 0f ? ModContent.NPCType<TsukiyomiBoss>() : ModContent.NPCType<GoddessOfMemoryBoss>();
+			int bossIndex = Projectile.ai[2] == 0f ? NPC.FindFirstNPC(bossType) : (int)Projectile.ai[2] - 1;
+			if (bossIndex < 0 || bossIndex >= Main.maxNPCs || !Main.npc[bossIndex].active || Main.npc[bossIndex].type != bossType)
 			{
-
 				Projectile.Kill();
+				return;
 			}
 
 			Projectile.ai[0]--;
+			if (Projectile.ai[2] != 0f)
+			{
+				Projectile.hostile = Projectile.ai[0] <= 0f;
+			}
 			if(Projectile.ai[0] > 0)
             {
 				Projectile.alpha = 255;
@@ -104,19 +110,10 @@ namespace StarsAbove.Projectiles.Bosses.Tsukiyomi
 			double rad = deg * (Math.PI / 180);
 			double dist = MathHelper.Lerp(10, 1200, EaseHelper.InOutQuad(spawnProgress));
 
-			for (int i = 0; i < Main.maxNPCs; i++)
-			{
-				NPC other = Main.npc[i];
-
-				if (other.active && (other.type == ModContent.NPCType<TsukiyomiBoss>()))
-
-				{
-					Projectile.position.X = other.Center.X - (int)(Math.Cos(rad) * dist) - Projectile.width / 2;
-					Projectile.position.Y = other.Center.Y - (int)(Math.Sin(rad) * dist) - Projectile.height / 2;
-					Projectile.rotation = Vector2.Normalize(other.Center - Projectile.Center).ToRotation() + MathHelper.ToRadians(0f);
-					return;
-				}
-			}
+			NPC other = Main.npc[bossIndex];
+			Projectile.position.X = other.Center.X - (int)(Math.Cos(rad) * dist) - Projectile.width / 2;
+			Projectile.position.Y = other.Center.Y - (int)(Math.Sin(rad) * dist) - Projectile.height / 2;
+			Projectile.rotation = Vector2.Normalize(other.Center - Projectile.Center).ToRotation() + MathHelper.ToRadians(0f);
 		}
 
 		public override void OnKill(int timeLeft)

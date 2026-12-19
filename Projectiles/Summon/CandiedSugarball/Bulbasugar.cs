@@ -132,7 +132,8 @@ namespace StarsAbove.Projectiles.Summon.CandiedSugarball
                         {
                             // Random upward vector.
                             Vector2 vel = new Vector2(Main.rand.NextFloat(-3, 3), Main.rand.NextFloat(-5, -3));
-                            Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, vel, ModContent.ProjectileType<BulbasugarSeeds>(), Projectile.damage / 5, Projectile.knockBack, Projectile.owner, 0, 1);
+                            int index = Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, vel, ModContent.ProjectileType<BulbasugarSeeds>(), Projectile.originalDamage / 5, Projectile.knockBack, Projectile.owner, 0, 1);
+                            Main.projectile[index].DamageType = Projectile.DamageType;
                         }
                     }
                     else
@@ -141,7 +142,8 @@ namespace StarsAbove.Projectiles.Summon.CandiedSugarball
                         {
                             // Random upward vector.
                             Vector2 vel = new Vector2(Main.rand.NextFloat(-3, 3), Main.rand.NextFloat(-5, -3));
-                            Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, vel, ModContent.ProjectileType<BulbasugarSeeds>(), Projectile.damage / 5, Projectile.knockBack, Projectile.owner, 0, 1);
+                            int index = Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, vel, ModContent.ProjectileType<BulbasugarSeeds>(), Projectile.originalDamage / 5, Projectile.knockBack, Projectile.owner, 0, 1);
+                            Main.projectile[index].DamageType = Projectile.DamageType;
                         }
                     }
                     

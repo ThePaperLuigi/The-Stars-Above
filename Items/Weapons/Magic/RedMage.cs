@@ -54,7 +54,7 @@ namespace StarsAbove.Items.Weapons.Magic
 			}
 			else
 			{
-				Item.damage = 205;
+				Item.damage = 490;
 			}
             //The damage of your weapon
             Item.DamageType = ModContent.GetInstance<Systems.MysticDamageClass>();

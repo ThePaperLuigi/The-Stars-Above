@@ -1,10 +1,8 @@
 using Microsoft.Xna.Framework;
 using StarsAbove.NPCs.GoddessOfMemory;
 using System;
-using System.IO;
 using Terraria;
 using Terraria.Audio;
-using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 using static StarsAbove.NPCs.AttackLibrary.AttackLibrary;
@@ -23,13 +21,10 @@ namespace StarsAbove.Projectiles.Bosses.GoddessOfMemory
         private readonly bool[] donutHitPlayers = new bool[Main.maxPlayers];
         private readonly bool[] warningShown = new bool[2];
         private readonly bool[] explosionShown = new bool[2];
-        private float initialRotation;
-        private int spawnAnimationAge;
 
-        public int SpawnDelay;
         public int AttackIdentity = -1;
-        public int BossIndex => (int)Projectile.ai[0];
-        public bool IsSpawned => SpawnDelay <= 0;
+        private bool IsSpawned => Projectile.ai[0] >= 0f;
+
         public override void SetDefaults()
         {
             Projectile.width = 50;
@@ -41,35 +36,7 @@ namespace StarsAbove.Projectiles.Bosses.GoddessOfMemory
             Projectile.hostile = true;
             Projectile.tileCollide = false;
             Projectile.ignoreWater = true;
-            Projectile.timeLeft = EdictTriggerDonut.Lifetime;
-            Projectile.netImportant = true;
-        }
-
-        public override void OnSpawn(IEntitySource source)
-        {
-            if (Main.netMode != NetmodeID.MultiplayerClient)
-            {
-                initialRotation = Main.rand.NextFloat(-MathHelper.Pi, MathHelper.Pi);
-            }
-
-            UpdateSpawnAnimation();
-        }
-
-        public override void SendExtraAI(BinaryWriter writer)
-        {
-            writer.Write(initialRotation);
-            writer.Write(spawnAnimationAge);
-            writer.Write(SpawnDelay);
-            writer.Write(AttackIdentity);
-        }
-
-        public override void ReceiveExtraAI(BinaryReader reader)
-        {
-            initialRotation = reader.ReadSingle();
-            spawnAnimationAge = reader.ReadInt32();
-            SpawnDelay = reader.ReadInt32();
-            AttackIdentity = reader.ReadInt32();
-            UpdateSpawnAnimation();
+            Projectile.timeLeft = 3600;
         }
 
         public override bool ShouldUpdatePosition()
@@ -131,8 +98,8 @@ namespace StarsAbove.Projectiles.Bosses.GoddessOfMemory
 
         public override void AI()
         {
-            if (BossIndex < 0 || BossIndex >= Main.maxNPCs || !Main.npc[BossIndex].active ||
-                Main.npc[BossIndex].ModNPC is not GoddessOfMemoryBoss || Main.npc[BossIndex].ai[0] == (float)ActionState.Dying)
+            int bossIndex = NPC.FindFirstNPC(ModContent.NPCType<GoddessOfMemoryBoss>());
+            if (bossIndex < 0 || bossIndex >= Main.maxNPCs || Main.npc[bossIndex].ai[0] == (float)ActionState.Dying)
             {
                 if (Main.netMode != NetmodeID.MultiplayerClient)
                 {
@@ -142,23 +109,28 @@ namespace StarsAbove.Projectiles.Bosses.GoddessOfMemory
                 return;
             }
 
-            if (SpawnDelay > 0)
+            if (Projectile.ai[0] < ActivationDelay)
             {
-                SpawnDelay--;
-                if (SpawnDelay == 0 && Main.netMode != NetmodeID.MultiplayerClient)
+                Projectile.ai[0]++;
+                if (!IsSpawned)
+                {
+                    return;
+                }
+                if (Projectile.ai[0] == 0f && Main.netMode != NetmodeID.MultiplayerClient)
                 {
                     Projectile.netUpdate = true;
                 }
-
-                return;
             }
 
-            if (spawnAnimationAge < ActivationDelay)
+            if (Projectile.localAI[0] == 0f)
             {
-                spawnAnimationAge++;
+                Projectile.localAI[0] = Main.rand.NextFloat(-MathHelper.Pi, MathHelper.Pi);
             }
 
-            UpdateSpawnAnimation();
+            float progress = Projectile.ai[0] / ActivationDelay;
+            float easedProgress = 1f - (1f - progress) * (1f - progress);
+            Projectile.scale = MathHelper.Lerp(1.4f, 1f, easedProgress);
+            Projectile.rotation = MathHelper.Lerp(Projectile.localAI[0], 0f, easedProgress);
             for (int i = 1; i <= 2; i++)
             {
                 if (Projectile.ai[i] <= 0f || Projectile.ai[i] > ActivationDelay + DisappearDelay)
@@ -184,14 +156,6 @@ namespace StarsAbove.Projectiles.Bosses.GoddessOfMemory
             {
                 Projectile.Kill();
             }
-        }
-
-        private void UpdateSpawnAnimation()
-        {
-            float progress = MathHelper.Clamp(spawnAnimationAge / (float)ActivationDelay, 0f, 1f);
-            float easedProgress = 1f - (1f - progress) * (1f - progress);
-            Projectile.scale = MathHelper.Lerp(1.4f, 1f, easedProgress);
-            Projectile.rotation = MathHelper.Lerp(initialRotation, 0f, easedProgress);
         }
 
         private static bool IsExploding(float timer)

@@ -153,7 +153,11 @@ namespace StarsAbove.Projectiles.Ranged.InheritedCaseM4A1
                 else
                 {
                     flashAlpha = 1f;
-                    projOwner.GetModPlayer<StarsAbovePlayer>().screenShakeTimerGlobal = -ScreenShakeTime;
+                    if (Projectile.owner == Main.myPlayer && ScreenShakeTime < 100)
+                    {
+                        StarsAbovePlayer modPlayer = projOwner.GetModPlayer<StarsAbovePlayer>();
+                        modPlayer.screenShakeTimerGlobal = Math.Max(modPlayer.screenShakeTimerGlobal, -ScreenShakeTime);
+                    }
 
                 }
 

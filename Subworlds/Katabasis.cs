@@ -51,7 +51,7 @@ namespace StarsAbove.Subworlds
             Main.rockLayer = Main.maxTilesY;
             SubworldSystem.hideUnderworld = true;
 
-            StructureHelper.Generator.GenerateStructure("Structures/Katabasis", new Terraria.DataStructures.Point16((Main.maxTilesX / 2) - 24, (Main.maxTilesY / 2) - 68), StarsAbove.Instance);
+            StructureHelper.API.Generator.GenerateStructure("Structures/Katabasis", new Terraria.DataStructures.Point16((Main.maxTilesX / 2) - 24, (Main.maxTilesY / 2) - 68), StarsAbove.Instance);
 
         }
        

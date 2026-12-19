@@ -1,10 +1,6 @@
 ﻿using Microsoft.Xna.Framework;
 using StarsAbove.Dialogue;
 using StarsAbove.Items.Consumables;
-using StarsAbove.NPCs.AttackLibrary;
-using StarsAbove.NPCs.Penthesilea;
-using StarsAbove.NPCs.Starfarers;
-using StarsAbove.NPCs.WarriorOfLight;
 using StarsAbove.UI.StarfarerMenu;
 using StarsAbove.UI.Starfarers;
 using System;
@@ -44,8 +40,10 @@ namespace StarsAbove.Systems
 
         public bool DisableStarfarerCommentary;
 
+        [DefaultValue(true)]
         public bool DisableStarfarerCommentaryBuffs;
 
+        [DefaultValue(true)]
         public bool DisableStarfarerCommentaryCombat;
 
         [Increment(1)]
@@ -93,8 +91,10 @@ namespace StarsAbove.Systems
 
         [Header("$Mods.StarsAbove.Configs.MiscHeader")]
         [DefaultValue(true)]
-        public bool DisableBossVoiceLines;
+        public bool OriginalBossVoices;
 
+        [DefaultValue(false)]
+        public bool LegacyWarriorOfLight;
 
         public bool ForceNeonVeilShader;
 
@@ -159,12 +159,6 @@ namespace StarsAbove.Systems
             StarsAbovePlayer.dialogueScrollTimerMax = DialogueScrollValue;
             StarsAbovePlayer.dialogueAudio = DialogueAudio;
             StarsAbovePlayer.disableBlur = DisableBlur;
-            AttackLibrary.disableBossVoiceLines = DisableBossVoiceLines;
-            PenthesileaBoss.disableBossVoiceLines = DisableBossVoiceLines;
-            WarriorOfLightBoss.disableBossVoiceLines = DisableBossVoiceLines;
-            WarriorOfLightBoss.disableBossVoiceLines = DisableBossVoiceLines;
-            StarfarerBoss.disableBossVoiceLines = DisableStarfarerVoices;
-
 
             if (EnableMusicOverride)
             {

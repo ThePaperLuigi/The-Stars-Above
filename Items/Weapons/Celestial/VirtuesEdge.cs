@@ -45,11 +45,11 @@ namespace StarsAbove.Items.Weapons.Celestial
 			//Item.DefaultToWhip(ModContent.ProjectileType<ExampleWhipProjectileAdvanced>(), 20, 2, 4);
 			if (ModLoader.TryGetMod("CalamityMod", out Mod calamityMod))
 			{
-				Item.damage = 700;
+				Item.damage = 1380;
 			}
 			else
 			{
-				Item.damage = 225;
+				Item.damage = 1240;
 			}
 			Item.DamageType = ModContent.GetInstance<CelestialDamageClass>();
 			Item.width = 30;
@@ -151,7 +151,7 @@ namespace StarsAbove.Items.Weapons.Celestial
             {
 				if(modPlayer.VirtueGauge >= 100 && modPlayer.VirtueMode == 0 && !player.HasBuff(BuffType<CelestialVoidCooldown>()))//Add cooldown check as well 
                 {
-					player.AddBuff(BuffType<CelestialVoidCooldown>(), 45 * 60);
+					player.AddBuff(BuffType<CelestialVoidCooldown>(), 20 * 60);
 					modPlayer.VirtueGauge = 0;
 					//Spawn a slower cleaving sword.
 					Projectile.NewProjectile(player.GetSource_ItemUse(player.HeldItem), player.Center.X, player.Center.Y, 0, 0, ProjectileType<VirtueEdgeSlashVoid>(), damage, knockback, player.whoAmI, 0f);

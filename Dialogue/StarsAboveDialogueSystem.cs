@@ -589,7 +589,7 @@ namespace StarsAbove.Dialogue
             }//All Vanilla Bosses 17
             if (chosenDialogue == 68) // Boss dialogue - Everything Defeated in Expert Mode
             {
-                if (dialoguePrep == true)
+                if (!writeToArchive && dialoguePrep == true)
                 {
                      
 
@@ -647,18 +647,6 @@ namespace StarsAbove.Dialogue
                 string key = category + "." + "Arbitration" + "." + starfarerName + ".";
                 WriteDialogue(writeToArchive, category, chosenDialogue, ref dialoguePrep, ref dialogueLeft, ref expression, ref dialogue, ref dialogueFinished, baseKey, key);
             }//Arbitration 22
-            if (chosenDialogue == 73) // Boss dialogue - Tsukiyomi 23
-            {
-                if (dialoguePrep == true)
-                {
-                     
-
-                    Player.QuickSpawnItem(Player.GetSource_GiftOrReward(), Mod.Find<ModItem>("SpatialMemoriam").Type);
-                }
-                string category = "BossDialogue";
-                string key = category + "." + "Tsukiyomi" + "." + starfarerName + ".";
-                WriteDialogue(writeToArchive, category, chosenDialogue, ref dialoguePrep, ref dialogueLeft, ref expression, ref dialogue, ref dialogueFinished, baseKey, key);
-            }//Tsukiyomi 23
             if (chosenDialogue == 74) // Boss dialogue - Queen Slime
             {
                 if (dialoguePrep)
@@ -3016,7 +3004,7 @@ namespace StarsAbove.Dialogue
                         archivePlayer.IdleArchiveList.Add(newArchiveListing);
                     }                   
                 }
-                if (category == "BossDialogue" || category == "BossItemDialogue" || category == "CalamityBossDialogue")
+                if (category == "BossDialogue" || category == "BossItemDialogue" || category == "CalamityBossDialogue" || category == "FargosDialogue" || category == "ThoriumDialogue")
                 {
 
                     // Retrieve the player's mod player instance
@@ -3070,12 +3058,15 @@ namespace StarsAbove.Dialogue
             }
             else
             {
+                if (dialoguePrep == true)
+                {
+                    dialogueLeft = 1;
+                }
                 dialogue = LangHelper.GetTextValue("Dialogue." + key + dialogueLeft, Main.LocalPlayer.name);
                 expression = SetupExpression(LangHelper.GetTextValue("Dialogue." + key + dialogueLeft + ".E"));
                 Main.LocalPlayer.GetModPlayer<StarsAbovePlayer>().nextExpression = SetupExpression(LangHelper.GetTextValue("Dialogue." + key + (dialogueLeft + 1) + ".E"));
                 if (dialoguePrep == true)
                 {
-                    dialogueLeft = 1;
                     DialogueStartVoice(Main.LocalPlayer.GetModPlayer<StarsAbovePlayer>().chosenStarfarer, expression);
                     dialoguePrep = false;
                 }

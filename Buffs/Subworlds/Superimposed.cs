@@ -1,4 +1,6 @@
 ﻿using StarsAbove.Mounts.DragaliaFound;
+using StarsAbove.Subworlds;
+using SubworldLibrary;
 using Terraria;
 using Terraria.ModLoader;
 
@@ -27,9 +29,12 @@ namespace StarsAbove.Buffs.Subworlds
 
             }
             player.noFallDmg = true;
-            player.wingTime = 0;
-            player.wingsLogic = 0;
-            player.wings = 0;
+            if (!SubworldSystem.IsActive<Katabasis>())
+            {
+                player.wingTime = 0;
+                player.wingsLogic = 0;
+                player.wings = 0;
+            }
             //player.rocketTime = 0;
             //player.rocketTimeMax = 0;
             //player.carpetTime = 0;

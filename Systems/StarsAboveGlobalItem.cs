@@ -23,6 +23,7 @@ using static Terraria.ModLoader.ModContent;
 using Terraria.GameContent;
 using StarsAbove.Items.Armor.StarfarerArmor;
 using StarsAbove.Items.Materials;
+using StarsAbove.Items.Placeable;
 using StarsAbove.Utilities;
 using Terraria.UI.Chat;
 using StarsAbove.Buffs;
@@ -771,11 +772,31 @@ namespace StarsAbove.Systems
         public override void ModifyTooltips(Item item, List<TooltipLine> tooltips)
         {
             
-            if (item.OriginalRarity == GetInstance<StellarSpoilsRarity>().Type && item.type != ItemType<StellarRemnant>() && item.type != ItemType<StellarSpoils>())
+            if (item.OriginalRarity == GetInstance<StellarSpoilsRarity>().Type && item.type != ItemType<StellarRemnant>() && item.type != ItemType<StellarSpoils>() &&
+                item.type != ItemType<EvenStarsMustFallRemixMusicBox>() && item.type != ItemType<StarThatWontLookBackMusicBox>() && item.type != ItemType<NeonVeilMusicBox>())
             {
                 TooltipLine tooltip = new TooltipLine(Mod, "StarsAbove: StellarSpoils", LangHelper.GetTextValue("Common.CanBeShimmeredSpoils")) { OverrideColor = Color.White };
                 tooltips.Add(tooltip);
                 //
+            }
+
+            if (IsMinionWeapon(item))
+            {
+                TooltipLine damageLine = tooltips.Find(line => line.Mod == "Terraria" && line.Name == "Damage");
+                if (damageLine != null)
+                {
+                    int length = 0;
+                    while (length < damageLine.Text.Length && char.IsDigit(damageLine.Text[length]))
+                    {
+                        length++;
+                    }
+                    if (length > 0)
+                    {
+                        ApplyWeaponDamage(item, Main.LocalPlayer, out int originalDamage, out DamageClass damageType);
+                        int damage = (int)Main.LocalPlayer.GetTotalDamage(damageType).ApplyTo(originalDamage);
+                        damageLine.Text = damage + damageLine.Text.Substring(length);
+                    }
+                }
             }
 
             ModifyWeaponDescription(item, tooltips);
@@ -843,191 +864,138 @@ namespace StarsAbove.Systems
             return oldDamageClass;
         }
 
+        private bool IsMinionWeapon(Item item)
+        {
+            return item.ModItem?.Mod == Mod && oldDamageClass == DamageClass.Summon &&
+                (item.ModItem is CandiedSugarball || item.ModItem is LuminaryWand ||
+                ContentSamples.ProjectilesByType.TryGetValue(item.shoot, out Projectile projectile) && projectile.minion);
+        }
+
         public override void ModifyWeaponDamage(Item item, Player player, ref StatModifier damage)
         {
-            oldDamageClass = item.GetGlobalItem<StarsAboveGlobalItem>().getOldDamageClass();
-            //damage += 0.2f;
-            if (ModLoader.TryGetMod("CalamityMod", out Mod calamityMod))
+            StarsAboveGlobalItem globalItem = item.GetGlobalItem<StarsAboveGlobalItem>();
+            bool minionWeapon = globalItem.IsMinionWeapon(item);
+            if (minionWeapon && this != globalItem)
             {
-                
-
-
+                return;
             }
+
+            DamageClass damageType = ApplyWeaponDamage(item, player, ref damage, !minionWeapon);
+            if (minionWeapon && damageType != globalItem.oldDamageClass && damageType != item.DamageType)
+            {
+                StatModifier currentDamage = player.GetTotalDamage(item.DamageType);
+                StatModifier aspectDamage = player.GetTotalDamage(damageType);
+                damage += aspectDamage.Additive - currentDamage.Additive;
+                if (currentDamage.Multiplicative != 0f)
+                {
+                    damage *= aspectDamage.Multiplicative / currentDamage.Multiplicative;
+                }
+                damage.Base += aspectDamage.Base - currentDamage.Base;
+                damage.Flat += aspectDamage.Flat - currentDamage.Flat;
+            }
+        }
+
+        internal static void ApplyWeaponDamage(Item item, Player player, out int originalDamage, out DamageClass damageType)
+        {
+            StatModifier damage = StatModifier.Default;
+            item.ModItem.ModifyWeaponDamage(player, ref damage);
+            damageType = ApplyWeaponDamage(item, player, ref damage, false);
+            PlayerLoader.ModifyWeaponDamage(player, item, ref damage);
+            originalDamage = Math.Max(0, (int)damage.ApplyTo(item.damage));
+            if (damageType == DamageClass.SummonMeleeSpeed)
+            {
+                damageType = DamageClass.Summon;
+            }
+        }
+
+        private static DamageClass ApplyWeaponDamage(Item item, Player player, ref StatModifier damage, bool applyClassDamage)
+        {
+            StarsAbovePlayer modPlayer = player.GetModPlayer<StarsAbovePlayer>();
+            DamageClass oldDamageClass = item.GetGlobalItem<StarsAboveGlobalItem>().getOldDamageClass();
+            DamageClass damageType = oldDamageClass;
+            //damage += 0.2f;
             //If the weapon is from stars above or aprismatism is active, and the weapon deals damage...
-            if ((item.ModItem?.Mod == ModLoader.GetMod("StarsAbove") || player.GetModPlayer<StarsAbovePlayer>().aprismatism == 2) && item.damage > 0)
+            if ((item.ModItem?.Mod == ModLoader.GetMod("StarsAbove") || modPlayer.aprismatism == 2) && item.damage > 0)
             { //
                 if (item.DamageType != GetInstance<CelestialDamageClass>())
                 {
-                    if (player.GetModPlayer<StarsAbovePlayer>().RogueAspect == 2)
+                    if (modPlayer.RogueAspect == 2)
                     {
-                        if (ModLoader.TryGetMod("CalamityMod", out Mod calamityModX))
+                        if (ModLoader.TryGetMod("CalamityMod", out Mod calamityMod))
                         {
-                            if (oldDamageClass != calamityMod.Find<DamageClass>("RogueDamageClass"))
-                            {
-                                if (ModLoader.TryGetMod("CalamityMod", out Mod calamityModx))
-                                {
-                                    damage = player.GetTotalDamage(calamityMod.Find<DamageClass>("RogueDamageClass"));
-
-                                }
-
-                                if (!disableAspectPenalty)
-                                {
-                                    damage -= 0.1f;
-                                }
-
-                            }
-                            else
-                            {
-
-                            }
+                            damageType = calamityMod.Find<DamageClass>("RogueDamageClass");
                         }
-
                     }
-                    else if (player.GetModPlayer<StarsAbovePlayer>().BardAspect == 2)
+                    else if (modPlayer.BardAspect == 2)
                     {
                         if (ModLoader.TryGetMod("ThoriumMod", out Mod thoriumMod))
                         {
-                            if (oldDamageClass != thoriumMod.Find<DamageClass>("BardDamage"))
-                            {
-                                damage = player.GetTotalDamage(thoriumMod.Find<DamageClass>("BardDamage"));
-
-                                if (!disableAspectPenalty)
-                                {
-                                    damage -= 0.1f;
-                                }
-
-                            }
-                            else
-                            {
-
-                            }
+                            damageType = thoriumMod.Find<DamageClass>("BardDamage");
                         }
-
                     }
-                    else if(player.GetModPlayer<StarsAbovePlayer>().HealerAspect == 2)
+                    else if (modPlayer.HealerAspect == 2)
                     {
                         if (ModLoader.TryGetMod("ThoriumMod", out Mod thoriumMod))
                         {
-                            if (oldDamageClass != thoriumMod.Find<DamageClass>("HealerDamage"))
-                            {
-                                damage = player.GetTotalDamage(thoriumMod.Find<DamageClass>("HealerDamage"));
-
-                                if (!disableAspectPenalty)
-                                {
-                                    damage -= 0.1f;
-                                }
-
-                            }
-                            else
-                            {
-
-                            }
+                            damageType = thoriumMod.Find<DamageClass>("HealerDamage");
                         }
-
                     }
-                    else if(player.GetModPlayer<StarsAbovePlayer>().ThrowerAspect == 2)
+                    else if (modPlayer.ThrowerAspect == 2)
                     {
                         if (ModLoader.TryGetMod("ThoriumMod", out Mod thoriumMod))
                         {
-                            if (oldDamageClass != DamageClass.Throwing)
-                            {
-                                damage = player.GetTotalDamage(DamageClass.Throwing);
-
-                                if (!disableAspectPenalty)
-                                {
-                                    damage -= 0.1f;
-                                }
-
-                            }
-                            else
-                            {
-
-                            }
+                            damageType = DamageClass.Throwing;
                         }
-
                     }
-
                     //if the player is melee aspected
-                    else if(player.GetModPlayer<StarsAbovePlayer>().MeleeAspect == 2)
+                    else if (modPlayer.MeleeAspect == 2)
                     {
-
-                        
                         //if the old damage class is not melee
-                        if (oldDamageClass != DamageClass.Melee && oldDamageClass != DamageClass.MeleeNoSpeed)
+                        if (oldDamageClass != DamageClass.MeleeNoSpeed)
                         {
-                            //damage is the total damage of melee? might need changing to fix scaling.
-                            damage = player.GetTotalDamage(DamageClass.Melee);
-
-                            //reduce damage if aspect penalty is false.
-                            if (!disableAspectPenalty)
-                            {
-                                damage -= 0.15f;
-                            }
-
-                        }
-                        else
-                        {
-
-                        }
-
-                    }
-                    else if(player.GetModPlayer<StarsAbovePlayer>().MagicAspect == 2)
-                    {
-                        if (oldDamageClass != DamageClass.Magic && oldDamageClass != DamageClass.MagicSummonHybrid)
-                        {
-                            damage = player.GetTotalDamage(DamageClass.Magic);
-                            if (!disableAspectPenalty)
-                            {
-                                damage -= 0.1f;
-                            }
-                        }
-                        else
-                        {
-
-                        }
-
-
-                    }
-                    else if(player.GetModPlayer<StarsAbovePlayer>().RangedAspect == 2)
-                    {
-                        if (oldDamageClass != DamageClass.Ranged)
-                        {
-                            damage = player.GetTotalDamage(DamageClass.Ranged);
-                            if (!disableAspectPenalty)
-                            {
-                                damage -= 0.1f;
-                            }
-                        }
-                        else
-                        {
-
+                            damageType = DamageClass.Melee;
                         }
                     }
-                    else if(player.GetModPlayer<StarsAbovePlayer>().SummonAspect == 2)
+                    else if (modPlayer.MagicAspect == 2)
                     {
-                        if (oldDamageClass != DamageClass.Summon && oldDamageClass != DamageClass.MagicSummonHybrid && oldDamageClass != DamageClass.SummonMeleeSpeed)
+                        if (oldDamageClass != DamageClass.MagicSummonHybrid)
                         {
-                            damage = player.GetTotalDamage(DamageClass.Summon);
-
-                            if (!disableAspectPenalty)
-                            {
-                                damage -= 0.1f;
-                            }
+                            damageType = DamageClass.Magic;
                         }
-                        else
+                    }
+                    else if (modPlayer.RangedAspect == 2)
+                    {
+                        damageType = DamageClass.Ranged;
+                    }
+                    else if (modPlayer.SummonAspect == 2)
+                    {
+                        if (oldDamageClass != DamageClass.MagicSummonHybrid && oldDamageClass != DamageClass.SummonMeleeSpeed)
                         {
+                            damageType = DamageClass.Summon;
+                        }
+                    }
 
+                    if (damageType != oldDamageClass)
+                    {
+                        //damage is the total damage of melee? might need changing to fix scaling.
+                        if (applyClassDamage)
+                        {
+                            damage = player.GetTotalDamage(damageType);
+                        }
+
+                        //reduce damage if aspect penalty is false.
+                        if (!disableAspectPenalty)
+                        {
+                            damage -= damageType == DamageClass.Melee ? 0.15f : 0.1f;
                         }
                     }
                 }
-
-
             }
 
             if (!disableAspectPenalty && 
-                ((player.HasBuff(BuffType<BearerOfLight>()) || (player.HasBuff(BuffType<BearerOfDarkness>())) && player.GetModPlayer<StarsAbovePlayer>().chosenStarfarer == 2)))
+                ((player.HasBuff(BuffType<BearerOfLight>()) || (player.HasBuff(BuffType<BearerOfDarkness>())) && modPlayer.chosenStarfarer == 2)))
             {
-                if (player.GetModPlayer<StarsAbovePlayer>().MeleeAspect == 2)
+                if (modPlayer.MeleeAspect == 2)
                 {
                     damage += 0.15f;
 
@@ -1039,7 +1007,7 @@ namespace StarsAbove.Systems
                 }
             }
             //TODO: create a list with weapons unaffected by penalty
-            if (player.GetModPlayer<StarsAbovePlayer>().SummonAspect == 2 || player.GetModPlayer<StarsAbovePlayer>().MagicAspect == 2 || player.GetModPlayer<StarsAbovePlayer>().RangedAspect == 2)
+            if (modPlayer.SummonAspect == 2 || modPlayer.MagicAspect == 2 || modPlayer.RangedAspect == 2)
             {
                 if(WeaponsUnaffectedByAspectedDamagePenalty.Contains(item.type) && !disableAspectPenalty)
                 {
@@ -1047,7 +1015,7 @@ namespace StarsAbove.Systems
                 }
                 
             }
-            if (player.GetModPlayer<StarsAbovePlayer>().MeleeAspect == 2 || player.GetModPlayer<StarsAbovePlayer>().RangedAspect == 2)
+            if (modPlayer.MeleeAspect == 2 || modPlayer.RangedAspect == 2)
             {
                 if ((item.ModItem is Phasmasaber || item.ModItem is Wolvesbane || item.ModItem is WolvesbaneAwakened || item.ModItem is WolvesbaneRearmed) && !disableAspectPenalty) //Ranged weapons
                 {
@@ -1055,7 +1023,7 @@ namespace StarsAbove.Systems
                 }
 
             }
-            if (player.GetModPlayer<StarsAbovePlayer>().MagicAspect == 2 || player.GetModPlayer<StarsAbovePlayer>().MeleeAspect == 2)
+            if (modPlayer.MagicAspect == 2 || modPlayer.MeleeAspect == 2)
             {
                 if ((item.ModItem is LevinstormAxe || item.ModItem is GossamerNeedle) && !disableAspectPenalty) //Ranged weapons
                 {
@@ -1063,7 +1031,7 @@ namespace StarsAbove.Systems
                 }
 
             }
-            if (player.GetModPlayer<StarsAbovePlayer>().MagicAspect == 2 || player.GetModPlayer<StarsAbovePlayer>().RangedAspect == 2)
+            if (modPlayer.MagicAspect == 2 || modPlayer.RangedAspect == 2)
             {
                 if (item.ModItem is Hawkmoon && !disableAspectPenalty) //Ranged weapons
                 {
@@ -1071,7 +1039,7 @@ namespace StarsAbove.Systems
                 }
 
             }
-            if (player.GetModPlayer<StarsAbovePlayer>().SummonAspect == 2 || player.GetModPlayer<StarsAbovePlayer>().MagicAspect == 2 || player.GetModPlayer<StarsAbovePlayer>().MeleeAspect == 2)
+            if (modPlayer.SummonAspect == 2 || modPlayer.MagicAspect == 2 || modPlayer.MeleeAspect == 2)
             {
                 if (item.ModItem is CosmicDestroyer && !disableAspectPenalty) //Ranged weapons
                 {
@@ -1084,7 +1052,7 @@ namespace StarsAbove.Systems
                 damage += 0.08f;
             }
 
-
+            return damageType;
         }
         public override void HoldItem(Item item, Player player)
         {
@@ -1183,6 +1151,16 @@ namespace StarsAbove.Systems
             }
         }
 
+
+        public override void UseAnimation(Item item, Player player)
+        {
+            if (player.whoAmI == Main.myPlayer && item.damage > 0 && player.GetModPlayer<StarsAbovePlayer>().cursedMind == 2 && player.statManaMax2 > 0 && this == item.GetGlobalItem<StarsAboveGlobalItem>())
+            {
+                int manaCost = (int)Math.Ceiling(player.statManaMax2 / 50f);
+                player.CheckMana(item, manaCost, true);
+                player.manaRegenDelay = (int)player.maxRegenDelay;
+            }
+        }
 
         public override bool CanUseItem(Item item, Player player)
         {

@@ -65,11 +65,11 @@ namespace StarsAbove.Items.Weapons.Celestial
 		{
 			if (ModLoader.TryGetMod("CalamityMod", out Mod calamityMod))
 			{
-				Item.damage = 289;
+				Item.damage = 290;
 			}
 			else
 			{
-				Item.damage = 89;
+				Item.damage = 157;
 			}
 			           //The damage of your weapon
 			Item.DamageType = ModContent.GetInstance<Systems.CelestialDamageClass>();
@@ -202,7 +202,7 @@ namespace StarsAbove.Items.Weapons.Celestial
 				Projectile.NewProjectile(player.GetSource_ItemUse(player.HeldItem), Main.MouseWorld.X, Main.MouseWorld.Y - 20, 0, 0, ProjectileID.PrincessWeapon, 0, knockback, player.whoAmI);
 				Projectile.NewProjectile(player.GetSource_ItemUse(player.HeldItem), Main.MouseWorld.X, Main.MouseWorld.Y, 0, 0, ProjectileType<Prismic>(), damage, knockback, player.whoAmI);
 
-				player.AddBuff(BuffType<CatalystMemoryPrismicCooldown>(), 3600);//Temporary time
+				player.AddBuff(BuffType<CatalystMemoryPrismicCooldown>(), 1800);//Temporary time
 			}
 			else
 			{

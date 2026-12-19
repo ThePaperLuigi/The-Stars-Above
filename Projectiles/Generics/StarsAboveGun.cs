@@ -7,6 +7,7 @@ using StarsAbove.Utilities;
 using System;
 using Terraria;
 using Terraria.Audio;
+using Terraria.DataStructures;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.Localization;
@@ -35,6 +36,14 @@ namespace StarsAbove.Projectiles.Generics
         public virtual float ScaleModifier { get; } = 1f;
         public virtual float RecoilStrength { get; } = 30f;
         public virtual bool UseOffHand { get; } = false;
+        protected virtual int ShootAnimationTime
+        {
+            get
+            {
+                Player projOwner = Main.player[Projectile.owner];
+                return Math.Max(2, projOwner.itemTimeMax > 0 ? projOwner.itemTimeMax : projOwner.HeldItem.useTime);
+            }
+        }
 
         Vector2 MuzzlePosition;
 
@@ -66,8 +75,26 @@ namespace StarsAbove.Projectiles.Generics
 			Projectile.ignoreWater = true;
 			Projectile.tileCollide = false;
 		}
+        public override void OnSpawn(IEntitySource source)
+        {
+            if (Projectile.owner == Main.myPlayer && ShotDirection == Vector2.Zero)
+            {
+                Vector2 direction = AimDirection(Main.player[Projectile.owner]);
+                Projectile.ai[1] = direction.X;
+                Projectile.ai[2] = direction.Y;
+            }
+        }
+        private Vector2 AimDirection(Player projOwner)
+        {
+            if (Projectile.owner == Main.myPlayer)
+            {
+                return (Main.MouseWorld - projOwner.Center).SafeNormalize(projOwner.direction < 0 ? -Vector2.UnitX : Vector2.UnitX);
+            }
+            return ShotDirection;
+        }
+        private Vector2 ShotDirection => new Vector2(Projectile.ai[1], Projectile.ai[2]).SafeNormalize(Vector2.Zero);
         public ref float AI_State => ref Projectile.ai[0];
-        public ref float Rotation => ref Projectile.ai[1];
+        public ref float Rotation => ref Projectile.localAI[1];
 
         public abstract float BaseDistance { get; } //This changes depending on the size of the gun.
         
@@ -128,10 +155,10 @@ namespace StarsAbove.Projectiles.Generics
             projOwner.GetModPlayer<WeaponPlayer>().MuzzlePosition = MuzzlePosition;
         }
 
-        private static float recoilRotationStart = 30f;
+        private float recoilRotationStart = 30f;
         private float recoilRotation = 0f;
 
-        private static float recoilDistance;
+        private float recoilDistance;
         private void ShootAnimation(Player projOwner)
         {
             //Remember this is activating every tick.
@@ -142,6 +169,8 @@ namespace StarsAbove.Projectiles.Generics
             //2. For the duration of the shoot animation, there are smoke particles being emitted from the muzzle.
             //3. The gun lerps towards its resting position. (downwards and back to its original distance.)
             //Depends on a percentage of the player's itemTime and itemTimeMax. The first half of the useTime is dedicated to the shoot animation.
+            Vector2 shotDirection = ShotDirection;
+            float aimRotation = MathHelper.ToDegrees(shotDirection.ToRotation());
             if (shootAnimationProgress == 0f)
             {
                 if(StartingState == 2)
@@ -155,7 +184,11 @@ namespace StarsAbove.Projectiles.Generics
                 else
                 {
                     flashAlpha = 1f;
-                    projOwner.GetModPlayer<StarsAbovePlayer>().screenShakeTimerGlobal = -ScreenShakeTime;
+                    if (Projectile.owner == Main.myPlayer && ScreenShakeTime < 100)
+                    {
+                        StarsAbovePlayer modPlayer = projOwner.GetModPlayer<StarsAbovePlayer>();
+                        modPlayer.screenShakeTimerGlobal = Math.Max(modPlayer.screenShakeTimerGlobal, -ScreenShakeTime);
+                    }
 
                 }
 
@@ -164,14 +197,14 @@ namespace StarsAbove.Projectiles.Generics
                 Projectile.alpha = 255;
                 if(UseRecoil)
                 {
-                    shootAnimationProgressMax = projOwner.itemTimeMax / 2; //Half of the time spent after using the item is this animation.
+                    shootAnimationProgressMax = ShootAnimationTime / 2; //Half of the time spent after using the item is this animation.
                 }
                 else
                 {
-                    shootAnimationProgressMax = projOwner.itemTimeMax * 0.9f ; //90% of the time spent after using this item is this animation.
+                    shootAnimationProgressMax = ShootAnimationTime * 0.9f ; //90% of the time spent after using this item is this animation.
                 }
 
-                int fakeRotation = (int)MathHelper.ToDegrees((float)Math.Atan2(Main.MouseWorld.Y - projOwner.Center.Y, Main.MouseWorld.X - projOwner.Center.X)) - 180;
+                int fakeRotation = (int)aimRotation - 180;
                 //Main.NewText(fakeRotation);
                 if(fakeRotation < -235 && fakeRotation > -300)
                 {
@@ -185,35 +218,16 @@ namespace StarsAbove.Projectiles.Generics
 
             }
 
-            Vector2 playerToMouse = Main.MouseWorld - projOwner.Center;
-            playerToMouse = Vector2.Normalize(playerToMouse);
-
-            float rotationX = 0;
-            float rotationY = 0;
-
-
             distance = MathHelper.Lerp(recoilDistance, BaseDistance, EaseHelper.InOutQuad(shootAnimationProgress / shootAnimationProgressMax));
             recoilRotation = MathHelper.Lerp(recoilRotationStart, 0, EaseHelper.InOutQuad(shootAnimationProgress / shootAnimationProgressMax));
 
-            if (Projectile.spriteDirection == 1)
-            {
-                float rotationOffset = MathHelper.ToRadians(-recoilRotation);
-                rotationX = (float)(playerToMouse.X * Math.Cos(rotationOffset) - playerToMouse.Y * Math.Sin(rotationOffset));
-                rotationY = (float)(playerToMouse.X * Math.Sin(rotationOffset) + playerToMouse.Y * Math.Cos(rotationOffset));
-                MuzzlePosition = projOwner.Center + new Vector2(rotationX, rotationY) * MuzzleDistance;
-                Rotation = MathHelper.ToDegrees((float)Math.Atan2(Main.MouseWorld.Y - projOwner.Center.Y, Main.MouseWorld.X - projOwner.Center.X)) - 180 - recoilRotation;
-            }
-            else
-            {
-                float rotationOffset = MathHelper.ToRadians(recoilRotation);
-                rotationX = (float)(playerToMouse.X * Math.Cos(rotationOffset) - playerToMouse.Y * Math.Sin(rotationOffset));
-                rotationY = (float)(playerToMouse.X * Math.Sin(rotationOffset) + playerToMouse.Y * Math.Cos(rotationOffset));
-                MuzzlePosition = projOwner.Center + new Vector2(rotationX, rotationY) * MuzzleDistance;
-                Rotation = MathHelper.ToDegrees((float)Math.Atan2(Main.MouseWorld.Y - projOwner.Center.Y, Main.MouseWorld.X - projOwner.Center.X)) - 180 + recoilRotation;
-            }
+            float rotationOffset = shotDirection.X >= 0 ? -recoilRotation : recoilRotation;
+            Rotation = aimRotation - 180 + rotationOffset;
+            Vector2 barrelDirection = shotDirection.RotatedBy(MathHelper.ToRadians(rotationOffset));
+            MuzzlePosition = projOwner.Center + barrelDirection * (distance + MuzzleDistance - BaseDistance);
             if (shootAnimationProgress == 2)
             {
-                SpawnSmoke(projOwner, Projectile.Center + Vector2.Normalize(playerToMouse) * (MuzzleDistance - 14));
+                SpawnSmoke(projOwner, MuzzlePosition, shotDirection);
             }
             if (flashAlpha <= 0.3)
             {
@@ -231,7 +245,7 @@ namespace StarsAbove.Projectiles.Generics
             shootAnimationProgress += 1f;
         }
 
-        private void SpawnSmoke(Player projOwner, Vector2 MuzzlePos)
+        private void SpawnSmoke(Player projOwner, Vector2 MuzzlePos, Vector2 shotDirection)
         {//
             for (int g = 0; g < 3; g++)
             {
@@ -240,11 +254,11 @@ namespace StarsAbove.Projectiles.Generics
                     Vector2.Zero, Main.rand.Next(61, 64), 1f);
                 goreIndex.scale = 1.5f;
                 goreIndex.alpha = 210;
-                goreIndex.velocity = Vector2.Normalize(Main.MouseWorld - projOwner.Center);
+                goreIndex.velocity = shotDirection;
             }
             for (int d = 0; d < 20; d++)
             {
-                Vector2 perturbedSpeed = Vector2.Normalize(Main.MouseWorld - projOwner.Center).RotatedByRandom(MathHelper.ToRadians(6));
+                Vector2 perturbedSpeed = shotDirection.RotatedByRandom(MathHelper.ToRadians(6));
                 float scale = 22f - (Main.rand.NextFloat() * 21f);
                 perturbedSpeed *= scale;
                 int dustIndex = Dust.NewDust(MuzzlePos, 0, 0, FlashDustID, perturbedSpeed.X, perturbedSpeed.Y, 150, default(Color), 1.7f);
@@ -252,7 +266,7 @@ namespace StarsAbove.Projectiles.Generics
             }
             for (int d = 0; d < 10; d++)
             {
-                Vector2 perturbedSpeed = Vector2.Normalize(Main.MouseWorld - projOwner.Center).RotatedBy(MathHelper.ToRadians(90));
+                Vector2 perturbedSpeed = shotDirection.RotatedBy(MathHelper.ToRadians(90));
                 float scale = 6f - (Main.rand.NextFloat() * 1f);
                 perturbedSpeed *= scale;
                 int dustIndex = Dust.NewDust(MuzzlePos, 0, 0, FlashDustID, perturbedSpeed.X, perturbedSpeed.Y, 150, default(Color), 1f);
@@ -261,7 +275,7 @@ namespace StarsAbove.Projectiles.Generics
             }
             for (int d = 0; d < 10; d++)
             {
-                Vector2 perturbedSpeed = Vector2.Normalize(Main.MouseWorld - projOwner.Center).RotatedBy(MathHelper.ToRadians(-90));
+                Vector2 perturbedSpeed = shotDirection.RotatedBy(MathHelper.ToRadians(-90));
                 float scale = 6f - (Main.rand.NextFloat() * 1f);
                 perturbedSpeed *= scale;
                 int dustIndex = Dust.NewDust(MuzzlePos, 0, 0, FlashDustID, perturbedSpeed.X, perturbedSpeed.Y, 150, default(Color), 1f);
@@ -280,10 +294,9 @@ namespace StarsAbove.Projectiles.Generics
             {
                 Projectile.Kill();
             }
-            Rotation = MathHelper.ToDegrees((float)Math.Atan2(Main.MouseWorld.Y - projOwner.Center.Y, Main.MouseWorld.X - projOwner.Center.X)) - 180;
-            Vector2 playerToMouse = Main.MouseWorld - projOwner.Center;
-            playerToMouse = Vector2.Normalize(playerToMouse);
-            MuzzlePosition = Vector2.Normalize(playerToMouse) * (MuzzleDistance);
+            Vector2 playerToMouse = AimDirection(projOwner);
+            Rotation = MathHelper.ToDegrees(playerToMouse.ToRotation()) - 180;
+            MuzzlePosition = projOwner.Center + playerToMouse * (distance + MuzzleDistance - BaseDistance);
         }
         private void OrientSprite(Player projOwner)
         {
@@ -298,7 +311,7 @@ namespace StarsAbove.Projectiles.Generics
                 {
                     return;
                 }
-                projOwner.direction = 0;
+                projOwner.direction = -1;
             }
             else
             {

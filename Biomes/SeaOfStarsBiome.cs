@@ -28,7 +28,9 @@ namespace StarsAbove.Biomes
 		public override CaptureBiome.TileColorStyle TileColorStyle => CaptureBiome.TileColorStyle.Normal;
 
 		// Select Music
-		public override int Music => MusicLoader.GetMusicSlot(Mod, "Sounds/Music/MareLamentorum");
+		public override int Music => SubworldSystem.IsActive<UltraPlant>()
+			? Terraria.ID.MusicID.TheTowers
+			: MusicLoader.GetMusicSlot(Mod, "Sounds/Music/MareLamentorum");
 
 		// Populate the Bestiary Filter
 		public override string BestiaryIcon => "StarsAbove/Biomes/SeaOfStarsBestiaryIcon";

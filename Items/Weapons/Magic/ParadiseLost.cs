@@ -32,7 +32,7 @@ namespace StarsAbove.Items.Weapons.Magic
 
         public override void SetDefaults()
         {
-            Item.damage = 230;           //The damage of your weapon
+            Item.damage = 475;           //The damage of your weapon
             Item.DamageType = ModContent.GetInstance<Systems.PsychomentDamageClass>();
             Item.mana = 0;
             Item.width = 40;            //Weapon's texture's width
@@ -121,7 +121,7 @@ namespace StarsAbove.Items.Weapons.Magic
                 }
                 else
                 {
-                    player.AddBuff(BuffType<Vulnerable>(), 60*60);
+                    player.AddBuff(BuffType<Vulnerable>(), 60*30);
                     player.GetModPlayer<WeaponPlayer>().paradiseLostDrainTimerMax = 20f;
 
                     player.GetModPlayer<WeaponPlayer>().paradiseLostActive = false;

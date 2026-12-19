@@ -40,7 +40,7 @@ namespace StarsAbove.Items.Weapons.Other
         public override void SetDefaults()
         {
 
-            Item.damage = 130;
+            Item.damage = 235;
 
             //The damage of your weapon
             Item.DamageType = ModContent.GetInstance<Systems.AuricDamageClass>();

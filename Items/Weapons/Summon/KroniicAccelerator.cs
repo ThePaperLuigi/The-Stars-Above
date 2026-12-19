@@ -36,7 +36,7 @@ namespace StarsAbove.Items.Weapons.Summon
 		}
 
 		public override void SetDefaults() {
-			Item.damage = 88;
+			Item.damage = 27;
 			Item.DamageType = DamageClass.Summon;
 			Item.width = 52;
 			Item.height = 20;
@@ -112,23 +112,23 @@ namespace StarsAbove.Items.Weapons.Summon
 		{
 			
 			player.GetModPlayer<WeaponPlayer>().kroniicHeld = 10;
-			if (player.ownedProjectileCounts[ProjectileType<Projectiles.Summon.KroniicPrincipality.TemporalTimepiece2>()] < 1)
+			bool summonTimepiece2 = player.ownedProjectileCounts[ProjectileType<Projectiles.Summon.KroniicPrincipality.TemporalTimepiece2>()] < 1;
+			bool summonTimepiece3 = player.ownedProjectileCounts[ProjectileType<Projectiles.Summon.KroniicPrincipality.TemporalTimepiece3>()] < 1;
+			if (summonTimepiece2 || summonTimepiece3)
 			{
-				
-				int index = Projectile.NewProjectile(player.GetSource_ItemUse(player.HeldItem), player.position.X, player.position.Y, 0, 0, ProjectileType<Projectiles.Summon.KroniicPrincipality.TemporalTimepiece2>(), Item.damage, 4, player.whoAmI, 0f);
-
-
-				Main.projectile[index].originalDamage = Item.damage;
-
-			}
-			if (player.ownedProjectileCounts[ProjectileType<Projectiles.Summon.KroniicPrincipality.TemporalTimepiece3>()] < 1)
-			{
-				
-
-				int index = Projectile.NewProjectile(player.GetSource_ItemUse(player.HeldItem), player.position.X, player.position.Y, 0, 0, ProjectileType<Projectiles.Summon.KroniicPrincipality.TemporalTimepiece3>(), Item.damage, 4, player.whoAmI, 0f);
-
-
-				Main.projectile[index].originalDamage = Item.damage;
+				StarsAboveGlobalItem.ApplyWeaponDamage(Item, player, out int originalDamage, out DamageClass damageType);
+				if (summonTimepiece2)
+				{
+					int index = Projectile.NewProjectile(player.GetSource_ItemUse(player.HeldItem), player.position.X, player.position.Y, 0, 0, ProjectileType<Projectiles.Summon.KroniicPrincipality.TemporalTimepiece2>(), originalDamage, 4, player.whoAmI, 0f);
+					Main.projectile[index].originalDamage = originalDamage;
+					Main.projectile[index].DamageType = damageType;
+				}
+				if (summonTimepiece3)
+				{
+					int index = Projectile.NewProjectile(player.GetSource_ItemUse(player.HeldItem), player.position.X, player.position.Y, 0, 0, ProjectileType<Projectiles.Summon.KroniicPrincipality.TemporalTimepiece3>(), originalDamage, 4, player.whoAmI, 0f);
+					Main.projectile[index].originalDamage = originalDamage;
+					Main.projectile[index].DamageType = damageType;
+				}
 			}
 			blastingChargeTimer--;
 			if (blastingChargeTimer == 0)
@@ -191,7 +191,7 @@ namespace StarsAbove.Items.Weapons.Summon
 				if (player.GetModPlayer<WeaponPlayer>().powderGaugeIndicatorOn == true)
 				{
 					SoundEngine.PlaySound(StarsAboveAudio.SFX_TimeEffect, player.Center);
-					player.AddBuff(BuffType<Buffs.Summon.KroniicPrincipality.KroniicPrincipalityCooldown>(), 3600);//7200 is 2 minutes
+					player.AddBuff(BuffType<Buffs.Summon.KroniicPrincipality.KroniicPrincipalityCooldown>(), 1800);//7200 is 2 minutes
 					player.Teleport(player.GetModPlayer<WeaponPlayer>().kroniicSavedPosition, 1, 0);
 					player.statLife = player.GetModPlayer<WeaponPlayer>().kroniicSavedHP;
 					player.statMana = player.GetModPlayer<WeaponPlayer>().kroniicSavedMP;
@@ -226,23 +226,10 @@ namespace StarsAbove.Items.Weapons.Summon
 			}
 			else
 			{
-				if(player.GetModPlayer<WeaponPlayer>().powderGauge >= 80)
-                {
-					int index = Projectile.NewProjectile(player.GetSource_ItemUse(player.HeldItem), position.X, position.Y, velocity.X, velocity.Y, ProjectileType<TemporalTimepiece>(), damage += 60, knockback, player.whoAmI, 0f);
-
-
-					Main.projectile[index].originalDamage = Item.damage;
-					
-				}
-				else
-                {
-					int index = Projectile.NewProjectile(player.GetSource_ItemUse(player.HeldItem), position.X, position.Y, velocity.X, velocity.Y, ProjectileType<TemporalTimepiece>(), damage, knockback, player.whoAmI, 0f);
-
-
-					Main.projectile[index].originalDamage = Item.damage;
-					
-				}
-				
+				StarsAboveGlobalItem.ApplyWeaponDamage(Item, player, out int originalDamage, out DamageClass damageType);
+				int index = Projectile.NewProjectile(player.GetSource_ItemUse(player.HeldItem), position.X, position.Y, velocity.X, velocity.Y, ProjectileType<TemporalTimepiece>(), originalDamage, knockback, player.whoAmI, 0f);
+				Main.projectile[index].originalDamage = originalDamage;
+				Main.projectile[index].DamageType = damageType;
 			}
 			return false;
 		}

@@ -38,7 +38,9 @@ namespace StarsAbove.SceneEffects
         }
         
 
-		public override int Music => MusicLoader.GetMusicSlot(Mod, "Sounds/Music/EverlastingLight");
+		public override int Music => ModContent.GetInstance<StarsAboveConfigClient>().LegacyWarriorOfLight
+			? MusicLoader.GetMusicSlot(Mod, "Sounds/Music/EverlastingLight")
+			: Terraria.ID.MusicID.OtherworldlyUGHallow;
         public override SceneEffectPriority Priority => SceneEffectPriority.BiomeLow;
 
 

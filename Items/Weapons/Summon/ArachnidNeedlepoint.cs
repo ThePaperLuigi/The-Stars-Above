@@ -1,4 +1,5 @@
 
+using StarsAbove.Systems;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.DataStructures;
@@ -44,7 +45,7 @@ namespace StarsAbove.Items.Weapons.Summon
 
         public void WhipDefaults(int projectileId, int dmg, float kb, float shootspeed, bool reuse = true, int animationTotalTime = 30)
         {
-            Item.damage = 44;
+            Item.damage = dmg;
             //If the Whip is going to be Reusable
             Item.autoReuse = reuse;
             //The Whip name color
@@ -70,7 +71,7 @@ namespace StarsAbove.Items.Weapons.Summon
         public override void SetDefaults()
         {
             //The first field is to set the Whip Projectile // The second is the damage // The third is the Knockback // The fourth is the length of the whip
-            WhipDefaults(ModContent.ProjectileType<ArachnidNeedlepointWhip>(), 40, 4f, 7f);
+            WhipDefaults(ModContent.ProjectileType<ArachnidNeedlepointWhip>(), 68, 4f, 7f);
         }
         public override void HoldItem(Player player)
         {
@@ -84,8 +85,10 @@ namespace StarsAbove.Items.Weapons.Summon
             if (player.altFunctionUse == 2)
             {
                 player.AddBuff(BuffType<RobotSpiderBuff>(), 3600, true);
-                int index = Projectile.NewProjectile(player.GetSource_ItemUse(player.HeldItem), player.Center, Vector2.Zero, Mod.Find<ModProjectile>("RobotSpider").Type, Item.damage * 5, 0, player.whoAmI);
-                Main.projectile[index].originalDamage = Item.damage;
+                StarsAboveGlobalItem.ApplyWeaponDamage(Item, player, out int originalDamage, out DamageClass damageType);
+                int index = Projectile.NewProjectile(player.GetSource_ItemUse(player.HeldItem), player.Center, Vector2.Zero, Mod.Find<ModProjectile>("RobotSpider").Type, originalDamage, 0, player.whoAmI);
+                Main.projectile[index].originalDamage = originalDamage;
+                Main.projectile[index].DamageType = damageType;
                 return false;
             }
             else

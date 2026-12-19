@@ -36,6 +36,7 @@ namespace StarsAbove.NPCs.OffworldNPCs
 		{
 			// Head is 10 defence, body 20, tail 30.
 			NPC.CloneDefaults(NPCID.DiggerHead);
+			NPC.damage /= 2;
 			NPC.defense = 0;
 			
 			NPC.aiStyle = -1;
@@ -134,6 +135,7 @@ namespace StarsAbove.NPCs.OffworldNPCs
 		public override void SetDefaults()
 		{
 			NPC.CloneDefaults(NPCID.DiggerBody);
+			NPC.damage /= 2;
 			NPC.defense =  0;
 			NPC.aiStyle = -1;
 		}
@@ -166,6 +168,7 @@ namespace StarsAbove.NPCs.OffworldNPCs
 		public override void SetDefaults()
 		{
 			NPC.CloneDefaults(NPCID.DiggerTail);
+			NPC.damage /= 2;
 			NPC.aiStyle = -1;
 		}
         public override void AI()

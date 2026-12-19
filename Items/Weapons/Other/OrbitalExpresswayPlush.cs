@@ -35,7 +35,7 @@ namespace StarsAbove.Items.Weapons.Other
 
 		public override void SetDefaults()
 		{
-			Item.damage = 440;           //Not a weapon.
+			Item.damage = 1960;           //Not a weapon.
 			Item.DamageType = DamageClass.Melee;
 			Item.width = 40;            //Weapon's texture's width
 			Item.height = 40;           //Weapon's texture's height
@@ -102,7 +102,7 @@ namespace StarsAbove.Items.Weapons.Other
 		{
             Projectile.NewProjectile(player.GetSource_ItemUse(player.HeldItem), player.MountedCenter.X, player.MountedCenter.Y, 0, -5, ProjectileType<ExpresswayPlushActive>(), 0, 0, player.whoAmI, 0f);//Spawn the sword.
             Projectile.NewProjectile(player.GetSource_ItemUse(player.HeldItem), Main.MouseWorld.X, Main.MouseWorld.Y, 0, 0, ProjectileType<ExpresswayTarget>(), player.GetWeaponDamage(Item), 0, player.whoAmI, 0f);
-            player.AddBuff(BuffType<OrbitalExpresswayPlushCooldown>(), 60 * 60);
+            player.AddBuff(BuffType<OrbitalExpresswayPlushCooldown>(), 60 * 30);
 
             return false;
 		}

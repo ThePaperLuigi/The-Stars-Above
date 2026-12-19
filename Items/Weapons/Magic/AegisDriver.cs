@@ -31,7 +31,7 @@ namespace StarsAbove.Items.Weapons.Magic
 
 		public override void SetDefaults()
 		{
-			Item.damage = 23;           //The damage of your weapon
+			Item.damage = 13;           //The damage of your weapon
             Item.DamageType = ModContent.GetInstance<Systems.MysticDamageClass>();
             Item.width = 72;            //Weapon's texture's width
 			Item.height = 72;           //Weapon's texture's height

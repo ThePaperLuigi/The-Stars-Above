@@ -1,15 +1,14 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using Mono.Cecil.Cil;
-using MonoMod.Cil;
 using ReLogic.Content;
 using StarsAbove.Projectiles.Bosses.GoddessOfMemory;
 using StarsAbove.Tiles.GoddessOfMemory;
 using System;
 using System.Collections.Generic;
-using System.Reflection;
 using Terraria;
+using Terraria.Graphics.Effects;
 using Terraria.Graphics.Shaders;
+using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.Utilities;
 
@@ -19,8 +18,11 @@ namespace StarsAbove.Systems
     {
         private const int ArenaSearchRadius = 160;
         private const float FinalBackgroundScrollSeconds = 120f;
+        private const string ArenaBorderOverlayKey = "StarsAbove:GoddessOfMemoryArenaBorder";
         private readonly List<Point> arenaTiles = new List<Point>();
+        private readonly HashSet<Point> checkedArenaSections = new HashSet<Point>();
         private readonly List<Action> deferredFinalArenaDraws = new List<Action>();
+        internal Projectile ArenaProjectile;
         private GoddessOfMemoryScreenShaderData shader;
         private Asset<Texture2D> emptyTexture;
         private Asset<Texture2D> finalBackgroundTexture;
@@ -31,17 +33,10 @@ namespace StarsAbove.Systems
         private RenderTargetBinding[] finalArenaOutput;
         private Viewport finalArenaViewport;
         private Rectangle finalArenaScissor;
-        private Action deferredFinalArenaMap;
-        private bool finalArenaCompositeReady;
         private bool drawingFinalArenaTerrain;
         private bool drawingFinalArenaActors;
         private bool active;
-        private Point lastSearchPosition;
-        private int arenaSearchTimer;
-        private int lastArena;
-        private Action<Main, bool> drawWaters;
-        private bool waterDrawPatchReady;
-        private bool foregroundWaterDrawn;
+        private bool CanDrawArena => active && !Main.gameMenu && !GoddessOfMemoryArenaSystem.IsFinalArena;
 
         public override void Load()
         {
@@ -55,130 +50,26 @@ namespace StarsAbove.Systems
             finalBackgroundTexture = ModContent.Request<Texture2D>("StarsAbove/Projectiles/Bosses/GoddessOfMemory/GoddessOfMemoryBackground", AssetRequestMode.ImmediateLoad);
             finalForegroundTexture = ModContent.Request<Texture2D>("StarsAbove/Projectiles/Bosses/GoddessOfMemory/MemoryPhaseFinalForegroundBG", AssetRequestMode.ImmediateLoad);
             finalReflectionEffect = ModContent.Request<Effect>("StarsAbove/Effects/GoddessOfMemoryReflectionEffect", AssetRequestMode.ImmediateLoad);
-            drawWaters = typeof(Main).GetMethod("DrawWaters", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null, new[] { typeof(bool) }, null)?.CreateDelegate<Action<Main, bool>>();
-            if (drawWaters != null)
-            {
-                IL_Main.DoDraw += MoveForegroundWater;
-            }
-            else
-            {
-                Mod.Logger.Warn("Goddess of Memory shader broke, check IL");
-            }
-
-            IL_Main.DoDraw += AddFinalArenaComposite;
+            Overlays.Scene[ArenaBorderOverlayKey] = new ArenaBorderOverlay(this);
+            On_Main.DrawInfernoRings += DrawInfernoRings;
             On_Main.DoDraw += DrawFrame;
             On_Main.DoDraw_WallsTilesNPCs += DrawArenaTilesAndNPCs;
             On_Main.DoDraw_WallsAndBlacks += DrawFinalArenaBackground;
             On_Main.DoDraw_Tiles_Solid += DrawBackground;
             On_Main.DrawCachedNPCs += DrawCachedNPCs;
             On_Main.DoDraw_DrawNPCsBehindTiles += DrawNPCsBehindTiles;
-            On_Main.DrawMap += DrawMap;
-        }
-
-        private void AddFinalArenaComposite(ILContext il)
-        {
-            finalArenaCompositeReady = false;
-            ILCursor cursor = new ILCursor(il);
-            if (!cursor.TryGotoNext(MoveType.After,
-                instruction => instruction.MatchLdarg0(),
-                instruction => instruction.MatchCall<Main>("DrawInfernoRings")))
-            {
-                Mod.Logger.Warn("Final world draw stage was not found");
-                return;
-            }
-
-            cursor.EmitDelegate<Action>(CompositeFinalArena);
-            finalArenaCompositeReady = true;
-        }
-
-        private void MoveForegroundWater(ILContext il)
-        {
-            waterDrawPatchReady = false;
-            ILCursor cursor = new ILCursor(il);
-            if (!cursor.TryGotoNext(MoveType.After,
-                instruction => instruction.MatchLdarg0(),
-                instruction => instruction.MatchLdcI4(0),
-                instruction => instruction.MatchCall<Main>("DrawWaters")))
-            {
-                Mod.Logger.Warn("Goddess of Memory water shader broken");
-                return;
-            }
-
-            Instruction directWaterDraw = cursor.Prev;
-            if (!cursor.TryGotoNext(MoveType.After,
-                instruction => instruction.MatchLdsfld<Main>(nameof(Main.spriteBatch)),
-                instruction => instruction.MatchLdsfld<Main>(nameof(Main.waterTarget)),
-                instruction => instruction.MatchLdsfld<Main>(nameof(Main.sceneWaterPos)),
-                instruction => instruction.MatchLdsfld<Main>(nameof(Main.screenPosition)),
-                instruction => instruction.MatchCall<Vector2>("op_Subtraction"),
-                instruction => instruction.MatchCall<Color>("get_White"),
-                instruction => instruction.MatchCallvirt<SpriteBatch>(nameof(SpriteBatch.Draw))))
-            {
-                Mod.Logger.Warn("cached foreground water draw was not found in Main.DoDraw");
-                return;
-            }
-
-            Instruction cachedWaterDraw = cursor.Prev;
-            cursor.Goto(cachedWaterDraw);
-            cursor.Remove();
-            cursor.EmitDelegate<Action<SpriteBatch, Texture2D, Vector2, Color>>(DrawLateForegroundWaterTarget);
-            cursor.Goto(directWaterDraw);
-            cursor.Remove();
-            cursor.EmitDelegate<Action<Main, bool>>(DrawLateForegroundWater);
-            waterDrawPatchReady = true;
-        }
-
-        private void DrawLateForegroundWater(Main self, bool isBackground)
-        {
-            if (!foregroundWaterDrawn)
-            {
-                drawWaters(self, isBackground);
-            }
-        }
-
-        private void DrawLateForegroundWaterTarget(SpriteBatch spriteBatch, Texture2D texture, Vector2 position, Color color)
-        {
-            if (!foregroundWaterDrawn)
-            {
-                spriteBatch.Draw(texture, position, color);
-            }
         }
 
         private void DrawFrame(On_Main.orig_DoDraw orig, Main self, GameTime gameTime)
         {
-            foregroundWaterDrawn = false;
             try
             {
                 orig(self, gameTime);
             }
             finally
             {
-                foregroundWaterDrawn = false;
                 RestoreFinalArenaOutput();
-                deferredFinalArenaMap = null;
             }
-        }
-
-        private void DrawForegroundWater(Main self)
-        {
-            Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, Main.Transform);
-            try
-            {
-                if (Main.drawToScreen)
-                {
-                    drawWaters(self, false);
-                }
-                else
-                {
-                    Main.spriteBatch.Draw(Main.waterTarget, Main.sceneWaterPos - Main.screenPosition, Color.White);
-                }
-            }
-            finally
-            {
-                Main.spriteBatch.End();
-            }
-
-            foregroundWaterDrawn = true;
         }
 
         private void DrawFinalArenaBackground(On_Main.orig_DoDraw_WallsAndBlacks orig, Main self)
@@ -218,7 +109,7 @@ namespace StarsAbove.Systems
 
         private void DrawArenaTilesAndNPCs(On_Main.orig_DoDraw_WallsTilesNPCs orig, Main self)
         {
-            if (!finalArenaCompositeReady || !GoddessOfMemoryArenaSystem.IsFinalArena)
+            if (!GoddessOfMemoryArenaSystem.IsFinalArena)
             {
                 orig(self);
                 return;
@@ -267,17 +158,6 @@ namespace StarsAbove.Systems
             drawingFinalArenaActors = true;
         }
 
-        private void DrawMap(On_Main.orig_DrawMap orig, Main self, GameTime gameTime)
-        {
-            if (drawingFinalArenaActors)
-            {
-                deferredFinalArenaMap = () => orig(self, gameTime);
-                return;
-            }
-
-            orig(self, gameTime);
-        }
-
         private static void BeginWorldBatch()
         {
             Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, Main.Transform);
@@ -316,8 +196,9 @@ namespace StarsAbove.Systems
             orig(self);
         }
 
-        private void CompositeFinalArena()
+        private void DrawInfernoRings(On_Main.orig_DrawInfernoRings orig, Main self)
         {
+            orig(self);
             if (finalArenaOutput == null)
             {
                 return;
@@ -334,10 +215,6 @@ namespace StarsAbove.Systems
             {
                 BeginWorldBatch();
             }
-
-            Action drawMap = deferredFinalArenaMap;
-            deferredFinalArenaMap = null;
-            drawMap?.Invoke();
         }
 
         private void RestoreFinalArenaOutput()
@@ -415,56 +292,98 @@ namespace StarsAbove.Systems
                 return;
             }
 
-            if (active && !Main.gameMenu && !GoddessOfMemoryArenaSystem.IsFinalArena)
+            if (CanDrawArena)
             {
-                if (waterDrawPatchReady && !foregroundWaterDrawn)
-                {
-                    DrawForegroundWater(self);
-                }
+                DrawArenaPass(Main.spriteBatch, "ReversePass");
+            }
+        }
 
-                Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, SamplerState.LinearClamp, DepthStencilState.None, RasterizerState.CullNone, null, Matrix.Identity);
+        private void DrawArenaPass(SpriteBatch spriteBatch, string passName)
+        {
+            spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, SamplerState.LinearClamp, DepthStencilState.None, RasterizerState.CullNone, null, Matrix.Identity);
+            try
+            {
+                Viewport viewport = Main.graphics.GraphicsDevice.Viewport;
+                shader.SwapProgram(passName);
+                shader.Apply();
+                spriteBatch.Draw(emptyTexture.Value, new Rectangle(0, 0, viewport.Width, viewport.Height), Color.White);
+            }
+            finally
+            {
+                spriteBatch.End();
+            }
+        }
 
+        private void SetArenaActive(bool value)
+        {
+            if (active == value)
+            {
+                return;
+            }
+
+            active = value;
+            if (active)
+            {
+                Overlays.Scene.Activate(ArenaBorderOverlayKey);
+            }
+            else if (Overlays.Scene[ArenaBorderOverlayKey] != null)
+            {
+                Overlays.Scene.Deactivate(ArenaBorderOverlayKey);
+            }
+        }
+
+        private sealed class ArenaBorderOverlay : Overlay
+        {
+            private readonly GoddessOfMemoryVFXSystem arena;
+
+            public ArenaBorderOverlay(GoddessOfMemoryVFXSystem arena) : base(EffectPriority.VeryLow, RenderLayers.ForegroundWater)
+            {
+                this.arena = arena;
+            }
+
+            public override bool IsVisible() => Mode == OverlayMode.Active && arena.CanDrawArena;
+
+            public override void Activate(Vector2 position, params object[] args)
+            {
+                Opacity = 1f;
+                Mode = OverlayMode.Active;
+            }
+
+            public override void Deactivate(params object[] args)
+            {
+                Opacity = 0f;
+                Mode = OverlayMode.FadeOut;
+            }
+
+            public override void Update(GameTime gameTime)
+            {
+            }
+
+            public override void Draw(SpriteBatch spriteBatch)
+            {
+                spriteBatch.End();
                 try
                 {
-                    Viewport viewport = Main.graphics.GraphicsDevice.Viewport;
-                    shader.Apply();
-                    Main.spriteBatch.Draw(emptyTexture.Value, new Rectangle(0, 0, viewport.Width, viewport.Height), Color.White);
+                    arena.DrawArenaPass(spriteBatch, "BorderPass");
                 }
                 finally
                 {
-                    Main.spriteBatch.End();
+                    BeginWorldBatch();
                 }
             }
         }
 
         public override void PostUpdateProjectiles()
         {
+            Projectile selectedProjectile = ArenaProjectile;
+            ArenaProjectile = null;
             if (Main.dedServ || GoddessOfMemoryArenaSystem.IsFinalArena)
             {
-                active = false;
+                SetArenaActive(false);
                 return;
             }
 
-            Projectile selectedProjectile = null;
-            float closestDistance = float.MaxValue;
-
-            for (int i = 0; i < Main.maxProjectiles; i++)
-            {
-                Projectile projectile = Main.projectile[i];
-                if (!projectile.active || projectile.ModProjectile is not GoddessOfMemoryArenaPhaseFinal)
-                {
-                    continue;
-                }
-
-                float distance = Vector2.DistanceSquared(Main.LocalPlayer.Center, projectile.Center);
-                if (distance < closestDistance)
-                {
-                    selectedProjectile = projectile;
-                    closestDistance = distance;
-                }
-            }
-
-            if (selectedProjectile != null)
+            if (selectedProjectile != null && selectedProjectile.active && selectedProjectile.ModProjectile is GoddessOfMemoryArenaPhaseFinal)
             {
                 shader.UseProjectile(selectedProjectile);
             }
@@ -474,19 +393,18 @@ namespace StarsAbove.Systems
             }
             else
             {
-                active = false;
+                SetArenaActive(false);
                 shader.UseOpacity(0f);
                 return;
             }
 
-            active = true;
             shader.UseGlobalOpacity(1f);
+            SetArenaActive(true);
         }
         //Hardcode grab the tile of the arena to spawn the arena vfx. Basically moving it out of the tiles and putting it here, the code is about the same
         private bool TryGetArenaTile(out Point position, out GoddessOfMemoryArenaTile arenaTile)
         {
             bool inArena = GoddessOfMemoryArenaSystem.IsActive;
-            int arena = inArena ? GoddessOfMemoryArenaSystem.ActiveArena + (GoddessOfMemoryArenaSystem.ActiveIsPhase ? 6 : 0) : 0;
             Vector2 anchor = inArena ? GoddessOfMemoryArenaSystem.ActiveCenter : Main.LocalPlayer.Center;
             Point searchPosition = anchor.ToTileCoordinates();
             int markerType = inArena && GoddessOfMemoryArenaSystem.ActiveIsPhase
@@ -500,34 +418,9 @@ namespace StarsAbove.Systems
                 }
                 : ModContent.TileType<GoddessOfMemoryArenaIntermissionTile>();
 
-            if (--arenaSearchTimer <= 0 || arena != lastArena
-                || Math.Abs(searchPosition.X - lastSearchPosition.X) > 8 || Math.Abs(searchPosition.Y - lastSearchPosition.Y) > 8)
-            {
-                arenaTiles.Clear();
-                int horizontalRadius = inArena ? GoddessOfMemoryArenaSystem.ActiveIsPhase ? 149 : 49 : ArenaSearchRadius;
-                int verticalRadius = inArena ? 49 : ArenaSearchRadius;
-                int left = Math.Max(1, searchPosition.X - horizontalRadius);
-                int right = Math.Min(Main.maxTilesX - 2, searchPosition.X + horizontalRadius);
-                int top = Math.Max(1, searchPosition.Y - verticalRadius);
-                int bottom = Math.Min(Main.maxTilesY - 2, searchPosition.Y + verticalRadius);
-
-                for (int i = left; i <= right; i++)
-                {
-                    for (int j = top; j <= bottom; j++)
-                    {
-                        Tile tile = Main.tile[i, j];
-                        if (tile.HasTile && (!inArena || tile.TileType == markerType)
-                            && TileLoader.GetTile(tile.TileType) is GoddessOfMemoryArenaTile)
-                        {
-                            arenaTiles.Add(new Point(i, j));
-                        }
-                    }
-                }
-
-                lastSearchPosition = searchPosition;
-                lastArena = arena;
-                arenaSearchTimer = 30;
-            }
+            int horizontalRadius = inArena ? GoddessOfMemoryArenaSystem.ActiveIsPhase ? 149 : 49 : ArenaSearchRadius;
+            int verticalRadius = inArena ? 49 : ArenaSearchRadius;
+            FindArenaTiles(searchPosition, horizontalRadius, verticalRadius);
 
             position = default;
             arenaTile = null;
@@ -542,8 +435,15 @@ namespace StarsAbove.Systems
                     continue;
                 }
 
+                if (inArena && (tile.TileType != markerType || Math.Abs(tilePosition.X - searchPosition.X) > horizontalRadius
+                    || Math.Abs(tilePosition.Y - searchPosition.Y) > verticalRadius))
+                {
+                    continue;
+                }
+
                 float distance = Vector2.DistanceSquared(anchor, tilePosition.ToWorldCoordinates());
-                if (distance < closestDistance)
+                if (distance < closestDistance || (distance == closestDistance && arenaTile != null
+                    && (tilePosition.X > position.X || (tilePosition.X == position.X && tilePosition.Y > position.Y))))
                 {
                     position = tilePosition;
                     arenaTile = candidate;
@@ -560,24 +460,57 @@ namespace StarsAbove.Systems
             return arenaTile != null;
         }
 
-        public override void OnWorldLoad()
+        internal void TrackArenaTile(int i, int j)
         {
+            Point position = new Point(i, j);
+            if (!arenaTiles.Contains(position))
+            {
+                arenaTiles.Add(position);
+            }
+        }
+
+        private void FindArenaTiles(Point position, int horizontalRadius, int verticalRadius)
+        {
+            int left = Netplay.GetSectionX(Math.Max(1, position.X - horizontalRadius));
+            int right = Netplay.GetSectionX(Math.Min(Main.maxTilesX - 2, position.X + horizontalRadius));
+            int top = Netplay.GetSectionY(Math.Max(1, position.Y - verticalRadius));
+            int bottom = Netplay.GetSectionY(Math.Min(Main.maxTilesY - 2, position.Y + verticalRadius));
+            for (int x = left; x <= right; x++)
+            {
+                for (int y = top; y <= bottom; y++)
+                {
+                    if ((Main.netMode == NetmodeID.MultiplayerClient && !Main.sectionManager.SectionLoaded(x, y))
+                        || !checkedArenaSections.Add(new Point(x, y)) || Main.sectionManager.SectionFramed(x, y))
+                    {
+                        continue;
+                    }
+                    WorldGen.GetSectionBounds(x, y, x, y, out int xStart, out int xEnd, out int yStart, out int yEnd);
+                    for (int i = xStart; i <= xEnd; i++)
+                    {
+                        for (int j = yStart; j <= yEnd; j++)
+                        {
+                            Tile tile = Main.tile[i, j];
+                            if (tile.HasTile && TileLoader.GetTile(tile.TileType) is GoddessOfMemoryArenaTile)
+                            {
+                                TrackArenaTile(i, j);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        public override void ClearWorld()
+        {
+            ArenaProjectile = null;
             arenaTiles.Clear();
-            lastSearchPosition = default;
-            arenaSearchTimer = 0;
-            lastArena = 0;
-            active = false;
-            foregroundWaterDrawn = false;
+            checkedArenaSections.Clear();
+            SetArenaActive(false);
         }
 
         public override void OnWorldUnload()
         {
-            arenaTiles.Clear();
-            lastSearchPosition = default;
-            arenaSearchTimer = 0;
-            lastArena = 0;
-            active = false;
-            foregroundWaterDrawn = false;
+            SetArenaActive(false);
             if (Main.dedServ)
             {
                 return;
@@ -608,30 +541,24 @@ namespace StarsAbove.Systems
 
         public override void Unload()
         {
+            SetArenaActive(false);
             if (!Main.dedServ)
             {
-                IL_Main.DoDraw -= MoveForegroundWater;
-                IL_Main.DoDraw -= AddFinalArenaComposite;
+                On_Main.DrawInfernoRings -= DrawInfernoRings;
                 On_Main.DoDraw -= DrawFrame;
                 On_Main.DoDraw_WallsTilesNPCs -= DrawArenaTilesAndNPCs;
                 On_Main.DoDraw_WallsAndBlacks -= DrawFinalArenaBackground;
                 On_Main.DoDraw_Tiles_Solid -= DrawBackground;
                 On_Main.DrawCachedNPCs -= DrawCachedNPCs;
                 On_Main.DoDraw_DrawNPCsBehindTiles -= DrawNPCsBehindTiles;
-                On_Main.DrawMap -= DrawMap;
             }
 
             ReleaseFinalArenaTargets();
-            arenaTiles.Clear();
             shader = null;
             emptyTexture = null;
             finalBackgroundTexture = null;
             finalForegroundTexture = null;
             finalReflectionEffect = null;
-            active = false;
-            drawWaters = null;
-            waterDrawPatchReady = false;
-            foregroundWaterDrawn = false;
         }
     }
 

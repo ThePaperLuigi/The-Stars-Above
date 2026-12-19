@@ -45,6 +45,8 @@ namespace StarsAbove.Systems.StellarNovas
                     return LangHelper.GetTextValue("StellarNova.StellarNovaInfo.OriginInfinity." + grab);
                 case 10:
                     return LangHelper.GetTextValue("StellarNova.StellarNovaInfo.ThirteenthArcana." + grab);
+                case 11:
+                    return LangHelper.GetTextValue("StellarNova.StellarNovaInfo.LamentMournDespair." + grab);
                 default:
                     break;
             }
@@ -74,6 +76,8 @@ namespace StarsAbove.Systems.StellarNovas
                     return baseDamage / 2;
                 case 10:
                     return baseDamage * 2;
+                case 11:
+                    return baseDamage + 150;
                 default:
                     break;
             }
@@ -103,6 +107,8 @@ namespace StarsAbove.Systems.StellarNovas
                     return 7;
                 case 10:
                     return 40;
+                case 11:
+                    return 4;
                 default:
                     break;
             }
@@ -132,6 +138,8 @@ namespace StarsAbove.Systems.StellarNovas
                     return 170;
                 case 10:
                     return 220;
+                case 11:
+                    return 80;
                 default:
                     break;
             }
@@ -161,6 +169,8 @@ namespace StarsAbove.Systems.StellarNovas
                     return 7;
                 case 10:
                     return 25;
+                case 11:
+                    return 30;
                 default:
                     break;
             }
@@ -190,6 +200,8 @@ namespace StarsAbove.Systems.StellarNovas
                     return (int)(baseDamage * 2.7);
                 case 10:
                     return (int)(baseDamage * 2.5);
+                case 11:
+                    return (int)(baseDamage * 1.7);
                 default:
                     break;
             }

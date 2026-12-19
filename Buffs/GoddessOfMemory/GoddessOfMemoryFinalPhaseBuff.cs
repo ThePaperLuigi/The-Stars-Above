@@ -1,9 +1,14 @@
+using Terraria;
+using Terraria.ModLoader;
+
 namespace StarsAbove.Buffs.GoddessOfMemory
 {
-    public class GoddessOfMemoryFinalPhaseBuff : GoddessOfMemoryBuff
+    public class GoddessOfMemoryFinalPhaseBuff : ModBuff
     {
-        public override string Texture => "StarsAbove/Buffs/Subworlds/SpatialBurn";
-        protected override string BuffName => "Void Turmoil";
-        protected override string BuffDescription => "Your surroundings reflect the Sea of Stars";
+        public override void SetStaticDefaults()
+        {
+            Main.buffNoTimeDisplay[Type] = true;
+            Main.debuff[Type] = false;
+        }
     }
 }

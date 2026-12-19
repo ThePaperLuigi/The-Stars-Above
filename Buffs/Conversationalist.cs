@@ -1,4 +1,5 @@
-﻿using Terraria;
+﻿using Microsoft.Xna.Framework;
+using Terraria;
 using Terraria.ModLoader;
 using static Terraria.ModLoader.ModContent;
 
@@ -16,8 +17,12 @@ namespace StarsAbove.Buffs
 
         public override void Update(Player player, ref int buffIndex)
         {
-                        
-           
+            player.velocity = Vector2.Zero;
+            if (player.GetModPlayer<StarsAbovePlayer>().inCombat <= 0)
+            {
+                player.AddBuff(BuffType<Invincibility>(), 2);
+            }
+            player.noItems = true;
         }
     }
 }

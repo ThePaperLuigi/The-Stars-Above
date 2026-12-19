@@ -39,7 +39,7 @@ namespace StarsAbove.Buffs.Summon.Kifrosse
                 if (!player.HasBuff(BuffType<AmaterasuWinterCooldown>()))
                 {
                     player.AddBuff(BuffType<AmaterasuWinter>(), 240);
-                    player.AddBuff(BuffType<AmaterasuWinterCooldown>(), 2400);
+                    player.AddBuff(BuffType<AmaterasuWinterCooldown>(), 1200);
                 }
 
             }

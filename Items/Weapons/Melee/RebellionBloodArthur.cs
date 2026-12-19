@@ -26,7 +26,7 @@ namespace StarsAbove.Items.Weapons.Melee
 
 		public override void SetDefaults()
 		{
-			Item.damage = 119;           //The damage of your weapon
+			Item.damage = 260;           //The damage of your weapon
 			Item.DamageType = DamageClass.Melee;          //Is your weapon a melee weapon?
 			Item.width = 96;            //Weapon's texture's width
 			Item.height = 96;           //Weapon's texture's height
@@ -130,7 +130,7 @@ namespace StarsAbove.Items.Weapons.Melee
                     Main.gore[goreIndex].velocity.Y = Main.gore[goreIndex].velocity.Y - 1.5f;
                 }
                 player.AddBuff(BuffType<RebellionLaserBuff>(),120);
-                player.AddBuff(BuffType<RebellionLaserCooldown>(), 60*60);
+                player.AddBuff(BuffType<RebellionLaserCooldown>(), 60*30);
                 player.GetModPlayer<StarsAbovePlayer>().screenShakeTimerGlobal = -90;
                 player.GetModPlayer<BossPlayer>().WhiteAlpha = 0.3f;
                 player.GetModPlayer<WeaponPlayer>().rebellionTarget = new Vector2(player.Center.X, player.Center.Y - 1);

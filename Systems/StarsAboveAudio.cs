@@ -1,40 +1,9 @@
-using System;
-using System.Collections.Generic;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ModLoader;
 
 namespace StarsAbove.Systems
 {
-    internal enum GoddessOfMemoryVoice : byte
-    {
-        None,
-        AReverieForAllWeHaveLost,
-        Attack,
-        BaskInWarmth,
-        Beginnings,
-        BeSilent,
-        FateItself,
-        FierceGrunt,
-        ForVictoryIRenderUpMyAll,
-        GoddessOfMemoryDeathQuote,
-        HeavyAttack,
-        HopeGrantMeStrength,
-        IHaveNoRegrets,
-        IWillRememberYou,
-        LongJourney,
-        LookToTheHeavens,
-        MayTheStarsAboveBeMyWitness,
-        MemoryCast,
-        SeeToYourEnd,
-        SoItHasComeToThis,
-        StrongAttack,
-        StruggleAllYoudLike,
-        TheBitterCold,
-        VeryWell,
-        WontLetYouStopMe
-    }
-
     public class StarsAboveAudio : ModSystem
     {
         public static float bossVoiceVolume = 1f;
@@ -919,6 +888,7 @@ namespace StarsAbove.Systems
         #endregion
 
         #region Nalhaun Voice Lines
+        /*
         public static readonly SoundStyle Nalhaun_AndNowTheScalesWillTip = new($"{nameof(StarsAbove)}/Sounds/VoiceLines/Nalhaun/AndNowTheScalesWillTip")
         {
            Volume = bossVoiceVolume
@@ -993,9 +963,11 @@ namespace StarsAbove.Systems
             Volume = bossVoiceVolume
 
         };
+        */
         #endregion
 
         #region Penthesilea Voice Lines
+        /*
         public static readonly SoundStyle Penthesilea_AlrightMyTurn = new($"{nameof(StarsAbove)}/Sounds/VoiceLines/Penthesilea/AlrightMyTurn")
         {
             Volume = bossVoiceVolume
@@ -1073,9 +1045,11 @@ namespace StarsAbove.Systems
 
         };
 
+        */
         #endregion
 
         #region Arbitration Voice Lines
+        /*
         public static readonly SoundStyle Arbitration_Voice = new($"{nameof(StarsAbove)}/Sounds/VoiceLines/Arbitration/ArbitrationReverse")
         {
             Volume = bossVoiceVolume,
@@ -1086,6 +1060,7 @@ namespace StarsAbove.Systems
             }
         };
 
+        */
         #endregion
         #region Starfarer Boss Voice Lines
         public static readonly SoundStyle StarfarerBoss_Intro = new($"{nameof(StarsAbove)}/Sounds/StarfarerVoiceLines/BossLines/StarfarerIntro")
@@ -1253,6 +1228,7 @@ namespace StarsAbove.Systems
         #endregion
 
         #region Tsukiyomi Voice Lines
+        /*
         public static readonly SoundStyle Tsukiyomi_DeathOfAThousandStars = new($"{nameof(StarsAbove)}/Sounds/VoiceLines/Tsukiyomi/ThousandStars")
         {
             Volume = bossVoiceVolume
@@ -1371,6 +1347,7 @@ namespace StarsAbove.Systems
             Volume = bossVoiceVolume
 
         };
+        */
         /*
 		public static readonly SoundStyle Tsukiyomi_ThisMessIsMine = new($"{nameof(StarsAbove)}/Sounds/VoiceLines/Tsukiyomi/ThisMessIsMine")
 		{
@@ -1488,7 +1465,163 @@ namespace StarsAbove.Systems
         #endregion
 
         #region Goddess Of Memory Voice Lines
+        public static readonly SoundStyle GoddessOfMemory_AReverieForAllWeHaveLost = new($"{nameof(StarsAbove)}/Sounds/VoiceLines/GoddessOfMemory/AReverieForAllWeHaveLost")
+        {
+            Volume = bossVoiceVolume,
+
+            Variants = new[]
+            {
+                1,2
+            }
+        };
+
+        public static readonly SoundStyle GoddessOfMemory_Attack = new($"{nameof(StarsAbove)}/Sounds/VoiceLines/GoddessOfMemory/Attack")
+        {
+            Volume = bossVoiceVolume,
+
+            Variants = new[]
+            {
+                1,2,3,4
+            }
+        };
+
+        public static readonly SoundStyle GoddessOfMemory_BaskInWarmth = new($"{nameof(StarsAbove)}/Sounds/VoiceLines/GoddessOfMemory/BaskInWarmth")
+        {
+            Volume = bossVoiceVolume
+        };
+
+        public static readonly SoundStyle GoddessOfMemory_Beginnings = new($"{nameof(StarsAbove)}/Sounds/VoiceLines/GoddessOfMemory/Beginnings")
+        {
+            Volume = bossVoiceVolume
+        };
+
+        public static readonly SoundStyle GoddessOfMemory_BeSilent = new($"{nameof(StarsAbove)}/Sounds/VoiceLines/GoddessOfMemory/BeSilent")
+        {
+            Volume = bossVoiceVolume,
+
+            Variants = new[]
+            {
+                1,2
+            }
+        };
+
+        public static readonly SoundStyle GoddessOfMemory_FateItself = new($"{nameof(StarsAbove)}/Sounds/VoiceLines/GoddessOfMemory/FateItself")
+        {
+            Volume = bossVoiceVolume,
+
+            Variants = new[]
+            {
+                1,2
+            }
+        };
+
+        public static readonly SoundStyle GoddessOfMemory_FierceGrunt = new($"{nameof(StarsAbove)}/Sounds/VoiceLines/GoddessOfMemory/FierceGrunt1")
+        {
+            Volume = bossVoiceVolume,
+
+        };
+
+        public static readonly SoundStyle GoddessOfMemory_ForVictoryIRenderUpMyAll = new($"{nameof(StarsAbove)}/Sounds/VoiceLines/GoddessOfMemory/ForVictoryIRenderUpMyAll")
+        {
+            Volume = bossVoiceVolume
+        };
+
+        public static readonly SoundStyle GoddessOfMemory_GoddessOfMemoryDeathQuote = new($"{nameof(StarsAbove)}/Sounds/VoiceLines/GoddessOfMemory/GoddessOfMemoryDeathQuote")
+        {
+            Volume = bossVoiceVolume
+        };
+
+        public static readonly SoundStyle GoddessOfMemory_HeavyAttack3 = new($"{nameof(StarsAbove)}/Sounds/VoiceLines/GoddessOfMemory/HeavyAttack3")
+        {
+            Volume = bossVoiceVolume
+        };
+
+        public static readonly SoundStyle GoddessOfMemory_HopeGrantMeStrength = new($"{nameof(StarsAbove)}/Sounds/VoiceLines/GoddessOfMemory/HopeGrantMeStrength")
+        {
+            Volume = bossVoiceVolume
+        };
+
+        public static readonly SoundStyle GoddessOfMemory_IHaveNoRegrets = new($"{nameof(StarsAbove)}/Sounds/VoiceLines/GoddessOfMemory/IHaveNoRegrets")
+        {
+            Volume = bossVoiceVolume
+        };
+
+        public static readonly SoundStyle GoddessOfMemory_IWillRememberYou = new($"{nameof(StarsAbove)}/Sounds/VoiceLines/GoddessOfMemory/IWillRememberYou")
+        {
+            Volume = bossVoiceVolume,
+
+            Variants = new[]
+            {
+                1,2
+            }
+        };
+
+        public static readonly SoundStyle GoddessOfMemory_LongJourney = new($"{nameof(StarsAbove)}/Sounds/VoiceLines/GoddessOfMemory/LongJourney")
+        {
+            Volume = bossVoiceVolume
+        };
+
+        public static readonly SoundStyle GoddessOfMemory_LookToTheHeavens = new($"{nameof(StarsAbove)}/Sounds/VoiceLines/GoddessOfMemory/LookToTheHeavens")
+        {
+            Volume = bossVoiceVolume,
+
+            Variants = new[]
+            {
+                1,2
+            }
+        };
+
+        public static readonly SoundStyle GoddessOfMemory_MayTheStarsAboveBeMyWitness = new($"{nameof(StarsAbove)}/Sounds/VoiceLines/GoddessOfMemory/MayTheStarsAboveBeMyWitness")
+        {
+            Volume = bossVoiceVolume
+        };
+
+        public static readonly SoundStyle GoddessOfMemory_MemoryWroughtByMyHand = new($"{nameof(StarsAbove)}/Sounds/VoiceLines/GoddessOfMemory/MemoryWroughtByMyHand")
+        {
+            Volume = bossVoiceVolume
+        };
+
+        public static readonly SoundStyle GoddessOfMemory_PowerFromBeyond = new($"{nameof(StarsAbove)}/Sounds/VoiceLines/GoddessOfMemory/PowerFromBeyond")
+        {
+            Volume = bossVoiceVolume
+        };
+
+        public static readonly SoundStyle GoddessOfMemory_TheseMemoriesAreMineToCommand = new($"{nameof(StarsAbove)}/Sounds/VoiceLines/GoddessOfMemory/TheseMemoriesAreMineToCommand")
+        {
+            Volume = bossVoiceVolume
+        };
+
+        public static readonly SoundStyle GoddessOfMemory_SeeToYourEnd = new($"{nameof(StarsAbove)}/Sounds/VoiceLines/GoddessOfMemory/SeeToYourEnd")
+        {
+            Volume = bossVoiceVolume
+        };
+
         public static readonly SoundStyle GoddessOfMemory_SoItHasComeToThis = new($"{nameof(StarsAbove)}/Sounds/VoiceLines/GoddessOfMemory/SoItHasComeToThis")
+        {
+            Volume = bossVoiceVolume
+        };
+
+        public static readonly SoundStyle GoddessOfMemory_StrongAttack = new($"{nameof(StarsAbove)}/Sounds/VoiceLines/GoddessOfMemory/StrongAttack")
+        {
+            Volume = bossVoiceVolume,
+
+            Variants = new[]
+            {
+                1,2
+            }
+        };
+
+        public static readonly SoundStyle GoddessOfMemory_StruggleAllYoudLike = new($"{nameof(StarsAbove)}/Sounds/VoiceLines/GoddessOfMemory/StruggleAllYoudLike")
+        {
+            Volume = bossVoiceVolume,
+
+            Variants = new[]
+            {
+                1,2
+            }
+        };
+
+        public static readonly SoundStyle GoddessOfMemory_TheBitterCold = new($"{nameof(StarsAbove)}/Sounds/VoiceLines/GoddessOfMemory/TheBitterCold")
         {
             Volume = bossVoiceVolume
         };
@@ -1498,98 +1631,15 @@ namespace StarsAbove.Systems
             Volume = bossVoiceVolume
         };
 
-        public static readonly SoundStyle GoddessOfMemory_MayTheStarsAboveBeMyWitness = new($"{nameof(StarsAbove)}/Sounds/VoiceLines/GoddessOfMemory/MayTheStarsAboveBeMyWitness")
+        public static readonly SoundStyle GoddessOfMemory_WontLetYouStopMe = new($"{nameof(StarsAbove)}/Sounds/VoiceLines/GoddessOfMemory/WontLetYouStopMe")
         {
-            Volume = bossVoiceVolume
-        };
+            Volume = bossVoiceVolume,
 
-        private static readonly Dictionary<GoddessOfMemoryVoice, SoundStyle[]> goddessOfMemoryVoiceVariants = new()
-        {
-            [GoddessOfMemoryVoice.AReverieForAllWeHaveLost] =
-            [
-                CreateGoddessOfMemoryVoice("AReverieForAllWeHaveLost"),
-                CreateGoddessOfMemoryVoice("AReverie2")
-            ],
-            [GoddessOfMemoryVoice.Attack] =
-            [
-                CreateGoddessOfMemoryVoice("Attack"),
-                CreateGoddessOfMemoryVoice("Attack2"),
-                CreateGoddessOfMemoryVoice("Attack3"),
-                CreateGoddessOfMemoryVoice("Attack4")
-            ],
-            [GoddessOfMemoryVoice.BaskInWarmth] = [CreateGoddessOfMemoryVoice("BaskInWarmth")],
-            [GoddessOfMemoryVoice.Beginnings] = [CreateGoddessOfMemoryVoice("Beginnings")],
-            [GoddessOfMemoryVoice.BeSilent] =
-            [
-                CreateGoddessOfMemoryVoice("BeSilent"),
-                CreateGoddessOfMemoryVoice("BeSilent2")
-            ],
-            [GoddessOfMemoryVoice.FateItself] =
-            [
-                CreateGoddessOfMemoryVoice("FateItself"),
-                CreateGoddessOfMemoryVoice("FateItself2")
-            ],
-            [GoddessOfMemoryVoice.FierceGrunt] =
-            [
-                CreateGoddessOfMemoryVoice("FierceGrunt"),
-                CreateGoddessOfMemoryVoice("FierceGrunt2")
-            ],
-            [GoddessOfMemoryVoice.ForVictoryIRenderUpMyAll] = [CreateGoddessOfMemoryVoice("ForVictoryIRenderUpMyAll")],
-            [GoddessOfMemoryVoice.GoddessOfMemoryDeathQuote] = [CreateGoddessOfMemoryVoice("GoddessOfMemoryDeathQuote")],
-            [GoddessOfMemoryVoice.HeavyAttack] = [CreateGoddessOfMemoryVoice("HeavyAttack3")],
-            [GoddessOfMemoryVoice.HopeGrantMeStrength] = [CreateGoddessOfMemoryVoice("HopeGrantMeStrength")],
-            [GoddessOfMemoryVoice.IHaveNoRegrets] = [CreateGoddessOfMemoryVoice("IHaveNoRegrets")],
-            [GoddessOfMemoryVoice.IWillRememberYou] =
-            [
-                CreateGoddessOfMemoryVoice("IWillRememberYou"),
-                CreateGoddessOfMemoryVoice("IWillRememberYou2")
-            ],
-            [GoddessOfMemoryVoice.LongJourney] = [CreateGoddessOfMemoryVoice("LongJourney")],
-            [GoddessOfMemoryVoice.LookToTheHeavens] =
-            [
-                CreateGoddessOfMemoryVoice("LookToTheHeavens"),
-                CreateGoddessOfMemoryVoice("LookToTheHeavens2")
-            ],
-            [GoddessOfMemoryVoice.MayTheStarsAboveBeMyWitness] = [GoddessOfMemory_MayTheStarsAboveBeMyWitness],
-            [GoddessOfMemoryVoice.MemoryCast] =
-            [
-                CreateGoddessOfMemoryVoice("MemoryWroughtByMyHand"),
-                CreateGoddessOfMemoryVoice("PowerFromBeyond"),
-                CreateGoddessOfMemoryVoice("TheseMemoriesAreMineToCommand")
-            ],
-            [GoddessOfMemoryVoice.SeeToYourEnd] = [CreateGoddessOfMemoryVoice("SeeToYourEnd")],
-            [GoddessOfMemoryVoice.SoItHasComeToThis] = [GoddessOfMemory_SoItHasComeToThis],
-            [GoddessOfMemoryVoice.StrongAttack] =
-            [
-                CreateGoddessOfMemoryVoice("StrongAttack"),
-                CreateGoddessOfMemoryVoice("StrongAttack2")
-            ],
-            [GoddessOfMemoryVoice.StruggleAllYoudLike] =
-            [
-                CreateGoddessOfMemoryVoice("StruggleAllYoudLike"),
-                CreateGoddessOfMemoryVoice("StruggleAllYoudLike2")
-            ],
-            [GoddessOfMemoryVoice.TheBitterCold] = [CreateGoddessOfMemoryVoice("TheBitterCold")],
-            [GoddessOfMemoryVoice.VeryWell] = [GoddessOfMemory_VeryWell],
-            [GoddessOfMemoryVoice.WontLetYouStopMe] =
-            [
-                CreateGoddessOfMemoryVoice("WontLetYouStopMe"),
-                CreateGoddessOfMemoryVoice("WontLetYouStopMe2")
-            ]
-        };
-
-        internal static ReadOnlySpan<SoundStyle> GetGoddessOfMemoryVoiceVariants(GoddessOfMemoryVoice voice)
-        {
-            return goddessOfMemoryVoiceVariants.TryGetValue(voice, out SoundStyle[] variants) ? variants : ReadOnlySpan<SoundStyle>.Empty;
-        }
-
-        private static SoundStyle CreateGoddessOfMemoryVoice(string name)
-        {
-            return new SoundStyle($"{nameof(StarsAbove)}/Sounds/VoiceLines/GoddessOfMemory/{name}")
+            Variants = new[]
             {
-                Volume = bossVoiceVolume
-            };
-        }
+                1,2
+            }
+        };
         #endregion
 
         #endregion
@@ -1692,6 +1742,11 @@ namespace StarsAbove.Systems
 
         };
 
+        public static readonly SoundStyle SFX_WildHuntStorm = new($"{nameof(StarsAbove)}/Sounds/SFX/WildHuntStorm")
+        {
+
+        };
+
 
 
         public static readonly SoundStyle SFX_PrismicSpawn = new($"{nameof(StarsAbove)}/Sounds/SFX/PrismicSpawn")
@@ -1789,6 +1844,13 @@ namespace StarsAbove.Systems
         #endregion
 
         #region Miscellaneous Sound Effects
+        public static readonly SoundStyle SFX_FloweryPet = new($"{nameof(StarsAbove)}/Sounds/SFX/flowerypet/flowery")
+        {
+            Variants = new[]
+            {
+                1,2,3,4,5,6,7,8,9
+            }
+        };
         public static readonly SoundStyle SFX_Trumpet = new($"{nameof(StarsAbove)}/Sounds/SFX/Trumpet")
         {
             PitchVariance = 0.3f,
@@ -2002,6 +2064,10 @@ namespace StarsAbove.Systems
         {
 
         };
+        public static readonly SoundStyle SFX_GoddessOfMemoryPhaseChange = new($"{nameof(StarsAbove)}/Sounds/SFX/GoddessOfMemoryPhaseChangeSFX")
+        {
+            Volume = 0.05f,
+        };
         public static readonly SoundStyle SFX_GuardianDown = new($"{nameof(StarsAbove)}/Sounds/SFX/GuardianDown")
         {
 
@@ -2089,11 +2155,11 @@ namespace StarsAbove.Systems
         };
         public static readonly SoundStyle SFX_RadGunFail = new($"{nameof(StarsAbove)}/Sounds/SFX/RadGunFail")
         {
-
+            Volume = 0.3f,
         };
         public static readonly SoundStyle SFX_RadGunSuccess = new($"{nameof(StarsAbove)}/Sounds/SFX/RadGunSuccess")
         {
-
+            Volume = 0.3f,
         };
         public static readonly SoundStyle SFX_ScytheImpact = new($"{nameof(StarsAbove)}/Sounds/SFX/ScytheImpact")
         {
@@ -2159,6 +2225,10 @@ namespace StarsAbove.Systems
         public static readonly SoundStyle SFX_TeleportFinisher = new($"{nameof(StarsAbove)}/Sounds/SFX/TeleportFinisher")
         {
             PitchVariance = 0.1f,
+        };
+        public static readonly SoundStyle SFX_TsukiPhaseChange = new($"{nameof(StarsAbove)}/Sounds/SFX/TsukiPhaseChange")
+        {
+            Volume = 0.8f,
         };
         public static readonly SoundStyle SFX_WarriorStun = new($"{nameof(StarsAbove)}/Sounds/SFX/WarriorStun")
         {

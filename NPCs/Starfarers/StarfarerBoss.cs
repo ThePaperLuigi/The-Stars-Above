@@ -41,8 +41,6 @@ namespace StarsAbove.NPCs.Starfarers
 
 	public class StarfarerBoss : ModNPC
 	{
-        public static bool disableBossVoiceLines = true;
-
         public int AttackTimer = 120;
 
 		private enum Frame
@@ -121,19 +119,20 @@ namespace StarsAbove.NPCs.Starfarers
 			//NPC.HitSound = SoundID.NPCHit54;
 			//NPC.DeathSound = SoundID.NPCDeath52;
 
-			Music = MusicLoader.GetMusicSlot(Mod, "Sounds/Music/Boss/Starfarers/LegendsYetUnspun");
+			Music = MusicLoader.GetMusicSlot(Mod, "Sounds/Music/Boss/Vagrant/ChartTheCosmos");
 
 			SpawnModBiomes = new int[1] { ModContent.GetInstance<Biomes.SeaOfStarsBiome>().Type };
 			NPC.netAlways = true;
 		}
         public override void ApplyDifficultyAndPlayerScaling(int numPlayers, float balance, float bossAdjustment)
         {
+            /*
             if(DownedBossSystem.downedTsuki)
 			{
 				NPC.lifeMax = (int)(3000000 * balance * bossAdjustment);
 				NPC.damage = 70;
 			}
-
+            */
 
             base.ApplyDifficultyAndPlayerScaling(numPlayers, balance, bossAdjustment);
         }
@@ -214,6 +213,7 @@ namespace StarsAbove.NPCs.Starfarers
 			}
 			else if (AI_Timer >= AttackTimer) //An attack is active. (Temp 480, usually 120, or 2 seconds)
             {             
+                /*
                 if (DownedBossSystem.downedTsuki)
                 {
                     //Ultra boss rotation
@@ -287,6 +287,7 @@ namespace StarsAbove.NPCs.Starfarers
                     }
                 }
                 else
+                */
                 {                    //Base rotation
 
                     List<RotationAction> bossRotation = new List<RotationAction>
@@ -600,16 +601,24 @@ namespace StarsAbove.NPCs.Starfarers
             StellarSpoils.SetupBossStellarSpoils(npcLoot);
 		}
 		
+		public SoundStyle Music_ChartTheCosmosIntro = new($"{nameof(StarsAbove)}/Sounds/Music/Boss/Vagrant/ChartTheCosmosIntro")
+		{
+			Volume = Main.musicVolume - 0.2f,
+		};
 		private void SpawnAnimation()
 		{
 
             if (AI_CastTimer == 0)
             {
+                SoundEngine.PlaySound(Music_ChartTheCosmosIntro);
                 Vector2 initialMoveTo = new Vector2(Main.player[NPC.target].Center.X - 80, Main.player[NPC.target].Center.Y - 150);
                 NPC.position = initialMoveTo;
                 NPC.netUpdate = true;
                 
-				if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.StarfarerBoss_Intro, NPC.Center);
+                if (!Main.dedServ && ModContent.GetInstance<StarsAboveConfigClient>().OriginalBossVoices)
+                {
+                    SoundEngine.PlaySound(StarsAboveAudio.StarfarerBoss_Intro, NPC.Center);
+                }
                 
 				for (int d = 0; d < 130; d++)
                 {

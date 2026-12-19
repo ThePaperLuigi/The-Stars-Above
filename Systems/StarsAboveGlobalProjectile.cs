@@ -8,6 +8,9 @@ namespace StarsAbove.Systems
     public class StarsAboveGlobalProjectile : GlobalProjectile
     {
 
+        public override bool InstancePerEntity => true;
+        public bool edinGenesisQuasar;
+
         public override void OnHitNPC(Projectile projectile, NPC target, NPC.HitInfo hit, int damageDone)
         {
             if ((projectile.ModProjectile?.Mod == ModLoader.GetMod("StarsAbove") || Main.player[projectile.owner].GetModPlayer<StarsAbovePlayer>().aprismatism == 2) && (!projectile.hostile || projectile.friendly))
@@ -68,7 +71,7 @@ namespace StarsAbove.Systems
 
                     }
                 }
-                if (Main.player[projectile.owner].GetModPlayer<StarsAbovePlayer>().BardAspect == 2)
+                if (Main.player[projectile.owner].GetModPlayer<StarsAbovePlayer>().ThrowerAspect == 2)
                 {
                     if (ModLoader.TryGetMod("ThoriumMod", out Mod thoriumMod))
                     {

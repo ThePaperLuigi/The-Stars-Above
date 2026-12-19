@@ -35,20 +35,20 @@ namespace StarsAbove.Subworlds.ThirdRegion
             int tileAdjustment = 100;
 
             //variantWorld = Main.rand.Next(3);
-            StructureHelper.Generator.GenerateStructure("Structures/Corvus/Corvus1", new Terraria.DataStructures.Point16(Main.maxTilesX / 2 - 1000, Main.maxTilesY / 2 - tileAdjustment), StarsAbove.Instance);
-            StructureHelper.Generator.GenerateStructure("Structures/Corvus/Corvus2", new Terraria.DataStructures.Point16(Main.maxTilesX / 2 - 800, Main.maxTilesY / 2 - tileAdjustment), StarsAbove.Instance);
-            StructureHelper.Generator.GenerateStructure("Structures/Corvus/Corvus3", new Terraria.DataStructures.Point16(Main.maxTilesX / 2 - 600, Main.maxTilesY / 2 - tileAdjustment), StarsAbove.Instance);
+            StructureHelper.API.Generator.GenerateStructure("Structures/Corvus/Corvus1", new Terraria.DataStructures.Point16(Main.maxTilesX / 2 - 1000, Main.maxTilesY / 2 - tileAdjustment), StarsAbove.Instance);
+            StructureHelper.API.Generator.GenerateStructure("Structures/Corvus/Corvus2", new Terraria.DataStructures.Point16(Main.maxTilesX / 2 - 800, Main.maxTilesY / 2 - tileAdjustment), StarsAbove.Instance);
+            StructureHelper.API.Generator.GenerateStructure("Structures/Corvus/Corvus3", new Terraria.DataStructures.Point16(Main.maxTilesX / 2 - 600, Main.maxTilesY / 2 - tileAdjustment), StarsAbove.Instance);
 
-            StructureHelper.Generator.GenerateStructure("Structures/Corvus/Corvus4", new Terraria.DataStructures.Point16(Main.maxTilesX / 2 - 400, Main.maxTilesY / 2 - tileAdjustment), StarsAbove.Instance);
+            StructureHelper.API.Generator.GenerateStructure("Structures/Corvus/Corvus4", new Terraria.DataStructures.Point16(Main.maxTilesX / 2 - 400, Main.maxTilesY / 2 - tileAdjustment), StarsAbove.Instance);
 
-            StructureHelper.Generator.GenerateStructure("Structures/Corvus/Corvus5", new Terraria.DataStructures.Point16(Main.maxTilesX / 2 - 200, Main.maxTilesY / 2 - tileAdjustment), StarsAbove.Instance);
+            StructureHelper.API.Generator.GenerateStructure("Structures/Corvus/Corvus5", new Terraria.DataStructures.Point16(Main.maxTilesX / 2 - 200, Main.maxTilesY / 2 - tileAdjustment), StarsAbove.Instance);
 
             //The player will spawn on the leftmost side of this structure below
-            StructureHelper.Generator.GenerateStructure("Structures/Corvus/Corvus6", new Terraria.DataStructures.Point16(Main.maxTilesX / 2, Main.maxTilesY / 2 - tileAdjustment), StarsAbove.Instance);
-            StructureHelper.Generator.GenerateStructure("Structures/Corvus/Corvus7", new Terraria.DataStructures.Point16(Main.maxTilesX / 2 + 200, Main.maxTilesY / 2 - tileAdjustment), StarsAbove.Instance);
-            StructureHelper.Generator.GenerateStructure("Structures/Corvus/Corvus8", new Terraria.DataStructures.Point16(Main.maxTilesX / 2 + 400, Main.maxTilesY / 2 - tileAdjustment), StarsAbove.Instance);
-            StructureHelper.Generator.GenerateStructure("Structures/Corvus/Corvus9", new Terraria.DataStructures.Point16(Main.maxTilesX / 2 + 600, Main.maxTilesY / 2 - tileAdjustment), StarsAbove.Instance);
-            StructureHelper.Generator.GenerateStructure("Structures/Corvus/Corvus10", new Terraria.DataStructures.Point16(Main.maxTilesX / 2 + 800, Main.maxTilesY / 2 - tileAdjustment), StarsAbove.Instance);
+            StructureHelper.API.Generator.GenerateStructure("Structures/Corvus/Corvus6", new Terraria.DataStructures.Point16(Main.maxTilesX / 2, Main.maxTilesY / 2 - tileAdjustment), StarsAbove.Instance);
+            StructureHelper.API.Generator.GenerateStructure("Structures/Corvus/Corvus7", new Terraria.DataStructures.Point16(Main.maxTilesX / 2 + 200, Main.maxTilesY / 2 - tileAdjustment), StarsAbove.Instance);
+            StructureHelper.API.Generator.GenerateStructure("Structures/Corvus/Corvus8", new Terraria.DataStructures.Point16(Main.maxTilesX / 2 + 400, Main.maxTilesY / 2 - tileAdjustment), StarsAbove.Instance);
+            StructureHelper.API.Generator.GenerateStructure("Structures/Corvus/Corvus9", new Terraria.DataStructures.Point16(Main.maxTilesX / 2 + 600, Main.maxTilesY / 2 - tileAdjustment), StarsAbove.Instance);
+            StructureHelper.API.Generator.GenerateStructure("Structures/Corvus/Corvus10", new Terraria.DataStructures.Point16(Main.maxTilesX / 2 + 800, Main.maxTilesY / 2 - tileAdjustment), StarsAbove.Instance);
 
             for (int i = 0; i < Main.maxTilesX; i++)
             {

@@ -13,28 +13,14 @@ namespace StarsAbove.Projectiles.StellarNovas.ThirteenthArcana
 {
     public class ThirteenthArcanaThanatos : ModProjectile
     {
-        public const int TravelDuration = 24;
-        public const int AnimationStart = 6;
-        public const int AnimationFrameTime = 6;
-        public const int AnimationFrames = 5;
-        public const int BurstTime = AnimationStart + (AnimationFrames - 1) * AnimationFrameTime - 1;
-        public const int HoldDuration = BurstTime - TravelDuration;
-        public const int RingCount = 5;
-        public const int RingInterval = 12;
-        public const int FinalRingDelay = 3;
-        public const int FadeOutStart = BurstTime + (RingCount - 1) * RingInterval + 4;
-        public const float BurstRadius = 1000f;
-        public const int Duration = FadeOutStart + 24;
+        private const float BurstRadius = 1000f;
 
-        private bool damageActive;
-        private readonly Dictionary<int, NPC> executionTargets = new Dictionary<int, NPC>();
-        private readonly Dictionary<int, int> executionRoots = new Dictionary<int, int>();
-        private readonly HashSet<int> hitExecutionTargets = new HashSet<int>();
-        private readonly List<(float Time, int Frame)> spritePulses = new List<(float Time, int Frame)>();
+        private readonly List<NPC> executionTargets = new List<NPC>();
+        private readonly List<float> spritePulses = new List<float>();
 
         public override void SetStaticDefaults()
         {
-            Main.projFrames[Type] = AnimationFrames;
+            Main.projFrames[Projectile.type] = 5;
         }
 
         public override void SetDefaults()
@@ -46,8 +32,7 @@ namespace StarsAbove.Projectiles.StellarNovas.ThirteenthArcana
             Projectile.friendly = false;
             Projectile.hostile = false;
             Projectile.penetrate = -1;
-            Projectile.timeLeft = Duration;
-            Projectile.netImportant = true;
+            Projectile.timeLeft = 105;
             Projectile.ignoreWater = true;
             Projectile.tileCollide = false;
             Projectile.usesLocalNPCImmunity = true;
@@ -56,7 +41,7 @@ namespace StarsAbove.Projectiles.StellarNovas.ThirteenthArcana
 
         public override bool? CanDamage()
         {
-            return Projectile.ai[1] != 1f && damageActive;
+            return Projectile.friendly;
         }
 
         public override bool? CanHitNPC(NPC target)
@@ -79,28 +64,11 @@ namespace StarsAbove.Projectiles.StellarNovas.ThirteenthArcana
             return targetHitbox.Distance(Projectile.Center) <= BurstRadius;
         }
 
-        public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers)
-        {
-            if (!damageActive || Projectile.localAI[0] != RingCount - 1 || IsBoss(target))
-            {
-                return;
-            }
-
-            NPC root = target.realLife >= 0 && target.realLife < Main.maxNPCs ? Main.npc[target.realLife] : target;
-            if (IsBoss(root))
-            {
-                return;
-            }
-
-            executionTargets[root.whoAmI] = root;
-            executionRoots[target.whoAmI] = root.whoAmI;
-        }
-
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
-            if (damageActive && executionRoots.TryGetValue(target.whoAmI, out int root))
+            if (Projectile.localAI[0] == 4 && !target.boss)
             {
-                hitExecutionTargets.Add(root);
+                executionTargets.Add(target);
             }
         }
 
@@ -121,21 +89,21 @@ namespace StarsAbove.Projectiles.StellarNovas.ThirteenthArcana
             Projectile.direction = player.direction;
             Projectile.spriteDirection = Projectile.direction;
             bool revival = Projectile.ai[1] == 1f;
-            int ringCount = revival ? 1 : RingCount;
-            int fadeOutStart = revival ? BurstTime + 4 : FadeOutStart;
+            int ringCount = revival ? 1 : 5;
+            int fadeOutStart = revival ? 33 : 81;
             int duration = fadeOutStart + 24;
 
             if (Projectile.ai[0] >= fadeOutStart)
             {
-                Projectile.frame = Math.Max(0, Main.projFrames[Type] - 2 - (int)((Projectile.ai[0] - fadeOutStart) / AnimationFrameTime));
+                Projectile.frame = Math.Max(0, Main.projFrames[Projectile.type] - 2 - (int)((Projectile.ai[0] - fadeOutStart) / 6));
             }
-            else if (Projectile.ai[0] >= AnimationStart && Projectile.frame < Main.projFrames[Type] - 1 && ++Projectile.frameCounter >= AnimationFrameTime)
+            else if (Projectile.ai[0] >= 6 && Projectile.frame < Main.projFrames[Projectile.type] - 1 && ++Projectile.frameCounter >= 6)
             {
                 Projectile.frameCounter = 0;
                 Projectile.frame++;
             }
 
-            float remainingTime = TravelDuration - Projectile.ai[0];
+            float remainingTime = 24f - Projectile.ai[0];
             if (remainingTime > 0f)
             {
                 Projectile.velocity *= (remainingTime - 1f) / remainingTime;
@@ -157,15 +125,14 @@ namespace StarsAbove.Projectiles.StellarNovas.ThirteenthArcana
                 {
                     DrawSapphireSwirl(Projectile.Center, 195f, Projectile.ai[0] * 0.25f, Projectile.Opacity, 16);
                 }
-
             }
 
-            if (Projectile.frame == Main.projFrames[Type] - 1 && Projectile.localAI[0] < ringCount && Projectile.ai[0] >= BurstTime + Projectile.localAI[0] * RingInterval)
+            if (Projectile.frame == Main.projFrames[Projectile.type] - 1 && Projectile.localAI[0] < ringCount && Projectile.ai[0] >= 29f + Projectile.localAI[0] * 12f)
             {
                 bool finalRing = Projectile.localAI[0] == ringCount - 1;
                 if (!Main.dedServ)
                 {
-                    DrawSapphireRing(revival ? RingCount - 1 : Projectile.localAI[0]);
+                    DrawSapphireRing(revival ? 4 : Projectile.localAI[0]);
                     if (Main.myPlayer == Projectile.owner)
                     {
                         StarsAbovePlayer modPlayer = player.GetModPlayer<StarsAbovePlayer>();
@@ -193,23 +160,15 @@ namespace StarsAbove.Projectiles.StellarNovas.ThirteenthArcana
                 if (!revival && Main.myPlayer == Projectile.owner)
                 {
                     Array.Clear(Projectile.localNPCImmunity, 0, Projectile.localNPCImmunity.Length);
-                    damageActive = true;
                     Projectile.friendly = true;
                     Projectile.Damage();
                     Projectile.friendly = false;
-                    damageActive = false;
 
                     if (finalRing)
                     {
                         int executions = 0;
-                        foreach (int root in hitExecutionTargets)
+                        foreach (NPC target in executionTargets)
                         {
-                            NPC target = executionTargets[root];
-                            if (IsBoss(target))
-                            {
-                                continue;
-                            }
-
                             if (target.active && target.life > 0)
                             {
                                 player.StrikeNPCDirect(target, new NPC.HitInfo { InstantKill = true });
@@ -233,10 +192,10 @@ namespace StarsAbove.Projectiles.StellarNovas.ThirteenthArcana
                 Projectile.localAI[0]++;
             }
 
-            if (!Main.dedServ && Projectile.localAI[0] == ringCount && Projectile.localAI[1] == 0f && Projectile.ai[0] >= BurstTime + (ringCount - 1) * RingInterval + FinalRingDelay)
+            if (!Main.dedServ && Projectile.localAI[0] == ringCount && Projectile.localAI[1] == 0f && Projectile.ai[0] >= fadeOutStart - 1)
             {
                 Projectile.localAI[1] = 1f;
-                DrawSapphireRing(RingCount - 1, true);
+                DrawSapphireRing(4, true);
                 if (Main.myPlayer == Projectile.owner)
                 {
                     StarsAbovePlayer modPlayer = player.GetModPlayer<StarsAbovePlayer>();
@@ -249,28 +208,6 @@ namespace StarsAbove.Projectiles.StellarNovas.ThirteenthArcana
             {
                 Projectile.Kill();
             }
-        }
-
-        private static bool IsBoss(NPC target)
-        {
-            return target.boss || NPCID.Sets.ShouldBeCountedAsBoss[target.type]
-                || target.type == NPCID.EaterofWorldsHead
-                || target.type == NPCID.EaterofWorldsBody
-                || target.type == NPCID.EaterofWorldsTail
-                || target.type == NPCID.SkeletronHand
-                || target.type == NPCID.PrimeCannon
-                || target.type == NPCID.PrimeSaw
-                || target.type == NPCID.PrimeVice
-                || target.type == NPCID.PrimeLaser
-                || target.type == NPCID.TheDestroyerBody
-                || target.type == NPCID.TheDestroyerTail
-                || target.type == NPCID.WallofFleshEye
-                || target.type == NPCID.GolemHead
-                || target.type == NPCID.GolemHeadFree
-                || target.type == NPCID.GolemFistLeft
-                || target.type == NPCID.GolemFistRight
-                || target.type == NPCID.MoonLordHead
-                || target.type == NPCID.MoonLordHand;
         }
 
         private static void DrawTargetEffect(NPC target)
@@ -297,9 +234,9 @@ namespace StarsAbove.Projectiles.StellarNovas.ThirteenthArcana
 
         private void DrawSapphireRing(float pulse, bool secondary = false)
         {
-            spritePulses.Add((Projectile.ai[0], Projectile.frame));
+            spritePulses.Add(Projectile.ai[0]);
             SoundEngine.PlaySound(SoundID.DD2_PhantomPhoenixShot with { Variants = new[] { 2 }, MaxInstances = 0 }, Projectile.Center);
-            bool finalRing = pulse == RingCount - 1;
+            bool finalRing = pulse == 4;
             int dustAmount = finalRing ? 128 : 96;
             float rotation = Main.rand.NextFloat(MathHelper.TwoPi);
             for (int i = 0; i < dustAmount; i++)
@@ -324,7 +261,7 @@ namespace StarsAbove.Projectiles.StellarNovas.ThirteenthArcana
             }
         }
 
-        public static void DrawSapphireSwirl(Vector2 center, float radius, float rotation, float opacity = 1f, int dustAmount = 64)
+        private static void DrawSapphireSwirl(Vector2 center, float radius, float rotation, float opacity = 1f, int dustAmount = 64)
         {
             if (Main.dedServ || opacity <= 0f)
             {
@@ -344,12 +281,13 @@ namespace StarsAbove.Projectiles.StellarNovas.ThirteenthArcana
 
         public override bool PreDraw(ref Color lightColor)
         {
-            Texture2D texture = TextureAssets.Projectile[Type].Value;
-            Rectangle sourceRectangle = texture.Frame(1, Main.projFrames[Type], frameY: Projectile.frame);
+            Texture2D texture = TextureAssets.Projectile[Projectile.type].Value;
+            Rectangle sourceRectangle = texture.Frame(1, Main.projFrames[Projectile.type], frameY: Projectile.frame);
             SpriteEffects spriteEffects = Projectile.spriteDirection == -1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
-            foreach (var pulse in spritePulses)
+            Rectangle pulseRectangle = texture.Frame(1, Main.projFrames[Projectile.type], frameY: 4);
+            foreach (float pulseTime in spritePulses)
             {
-                float progress = Utils.GetLerpValue(0f, 18f, Projectile.ai[0] - pulse.Time, true);
+                float progress = Utils.GetLerpValue(0f, 18f, Projectile.ai[0] - pulseTime, true);
                 if (progress >= 1f)
                 {
                     continue;
@@ -357,7 +295,6 @@ namespace StarsAbove.Projectiles.StellarNovas.ThirteenthArcana
 
                 float opacity = (1f - progress) * (1f - progress);
                 float scale = Projectile.scale * MathHelper.Lerp(1f, 3f, 1f - opacity);
-                Rectangle pulseRectangle = texture.Frame(1, Main.projFrames[Type], frameY: pulse.Frame);
                 Main.EntitySpriteDraw(texture, Projectile.Center - Main.screenPosition, pulseRectangle, Color.White * (0.6f * opacity), Projectile.rotation, pulseRectangle.Size() / 2f, scale, spriteEffects, 0);
             }
             Main.EntitySpriteDraw(texture, Projectile.Center - Main.screenPosition, sourceRectangle, Color.White * Projectile.Opacity, Projectile.rotation, sourceRectangle.Size() / 2f, Projectile.scale, spriteEffects, 0);

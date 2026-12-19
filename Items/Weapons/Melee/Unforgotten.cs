@@ -40,7 +40,7 @@ namespace StarsAbove.Items.Weapons.Melee
 
         public override void SetDefaults()
         {
-            Item.damage = 189;
+            Item.damage = 640;
             Item.DamageType = DamageClass.Melee;
             Item.width = 65;
             Item.height = 70;
@@ -81,7 +81,7 @@ namespace StarsAbove.Items.Weapons.Melee
 
             if (player.altFunctionUse == 2)
             {
-                if (!Main.LocalPlayer.HasBuff(BuffType<Buffs.Melee.Unforgotten.SoulUnbound>()) && !Main.LocalPlayer.HasBuff(BuffType<Buffs.Melee.Unforgotten.SoulUnboundCooldown>()))
+                if (!player.HasBuff(BuffType<Buffs.Melee.Unforgotten.SoulUnbound>()) && !player.HasBuff(BuffType<Buffs.Melee.Unforgotten.SoulUnboundCooldown>()))
                 {
                     Vector2 mousePosition = player.DirectionTo(player.GetModPlayer<StarsAbovePlayer>().playerMousePos) * Main.rand.Next(20, 22);
                     Vector2 leap = Vector2.Normalize(mousePosition) * 15f;
@@ -93,7 +93,11 @@ namespace StarsAbove.Items.Weapons.Melee
                     //Main.PlaySound(SoundLoader.customSoundType, (int)player.Center.X, (int)player.Center.Y, mod.GetSoundSlot(SoundType.Custom, "Sounds/Custom/TeleportPrep"));
                     player.GetModPlayer<WeaponPlayer>().soulUnboundLocation = new Vector2(player.Center.X, player.Center.Y - 5);
                     vector32 = new Vector2(player.Center.X, player.Center.Y - 5);
-                    Projectile.NewProjectile(player.GetSource_ItemUse(player.HeldItem),vector32.X, vector32.Y, 0, 0, ProjectileType<Projectiles.Melee.Unforgotten.SoulMarker>(), 0, 0, player.whoAmI, 0f);
+                    if (player.whoAmI == Main.myPlayer)
+                    {
+                        Projectile.NewProjectile(player.GetSource_ItemUse(player.HeldItem),vector32.X, vector32.Y, 0, 0, ProjectileType<Projectiles.Melee.Unforgotten.SoulMarker>(), 0, 0, player.whoAmI, 0f);
+                    }
+                    player.GetModPlayer<WeaponPlayer>().soulUnboundDamage = 0;
                     player.GetModPlayer<WeaponPlayer>().soulUnboundActive = true;
 
 
@@ -209,12 +213,18 @@ namespace StarsAbove.Items.Weapons.Melee
                     if (currentSwing == 1)
                     {
 
-                        Projectile.NewProjectile(player.GetSource_ItemUse(player.HeldItem),player.MountedCenter.X, player.MountedCenter.Y, arrowVelocity2.X, arrowVelocity2.Y, ProjectileType<SteelTempestSwing4>(), Item.damage/2, 3, player.whoAmI, 0f);
+                        if (player.whoAmI == Main.myPlayer)
+                        {
+                            Projectile.NewProjectile(player.GetSource_ItemUse(player.HeldItem),player.MountedCenter.X, player.MountedCenter.Y, arrowVelocity2.X, arrowVelocity2.Y, ProjectileType<SteelTempestSwing4>(), player.GetWeaponDamage(Item) / 2, 3, player.whoAmI, 0f);
+                        }
                     }
                     else
                     {
 
-                        Projectile.NewProjectile(player.GetSource_ItemUse(player.HeldItem),player.MountedCenter.X, player.MountedCenter.Y, arrowVelocity2.X, arrowVelocity2.Y, ProjectileType<SteelTempestSwing3>(), Item.damage/2, 3, player.whoAmI, 0f);
+                        if (player.whoAmI == Main.myPlayer)
+                        {
+                            Projectile.NewProjectile(player.GetSource_ItemUse(player.HeldItem),player.MountedCenter.X, player.MountedCenter.Y, arrowVelocity2.X, arrowVelocity2.Y, ProjectileType<SteelTempestSwing3>(), player.GetWeaponDamage(Item) / 2, 3, player.whoAmI, 0f);
+                        }
                     }
 
 
@@ -231,12 +241,18 @@ namespace StarsAbove.Items.Weapons.Melee
                         if (currentSwing == 1)
                         {
                             currentSwing++;
-                            Projectile.NewProjectile(player.GetSource_ItemUse(player.HeldItem),player.MountedCenter.X, player.MountedCenter.Y, arrowVelocity.X, arrowVelocity.Y, ProjectileType<SteelTempestSwing>(), Item.damage/2, 3, player.whoAmI, 0f);
+                            if (player.whoAmI == Main.myPlayer)
+                            {
+                                Projectile.NewProjectile(player.GetSource_ItemUse(player.HeldItem),player.MountedCenter.X, player.MountedCenter.Y, arrowVelocity.X, arrowVelocity.Y, ProjectileType<SteelTempestSwing>(), player.GetWeaponDamage(Item) / 2, 3, player.whoAmI, 0f);
+                            }
                         }
                         else
                         {
                             currentSwing = 1;
-                            Projectile.NewProjectile(player.GetSource_ItemUse(player.HeldItem),player.MountedCenter.X, player.MountedCenter.Y, arrowVelocity.X, arrowVelocity.Y, ProjectileType<SteelTempestSwing2>(), Item.damage/2, 0, player.whoAmI, 0f);
+                            if (player.whoAmI == Main.myPlayer)
+                            {
+                                Projectile.NewProjectile(player.GetSource_ItemUse(player.HeldItem),player.MountedCenter.X, player.MountedCenter.Y, arrowVelocity.X, arrowVelocity.Y, ProjectileType<SteelTempestSwing2>(), player.GetWeaponDamage(Item) / 2, 0, player.whoAmI, 0f);
+                            }
                         }
 
                     }

@@ -1,6 +1,7 @@
 
 using Microsoft.Xna.Framework;
 using Terraria;
+using StarsAbove.Systems;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -33,7 +34,7 @@ namespace StarsAbove.Items.Weapons.Summon
 
 		public override void SetDefaults()
 		{
-			Item.damage = 20;
+			Item.damage = 43;
 			Item.DamageType = DamageClass.Summon;
 			Item.mana = 10;
 			Item.width = 21;
@@ -77,7 +78,9 @@ namespace StarsAbove.Items.Weapons.Summon
 			
 			player.AddBuff(Item.buffType, 2);
 			position = Main.MouseWorld;
-			player.SpawnMinionOnCursor(source, player.whoAmI, type, damage, knockback);
+			StarsAboveGlobalItem.ApplyWeaponDamage(Item, player, out int originalDamage, out DamageClass damageType);
+			int index = player.SpawnMinionOnCursor(source, player.whoAmI, type, originalDamage, knockback);
+			Main.projectile[index].DamageType = damageType;
 
 			return false;
 

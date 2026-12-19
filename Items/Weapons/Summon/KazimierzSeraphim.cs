@@ -30,7 +30,7 @@ namespace StarsAbove.Items.Weapons.Summon
 
 		public override void SetDefaults()
 		{
-			Item.damage = 26;           //The damage of your weapon
+			Item.damage = 12;           //The damage of your weapon
 			Item.DamageType = DamageClass.SummonMeleeSpeed;          //Is your weapon a melee weapon?
 			Item.width = 40;            //Weapon's texture's width
 			Item.height = 40;           //Weapon's texture's height
@@ -77,10 +77,12 @@ namespace StarsAbove.Items.Weapons.Summon
 			if (player.ownedProjectileCounts[ProjectileType<Projectiles.Summon.KazimierzSeraphim.KazimierzSeraphimProjectile>()] < 1)
 			{
 				
-				int index = Projectile.NewProjectile(player.GetSource_ItemUse(player.HeldItem), player.position.X, player.position.Y, 0, 0, ProjectileType<Projectiles.Summon.KazimierzSeraphim.KazimierzSeraphimProjectile>(), 39, 4, player.whoAmI, 0f);
+				StarsAboveGlobalItem.ApplyWeaponDamage(Item, player, out int originalDamage, out DamageClass damageType);
+				int index = Projectile.NewProjectile(player.GetSource_ItemUse(player.HeldItem), player.position.X, player.position.Y, 0, 0, ProjectileType<Projectiles.Summon.KazimierzSeraphim.KazimierzSeraphimProjectile>(), originalDamage, 4, player.whoAmI, 0f);
 
 
-				Main.projectile[index].originalDamage = Item.damage;
+				Main.projectile[index].originalDamage = originalDamage;
+				Main.projectile[index].DamageType = damageType;
 
 			}
 			base.HoldItem(player);

@@ -355,8 +355,8 @@ namespace StarsAbove.Systems.WorldGeneration
         private static void CreateNeonVeilStructure(ref Point16 offsetDims, ref int offsetX, List<string> neonVeilBlueprint, string currentStructure)
         {
             
-            StructureHelper.Generator.GenerateStructure("Structures/NeonVeil/" + currentStructure, new Terraria.DataStructures.Point16((Main.maxTilesX / 2) + offsetX, (Main.maxTilesY) - 190), StarsAbove.Instance);
-            StructureHelper.Generator.GetDimensions("Structures/NeonVeil/" + currentStructure, StarsAbove.Instance, ref offsetDims);
+            StructureHelper.API.Generator.GenerateStructure("Structures/NeonVeil/" + currentStructure, new Terraria.DataStructures.Point16((Main.maxTilesX / 2) + offsetX, (Main.maxTilesY) - 190), StarsAbove.Instance);
+            offsetDims = StructureHelper.API.Generator.GetStructureDimensions("Structures/NeonVeil/" + currentStructure, StarsAbove.Instance);
 
             // Calculate the rectangle that contains the structure
             Rectangle structureRect = new Rectangle(

@@ -15,9 +15,15 @@ namespace StarsAbove.Projectiles.Bosses.GoddessOfMemory
         protected virtual float AnimationSpeed => 1f;
         protected virtual int AnimationDuration => (int)Math.Ceiling(FrameCount * GoddessOfMemoryBoss.IdleFrameDuration / AnimationSpeed);
 
+        protected static NPC GetActiveBoss()
+        {
+            int bossIndex = NPC.FindFirstNPC(ModContent.NPCType<GoddessOfMemoryBoss>());
+            return bossIndex >= 0 && bossIndex < Main.maxNPCs && Main.npc[bossIndex].ai[0] != (float)ActionState.Dying ? Main.npc[bossIndex] : null;
+        }
+
         public override void SetStaticDefaults()
         {
-            Main.projFrames[Type] = FrameCount;
+            Main.projFrames[Projectile.type] = FrameCount;
         }
 
         public override void SetDefaults()
@@ -34,7 +40,6 @@ namespace StarsAbove.Projectiles.Bosses.GoddessOfMemory
             Projectile.tileCollide = false;
             Projectile.ignoreWater = true;
             Projectile.timeLeft = 2;
-            Projectile.netImportant = true;
         }
 
         public override bool? CanDamage()
@@ -49,15 +54,8 @@ namespace StarsAbove.Projectiles.Bosses.GoddessOfMemory
 
         public override void AI()
         {
-            int bossIndex = NPC.FindFirstNPC(ModContent.NPCType<GoddessOfMemoryBoss>());
-            if (bossIndex < 0)
-            {
-                Projectile.Kill();
-                return;
-            }
-
-            NPC boss = Main.npc[bossIndex];
-            if (boss.ai[0] == (float)ActionState.Dying || ShouldEndAnimation(boss))
+            NPC boss = GetActiveBoss();
+            if (boss == null || ShouldEndAnimation(boss))
             {
                 Projectile.Kill();
                 return;
@@ -77,13 +75,12 @@ namespace StarsAbove.Projectiles.Bosses.GoddessOfMemory
 
         public override bool PreDraw(ref Color lightColor)
         {
-            int bossIndex = NPC.FindFirstNPC(ModContent.NPCType<GoddessOfMemoryBoss>());
-            if (bossIndex < 0)
+            NPC boss = GetActiveBoss();
+            if (boss == null)
             {
                 return false;
             }
 
-            NPC boss = Main.npc[bossIndex];
             Texture2D texture = GetSpriteTexture(boss);
             Rectangle frame = texture.Frame(1, FrameCount, 0, Projectile.frame);
             Vector2 drawPosition = boss.Center - Main.screenPosition;
@@ -94,7 +91,7 @@ namespace StarsAbove.Projectiles.Bosses.GoddessOfMemory
 
         protected virtual Texture2D GetSpriteTexture(NPC boss)
         {
-            return TextureAssets.Projectile[Type].Value;
+            return TextureAssets.Projectile[Projectile.type].Value;
         }
 
         protected virtual bool ShouldEndAnimation(NPC boss)

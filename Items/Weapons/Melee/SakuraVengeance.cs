@@ -44,7 +44,7 @@ namespace StarsAbove.Items.Weapons.Melee
 
 		public override void SetDefaults()
 		{
-			Item.damage = 220;
+			Item.damage = 390;
 			Item.DamageType = DamageClass.Melee;          //Is your weapon a melee weapon?
 			Item.width = 130;            //Weapon's texture's width
 			Item.height = 130;           //Weapon's texture's height
@@ -54,6 +54,7 @@ namespace StarsAbove.Items.Weapons.Melee
 			Item.knockBack = 5;         //The force of knockback of the weapon. Maximum is 20
 			Item.value = Item.buyPrice(gold: 1);           //The value of the weapon
 			Item.rare = ItemRarityID.Red;              //The rarity of the weapon, from -1 to 13
+			Item.UseSound = SoundID.Item1;
 			Item.autoReuse = true;          //Whether the weapon can use automatically by pressing mousebutton
 			//Item.reuseDelay = 20;
 

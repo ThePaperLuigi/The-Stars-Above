@@ -1,5 +1,4 @@
 using Microsoft.Xna.Framework;
-using StarsAbove.NPCs.GoddessOfMemory;
 using Terraria;
 using Terraria.GameInput;
 using Terraria.ModLoader;
@@ -8,13 +7,13 @@ namespace StarsAbove.Systems
 {
     public class GoddessOfMemoryMapSystem : ModSystem
     {
-        private static bool MapsDisabled => !Main.dedServ && !Main.gameMenu && NPC.AnyNPCs(ModContent.NPCType<GoddessOfMemoryBoss>());
+        private static bool MapsDisabled => !Main.dedServ && !Main.gameMenu && GoddessOfMemoryArenaSystem.IsActive;
 
         public override void Load()
         {
             if (!Main.dedServ)
             {
-                On_Main.DoDraw += DrawDuringFight;
+                On_Main.DoDraw += DrawFrame;
                 On_Main.DrawMap += DrawMap;
                 On_Main.DrawInventory += DrawInventory;
             }
@@ -24,7 +23,7 @@ namespace StarsAbove.Systems
         {
             if (!Main.dedServ)
             {
-                On_Main.DoDraw -= DrawDuringFight;
+                On_Main.DoDraw -= DrawFrame;
                 On_Main.DrawMap -= DrawMap;
                 On_Main.DrawInventory -= DrawInventory;
             }
@@ -53,7 +52,7 @@ namespace StarsAbove.Systems
             triggers.MapAlphaDown = false;
         }
 
-        private void DrawDuringFight(On_Main.orig_DoDraw orig, Main self, GameTime gameTime)
+        private void DrawFrame(On_Main.orig_DoDraw orig, Main self, GameTime gameTime)
         {
             if (MapsDisabled)
             {

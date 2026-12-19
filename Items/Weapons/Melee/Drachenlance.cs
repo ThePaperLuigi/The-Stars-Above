@@ -36,7 +36,7 @@ namespace StarsAbove.Items.Weapons.Melee
 		}
 
 		public override void SetDefaults() {
-			Item.damage = 55;
+			Item.damage = 76;
 			Item.useStyle = ItemUseStyleID.Shoot;
 			Item.useAnimation = 25;
 			Item.useTime = 25;

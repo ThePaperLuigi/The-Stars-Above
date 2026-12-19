@@ -1,3 +1,4 @@
+using Microsoft.Xna.Framework;
 using StarsAbove.Buffs.GoddessOfMemory;
 using StarsAbove.NPCs.GoddessOfMemory;
 using Terraria;
@@ -9,44 +10,72 @@ namespace StarsAbove.Systems
 {
     public class GoddessOfMemoryPlayer : ModPlayer
     {
-        private bool pendingArenaSpawn;
+        private bool pendingRespawn;
 
-        public override void Load()
+        public override void OnRespawn()
         {
-            On_Player.Spawn += SpawnInArena;
-        }
-
-        public override void Unload()
-        {
-            On_Player.Spawn -= SpawnInArena;
-        }
-
-        private static void SpawnInArena(On_Player.orig_Spawn orig, Player player, PlayerSpawnContext context)
-        {
-            orig(player, context);
-
-            if (GoddessOfMemoryArenaSystem.IsActive && !player.dead)
+            bool multiplayerBossActive = Main.netMode != NetmodeID.SinglePlayer && NPC.AnyNPCs(ModContent.NPCType<GoddessOfMemoryBoss>());
+            pendingRespawn = Main.netMode != NetmodeID.MultiplayerClient && (multiplayerBossActive || GoddessOfMemoryArenaSystem.IsActive);
+            if (pendingRespawn)
             {
-                if (Main.netMode == NetmodeID.Server)
-                {
-                    player.GetModPlayer<GoddessOfMemoryPlayer>().pendingArenaSpawn = true;
-                }
-                else if (Main.netMode == NetmodeID.SinglePlayer)
-                {
-                    GoddessOfMemoryArenaSystem.TeleportPlayerToArena(player);
-                }
+                GoddessOfMemoryPlayerSystem.hasPendingRespawns = true;
+            }
+            if (multiplayerBossActive)
+            {
+                Player.AddBuff(ModContent.BuffType<Buffs.Invincibility>(), 5 * 60);
             }
         }
 
-        internal void CompleteArenaSpawn()
+        internal void CompleteRespawn()
         {
-            if (!pendingArenaSpawn)
+            if (!pendingRespawn)
             {
                 return;
             }
 
-            pendingArenaSpawn = false;
-            if (GoddessOfMemoryArenaSystem.IsActive && Player.active && !Player.dead)
+            pendingRespawn = false;
+            if (!Player.active || Player.dead)
+            {
+                return;
+            }
+
+            if (Main.netMode == NetmodeID.Server)
+            {
+                int bossIndex = NPC.FindFirstNPC(ModContent.NPCType<GoddessOfMemoryBoss>());
+                if (bossIndex >= 0 && bossIndex < Main.maxNPCs)
+                {
+                    NPC boss = Main.npc[bossIndex];
+                    Vector2 spawnCenter = boss.Center;
+                    float closestDistance = float.MaxValue;
+                    for (int i = 0; i < Main.maxPlayers; i++)
+                    {
+                        Player teammate = Main.player[i];
+                        if (!teammate.active || teammate.dead || teammate.ghost || teammate.whoAmI == Player.whoAmI ||
+                            !teammate.TryGetModPlayer(out GoddessOfMemoryPlayer teammateState) || teammateState.pendingRespawn)
+                        {
+                            continue;
+                        }
+
+                        if (teammate.whoAmI == boss.target)
+                        {
+                            spawnCenter = teammate.Center;
+                            break;
+                        }
+
+                        float distance = Vector2.DistanceSquared(teammate.Center, boss.Center);
+                        if (distance < closestDistance)
+                        {
+                            spawnCenter = teammate.Center;
+                            closestDistance = distance;
+                        }
+                    }
+
+                    GoddessOfMemoryArenaSystem.TeleportPlayer(Player, spawnCenter - Player.Size / 2f);
+                    return;
+                }
+            }
+
+            if (GoddessOfMemoryArenaSystem.IsActive)
             {
                 GoddessOfMemoryArenaSystem.TeleportPlayerToArena(Player);
             }
@@ -62,7 +91,7 @@ namespace StarsAbove.Systems
             if (Main.netMode != NetmodeID.MultiplayerClient)
             {
                 int bossIndex = NPC.FindFirstNPC(ModContent.NPCType<GoddessOfMemoryBoss>());
-                if (bossIndex >= 0 && Main.npc[bossIndex].ModNPC is GoddessOfMemoryBoss boss)
+                if (bossIndex >= 0 && bossIndex < Main.maxNPCs && Main.npc[bossIndex].ModNPC is GoddessOfMemoryBoss boss)
                 {
                     boss.CheckForPartyWipe();
                 }
@@ -133,16 +162,23 @@ namespace StarsAbove.Systems
 
     public class GoddessOfMemoryPlayerSystem : ModSystem
     {
+        internal static bool hasPendingRespawns;
+
         public override void PostUpdatePlayers()
         {
-            if (Main.netMode != NetmodeID.Server)
+            if (!hasPendingRespawns)
             {
                 return;
             }
 
+            hasPendingRespawns = false;
             for (int i = 0; i < Main.maxPlayers; i++)
             {
-                Main.player[i].GetModPlayer<GoddessOfMemoryPlayer>().CompleteArenaSpawn();
+                Player player = Main.player[i];
+                if (player.active && player.TryGetModPlayer(out GoddessOfMemoryPlayer respawningPlayer))
+                {
+                    respawningPlayer.CompleteRespawn();
+                }
             }
         }
     }

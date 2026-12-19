@@ -1,6 +1,8 @@
 ﻿
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
 using Terraria;
+using Terraria.GameContent;
 using Terraria.Graphics.Shaders;
 using Terraria.ModLoader;
 
@@ -122,6 +124,23 @@ namespace StarsAbove.Projectiles.Magic.AegisDriver
                 Projectile.rotation -= MathHelper.ToRadians(90f);
             }
 
+        }
+
+        public override bool PreDraw(ref Color lightColor)
+        {
+            Texture2D slash = ModContent.Request<Texture2D>("StarsAbove/Projectiles/Generics/StarsAboveSwordEffect").Value;
+            Rectangle frame = slash.Frame(1, 4);
+            float angle = Projectile.rotation - (Projectile.spriteDirection < 0 ? 3f * MathHelper.PiOver4 : MathHelper.PiOver4);
+            Vector2 origin = frame.Size() * 0.5f;
+            Vector2 bladeSize = TextureAssets.Projectile[Projectile.type].Value.Size();
+            Vector2 pivot = Projectile.position - Main.screenPosition + new Vector2(bladeSize.X * 0.5f, Projectile.height * 0.5f + Projectile.gfxOffY);
+            SpriteEffects effects = Projectile.spriteDirection < 0 ? SpriteEffects.FlipVertically : SpriteEffects.None;
+            float opacity = Utils.GetLerpValue(35f, 31f, Projectile.timeLeft, clamped: true) * Utils.GetLerpValue(0f, 4f, Projectile.timeLeft, clamped: true);
+            float scale = bladeSize.Length() / frame.Width * Projectile.scale;
+            Main.EntitySpriteDraw(slash, pivot, frame, new Color(176, 11, 11) * opacity, angle - Projectile.spriteDirection * MathHelper.PiOver4, origin, scale, effects, 0f);
+            Main.EntitySpriteDraw(slash, pivot, frame, new Color(234, 69, 69) * opacity * 0.3f, angle, origin, scale, effects, 0f);
+            Main.EntitySpriteDraw(slash, pivot, frame, new Color(255, 131, 131) * opacity * 0.5f, angle, origin, scale * 0.975f, effects, 0f);
+            return true;
         }
     }
 

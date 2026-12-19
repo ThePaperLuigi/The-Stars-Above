@@ -309,7 +309,7 @@ namespace StarsAbove.Systems
                     ThespianTeleport(npc);
                     break;
                 }
-                if (npc.active && npc.type == NPCType<PenthesileaBoss>() && Player.Distance(npc.Center) < 2000)
+                if (npc.active && npc.type == NPCType<PenthesileaArenaNPC>() && Player.Distance(npc.Center) < 2000)
                 {
 
                     PenthesileaTeleport(npc);
@@ -1091,8 +1091,8 @@ namespace StarsAbove.Systems
         {
             if (Player.whoAmI == Main.myPlayer)
             {
-                int halfWidth = PenthesileaBoss.arenaWidth / 2;
-                int halfHeight = PenthesileaBoss.arenaHeight / 2;
+                int halfWidth = PenthesileaArenaNPC.arenaWidth / 2;
+                int halfHeight = PenthesileaArenaNPC.arenaHeight / 2;
                 Vector2 newPosition = Player.position;
                 if (Player.position.X <= npc.Center.X - halfWidth)//Left wall
                 {

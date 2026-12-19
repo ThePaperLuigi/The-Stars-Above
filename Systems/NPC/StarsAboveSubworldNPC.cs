@@ -17,6 +17,7 @@ using StarsAbove.Items.Accessories;
 using System;
 using StarsAbove.Biomes;
 using StarsAbove.Items.Materials;
+using StarsAbove.Items.Memories.SecondStellarMemories;
 using StarsAbove.NPCs.OffworldNPCs.Caelum;
 using StarsAbove.Subworlds.ThirdRegion;
 using StarsAbove.Systems;
@@ -208,7 +209,17 @@ namespace StarsAbove.Systems
 
         public override void ModifyNPCLoot(NPC npc, NPCLoot npcLoot)
         {
-
+            if (npc.type == NPCType<NPCs.OffworldNPCs.AsteroidWormHead>()
+                || npc.type == NPCType<NPCs.OffworldNPCs.AstralCell>()
+                || npc.type == NPCType<NPCs.OffworldNPCs.DreamingCity.ParacausalEntity>()
+                || npc.type == NPCType<NPCs.OffworldNPCs.DreamingCity.ParacausalEnigma>()
+                || npc.type == NPCType<NPCs.OffworldNPCs.AmethystHeadpiercer>()
+                || npc.type == NPCType<NPCs.OffworldNPCs.AmethystSwordsinner>()
+                || npc.type == NPCType<Soulless>())
+            {
+                npcLoot.Add(ItemDropRule.Common(ItemType<FirstAndFinalSpark>(), 20, 1, 1));
+                npcLoot.Add(ItemDropRule.Common(ItemType<EtherealJudgement>(), 20, 1, 1));
+            }
         }
 
 

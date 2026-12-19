@@ -57,13 +57,22 @@ namespace StarsAbove.Projectiles.Bosses.Tsukiyomi
             }
             if (Projectile.timeLeft == 110)
             {
-                Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center.X, Projectile.Center.Y, Vector2.Zero.X, Vector2.Zero.Y, Mod.Find<ModProjectile>("PlanetSlashing").Type, damage * 2, 0, Main.myPlayer);
+                if (Main.netMode != NetmodeID.MultiplayerClient)
+                {
+                    Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center.X, Projectile.Center.Y, Vector2.Zero.X, Vector2.Zero.Y, Mod.Find<ModProjectile>("PlanetSlashing").Type, damage * 2, 0, Main.myPlayer);
+                }
                 SoundEngine.PlaySound(StarsAboveAudio.SFX_AmiyaSlash, Projectile.Center);
 
             }
             if (Projectile.timeLeft < 50)
             {
                 Projectile.frame = 1;
+                if (Main.netMode == NetmodeID.MultiplayerClient)
+                {
+                    Projectile.Kill();
+                    return;
+                }
+
                 Vector2 vector8 = new Vector2(Projectile.position.X + Projectile.width / 2, Projectile.position.Y + Projectile.height / 2);
 
                 Vector2 vel7 = new Vector2(0.5f, 0);

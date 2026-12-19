@@ -10,7 +10,7 @@ namespace StarsAbove.Systems
     public class GoddessOfMemoryEntrancePlayer : ModPlayer
     {
         private Vector2? phaseTwoCameraFocus;
-        private ulong? phaseTwoCameraReleaseTick;
+        private int phaseTwoCameraReleaseTimeLeft;
 
         public override void OnEnterWorld()
         {
@@ -33,22 +33,20 @@ namespace StarsAbove.Systems
             Vector2 screenCenter = new Vector2(Main.screenWidth, Main.screenHeight) * 0.5f;
             if (phaseTwoCameraFocus is Vector2 phaseTwoFocus)
             {
-                float phaseTwoRelease = phaseTwoCameraReleaseTick is ulong releaseTick
-                    ? MathHelper.SmoothStep(1f, 0f, (Main.GameUpdateCount - releaseTick) / (float)GoddessOfMemoryArenaSystem.ReleaseTicks)
-                    : 1f;
+                float phaseTwoRelease = MathHelper.SmoothStep(0f, 1f, phaseTwoCameraReleaseTimeLeft / (float)GoddessOfMemoryArenaSystem.ReleaseDuration);
                 Main.screenPosition = Vector2.Lerp(Main.screenPosition, phaseTwoFocus - screenCenter, phaseTwoRelease);
                 return;
             }
 
-            int elapsed = GoddessOfMemoryArenaSystem.ElapsedTicks;
+            int elapsed = GoddessOfMemoryArenaSystem.EntranceTimer;
             if (elapsed < 0)
             {
                 return;
             }
 
-            float focus = MathHelper.SmoothStep(0f, 1f, elapsed / (float)GoddessOfMemoryArenaSystem.FocusTicks);
-            int releaseElapsed = elapsed - GoddessOfMemoryArenaSystem.CameraReleaseTick;
-            float release = MathHelper.SmoothStep(1f, 0f, releaseElapsed / (float)GoddessOfMemoryArenaSystem.ReleaseTicks);
+            float focus = MathHelper.SmoothStep(0f, 1f, elapsed / (float)GoddessOfMemoryArenaSystem.FocusDuration);
+            int releaseElapsed = elapsed - GoddessOfMemoryArenaSystem.CameraReleaseTime;
+            float release = MathHelper.SmoothStep(1f, 0f, releaseElapsed / (float)GoddessOfMemoryArenaSystem.ReleaseDuration);
             Vector2 cameraTarget = GoddessOfMemoryArenaSystem.FocusPosition - screenCenter;
             Main.screenPosition = Vector2.Lerp(Main.screenPosition, cameraTarget, focus * release);
         }
@@ -60,14 +58,18 @@ namespace StarsAbove.Systems
                 return;
             }
 
+            if (phaseTwoCameraReleaseTimeLeft > 0)
+            {
+                phaseTwoCameraReleaseTimeLeft--;
+            }
             UpdatePhaseTwoCamera();
-            int fireworkElapsed = GoddessOfMemoryArenaSystem.ElapsedTicks - GoddessOfMemoryArenaSystem.FocusTicks;
-            if (fireworkElapsed < 0 || fireworkElapsed >= GoddessOfMemoryArenaSystem.FireworkTicks)
+            int fireworkElapsed = GoddessOfMemoryArenaSystem.EntranceTimer - GoddessOfMemoryArenaSystem.FocusDuration;
+            if (fireworkElapsed < 0 || fireworkElapsed >= GoddessOfMemoryArenaSystem.FireworkDuration)
             {
                 return;
             }
 
-            float progress = fireworkElapsed / (GoddessOfMemoryArenaSystem.FireworkTicks - 1f);
+            float progress = fireworkElapsed / (GoddessOfMemoryArenaSystem.FireworkDuration - 1f);
             int count = 1 + (int)(progress * 8f);
             float radius = MathHelper.Lerp(240f, 130f, progress);
             for (int i = 0; i < count; i++)
@@ -88,26 +90,22 @@ namespace StarsAbove.Systems
             }
 
             int bossIndex = NPC.FindFirstNPC(ModContent.NPCType<GoddessOfMemoryBoss>());
-            if (bossIndex >= 0 && Main.npc[bossIndex].ModNPC is GoddessOfMemoryBoss boss &&
-                (boss.IsCastingPhase2Transition || boss.Phase2TransitionCutsceneTicksRemaining > 0))
+            if (bossIndex >= 0 && bossIndex < Main.maxNPCs && Main.npc[bossIndex].ModNPC is GoddessOfMemoryBoss boss &&
+                (boss.IsCastingPhase2Transition || boss.Phase2TransitionCutsceneTimeLeft > 0))
             {
                 phaseTwoCameraFocus = boss.NPC.Center;
-                phaseTwoCameraReleaseTick = null;
+                phaseTwoCameraReleaseTimeLeft = GoddessOfMemoryArenaSystem.ReleaseDuration;
             }
-            else if (phaseTwoCameraFocus.HasValue)
+            else if (phaseTwoCameraReleaseTimeLeft == 0)
             {
-                phaseTwoCameraReleaseTick ??= Main.GameUpdateCount;
-                if (Main.GameUpdateCount - phaseTwoCameraReleaseTick.Value >= GoddessOfMemoryArenaSystem.ReleaseTicks)
-                {
-                    ResetPhaseTwoCamera();
-                }
+                phaseTwoCameraFocus = null;
             }
         }
 
         private void ResetPhaseTwoCamera()
         {
             phaseTwoCameraFocus = null;
-            phaseTwoCameraReleaseTick = null;
+            phaseTwoCameraReleaseTimeLeft = 0;
         }
     }
 }

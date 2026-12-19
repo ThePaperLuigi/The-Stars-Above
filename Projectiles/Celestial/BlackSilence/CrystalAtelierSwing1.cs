@@ -82,10 +82,10 @@ namespace StarsAbove.Projectiles.Celestial.BlackSilence
             }
             if (Projectile.frame >= 3)
             {
-                Projectile.alpha += 22;
+                Projectile.alpha += 32;
             }
 
-            if (++Projectile.frameCounter >= 5)
+            if (++Projectile.frameCounter >= 4)
             {
                 Projectile.frameCounter = 0;
                 if (Projectile.frame < 3)

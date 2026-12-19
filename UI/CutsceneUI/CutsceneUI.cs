@@ -11,8 +11,6 @@ namespace StarsAbove.UI.CutsceneUI
 {
     internal class CutsceneUI : UIState
 	{
-        private const int VideoPreparationTicks = 10;
-
         // ----- Variables -----
         private float _cutsceneIntroAlpha = 0;
         private float _cutsceneExitAlpha = 0;
@@ -64,7 +62,7 @@ namespace StarsAbove.UI.CutsceneUI
             _nalhaunCutsceneVideo.Width.Set(0f, 1f);
             _nalhaunCutsceneVideo.Height.Set(0f, 1f);
 
-            _tsukiCutsceneVideo = new UIVideo(Request<Video>("StarsAbove/Video/TsukiyomiBossCutscene")) { IntroColor = Color.White };
+            _tsukiCutsceneVideo = new UIVideo(Request<Video>("StarsAbove/Video/TsukiyomiBossCutscene")) { IntroColor = Color.White, StartSound = StarsAboveAudio.SFX_TsukiPhaseChange };
             _tsukiCutsceneVideo.Top.Set(0f, 0f);
             _tsukiCutsceneVideo.Left.Set(0f, 0f);
             _tsukiCutsceneVideo.Width.Set(0f, 1f);
@@ -168,14 +166,15 @@ namespace StarsAbove.UI.CutsceneUI
             }
 
             // Draw Black screen
-            if (BossPlayer.BlackAlpha > 0f)
+            float blackAlpha = Math.Max(BossPlayer.BlackAlpha, Main.LocalPlayer.GetModPlayer<LamentCutscenePlayer>().BlackAlpha);
+            if (blackAlpha > 0f)
             {
                 // Draw a complete black screen
                 spriteBatch.Draw(
                     TextureAssets.MagicPixel.Value,
                     dimensions.Position(),
                     new Rectangle(0, 0, (int)Math.Ceiling(dimensions.Width), (int)Math.Ceiling(dimensions.Height)),
-                    Color.Black * BossPlayer.BlackAlpha,
+                    Color.Black * blackAlpha,
                     0f,
                     Vector2.Zero,
                     1f,
@@ -255,27 +254,27 @@ namespace StarsAbove.UI.CutsceneUI
         private void UpdateGoddessOfMemoryCutscene()
         {
             int bossIndex = NPC.FindFirstNPC(NPCType<GoddessOfMemoryBoss>());
-            var boss = bossIndex >= 0 ? Main.npc[bossIndex].ModNPC as GoddessOfMemoryBoss : null;
+            var boss = bossIndex >= 0 && bossIndex < Main.maxNPCs ? Main.npc[bossIndex].ModNPC as GoddessOfMemoryBoss : null;
             UpdateGoddessOfMemoryIntroCutscene(boss);
             UpdateGoddessOfMemoryPhase2TransitionCutscene(boss);
         }
 
         private void UpdateGoddessOfMemoryIntroCutscene(GoddessOfMemoryBoss boss)
         {
-            int remainingTicks = boss?.IntroCutsceneTicksRemaining ?? 0;
-            if (remainingTicks <= 0)
+            int timeLeft = boss?.IntroCutsceneTimeLeft ?? 0;
+            if (timeLeft <= 0)
             {
                 ResetGoddessOfMemoryIntroCutscene();
                 return;
             }
 
             UIVideo video = _goddessOfMemoryIntroVideo;
-            int elapsedTicks = GoddessOfMemoryBoss.IntroCutsceneDuration - remainingTicks;
-            const int fadeTicks = GoddessOfMemoryBoss.CutsceneFadeTicks;
+            int cutsceneTimer = GoddessOfMemoryBoss.IntroCutsceneDuration - timeLeft;
+            const int fadeDuration = GoddessOfMemoryBoss.CutsceneFadeDuration;
             if (boss != _goddessOfMemoryCutsceneBoss)
             {
                 ResetGoddessOfMemoryIntroCutscene();
-                if (elapsedTicks >= fadeTicks)
+                if (cutsceneTimer >= fadeDuration)
                 {
                     return;
                 }
@@ -284,16 +283,16 @@ namespace StarsAbove.UI.CutsceneUI
                 _area.Append(video);
             }
 
-            if (remainingTicks <= fadeTicks || video.FinishedVideo || video.Parent == null)
+            if (timeLeft <= fadeDuration || video.FinishedVideo || video.Parent == null)
             {
                 RemoveGoddessOfMemoryVideo(video);
                 _goddessOfMemoryFadeColor = Color.Black;
-                _goddessOfMemoryFadeAlpha = MathHelper.Clamp(_goddessOfMemoryFadeAlpha - 1f / fadeTicks, 0f, 1f);
+                _goddessOfMemoryFadeAlpha = MathHelper.Clamp(_goddessOfMemoryFadeAlpha - 1f / fadeDuration, 0f, 1f);
             }
-            else if (elapsedTicks < fadeTicks && !video.PlaybackRequested)
+            else if (cutsceneTimer < fadeDuration && !video.PlaybackRequested)
             {
                 _goddessOfMemoryFadeColor = video.IntroColor;
-                _goddessOfMemoryFadeAlpha = MathHelper.Clamp(elapsedTicks / (float)fadeTicks, 0f, 1f);
+                _goddessOfMemoryFadeAlpha = MathHelper.Clamp(cutsceneTimer / (float)fadeDuration, 0f, 1f);
             }
             else
             {
@@ -306,13 +305,13 @@ namespace StarsAbove.UI.CutsceneUI
         private void UpdateGoddessOfMemoryPhase2TransitionCutscene(GoddessOfMemoryBoss boss)
         {
             UIVideo video = _goddessOfMemoryPhase2TransitionVideo;
-            const int fadeTicks = GoddessOfMemoryBoss.CutsceneFadeTicks;
+            const int fadeDuration = GoddessOfMemoryBoss.CutsceneFadeDuration;
             const int videoDuration = GoddessOfMemoryBoss.Phase2TransitionVideoDuration;
-            int remainingTicks = boss?.Phase2TransitionCutsceneTicksRemaining ?? 0;
-            if (remainingTicks <= 0)
+            int timeLeft = boss?.Phase2TransitionCutsceneTimeLeft ?? 0;
+            if (timeLeft <= 0)
             {
-                float ticksBeforeVideo = boss?.IsCastingPhase2Transition == true ? boss.AI_CastTimerMax - boss.AI_CastTimer : fadeTicks;
-                if (ticksBeforeVideo >= fadeTicks)
+                float timeUntilVideo = boss?.IsCastingPhase2Transition == true ? boss.AI_CastTimerMax - boss.AI_CastTimer : fadeDuration;
+                if (timeUntilVideo >= fadeDuration)
                 {
                     RemoveGoddessOfMemoryVideo(video);
                     _goddessOfMemoryPhase2TransitionFadeAlpha = 0f;
@@ -325,16 +324,16 @@ namespace StarsAbove.UI.CutsceneUI
                 }
 
                 _goddessOfMemoryPhase2TransitionFadeColor = Color.White;
-                _goddessOfMemoryPhase2TransitionFadeAlpha = MathHelper.Clamp(1f - ticksBeforeVideo / fadeTicks, 0f, 1f);
+                _goddessOfMemoryPhase2TransitionFadeAlpha = MathHelper.Clamp(1f - timeUntilVideo / fadeDuration, 0f, 1f);
                 return;
             }
 
-            int elapsedTicks = GoddessOfMemoryBoss.Phase2TransitionCutsceneDuration - remainingTicks;
-            if (elapsedTicks >= videoDuration)
+            int cutsceneTimer = GoddessOfMemoryBoss.Phase2TransitionCutsceneDuration - timeLeft;
+            if (cutsceneTimer >= videoDuration)
             {
                 RemoveGoddessOfMemoryVideo(video);
                 _goddessOfMemoryPhase2TransitionFadeColor = Color.Black;
-                _goddessOfMemoryPhase2TransitionFadeAlpha = remainingTicks / (float)fadeTicks;
+                _goddessOfMemoryPhase2TransitionFadeAlpha = timeLeft / (float)fadeDuration;
                 return;
             }
 
@@ -344,8 +343,8 @@ namespace StarsAbove.UI.CutsceneUI
             }
 
             video.PlaybackRequested = true;
-            float fadeFromWhite = 1f - elapsedTicks / (float)fadeTicks;
-            float fadeToBlack = 1f - (videoDuration - elapsedTicks) / (float)fadeTicks;
+            float fadeFromWhite = 1f - cutsceneTimer / (float)fadeDuration;
+            float fadeToBlack = 1f - (videoDuration - cutsceneTimer) / (float)fadeDuration;
             bool finishedVideo = video.FinishedVideo;
             _goddessOfMemoryPhase2TransitionFadeColor = finishedVideo || fadeToBlack > 0f ? Color.Black : Color.White;
             _goddessOfMemoryPhase2TransitionFadeAlpha = finishedVideo ? 1f : Math.Max(0f, Math.Max(fadeFromWhite, fadeToBlack));
@@ -443,7 +442,7 @@ namespace StarsAbove.UI.CutsceneUI
                 video.PlaybackRequested = true;
                 _area.Append(video);
             }
-            else if (progress is > 1 and <= VideoPreparationTicks && video.Parent == null)
+            else if (progress is > 1 and <= 10 && video.Parent == null)
             {
                 _area.Append(video);
             }

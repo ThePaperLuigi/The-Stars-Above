@@ -74,10 +74,10 @@ namespace StarsAbove.UI.StarfarerMenu
 		public static bool ShadesVisible;
 
 		private UIImageButton confirm;
-		private UIImageButton credits;
+        private UIImageButton secondStellar;
         private UIImageButton wiki;
+        private UIImageButton credits;
         private UIImageButton discord;
-        private UIImageButton patreon;
 
         private UIImageButton hairstyle;
 
@@ -151,23 +151,32 @@ namespace StarsAbove.UI.StarfarerMenu
 			confirm.OnMouseOver += ConfirmHover;
 			confirm.OnMouseOut += HoverOff;
 
-            credits = new UIImageButton(Request<Texture2D>("StarsAbove/UI/StarfarerMenu/Credits"));
-            credits.OnLeftClick += CreditsConfirm;
-            credits.Width.Set(70, 0f);
-            credits.Height.Set(52, 0f);
-            credits.Left.Set(490, 0f);
-            credits.Top.Set(420, 0f);
-            credits.OnMouseOver += CreditsHover;
-            credits.OnMouseOut += HoverOff;
+            secondStellar = new UIImageButton(Request<Texture2D>("StarsAbove/UI/StarfarerMenu/SecondStellarButton"));
+            secondStellar.OnLeftClick += SecondStellarConfirm;
+            secondStellar.Width.Set(70, 0f);
+            secondStellar.Height.Set(52, 0f);
+            secondStellar.Left.Set(512, 0f);
+            secondStellar.Top.Set(355, 0f);
+            secondStellar.OnMouseOver += SecondStellarHover;
+            secondStellar.OnMouseOut += HoverOff;
 
             wiki = new UIImageButton(Request<Texture2D>("StarsAbove/UI/StarfarerMenu/Wiki"));
             wiki.OnLeftClick += WikiConfirm;
             wiki.Width.Set(70, 0f);
             wiki.Height.Set(52, 0f);
             wiki.Left.Set(490, 0f);
-            wiki.Top.Set(370, 0f);
+            wiki.Top.Set(400, 0f);
             wiki.OnMouseOver += WikiHover;
             wiki.OnMouseOut += HoverOff;
+
+            credits = new UIImageButton(Request<Texture2D>("StarsAbove/UI/StarfarerMenu/Credits"));
+            credits.OnLeftClick += CreditsConfirm;
+            credits.Width.Set(70, 0f);
+            credits.Height.Set(52, 0f);
+            credits.Left.Set(490, 0f);
+            credits.Top.Set(445, 0f);
+            credits.OnMouseOver += CreditsHover;
+            credits.OnMouseOut += HoverOff;
 
             hairstyle = new UIImageButton(Request<Texture2D>("StarsAbove/UI/StarfarerMenu/HairstyleButton"));
             hairstyle.OnLeftClick += HairstyleConfirm;
@@ -183,19 +192,9 @@ namespace StarsAbove.UI.StarfarerMenu
             discord.Width.Set(70, 0f);
             discord.Height.Set(52, 0f);
             discord.Left.Set(490, 0f);
-            discord.Top.Set(470, 0f);
+            discord.Top.Set(490, 0f);
             discord.OnMouseOver += DiscordHover;
             discord.OnMouseOut += HoverOff;
-            
-
-            patreon = new UIImageButton(Request<Texture2D>("StarsAbove/UI/StarfarerMenu/Patreon"));
-            patreon.OnLeftClick += PatreonConfirm;
-            patreon.Width.Set(70, 0f);
-            patreon.Height.Set(52, 0f);
-            patreon.Left.Set(490, 0f);
-            patreon.Top.Set(470, 0f);
-            patreon.OnMouseOver += PatreonHover;
-            patreon.OnMouseOut += HoverOff;
 
             stellarNova = new UIImageButton(Request<Texture2D>("StarsAbove/UI/StarfarerMenu/StellarNova"));
 			stellarNova.OnLeftClick += StellarNovaConfirm;
@@ -408,10 +407,6 @@ namespace StarsAbove.UI.StarfarerMenu
 			area.Append(stellarArray);
 			area.Append(stellarNova);
 			area.Append(confirm);
-			area.Append(credits);
-            area.Append(wiki);
-            area.Append(patreon);
-            area.Append(discord);
 
             area.Append(text);
 			Append(area);
@@ -496,14 +491,14 @@ namespace StarsAbove.UI.StarfarerMenu
             //Open the discord link
             Utils.OpenToURL("https://discord.gg/kFURRZZszD");
         }
-        private void PatreonConfirm(UIMouseEvent evt, UIElement listeningElement)
+        private void SecondStellarConfirm(UIMouseEvent evt, UIElement listeningElement)
         {
             if (Main.LocalPlayer.GetModPlayer<StarsAbovePlayer>().chosenStarfarer == 0 || !Main.LocalPlayer.GetModPlayer<StarsAbovePlayer>().starfarerMenuActive)
                 return;
 
             //Open the patreon
             //https://starsabovemod.wiki.gg/
-            Utils.OpenToURL("https://patreon.com/starsabove");
+            Utils.OpenToURL("https://store.steampowered.com/app/3176850/Second_Stellar/?utm_source=mod_referrals&utm_medium=referral");
         }
         public static bool voicesDisabled;
         private void HairstyleConfirm(UIMouseEvent evt, UIElement listeningElement)
@@ -909,13 +904,13 @@ namespace StarsAbove.UI.StarfarerMenu
             // We can do stuff in here!
         }
 
-        private void PatreonHover(UIMouseEvent evt, UIElement listeningElement)
+        private void SecondStellarHover(UIMouseEvent evt, UIElement listeningElement)
         {
             if (Main.LocalPlayer.GetModPlayer<StarsAbovePlayer>().chosenStarfarer == 0 || !Main.LocalPlayer.GetModPlayer<StarsAbovePlayer>().starfarerMenuActive)
                 return;
             Main.LocalPlayer.GetModPlayer<StarsAbovePlayer>().starfarerMenuDialogueScrollNumber = 0;
             Main.LocalPlayer.GetModPlayer<StarsAbovePlayer>().starfarerMenuDialogueScrollTimer = 0;
-            Main.LocalPlayer.GetModPlayer<StarsAbovePlayer>().starfarerMenuDialogue = LangHelper.GetTextValue($"Common.Patreon");
+            Main.LocalPlayer.GetModPlayer<StarsAbovePlayer>().starfarerMenuDialogue = LangHelper.GetTextValue($"Common.SecondStellar");
 
 
             Main.LocalPlayer.GetModPlayer<StarsAbovePlayer>().textVisible = true;
@@ -2257,13 +2252,6 @@ namespace StarsAbove.UI.StarfarerMenu
 			{
 				Append(area);
 			}
-            //temp
-            wiki.Top.Set(355, 0f);
-            credits.Top.Set(400, 0f);
-            patreon.Top.Set(445, 0f);
-
-            discord.Top.Set(490, 0f);
-
 
             var modPlayer = Main.LocalPlayer.GetModPlayer<StarsAbovePlayer>();
 			var archivePlayer = Main.LocalPlayer.GetModPlayer<ArchivePlayer>();
@@ -2292,9 +2280,19 @@ namespace StarsAbove.UI.StarfarerMenu
 				BossDialogue.Remove();
 				WeaponDialogue.Remove();
 				VNDialogue.Remove();
+
+				area.Append(secondStellar);
+				area.Append(wiki);
+				area.Append(credits);
+				area.Append(discord);
 			}
 			else
 			{
+				secondStellar.Remove();
+				wiki.Remove();
+				credits.Remove();
+				discord.Remove();
+
 				//Append(area2);
 				area.Append(IdleDialogue);
 				area.Append(BossDialogue);

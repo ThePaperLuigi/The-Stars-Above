@@ -1,7 +1,6 @@
 using Microsoft.Xna.Framework;
 using StarsAbove.NPCs.GoddessOfMemory;
 using System;
-using System.IO;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -11,24 +10,17 @@ namespace StarsAbove.Projectiles.Bosses.GoddessOfMemory
 {
     public class EdictTriggerDonut : ModProjectile
     {
-        public const int MovementDelay = 30;
         public const float MoveSpeed = 1f;
         public const float TriggerOffset = 200f;
-        public const int Height = 1600;
-        public const int Lifetime = 3600;
 
         public int AttackIdentity = -1;
 
-        public int BossIndex => (int)Projectile.ai[0];
-
         protected virtual bool IsDonut => true;
-
-        public override string Texture => "StarsAbove/Projectiles/Bosses/GoddessOfMemory/BossConstellationAttackStar";
 
         public override void SetDefaults()
         {
             Projectile.width = 12;
-            Projectile.height = Height;
+            Projectile.height = 1600;
             Projectile.aiStyle = -1;
             Projectile.penetrate = -1;
             Projectile.friendly = false;
@@ -36,18 +28,7 @@ namespace StarsAbove.Projectiles.Bosses.GoddessOfMemory
             Projectile.tileCollide = false;
             Projectile.ignoreWater = true;
             Projectile.hide = true;
-            Projectile.timeLeft = Lifetime;
-            Projectile.netImportant = true;
-        }
-
-        public override void SendExtraAI(BinaryWriter writer)
-        {
-            writer.Write(AttackIdentity);
-        }
-
-        public override void ReceiveExtraAI(BinaryReader reader)
-        {
-            AttackIdentity = reader.ReadInt32();
+            Projectile.timeLeft = 3600;
         }
 
         public override bool ShouldUpdatePosition()
@@ -62,18 +43,8 @@ namespace StarsAbove.Projectiles.Bosses.GoddessOfMemory
 
         public override void AI()
         {
-            if (BossIndex < 0 || BossIndex >= Main.maxNPCs)
-            {
-                if (Main.netMode != NetmodeID.MultiplayerClient)
-                {
-                    Projectile.Kill();
-                }
-
-                return;
-            }
-
-            NPC boss = Main.npc[BossIndex];
-            if (!boss.active || boss.ModNPC is not GoddessOfMemoryBoss || boss.ai[0] == (float)ActionState.Dying)
+            int bossIndex = NPC.FindFirstNPC(ModContent.NPCType<GoddessOfMemoryBoss>());
+            if (bossIndex < 0 || bossIndex >= Main.maxNPCs || Main.npc[bossIndex].ai[0] == (float)ActionState.Dying)
             {
                 if (Main.netMode != NetmodeID.MultiplayerClient)
                 {
@@ -91,7 +62,7 @@ namespace StarsAbove.Projectiles.Bosses.GoddessOfMemory
             }
 
             bool reachedDestination = false;
-            if (Projectile.ai[2] >= MovementDelay)
+            if (Projectile.ai[2] >= 30)
             {
                 float distance = Projectile.ai[1] - Projectile.Center.X;
                 reachedDestination = Math.Abs(distance) <= MoveSpeed;
@@ -102,7 +73,7 @@ namespace StarsAbove.Projectiles.Bosses.GoddessOfMemory
             {
                 foreach (Projectile projectile in Main.projectile)
                 {
-                    if (projectile.active && projectile.ModProjectile is EdictMark mark && mark.BossIndex == BossIndex && mark.AttackIdentity == AttackIdentity && Projectile.Hitbox.Intersects(projectile.Hitbox))
+                    if (projectile.active && projectile.ModProjectile is EdictMark mark && mark.AttackIdentity == AttackIdentity && Projectile.Hitbox.Intersects(projectile.Hitbox))
                     {
                         mark.Activate(IsDonut);
                     }

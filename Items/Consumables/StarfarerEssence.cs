@@ -33,8 +33,7 @@ namespace StarsAbove.Items.Consumables
         }
         public override bool CanUseItem(Player player)
         {
-            //Temporary access anywhere
-            return !NPC.AnyNPCs(ModContent.NPCType<StarfarerBoss>()) && SubworldSystem.Current == null;// && player.InModBiome<NeonVeilBiome>();
+            return !NPC.AnyNPCs(ModContent.NPCType<StarfarerBoss>()) && SubworldSystem.Current == null && player.InModBiome<NeonVeilBiome>();
         }
 
         public override bool? UseItem(Player player)
@@ -43,7 +42,6 @@ namespace StarsAbove.Items.Consumables
             {
                 // If the player using the item is the client
                 // (explicitely excluded serverside here)
-
 
                 int type1 = ModContent.NPCType<StarfarerBoss>();
                 int type2 = ModContent.NPCType<StarfarerBossWallsNPC>();

@@ -56,8 +56,14 @@ namespace StarsAbove.Projectiles.Melee.SakuraVengeance
             //player.itemAnimation = 10;
             if (firstSpawn)
             {
-                Projectile.ai[1] = MathHelper.ToDegrees((float)Math.Atan2(Main.MouseWorld.Y - player.Center.Y, Main.MouseWorld.X - player.Center.X) + 30);
+                float aimAngle = (float)Math.Atan2(Main.MouseWorld.Y - player.Center.Y, Main.MouseWorld.X - player.Center.X);
+                Projectile.ai[1] = MathHelper.ToDegrees(aimAngle + 30);
                 //Projectile.ai[1] = 180;
+                if (Main.myPlayer == Projectile.owner)
+                {
+                    Projectile.NewProjectile(Projectile.GetSource_FromThis(), player.MountedCenter, aimAngle.ToRotationVector2(),
+                        ModContent.ProjectileType<SakuraVengeanceSlashEffect>(), 0, 0f, Projectile.owner, -1, Math.Max(1f, player.itemTimeMax * 0.9f), 1f);
+                }
                 firstSpawn = false;
             }
             //projectile.timeLeft = 10;

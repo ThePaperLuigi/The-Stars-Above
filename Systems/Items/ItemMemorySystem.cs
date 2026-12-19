@@ -110,6 +110,18 @@ namespace StarsAbove.Systems.Items
         public bool OutbackWrangler;
         public bool LonelyBand;
         public bool StrangeScrap;
+
+        public bool ScipionesPoint;
+        public bool FirstAndFinalSpark;
+        public bool RogueLastResort;
+        public bool MoonblossomAstrolabe;
+        public bool TimestruckHeart;
+        public bool VoxelliteTemplate;
+        public bool EtherealJudgement;
+        public bool SeveredRedThread;
+        public bool XenoniteFigurine;
+        public bool NomaiRelic;
+        public bool TriluneSilver;
         
         //Each weapon has a random tarot card effect assigned.
         public bool TarotCard;//100
@@ -231,7 +243,7 @@ namespace StarsAbove.Systems.Items
                     tag["M2"] = itemMemorySlot2;
 
                 }
-                if (itemMemorySlot2 != 0)
+                if (itemMemorySlot3 != 0)
                 {
                     tag["M3"] = itemMemorySlot3;
 
@@ -276,7 +288,7 @@ namespace StarsAbove.Systems.Items
         }
         public override bool? UseItem(Item item, Player player)
         {
-            var memories = GetActiveMemories(item, player);
+            var memories = player.GetModPlayer<ItemMemorySystemPlayer>().GetActiveMemories(item, this);
             if(memories.ChoiceGlasses && !player.HasBuff(BuffType<ChoiceGlassesLock>()) && player.GetModPlayer<StarsAbovePlayer>().inCombat > 0)
             {
                 player.AddBuff(BuffType<ChoiceGlassesLock>(), 60 * 60);
@@ -333,19 +345,34 @@ namespace StarsAbove.Systems.Items
             }
             return base.UseItem(item, player);
         }
+        public override float UseSpeedMultiplier(Item item, Player player)
+        {
+            var memories = player.GetModPlayer<ItemMemorySystemPlayer>().GetActiveMemories(item, this);
+            if (memories.ScipionesPoint && item.useTime > 10 && (item.damage > 0 || item.type == ItemType<LegendaryShield>()))
+            {
+                int reducedUseTime = Math.Max(10, item.useTime - 2);
+                return item.useTime / (reducedUseTime + 0.001f);
+            }
+            return base.UseSpeedMultiplier(item, player);
+        }
         public override void ModifyManaCost(Item item, Player player, ref float reduce, ref float mult)
         {
-            if (GetActiveMemories(item, player).LonelyBand && ItemsThatHaveMultiplayerEffects.Contains(item.type) && Main.netMode == NetmodeID.SinglePlayer)
+            var memories = player.GetModPlayer<ItemMemorySystemPlayer>().GetActiveMemories(item, this);
+            if (memories.LonelyBand && ItemsThatHaveMultiplayerEffects.Contains(item.type) && Main.netMode == NetmodeID.SinglePlayer)
             {
                 reduce -= 0.8f;
+            }
+            if (memories.TriluneSilver)
+            {
+                mult = 0;
             }
             base.ModifyManaCost(item, player, ref reduce, ref mult);
         }
         int dekuNutCD;
         public override void OnConsumeMana(Item item, Player player, int manaConsumed)
         {
-            var memories = GetActiveMemories(item, player);
-            if(memories.DekuNut)
+            var memories = player.GetModPlayer<ItemMemorySystemPlayer>().GetActiveMemories(item, this);
+            if(memories.DekuNut && manaConsumed > 0)
             {
                 if(memories.dekuNutCD <= 0)
                 {
@@ -361,7 +388,7 @@ namespace StarsAbove.Systems.Items
         public override void OnConsumeItem(Item item, Player player)
         {
             var modPlayer = player.GetModPlayer<ItemMemorySystemPlayer>();
-            if(item.healLife > 0 && modPlayer.GetHeldMemories()?.AetherBarrel == true)
+            if(item.healLife > 0 && modPlayer.GetActiveMemories(player.HeldItem)?.AetherBarrel == true)
             {
                 modPlayer.powderCharges = 2;
             }
@@ -371,7 +398,7 @@ namespace StarsAbove.Systems.Items
         }
         public override void ModifyShootStats(Item item, Player player, ref Vector2 position, ref Vector2 velocity, ref int type, ref int damage, ref float knockback)
         {
-            var memories = GetActiveMemories(item, player);
+            var memories = player.GetModPlayer<ItemMemorySystemPlayer>().GetActiveMemories(item, this);
             if(memories.ChronalDecelerator)
             {
                 velocity *= 2f;
@@ -393,13 +420,6 @@ namespace StarsAbove.Systems.Items
                 UpdateMemories(item, player);
                 player.GetModPlayer<ItemMemorySystemPlayer>().EquippedShieldMemories = this;
             }
-        }
-
-        private ItemMemorySystem GetActiveMemories(Item item, Player player)
-        {
-            return item == player.HeldItem
-                ? player.GetModPlayer<ItemMemorySystemPlayer>().EquippedShieldMemories ?? this
-                : this;
         }
 
         private void UpdateMemories(Item item, Player player)
@@ -439,6 +459,11 @@ namespace StarsAbove.Systems.Items
             if (NetheriteBar)
             {
                 player.statDefense += 4;
+            }
+            if (VoxelliteTemplate && (player.HeldItem.damage > 0 || player.HeldItem.type == ItemType<LegendaryShield>()))
+            {
+                player.maxMinions += 1;
+                player.GetDamage(DamageClass.Generic) *= 0.85f;
             }
             if (MercenaryAuracite)
             {
@@ -487,6 +512,18 @@ namespace StarsAbove.Systems.Items
             modPlayer.OutbackWrangler = OutbackWrangler;
             modPlayer.LonelyBand = LonelyBand;
             modPlayer.StrangeScrap = StrangeScrap;
+
+            modPlayer.ScipionesPoint = ScipionesPoint;
+            modPlayer.FirstAndFinalSpark = FirstAndFinalSpark;
+            modPlayer.RogueLastResort = RogueLastResort;
+            modPlayer.MoonblossomAstrolabe = MoonblossomAstrolabe;
+            modPlayer.TimestruckHeart = TimestruckHeart;
+            modPlayer.VoxelliteTemplate = VoxelliteTemplate;
+            modPlayer.EtherealJudgement = EtherealJudgement;
+            modPlayer.SeveredRedThread = SeveredRedThread;
+            modPlayer.XenoniteFigurine = XenoniteFigurine;
+            modPlayer.NomaiRelic = NomaiRelic;
+            modPlayer.TriluneSilver = TriluneSilver;
 
             modPlayer.BlackLightbulb = BlackLightbulb;//30
 
@@ -828,6 +865,18 @@ namespace StarsAbove.Systems.Items
             LonelyBand = false;
             StrangeScrap = false;
 
+            ScipionesPoint = false;
+            FirstAndFinalSpark = false;
+            RogueLastResort = false;
+            MoonblossomAstrolabe = false;
+            TimestruckHeart = false;
+            VoxelliteTemplate = false;
+            EtherealJudgement = false;
+            SeveredRedThread = false;
+            XenoniteFigurine = false;
+            NomaiRelic = false;
+            TriluneSilver = false;
+
             BlackLightbulb = false;//30
 
 
@@ -929,6 +978,17 @@ namespace StarsAbove.Systems.Items
             //SetMemory(slot, 42, "Aeonseal", ref Aeonseal, item, player);
             SetMemory(slot, 43, "GarridineGadget", ref GarridineGadget, item, player);
 
+            SetMemory(slot, 44, "ScipionesPoint", ref ScipionesPoint, item, player);
+            SetMemory(slot, 45, "FirstAndFinalSpark", ref FirstAndFinalSpark, item, player);
+            SetMemory(slot, 46, "RogueLastResort", ref RogueLastResort, item, player);
+            SetMemory(slot, 47, "MoonblossomAstrolabe", ref MoonblossomAstrolabe, item, player);
+            SetMemory(slot, 48, "TimestruckHeart", ref TimestruckHeart, item, player);
+            SetMemory(slot, 49, "VoxelliteTemplate", ref VoxelliteTemplate, item, player);
+            SetMemory(slot, 50, "EtherealJudgement", ref EtherealJudgement, item, player);
+            SetMemory(slot, 51, "SeveredRedThread", ref SeveredRedThread, item, player);
+            SetMemory(slot, 52, "XenoniteFigurine", ref XenoniteFigurine, item, player);
+            SetMemory(slot, 53, "NomaiRelic", ref NomaiRelic, item, player);
+            SetMemory(slot, 54, "TriluneSilver", ref TriluneSilver, item, player);
 
             SetMemory(slot, 301, "RangedSigil", ref RangedSigil, item, player);
             SetMemory(slot, 302, "MagicSigil", ref MagicSigil, item, player);
@@ -1241,6 +1301,18 @@ namespace StarsAbove.Systems.Items
         public bool LonelyBand;//
         public bool StrangeScrap;//
 
+        public bool ScipionesPoint;
+        public bool FirstAndFinalSpark;
+        public bool RogueLastResort;
+        public bool MoonblossomAstrolabe;
+        public bool TimestruckHeart;
+        public bool VoxelliteTemplate;
+        public bool EtherealJudgement;
+        public bool SeveredRedThread;
+        public bool XenoniteFigurine;
+        public bool NomaiRelic;
+        public bool TriluneSilver;
+
         public bool GarridineGadget;//30
 
 
@@ -1263,27 +1335,21 @@ namespace StarsAbove.Systems.Items
 
         public override void ModifyWeaponDamage(Item item, ref StatModifier damage)
         {
-            ItemMemorySystem memories;
-            if (item == Player.HeldItem)
-            {
-                memories = GetHeldMemories();
-            }
-            else
-            {
-                item.TryGetGlobalItem(out memories);
-            }
-            memories?.ApplyWeaponDamage(item, Player, ref damage);
+            GetActiveMemories(item)?.ApplyWeaponDamage(item, Player, ref damage);
         }
 
-        internal ItemMemorySystem GetHeldMemories()
+        internal ItemMemorySystem GetActiveMemories(Item item, ItemMemorySystem memories = null)
         {
-            if (EquippedShieldMemories != null)
+            if (item == Player.HeldItem && EquippedShieldMemories != null)
             {
                 return EquippedShieldMemories;
             }
 
-            Item heldItem = Player.HeldItem;
-            return !heldItem.IsAir && heldItem.TryGetGlobalItem(out ItemMemorySystem memories) ? memories : null;
+            if (memories == null && !item.IsAir)
+            {
+                item.TryGetGlobalItem(out memories);
+            }
+            return memories;
         }
 
         public float cooldownMod;
@@ -1295,16 +1361,21 @@ namespace StarsAbove.Systems.Items
         public int crystalshot;
         public int strangeScrapPriceCopper;
         public int wranglerCrits;
+        internal bool severedRedThreadHit;
+        public int severedRedThreadMaxLifeLoss;
+        private int SaikaiMaxHPLoss;
         public int aeonsealPath = -1;
 
         public override void SaveData(TagCompound tag)
         {
             tag["aeonsealPath"] = aeonsealPath;
+            tag["severedRedThreadMaxLifeLoss"] = severedRedThreadMaxLifeLoss;
         }
        
         public override void LoadData(TagCompound tag)
         {
             aeonsealPath = tag.GetInt("aeonsealPath");
+            severedRedThreadMaxLifeLoss = tag.GetInt("severedRedThreadMaxLifeLoss");
 
         }
         
@@ -1484,6 +1555,17 @@ namespace StarsAbove.Systems.Items
                     Projectile.NewProjectile(Player.GetSource_ItemUse(Player.HeldItem), Player.Center.X, Player.Center.Y, target.X, target.Y, ProjectileType<GarridineGadgetRound>(), Player.GetWeaponDamage(Player.HeldItem), 0, Player.whoAmI);
 
                 }
+                if (RogueLastResort && !Player.HasBuff(BuffType<RogueLastResortCooldown>()) && !Player.HasBuff(BuffType<RogueLastResortBuff>()) && Player.statLife > Player.statLifeMax2 * 0.2f)
+                {
+                    Player.statLife -= (int)(Player.statLifeMax2 * 0.2f);
+                    Player.AddBuff(BuffType<RogueLastResortBuff>(), int.MaxValue);
+                    Player.AddBuff(BuffType<RogueLastResortCooldown>(), (int)((60 * 12) * 1f - cooldownMod));
+                }
+                if (TimestruckHeart && !Player.HasBuff(BuffType<TimestruckHeartCooldown>()))
+                {
+                    Player.AddBuff(BuffType<TimestruckFocus>(), 60 * 5);
+                    Player.AddBuff(BuffType<TimestruckHeartCooldown>(), (int)((60 * 8) * 1f - cooldownMod));
+                }
             }
             base.ProcessTriggers(triggersSet);
         }
@@ -1501,11 +1583,23 @@ namespace StarsAbove.Systems.Items
         }
         public override void PostUpdateEquips()
         {
-            GetHeldMemories()?.ApplyPlayerEffects(Player);
+            GetActiveMemories(Player.HeldItem)?.ApplyPlayerEffects(Player);
             if (!Rageblade || Player.GetModPlayer<StarsAbovePlayer>().inCombat <= 0)
             {
                 ragebladeStacks = 0;
             }
+        }
+        public override void PostUpdateMiscEffects()
+        {
+            SaikaiMaxHPLoss = Math.Min(severedRedThreadMaxLifeLoss, Math.Max(0, Player.statLifeMax2 - 1));
+            Player.statLifeMax2 -= SaikaiMaxHPLoss;
+        }
+        public override void Kill(double damage, int hitDirection, bool pvp, PlayerDeathReason damageSource)
+        {
+            Player.statLifeMax2 += SaikaiMaxHPLoss;
+            SaikaiMaxHPLoss = 0;
+            severedRedThreadMaxLifeLoss = 0;
+            SeveredRedThread = false;
         }
         public override void PostUpdateRunSpeeds()
         {
@@ -1520,9 +1614,65 @@ namespace StarsAbove.Systems.Items
         public float MercenaryCritChance = 0f;
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
+            if (damageDone > 0 && Player.HasBuff(BuffType<TimestruckFocus>()))
+            {
+                Player.ClearBuff(BuffType<TimestruckFocus>());
+                if (target.active && target.life > 0)
+                {
+                    NPC.HitInfo extraHit = hit;
+                    extraHit.Damage = Math.Max(1, damageDone / 2);
+                    extraHit.InstantKill = false;
+                    extraHit.Knockback = 0f;
+                    target.StrikeNPC(extraHit);
+                    if (Main.netMode == NetmodeID.MultiplayerClient)
+                    {
+                        NetMessage.SendStrikeNPC(target, extraHit);
+                    }
+                }
+            }
             if (!target.active)
             {
                 OnKillNPC(target);
+            }
+            if (FirstAndFinalSpark)
+            {
+                target.AddBuff(BuffID.OnFire, 120);
+            }
+            if (EtherealJudgement && hit.Crit)
+            {
+                target.AddBuff(BuffID.Ichor, 180);
+            }
+            if (severedRedThreadHit && damageDone > 0 && !hit.InstantKill)
+            {
+                severedRedThreadMaxLifeLoss++;
+                SaikaiMaxHPLoss++;
+                Player.statLifeMax2--;
+                Player.statLife = Math.Min(Player.statLife, Player.statLifeMax2);
+            }
+            severedRedThreadHit = false;
+            if (XenoniteFigurine && hit.Crit)
+            {
+                var modPlayer = Player.GetModPlayer<StarsAbovePlayer>();
+                if (modPlayer.novaGauge >= modPlayer.trueNovaGaugeMax * 0.8f && modPlayer.novaGauge < modPlayer.trueNovaGaugeMax)
+                {
+                    modPlayer.novaGauge = Math.Min(modPlayer.trueNovaGaugeMax, modPlayer.novaGauge + 1);
+                    modPlayer.novaGaugeChangeAlpha = 1f;
+                    modPlayer.novaGaugeChangeAlphaSlow = 1f;
+                }
+            }
+            if (NomaiRelic && Player.statLife < 100)
+            {
+                Player.Heal(1);
+            }
+            if (damageDone > 0 && Player.HasBuff(BuffType<RogueLastResortBuff>()))
+            {
+                Player.Heal(damageDone);
+                Player.ClearBuff(BuffType<RogueLastResortBuff>());
+            }
+            if (MoonblossomAstrolabe && !Player.HasBuff(BuffType<MoonblossomAstrolabeCooldown>()) && Main.myPlayer == Player.whoAmI)
+            {
+                Player.AddBuff(BuffType<MoonblossomAstrolabeCooldown>(), (int)((60 * 6) * 1f - cooldownMod));
+                Projectile.NewProjectile(Player.GetSource_OnHit(target), target.Center.X, target.Center.Y - 400f, target.velocity.X, 20f, ProjectileID.Starfury, damageDone, 0, Player.whoAmI, 0f, target.Center.Y);
             }
             
             if (BlackLightbulb && !target.boss && hit.Crit && target.lifeMax < 500)
@@ -1676,8 +1826,18 @@ namespace StarsAbove.Systems.Items
                 strangeScrapPriceCopper += 10;
             }
         }
+        public override void ModifyHitNPCWithItem(Item item, NPC target, ref NPC.HitModifiers modifiers)
+        {
+            if (SeveredRedThread && Player.statLifeMax2 >= 50 &&
+                (!Player.HasBuff(BuffType<AstarteDriver>()) || target.HasBuff(BuffType<AstarteDriverEnemyCooldown>())))
+            {
+                severedRedThreadHit = true;
+                modifiers.FinalDamage *= 1.5f;
+            }
+        }
         public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers)
         {
+            severedRedThreadHit = false;
             if (Aeonseal && aeonsealPath == 0)
             {
                 modifiers.CritDamage += 0.12f;
@@ -1860,6 +2020,18 @@ namespace StarsAbove.Systems.Items
             OutbackWrangler = false;
             LonelyBand = false;
             StrangeScrap = false;
+
+            ScipionesPoint = false;
+            FirstAndFinalSpark = false;
+            RogueLastResort = false;
+            MoonblossomAstrolabe = false;
+            TimestruckHeart = false;
+            VoxelliteTemplate = false;
+            EtherealJudgement = false;
+            SeveredRedThread = false;
+            XenoniteFigurine = false;
+            NomaiRelic = false;
+            TriluneSilver = false;
 
             //Each weapon has a random tarot card effect assigned.
             TarotCard = false;//100

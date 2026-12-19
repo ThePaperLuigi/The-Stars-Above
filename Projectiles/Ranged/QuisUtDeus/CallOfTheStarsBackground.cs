@@ -151,7 +151,8 @@ namespace StarsAbove.Projectiles.Ranged.QuisUtDeus
             
 
             Main.spriteBatch.End();
-            Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, SamplerState.LinearClamp, DepthStencilState.Default, RasterizerState.CullNone, null, Main.UIScaleMatrix);
+            // MiscEffect samples VPOS in framebuffer pixels, so its world-space mask must use the game-view transform.
+            Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, SamplerState.LinearClamp, DepthStencilState.None, Main.Rasterizer, null, Main.GameViewMatrix.TransformationMatrix);
 
 			
 			var Texture = Mod.Assets.Request<Texture2D>("Effects/QuisUtDeusBackground");
@@ -191,7 +192,7 @@ namespace StarsAbove.Projectiles.Ranged.QuisUtDeus
 
             //This applies to everything, so we end the batch again so things go back to normal.
             Main.spriteBatch.End();
-            Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, SamplerState.LinearClamp, DepthStencilState.Default, RasterizerState.CullNone, null, Main.UIScaleMatrix);
+            Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, Main.GameViewMatrix.TransformationMatrix);
 
             
             return false;

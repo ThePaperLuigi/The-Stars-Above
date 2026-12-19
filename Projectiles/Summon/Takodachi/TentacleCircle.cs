@@ -70,9 +70,10 @@ namespace StarsAbove.Projectiles.Summon.Takodachi
                 int type = Main.rand.Next(new int[] { ProjectileType<Tentacle1>(), ProjectileType<Tentacle2>(), ProjectileType<Tentacle3>() });
                 tentacleAttack = true;
 
-                int index = Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center.X, Projectile.Center.Y, (float)(Math.Cos(Projectile.rotation) * Speed), (float)(Math.Sin(Projectile.rotation) * Speed), type, Projectile.damage, 2f, player.whoAmI, Projectile.rotation + MathHelper.ToRadians(90f));
+                int index = Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center.X, Projectile.Center.Y, (float)(Math.Cos(Projectile.rotation) * Speed), (float)(Math.Sin(Projectile.rotation) * Speed), type, Projectile.originalDamage, 2f, player.whoAmI, Projectile.rotation + MathHelper.ToRadians(90f));
 
-                Main.projectile[index].originalDamage = Projectile.damage;
+                Main.projectile[index].originalDamage = Projectile.originalDamage;
+                Main.projectile[index].DamageType = Projectile.DamageType;
                 for (int d = 0; d < 16; d++)
                 {
                     float Speed2 = Main.rand.NextFloat(2, 5);  //projectile speed

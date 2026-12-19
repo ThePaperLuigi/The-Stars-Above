@@ -10,13 +10,6 @@ namespace StarsAbove.Projectiles.Bosses.GoddessOfMemory
 {
     public class BossHammerOfRecognitionMark : ModProjectile
     {
-        public const int ThrowInterval = 3;
-        private const float MarkerRadius = 50f;
-
-        public int BossIndex => (int)Projectile.ai[0];
-
-        public override string Texture => "StarsAbove/Projectiles/Bosses/GoddessOfMemory/HammerOfRecognition";
-
         public override void SetDefaults()
         {
             Projectile.width = 1;
@@ -29,7 +22,6 @@ namespace StarsAbove.Projectiles.Bosses.GoddessOfMemory
             Projectile.ignoreWater = true;
             Projectile.hide = true;
             Projectile.timeLeft = 2;
-            Projectile.netImportant = true;
         }
 
         public override bool ShouldUpdatePosition()
@@ -45,7 +37,10 @@ namespace StarsAbove.Projectiles.Bosses.GoddessOfMemory
         public override void AI()
         {
             Projectile.timeLeft = 2;
-            if (BossIndex < 0 || BossIndex >= Main.maxNPCs)
+            int bossIndex = NPC.FindFirstNPC(ModContent.NPCType<GoddessOfMemoryBoss>());
+            NPC boss = bossIndex >= 0 && bossIndex < Main.maxNPCs ? Main.npc[bossIndex] : null;
+            if (boss == null || boss.ai[0] == (float)ActionState.Dying ||
+                Main.netMode != NetmodeID.MultiplayerClient && Projectile.localAI[1] == 0f && boss.ai[0] != (float)ActionState.Casting)
             {
                 if (Main.netMode != NetmodeID.MultiplayerClient)
                 {
@@ -55,24 +50,12 @@ namespace StarsAbove.Projectiles.Bosses.GoddessOfMemory
                 return;
             }
 
-            NPC boss = Main.npc[BossIndex];
-            if (!boss.active || boss.ModNPC is not GoddessOfMemoryBoss || boss.ai[0] == (float)ActionState.Dying ||
-                Projectile.ai[1] == 0f && boss.ai[0] != (float)ActionState.Casting)
+            if (Projectile.localAI[1] > 0f && Main.netMode != NetmodeID.MultiplayerClient)
             {
-                if (Main.netMode != NetmodeID.MultiplayerClient)
+                Projectile.localAI[1]--;
+                if (Projectile.localAI[1] == 0f)
                 {
-                    Projectile.Kill();
-                }
-
-                return;
-            }
-
-            if (Projectile.ai[1] > 0f && Main.netMode != NetmodeID.MultiplayerClient)
-            {
-                Projectile.ai[1]--;
-                if (Projectile.ai[1] == 0f)
-                {
-                    Launch((int)Projectile.ai[2]);
+                    Launch(boss, (int)Projectile.localAI[2]);
                     return;
                 }
             }
@@ -94,7 +77,7 @@ namespace StarsAbove.Projectiles.Bosses.GoddessOfMemory
 
             for (int i = 0; i < 40; i++)
             {
-                Vector2 position = Projectile.Center + (MathHelper.TwoPi * i / 40f).ToRotationVector2() * MarkerRadius;
+                Vector2 position = Projectile.Center + (MathHelper.TwoPi * i / 40f).ToRotationVector2() * 50f;
                 Dust dust = Dust.NewDustPerfect(position, DustID.GemRuby, Vector2.Zero, 0, Color.White, 0.7f);
                 dust.noGravity = true;
                 dust.noLight = false;
@@ -103,41 +86,22 @@ namespace StarsAbove.Projectiles.Bosses.GoddessOfMemory
 
         public void QueueLaunch(int damage, int delay)
         {
-            if (Main.netMode == NetmodeID.MultiplayerClient || !Projectile.active || Projectile.ai[1] > 0f)
+            if (Main.netMode == NetmodeID.MultiplayerClient || !Projectile.active || Projectile.localAI[1] > 0f)
             {
                 return;
             }
 
-            Projectile.ai[1] = delay + 1f;
-            Projectile.ai[2] = damage;
-            Projectile.netUpdate = true;
+            Projectile.localAI[1] = delay + 1f;
+            Projectile.localAI[2] = damage;
         }
 
-        private void Launch(int damage)
+        private void Launch(NPC boss, int damage)
         {
-            if (Main.netMode == NetmodeID.MultiplayerClient || !Projectile.active)
-            {
-                return;
-            }
-
-            if (BossIndex < 0 || BossIndex >= Main.maxNPCs)
-            {
-                Projectile.Kill();
-                return;
-            }
-
-            NPC boss = Main.npc[BossIndex];
-            if (!boss.active || boss.ModNPC is not GoddessOfMemoryBoss goddessOfMemory || boss.ai[0] == (float)ActionState.Dying)
-            {
-                Projectile.Kill();
-                return;
-            }
-
-            int projectileIndex = Projectile.NewProjectile(Projectile.GetSource_FromAI(), boss.Center, Vector2.Zero,
-                ModContent.ProjectileType<BossHammerOfRecognition>(), damage, 0f, Main.myPlayer, BossIndex, Projectile.Center.X, Projectile.Center.Y);
+            int projectileIndex = Projectile.NewProjectile(Projectile.GetSource_FromThis(), boss.Center, Vector2.Zero,
+                ModContent.ProjectileType<BossHammerOfRecognition>(), damage, 0f, Main.myPlayer, 0f, Projectile.Center.X, Projectile.Center.Y);
             if (projectileIndex >= 0 && projectileIndex < Main.maxProjectiles)
             {
-                goddessOfMemory.RegisterHammerOfRecognition(Main.projectile[projectileIndex].identity);
+                ((GoddessOfMemoryBoss)boss.ModNPC).RegisterHammerOfRecognition(Main.projectile[projectileIndex].identity);
             }
 
             Projectile.Kill();

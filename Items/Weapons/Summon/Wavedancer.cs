@@ -23,7 +23,7 @@ namespace StarsAbove.Items.Weapons.Summon
 
 		public override void SetDefaults()
 		{
-			Item.damage = 12;           //The damage of your weapon
+			Item.damage = 7;           //The damage of your weapon
 			Item.DamageType = DamageClass.Summon;          //Is your weapon a melee weapon?
 			Item.width = 68;            //Weapon's texture's width
 			Item.height = 68;           //Weapon's texture's height
@@ -62,7 +62,10 @@ namespace StarsAbove.Items.Weapons.Summon
 			player.AddBuff(BuffType<WavedancerBuff>(), 10);
 			if (player.ownedProjectileCounts[ProjectileType<WavedancerSummon>()] < 1)
 			{
-				Projectile.NewProjectile(player.GetSource_ItemUse(player.HeldItem), player.position.X, player.position.Y, 0, 0, ProjectileType<WavedancerSummon>(), player.GetWeaponDamage(Item) * 2, 4, player.whoAmI, 0f);
+				StarsAboveGlobalItem.ApplyWeaponDamage(Item, player, out int originalDamage, out DamageClass damageType);
+				int index = Projectile.NewProjectile(player.GetSource_ItemUse(player.HeldItem), player.position.X, player.position.Y, 0, 0, ProjectileType<WavedancerSummon>(), originalDamage, 4, player.whoAmI, 0f);
+				Main.projectile[index].originalDamage = originalDamage;
+				Main.projectile[index].DamageType = damageType;
 
 			}
 			if (player.altFunctionUse == 2)

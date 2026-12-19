@@ -27,7 +27,7 @@ namespace StarsAbove.Items.Weapons.Other
 		}
 
 		public override void SetDefaults() {
-			Item.damage = 29;
+			Item.damage = 14;
 			Item.DamageType = ModContent.GetInstance<Systems.PsychomentDamageClass>();
 			Item.width = 40;
 			Item.height = 20;
@@ -84,7 +84,7 @@ namespace StarsAbove.Items.Weapons.Other
 				if (curse < 7)
 				{
 					Item.crit = curse * 10;//No += for variables, just modifier
-					Item.damage = 12 + curse * 5;
+					Item.damage = 6 + curse * 5;
 				}
 
 				for (int l = 0; l < Main.projectile.Length; l++)

@@ -51,7 +51,7 @@ namespace StarsAbove.Items.Weapons.Melee
             }
             else
             {
-                Item.damage = 155;
+                Item.damage = 365;
             }
 
             Item.DamageType = DamageClass.Melee;

@@ -1,14 +1,14 @@
 using Microsoft.Xna.Framework;
 using System;
+using Terraria.Graphics.Renderers;
 using Terraria.Graphics.Shaders;
 using Terraria.ID;
-using Terraria.Localization;
 using Terraria;
 using Terraria.ModLoader;
 using static Terraria.ModLoader.ModContent;
 
 using Terraria.Audio;
-using Terraria.Chat;
+using Terraria.GameContent;
 using Terraria.GameContent.Bestiary;
 using Terraria.GameContent.ItemDropRules;
 using Conditions = Terraria.GameContent.ItemDropRules.Conditions;
@@ -48,7 +48,6 @@ namespace StarsAbove.NPCs.AttackLibrary
 {
     public class AttackLibrary
 	{
-		public static bool disableBossVoiceLines = true;
 		private static int edictAttackIdentity;
 
 		// Here we define an enum we will use with the State slot. Using an ai slot as a means to store "state" can simplify things greatly. Think flowchart.
@@ -1439,7 +1438,7 @@ namespace StarsAbove.NPCs.AttackLibrary
 
 				#region attack
 				//Sprite animation. Easier to work with, because it's not tied to the main sprite sheet.
-				if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.Nalhaun_RuinationIsCome, npc.Center);
+				//SoundEngine.PlaySound(StarsAboveAudio.Nalhaun_RuinationIsCome, npc.Center);
 				Main.LocalPlayer.GetModPlayer<StarsAbovePlayer>().screenShakeTimerGlobal = -80;
 
 
@@ -1558,7 +1557,7 @@ namespace StarsAbove.NPCs.AttackLibrary
 				{
 					if (Main.netMode != NetmodeID.Server) { Main.NewText(LangHelper.GetTextValue($"CombatText.Nalhaun.Feint"), 241, 255, 180); }
 
-					if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.Nalhaun_Fools, npc.Center);
+					//SoundEngine.PlaySound(StarsAboveAudio.Nalhaun_Fools, npc.Center);
 					
 				}
 
@@ -1574,7 +1573,7 @@ namespace StarsAbove.NPCs.AttackLibrary
 
 				#region attack
 				//Sprite animation. Easier to work with, because it's not tied to the main sprite sheet.
-				//if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.Nalhaun_RuinationIsCome, npc.Center);
+				//SoundEngine.PlaySound(StarsAboveAudio.Nalhaun_RuinationIsCome, npc.Center);
 
 
 
@@ -2028,8 +2027,8 @@ namespace StarsAbove.NPCs.AttackLibrary
 			}
 			if (npc.ai[0] == (float)ActionState.Casting && npc.localAI[3] >= npc.ai[3])//If this attack is called again (which means the cast finished)
 			{
-				if(npc.type == ModContent.NPCType<NalhaunBoss>() || npc.type == ModContent.NPCType<NalhaunBossPhase2>())
-				if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.Nalhaun_TheHeartsOfMen, npc.Center);
+				//if(npc.type == ModContent.NPCType<NalhaunBoss>() || npc.type == ModContent.NPCType<NalhaunBossPhase2>())
+				//SoundEngine.PlaySound(StarsAboveAudio.Nalhaun_TheHeartsOfMen, npc.Center);
 
 				#region attack
 				//Sprite animation. Easier to work with, because it's not tied to the main sprite sheet.
@@ -2218,8 +2217,8 @@ namespace StarsAbove.NPCs.AttackLibrary
                 #region attack
                 //Sprite animation. Easier to work with, because it's not tied to the main sprite sheet.
                 //Projectile.NewProjectile(npc.GetSource_FromAI(), npc.Center.X, npc.Center.Y, 0, 0, ModContent.ProjectileType<VagrantSpearSprite>(), 30, 0, Main.myPlayer);
-                if (npc.type == ModContent.NPCType<NalhaunBoss>() || npc.type == ModContent.NPCType<NalhaunBossPhase2>())
-                    if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.Nalhaun_ComeShowMeMore, npc.Center);
+                //if (npc.type == ModContent.NPCType<NalhaunBoss>() || npc.type == ModContent.NPCType<NalhaunBossPhase2>())
+                    //SoundEngine.PlaySound(StarsAboveAudio.Nalhaun_ComeShowMeMore, npc.Center);
 
 				if (Main.netMode != NetmodeID.MultiplayerClient)
 				{
@@ -2568,7 +2567,7 @@ namespace StarsAbove.NPCs.AttackLibrary
 				if (Main.netMode != NetmodeID.MultiplayerClient)
 				{
 					SoundEngine.PlaySound(StarsAboveAudio.SFX_prototokiaActive, npc.Center);
-					if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.Nalhaun_EscapeIsNotSoEasilyGranted, npc.Center);
+					//SoundEngine.PlaySound(StarsAboveAudio.Nalhaun_EscapeIsNotSoEasilyGranted, npc.Center);
 
 					Projectile.NewProjectile(npc.GetSource_FromAI(), npc.Center.X, npc.Center.Y, 0, 0, ModContent.ProjectileType<NalhaunCastSprite>(), 0, 0, Main.myPlayer, 230);
 
@@ -2584,7 +2583,7 @@ namespace StarsAbove.NPCs.AttackLibrary
 			}
 			if (npc.ai[0] == (float)ActionState.Casting && npc.localAI[3] >= npc.ai[3])//If this attack is called again (which means the cast finished)
 			{
-				//if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.Nalhaun_Fools, npc.Center);
+				//SoundEngine.PlaySound(StarsAboveAudio.Nalhaun_Fools, npc.Center);
 
 				#region attack
 				//Sprite animation. Easier to work with, because it's not tied to the main sprite sheet.
@@ -2644,7 +2643,7 @@ namespace StarsAbove.NPCs.AttackLibrary
 				if (Main.netMode != NetmodeID.MultiplayerClient)
 				{
 					SoundEngine.PlaySound(StarsAboveAudio.SFX_prototokiaActive, npc.Center);
-					if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.Nalhaun_EscapeIsNotSoEasilyGranted, npc.Center);
+					//SoundEngine.PlaySound(StarsAboveAudio.Nalhaun_EscapeIsNotSoEasilyGranted, npc.Center);
 
 					Projectile.NewProjectile(npc.GetSource_FromAI(), npc.Center.X, npc.Center.Y, 0, 0, ModContent.ProjectileType<NalhaunCastSprite>(), 0, 0, Main.myPlayer, 230);
 
@@ -2660,7 +2659,7 @@ namespace StarsAbove.NPCs.AttackLibrary
 			}
 			if (npc.ai[0] == (float)ActionState.Casting && npc.localAI[3] >= npc.ai[3])//If this attack is called again (which means the cast finished)
 			{
-				//if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.Nalhaun_Fools, npc.Center);
+				//SoundEngine.PlaySound(StarsAboveAudio.Nalhaun_Fools, npc.Center);
 
 				#region attack
 				//Sprite animation. Easier to work with, because it's not tied to the main sprite sheet.
@@ -2720,7 +2719,7 @@ namespace StarsAbove.NPCs.AttackLibrary
 				if (Main.netMode != NetmodeID.MultiplayerClient)
 				{
 					SoundEngine.PlaySound(StarsAboveAudio.SFX_prototokiaActive, npc.Center);
-					//if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.Nalhaun_EscapeIsNotSoEasilyGranted, npc.Center);
+					//SoundEngine.PlaySound(StarsAboveAudio.Nalhaun_EscapeIsNotSoEasilyGranted, npc.Center);
 
 					Projectile.NewProjectile(npc.GetSource_FromAI(), npc.Center.X, npc.Center.Y, 0, 0, ModContent.ProjectileType<NalhaunCastSprite>(), 0, 0, Main.myPlayer, 120);
 
@@ -2736,7 +2735,7 @@ namespace StarsAbove.NPCs.AttackLibrary
 			}
 			if (npc.ai[0] == (float)ActionState.Casting && npc.localAI[3] >= npc.ai[3])//If this attack is called again (which means the cast finished)
 			{
-				//if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.Nalhaun_Fools, npc.Center);
+				//SoundEngine.PlaySound(StarsAboveAudio.Nalhaun_Fools, npc.Center);
 
 				#region attack
 				//Sprite animation. Easier to work with, because it's not tied to the main sprite sheet.
@@ -2795,7 +2794,7 @@ namespace StarsAbove.NPCs.AttackLibrary
 				if (Main.netMode != NetmodeID.MultiplayerClient)
 				{
 					SoundEngine.PlaySound(StarsAboveAudio.SFX_prototokiaActive, npc.Center);
-					if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.Nalhaun_EscapeIsNotSoEasilyGranted, npc.Center);
+					//SoundEngine.PlaySound(StarsAboveAudio.Nalhaun_EscapeIsNotSoEasilyGranted, npc.Center);
 
 					//10 less
 					Projectile.NewProjectile(npc.GetSource_FromAI(), npc.Center.X, npc.Center.Y, 0, 0, ModContent.ProjectileType<NalhaunCastSprite>(), 0, 0, Main.myPlayer, 230);
@@ -2812,7 +2811,7 @@ namespace StarsAbove.NPCs.AttackLibrary
 			}
 			if (npc.ai[0] == (float)ActionState.Casting && npc.localAI[3] >= npc.ai[3])//If this attack is called again (which means the cast finished)
 			{
-				//if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.Nalhaun_Fools, npc.Center);
+				//SoundEngine.PlaySound(StarsAboveAudio.Nalhaun_Fools, npc.Center);
 
 				#region attack
 				//Sprite animation. Easier to work with, because it's not tied to the main sprite sheet.
@@ -2874,7 +2873,7 @@ namespace StarsAbove.NPCs.AttackLibrary
 				if (Main.netMode != NetmodeID.MultiplayerClient)
 				{
 					SoundEngine.PlaySound(StarsAboveAudio.SFX_prototokiaActive, npc.Center);
-					if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.Nalhaun_EscapeIsNotSoEasilyGranted, npc.Center);
+					//SoundEngine.PlaySound(StarsAboveAudio.Nalhaun_EscapeIsNotSoEasilyGranted, npc.Center);
 
 					//10 less
 					Projectile.NewProjectile(npc.GetSource_FromAI(), npc.Center.X, npc.Center.Y, 0, 0, ModContent.ProjectileType<NalhaunCastSprite>(), 0, 0, Main.myPlayer, 230);
@@ -2891,7 +2890,7 @@ namespace StarsAbove.NPCs.AttackLibrary
 			}
 			if (npc.ai[0] == (float)ActionState.Casting && npc.localAI[3] >= npc.ai[3])//If this attack is called again (which means the cast finished)
 			{
-				//if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.Nalhaun_Fools, npc.Center);
+				//SoundEngine.PlaySound(StarsAboveAudio.Nalhaun_Fools, npc.Center);
 
 				#region attack
 				//Sprite animation. Easier to work with, because it's not tied to the main sprite sheet.
@@ -2953,7 +2952,7 @@ namespace StarsAbove.NPCs.AttackLibrary
 				if (Main.netMode != NetmodeID.MultiplayerClient)
 				{
 					SoundEngine.PlaySound(StarsAboveAudio.SFX_prototokiaActive, npc.Center);
-					//if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.Nalhaun_EscapeIsNotSoEasilyGranted, npc.Center);
+					//SoundEngine.PlaySound(StarsAboveAudio.Nalhaun_EscapeIsNotSoEasilyGranted, npc.Center);
 
 					Projectile.NewProjectile(npc.GetSource_FromAI(), npc.Center.X, npc.Center.Y, 0, 0, ModContent.ProjectileType<NalhaunCastSprite>(), 0, 0, Main.myPlayer, 120);
 
@@ -2969,7 +2968,7 @@ namespace StarsAbove.NPCs.AttackLibrary
 			}
 			if (npc.ai[0] == (float)ActionState.Casting && npc.localAI[3] >= npc.ai[3])//If this attack is called again (which means the cast finished)
 			{
-				//if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.Nalhaun_Fools, npc.Center);
+				//SoundEngine.PlaySound(StarsAboveAudio.Nalhaun_Fools, npc.Center);
 
 				#region attack
 				//Sprite animation. Easier to work with, because it's not tied to the main sprite sheet.
@@ -3030,7 +3029,7 @@ namespace StarsAbove.NPCs.AttackLibrary
 				if (Main.netMode != NetmodeID.MultiplayerClient)
 				{
 					//SoundEngine.PlaySound(StarsAboveAudio.SFX_prototokiaActive, npc.Center);
-					if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.Nalhaun_PityDisplay, npc.Center);
+					//SoundEngine.PlaySound(StarsAboveAudio.Nalhaun_PityDisplay, npc.Center);
 
 					//10 less
 					Projectile.NewProjectile(npc.GetSource_FromAI(), npc.Center.X, npc.Center.Y, 0, 0, ModContent.ProjectileType<NalhaunCastSprite>(), 0, 0, Main.myPlayer, 240);
@@ -3047,7 +3046,7 @@ namespace StarsAbove.NPCs.AttackLibrary
 			}
 			if (npc.ai[0] == (float)ActionState.Casting && npc.localAI[3] >= npc.ai[3])//If this attack is called again (which means the cast finished)
 			{
-				//if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.Nalhaun_Fools, npc.Center);
+				//SoundEngine.PlaySound(StarsAboveAudio.Nalhaun_Fools, npc.Center);
 
 				#region attack
 				//Sprite animation. Easier to work with, because it's not tied to the main sprite sheet.
@@ -3129,7 +3128,7 @@ namespace StarsAbove.NPCs.AttackLibrary
 				if (Main.netMode != NetmodeID.MultiplayerClient)
 				{
 					//SoundEngine.PlaySound(StarsAboveAudio.SFX_prototokiaActive, npc.Center);
-					if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.Nalhaun_PityDisplay, npc.Center);
+					//SoundEngine.PlaySound(StarsAboveAudio.Nalhaun_PityDisplay, npc.Center);
 
 					//10 less
 					Projectile.NewProjectile(npc.GetSource_FromAI(), npc.Center.X, npc.Center.Y, 0, 0, ModContent.ProjectileType<NalhaunCastSprite>(), 0, 0, Main.myPlayer, 120);
@@ -3146,7 +3145,7 @@ namespace StarsAbove.NPCs.AttackLibrary
 			}
 			if (npc.ai[0] == (float)ActionState.Casting && npc.localAI[3] >= npc.ai[3])//If this attack is called again (which means the cast finished)
 			{
-				//if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.Nalhaun_Fools, npc.Center);
+				//SoundEngine.PlaySound(StarsAboveAudio.Nalhaun_Fools, npc.Center);
 
 				#region attack
 				//Sprite animation. Easier to work with, because it's not tied to the main sprite sheet.
@@ -3228,7 +3227,7 @@ namespace StarsAbove.NPCs.AttackLibrary
 				if (Main.netMode != NetmodeID.MultiplayerClient)
 				{
 					//SoundEngine.PlaySound(StarsAboveAudio.SFX_prototokiaActive, npc.Center);
-					if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.Nalhaun_PityDisplay, npc.Center);
+					//SoundEngine.PlaySound(StarsAboveAudio.Nalhaun_PityDisplay, npc.Center);
 
 					//10 less
 					Projectile.NewProjectile(npc.GetSource_FromAI(), npc.Center.X, npc.Center.Y, 0, 0, ModContent.ProjectileType<NalhaunCastSprite>(), 0, 0, Main.myPlayer, 240);
@@ -3245,7 +3244,7 @@ namespace StarsAbove.NPCs.AttackLibrary
 			}
 			if (npc.ai[0] == (float)ActionState.Casting && npc.localAI[3] >= npc.ai[3])//If this attack is called again (which means the cast finished)
 			{
-				//if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.Nalhaun_Fools, npc.Center);
+				//SoundEngine.PlaySound(StarsAboveAudio.Nalhaun_Fools, npc.Center);
 
 				#region attack
 				//Sprite animation. Easier to work with, because it's not tied to the main sprite sheet.
@@ -3328,7 +3327,7 @@ namespace StarsAbove.NPCs.AttackLibrary
 				if (Main.netMode != NetmodeID.MultiplayerClient)
 				{
 					//SoundEngine.PlaySound(StarsAboveAudio.SFX_prototokiaActive, npc.Center);
-					if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.Nalhaun_PityDisplay, npc.Center);
+					//SoundEngine.PlaySound(StarsAboveAudio.Nalhaun_PityDisplay, npc.Center);
 
 					//10 less
 					Projectile.NewProjectile(npc.GetSource_FromAI(), npc.Center.X, npc.Center.Y, 0, 0, ModContent.ProjectileType<NalhaunCastSprite>(), 0, 0, Main.myPlayer, 240);
@@ -3345,7 +3344,7 @@ namespace StarsAbove.NPCs.AttackLibrary
 			}
 			if (npc.ai[0] == (float)ActionState.Casting && npc.localAI[3] >= npc.ai[3])//If this attack is called again (which means the cast finished)
 			{
-				//if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.Nalhaun_Fools, npc.Center);
+				//SoundEngine.PlaySound(StarsAboveAudio.Nalhaun_Fools, npc.Center);
 
 				#region attack
 				//Sprite animation. Easier to work with, because it's not tied to the main sprite sheet.
@@ -3423,7 +3422,7 @@ namespace StarsAbove.NPCs.AttackLibrary
 				npc.netUpdate = true;//NetUpdate for good measure.
 									 //The NPC will recieve the message when this code is run: "Oh, I'm casting."
 									 //Then it will think "I'm going to wait the cast time, then ask the Library what to do next."
-				if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.Nalhaun_PityDisplay, npc.Center);
+				//SoundEngine.PlaySound(StarsAboveAudio.Nalhaun_PityDisplay, npc.Center);
 
 				if (Main.netMode != NetmodeID.MultiplayerClient)
 				{
@@ -3444,7 +3443,7 @@ namespace StarsAbove.NPCs.AttackLibrary
 			}
 			if (npc.ai[0] == (float)ActionState.Casting && npc.localAI[3] >= npc.ai[3])//If this attack is called again (which means the cast finished)
 			{
-				//if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.Nalhaun_Fools, npc.Center);
+				//SoundEngine.PlaySound(StarsAboveAudio.Nalhaun_Fools, npc.Center);
 
 				#region attack
 				//Sprite animation. Easier to work with, because it's not tied to the main sprite sheet.
@@ -3522,7 +3521,7 @@ namespace StarsAbove.NPCs.AttackLibrary
 				npc.netUpdate = true;//NetUpdate for good measure.
 									 //The NPC will recieve the message when this code is run: "Oh, I'm casting."
 									 //Then it will think "I'm going to wait the cast time, then ask the Library what to do next."
-				if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.Nalhaun_PityDisplay, npc.Center);
+				//SoundEngine.PlaySound(StarsAboveAudio.Nalhaun_PityDisplay, npc.Center);
 
 				if (Main.netMode != NetmodeID.MultiplayerClient)
 				{
@@ -3543,7 +3542,7 @@ namespace StarsAbove.NPCs.AttackLibrary
 			}
 			if (npc.ai[0] == (float)ActionState.Casting && npc.localAI[3] >= npc.ai[3])//If this attack is called again (which means the cast finished)
 			{
-				//if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.Nalhaun_Fools, npc.Center);
+				//SoundEngine.PlaySound(StarsAboveAudio.Nalhaun_Fools, npc.Center);
 
 				#region attack
 				//Sprite animation. Easier to work with, because it's not tied to the main sprite sheet.
@@ -3718,7 +3717,7 @@ namespace StarsAbove.NPCs.AttackLibrary
 				npc.netUpdate = true;//NetUpdate for good measure.
 									 //The NPC will recieve the message when this code is run: "Oh, I'm casting."
 									 //Then it will think "I'm going to wait the cast time, then ask the Library what to do next."
-				if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.Nalhaun_WereYouExpectingRust, npc.Center);
+				//SoundEngine.PlaySound(StarsAboveAudio.Nalhaun_WereYouExpectingRust, npc.Center);
 				SoundEngine.PlaySound(SoundID.DD2_BookStaffCast, npc.Center);
 
 				if (Main.netMode != NetmodeID.MultiplayerClient)
@@ -3807,7 +3806,7 @@ namespace StarsAbove.NPCs.AttackLibrary
 				npc.netUpdate = true;//NetUpdate for good measure.
 									 //The NPC will recieve the message when this code is run: "Oh, I'm casting."
 									 //Then it will think "I'm going to wait the cast time, then ask the Library what to do next."
-				if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.Nalhaun_MyDefenses, npc.Center);
+				//SoundEngine.PlaySound(StarsAboveAudio.Nalhaun_MyDefenses, npc.Center);
 				SoundEngine.PlaySound(SoundID.DD2_BookStaffCast, npc.Center);
 
 				if (Main.netMode != NetmodeID.MultiplayerClient)
@@ -3898,7 +3897,7 @@ namespace StarsAbove.NPCs.AttackLibrary
 				npc.netUpdate = true;//NetUpdate for good measure.
 									 //The NPC will recieve the message when this code is run: "Oh, I'm casting."
 									 //Then it will think "I'm going to wait the cast time, then ask the Library what to do next."
-				if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.Nalhaun_MyDefenses, npc.Center);
+				//SoundEngine.PlaySound(StarsAboveAudio.Nalhaun_MyDefenses, npc.Center);
 				SoundEngine.PlaySound(SoundID.DD2_BookStaffCast, npc.Center);
 
 				if (Main.netMode != NetmodeID.MultiplayerClient)
@@ -4000,7 +3999,7 @@ namespace StarsAbove.NPCs.AttackLibrary
 				npc.netUpdate = true;//NetUpdate for good measure.
 									 //The NPC will recieve the message when this code is run: "Oh, I'm casting."
 									 //Then it will think "I'm going to wait the cast time, then ask the Library what to do next."
-				if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.Nalhaun_AndNowTheScalesWillTip, npc.Center);
+				//SoundEngine.PlaySound(StarsAboveAudio.Nalhaun_AndNowTheScalesWillTip, npc.Center);
 				SoundEngine.PlaySound(StarsAboveAudio.SFX_prototokiaActive, npc.Center);
 				if (Main.netMode != NetmodeID.MultiplayerClient)
 				{
@@ -4071,8 +4070,8 @@ namespace StarsAbove.NPCs.AttackLibrary
                                      //The NPC will recieve the message when this code is run: "Oh, I'm casting."
                                      //Then it will think "I'm going to wait the cast time, then ask the Library what to do next."
 
-                if (npc.type == ModContent.NPCType<NalhaunBoss>() || npc.type == ModContent.NPCType<NalhaunBossPhase2>())
-                    if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.Nalhaun_TheGodsWillNotBeWatching, npc.Center);
+                //if (npc.type == ModContent.NPCType<NalhaunBoss>() || npc.type == ModContent.NPCType<NalhaunBossPhase2>())
+                    //SoundEngine.PlaySound(StarsAboveAudio.Nalhaun_TheGodsWillNotBeWatching, npc.Center);
 				SoundEngine.PlaySound(StarsAboveAudio.SFX_EnterDarkness, npc.Center);
 				if (Main.netMode != NetmodeID.MultiplayerClient)
 				{
@@ -4196,7 +4195,7 @@ namespace StarsAbove.NPCs.AttackLibrary
 				npc.netUpdate = true;//NetUpdate for good measure.
 									 //The NPC will recieve the message when this code is run: "Oh, I'm casting."
 									 //Then it will think "I'm going to wait the cast time, then ask the Library what to do next."
-				if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.Nalhaun_TheGodsWillNotBeWatching, npc.Center);
+				//SoundEngine.PlaySound(StarsAboveAudio.Nalhaun_TheGodsWillNotBeWatching, npc.Center);
 				SoundEngine.PlaySound(StarsAboveAudio.SFX_EnterDarkness, npc.Center);
 				if (Main.netMode != NetmodeID.MultiplayerClient)
 				{
@@ -4341,12 +4340,12 @@ namespace StarsAbove.NPCs.AttackLibrary
                                      //The NPC will recieve the message when this code is run: "Oh, I'm casting."
                                      //Then it will think "I'm going to wait the cast time, then ask the Library what to do next."
                 SoundEngine.PlaySound(SoundID.DD2_BookStaffCast, npc.Center);
-                if (npc.type == ModContent.NPCType<ArbitrationBoss>())
-                {
-                    if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.Arbitration_Voice, npc.Center);
+                //if (npc.type == ModContent.NPCType<ArbitrationBoss>())
+                //{
+                    //SoundEngine.PlaySound(StarsAboveAudio.Arbitration_Voice, npc.Center);
 
 
-                }
+                //}
                 if (Main.netMode != NetmodeID.MultiplayerClient)
                 {
 
@@ -4596,12 +4595,12 @@ namespace StarsAbove.NPCs.AttackLibrary
                                      //The NPC will recieve the message when this code is run: "Oh, I'm casting."
                                      //Then it will think "I'm going to wait the cast time, then ask the Library what to do next."
                 SoundEngine.PlaySound(SoundID.DD2_BookStaffCast, npc.Center);
-                if (npc.type == ModContent.NPCType<ArbitrationBoss>())
-                {
-                    if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.Arbitration_Voice, npc.Center);
+                //if (npc.type == ModContent.NPCType<ArbitrationBoss>())
+                //{
+                    //SoundEngine.PlaySound(StarsAboveAudio.Arbitration_Voice, npc.Center);
 
 
-                }
+                //}
                 if (Main.netMode != NetmodeID.MultiplayerClient)
                 {
 
@@ -4678,12 +4677,12 @@ namespace StarsAbove.NPCs.AttackLibrary
                                      //The NPC will recieve the message when this code is run: "Oh, I'm casting."
                                      //Then it will think "I'm going to wait the cast time, then ask the Library what to do next."
                 SoundEngine.PlaySound(SoundID.DD2_BookStaffCast, npc.Center);
-                if (npc.type == ModContent.NPCType<ArbitrationBoss>())
-                {
-                    if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.Arbitration_Voice, npc.Center);
+                //if (npc.type == ModContent.NPCType<ArbitrationBoss>())
+                //{
+                    //SoundEngine.PlaySound(StarsAboveAudio.Arbitration_Voice, npc.Center);
 
 
-                }
+                //}
                 if (Main.netMode != NetmodeID.MultiplayerClient)
                 {
 
@@ -5409,12 +5408,12 @@ namespace StarsAbove.NPCs.AttackLibrary
                                      //The NPC will recieve the message when this code is run: "Oh, I'm casting."
                                      //Then it will think "I'm going to wait the cast time, then ask the Library what to do next."
 
-                if (npc.type == ModContent.NPCType<ArbitrationBoss>())
-                {
-                    if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.Arbitration_Voice, npc.Center);
+                //if (npc.type == ModContent.NPCType<ArbitrationBoss>())
+                //{
+                    //SoundEngine.PlaySound(StarsAboveAudio.Arbitration_Voice, npc.Center);
 
 
-                }
+                //}
                 float Speed = 30f;  //projectile speed
                 Vector2 StartPosition = new Vector2(npc.Center.X, npc.Center.Y);
                 int damage = npc.damage;  //projectile damage
@@ -5518,12 +5517,12 @@ namespace StarsAbove.NPCs.AttackLibrary
                                      //The NPC will recieve the message when this code is run: "Oh, I'm casting."
                                      //Then it will think "I'm going to wait the cast time, then ask the Library what to do next."
 
-                if (npc.type == ModContent.NPCType<ArbitrationBoss>())
-                {
-                    if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.Arbitration_Voice, npc.Center);
+                //if (npc.type == ModContent.NPCType<ArbitrationBoss>())
+                //{
+                    //SoundEngine.PlaySound(StarsAboveAudio.Arbitration_Voice, npc.Center);
 
 
-                }
+                //}
                 float Speed = 30f;  //projectile speed
                 Vector2 StartPosition = new Vector2(npc.Center.X, npc.Center.Y);
                 int damage = npc.damage;  //projectile damage
@@ -5632,12 +5631,12 @@ namespace StarsAbove.NPCs.AttackLibrary
                 npc.netUpdate = true;//NetUpdate for good measure.
                                      //The NPC will recieve the message when this code is run: "Oh, I'm casting."
                                      //Then it will think "I'm going to wait the cast time, then ask the Library what to do next."
-                if (npc.type == ModContent.NPCType<ArbitrationBoss>())
-                {
-                    if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.Arbitration_Voice, npc.Center);
+                //if (npc.type == ModContent.NPCType<ArbitrationBoss>())
+                //{
+                    //SoundEngine.PlaySound(StarsAboveAudio.Arbitration_Voice, npc.Center);
 
 
-                }
+                //}
 
 
                 return;
@@ -5796,12 +5795,12 @@ namespace StarsAbove.NPCs.AttackLibrary
                                      //The NPC will recieve the message when this code is run: "Oh, I'm casting."
                                      //Then it will think "I'm going to wait the cast time, then ask the Library what to do next."
 
-                if (npc.type == ModContent.NPCType<StarfarerBoss>())
-                {
-                    //if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.Arbitration_Voice, npc.Center);
+                //if (npc.type == ModContent.NPCType<StarfarerBoss>())
+                //{
+                    //SoundEngine.PlaySound(StarsAboveAudio.Arbitration_Voice, npc.Center);
 
 
-                }
+                //}
                 float Speed = 30f;  //projectile speed
                 Vector2 StartPosition = new Vector2(npc.Center.X, npc.Center.Y);
                 int damage = npc.damage;  //projectile damage
@@ -6410,7 +6409,7 @@ namespace StarsAbove.NPCs.AttackLibrary
 
 				if (Main.netMode != NetmodeID.MultiplayerClient)
 				{
-					//if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.Nalhaun_TheGodsWillNotBeWatching, npc.Center);
+					//SoundEngine.PlaySound(StarsAboveAudio.Nalhaun_TheGodsWillNotBeWatching, npc.Center);
 					//SoundEngine.PlaySound(StarsAboveAudio.SFX_EnterDarkness, npc.Center);
 
 					int type = ProjectileType<NalhaunExplosionIndicator>();
@@ -7059,7 +7058,7 @@ namespace StarsAbove.NPCs.AttackLibrary
 
 				if (Main.netMode != NetmodeID.MultiplayerClient)
 				{
-					//if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.Nalhaun_TheGodsWillNotBeWatching, npc.Center);
+					//SoundEngine.PlaySound(StarsAboveAudio.Nalhaun_TheGodsWillNotBeWatching, npc.Center);
 					//SoundEngine.PlaySound(StarsAboveAudio.SFX_EnterDarkness, npc.Center);
 
 					int type = ProjectileType<PolluxDiamondDust>();
@@ -7140,7 +7139,7 @@ namespace StarsAbove.NPCs.AttackLibrary
 				if (Main.netMode != NetmodeID.MultiplayerClient)
 				{
 					
-					//if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.Tsukiyomi_KeyOfTheKingsLaw, npc.Center);
+					//SoundEngine.PlaySound(StarsAboveAudio.Tsukiyomi_KeyOfTheKingsLaw, npc.Center);
 
 
 
@@ -7230,7 +7229,7 @@ namespace StarsAbove.NPCs.AttackLibrary
 				if (Main.netMode != NetmodeID.MultiplayerClient)
 				{
 
-					//if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.Tsukiyomi_KeyOfTheKingsLaw, npc.Center);
+					//SoundEngine.PlaySound(StarsAboveAudio.Tsukiyomi_KeyOfTheKingsLaw, npc.Center);
 
 
 
@@ -8670,18 +8669,18 @@ namespace StarsAbove.NPCs.AttackLibrary
                 npc.netUpdate = true;//NetUpdate for good measure.
                                      //The NPC will recieve the message when this code is run: "Oh, I'm casting."
                                      //Then it will think "I'm going to wait the cast time, then ask the Library what to do next."
-                if (Main.rand.NextBool())
-                {
-                    if (npc.type == ModContent.NPCType<PenthesileaBoss>())
-                        if(!disableBossVoiceLines)if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.Penthesilea_WouldntItBeSoFunny, npc.Center);
+                //if (Main.rand.NextBool())
+                //{
+                    //if (npc.type == ModContent.NPCType<PenthesileaBoss>())
+                        //SoundEngine.PlaySound(StarsAboveAudio.Penthesilea_WouldntItBeSoFunny, npc.Center);
 
-                }
-                else
-                {
-                    if (npc.type == ModContent.NPCType<PenthesileaBoss>())
-                        if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.Penthesilea_MoreWhereThatCameFrom, npc.Center);
+                //}
+                //else
+                //{
+                    //if (npc.type == ModContent.NPCType<PenthesileaBoss>())
+                        //SoundEngine.PlaySound(StarsAboveAudio.Penthesilea_MoreWhereThatCameFrom, npc.Center);
 
-                }
+                //}
 
                 if (Main.netMode != NetmodeID.MultiplayerClient)
                 {
@@ -8704,11 +8703,12 @@ namespace StarsAbove.NPCs.AttackLibrary
 
                 if (npc.HasValidTarget && Main.netMode != NetmodeID.MultiplayerClient)
                 {
+                    Vector2 arenaCenter = PenthesileaArenaNPC.GetArenaCenter(npc);
                     for (int i = 0; i < 5; i++)
                     {
                         float Speed = -i - 6;  //projectile speed
                                                //Vector2 vector8 = new Vector2(npc.position.X + (npc.width / 2), npc.position.Y + (npc.height / 2));
-                        Vector2 position = new Vector2(target.position.X + Main.rand.Next(-300, 300), target.position.Y - Main.rand.Next(100, 500) - (i * 50));
+                        Vector2 position = new Vector2(arenaCenter.X + Main.rand.Next(-300, 300), arenaCenter.Y - Main.rand.Next(100, 500) - (i * 50));
                         int damage = 0;  //projectile damage
                         int type = ProjectileType<Geometry>();
 
@@ -8757,25 +8757,25 @@ namespace StarsAbove.NPCs.AttackLibrary
 
 
                 modPlayer.NextAttack = LangHelper.GetTextValue($"BossAttacks.ArcipluvianArcana");//The name of the attack.
-                npc.ai[3] = 120;//This is the time it takes for the cast to finish.
+                npc.ai[3] = 20;//This is the time it takes for the cast to finish.
                 npc.localAI[3] = 0;//This resets the cast time.
                 npc.ai[0] = (float)ActionState.Casting;//The boss is now in a "casting" state, and can run different animations, etc.
                 npc.netUpdate = true;//NetUpdate for good measure.
                                      //The NPC will recieve the message when this code is run: "Oh, I'm casting."
                                      //Then it will think "I'm going to wait the cast time, then ask the Library what to do next."
 
-				if(Main.rand.NextBool())
-				{
-                    if (npc.type == ModContent.NPCType<PenthesileaBoss>())
-                        if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.Penthesilea_WouldntItBeSoFunny, npc.Center);
+				//if(Main.rand.NextBool())
+				//{
+                    //if (npc.type == ModContent.NPCType<PenthesileaBoss>())
+                        //SoundEngine.PlaySound(StarsAboveAudio.Penthesilea_WouldntItBeSoFunny, npc.Center);
 
-                }
-                else
-				{
-                    if (npc.type == ModContent.NPCType<PenthesileaBoss>())
-                        if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.Penthesilea_MoreWhereThatCameFrom, npc.Center);
+                //}
+                //else
+				//{
+                    //if (npc.type == ModContent.NPCType<PenthesileaBoss>())
+                        //SoundEngine.PlaySound(StarsAboveAudio.Penthesilea_MoreWhereThatCameFrom, npc.Center);
 
-                }
+                //}
 
                 if (Main.netMode != NetmodeID.MultiplayerClient)
                 {
@@ -8804,7 +8804,7 @@ namespace StarsAbove.NPCs.AttackLibrary
                 }
 
                 float Speed = 4f;  //projectile speed
-                Vector2 StartPosition = new Vector2(target.Center.X, target.Center.Y);
+                Vector2 StartPosition = npc.Center;
                 int damage = npc.damage;  //projectile damage
                 int type = ProjectileType<InkClot>(); //Type of projectile
 
@@ -8858,6 +8858,131 @@ namespace StarsAbove.NPCs.AttackLibrary
             }
         }
 
+        public static void PenthesileaDash(Player target, NPC npc)
+        {
+            var boss = (PenthesileaBoss)npc.ModNPC;
+            if (boss.ShowCastStart)
+            {
+                var modPlayer = Main.LocalPlayer.GetModPlayer<BossPlayer>();
+                modPlayer.NextAttack = "";//The name of the attack.
+            }
+
+            if (npc.ai[0] == (float)ActionState.Idle && npc.ai[1] > 0f && Main.netMode != NetmodeID.MultiplayerClient)
+            {
+                if (!npc.HasValidTarget)
+                {
+                    return;
+                }
+
+                npc.ai[3] = 60;//This is the time it takes for the cast to finish.
+                npc.localAI[3] = 0;//This resets the cast time.
+                npc.ai[0] = (float)ActionState.Casting;//The boss is now in a "casting" state, and can run different animations, etc.
+                boss.DashDestination = target.Center;
+                npc.noGravity = true;
+                npc.velocity = Vector2.Zero;
+                npc.netUpdate = true;//NetUpdate for good measure.
+                return;
+            }
+
+            if (npc.ai[0] != (float)ActionState.Casting)
+            {
+                return;
+            }
+
+            npc.noGravity = true;
+            npc.velocity = Vector2.Zero;
+
+            int castTimer = (int)npc.localAI[3];
+            if (castTimer == 1)
+            {
+                SoundEngine.PlaySound(SoundID.Item1, npc.Center);
+            }
+
+            int timeLeft = Math.Max(1, (int)npc.ai[3] - castTimer + 1);
+            npc.Center = timeLeft == 1
+                ? boss.DashDestination
+                : Vector2.Lerp(npc.Center, boss.DashDestination, EaseHelper.OutQuad(1f / timeLeft));
+            if (Main.netMode == NetmodeID.MultiplayerClient || castTimer < npc.ai[3])
+            {
+                return;
+            }
+
+            npc.ai[0] = (float)ActionState.Idle;//If the attack continues, change ActionState to PersistentCast instead
+            if (Main.netMode != NetmodeID.Server)
+            {
+                var modPlayer = Main.LocalPlayer.GetModPlayer<BossPlayer>();
+                modPlayer.NextAttack = "";//Empty the UI text.
+                modPlayer.CastTime = 0;
+            }
+
+            npc.localAI[3] = 0;//Reset the cast.
+            npc.ai[1] = 120;//Reset the internal clock before the next attack. Higher values means less of a delay before the next attack.
+            npc.ai[2] += 1;//Increment the rotation counter.
+            npc.ai[3] = 0f;
+            boss.DashDestination = Vector2.Zero;
+            npc.netUpdate = true;//NetUpdate for good measure.
+        }
+
+        public static void PenthesileaDashToArenaCenter(Player target, NPC npc)
+        {
+            var boss = (PenthesileaBoss)npc.ModNPC;
+            if (boss.ShowCastStart)
+            {
+                var modPlayer = Main.LocalPlayer.GetModPlayer<BossPlayer>();
+                modPlayer.NextAttack = "";//The name of the attack.
+            }
+
+            if (npc.ai[0] == (float)ActionState.Idle && npc.ai[1] > 0f && Main.netMode != NetmodeID.MultiplayerClient)
+            {
+                npc.ai[3] = 60;//This is the time it takes for the cast to finish.
+                npc.localAI[3] = 0;//This resets the cast time.
+                npc.ai[0] = (float)ActionState.Casting;//The boss is now in a "casting" state, and can run different animations, etc.
+                boss.DashDestination = PenthesileaArenaNPC.GetArenaCenter(npc);
+                npc.noGravity = true;
+                npc.velocity = Vector2.Zero;
+                npc.netUpdate = true;//NetUpdate for good measure.
+                return;
+            }
+
+            if (npc.ai[0] != (float)ActionState.Casting)
+            {
+                return;
+            }
+
+            npc.noGravity = true;
+            npc.velocity = Vector2.Zero;
+
+            int castTimer = (int)npc.localAI[3];
+            if (castTimer == 1)
+            {
+                SoundEngine.PlaySound(SoundID.Item1, npc.Center);
+            }
+
+            int timeLeft = Math.Max(1, (int)npc.ai[3] - castTimer + 1);
+            npc.Center = timeLeft == 1
+                ? boss.DashDestination
+                : Vector2.Lerp(npc.Center, boss.DashDestination, EaseHelper.OutQuad(1f / timeLeft));
+            if (Main.netMode == NetmodeID.MultiplayerClient || castTimer < npc.ai[3])
+            {
+                return;
+            }
+
+            npc.ai[0] = (float)ActionState.Idle;//If the attack continues, change ActionState to PersistentCast instead
+            if (Main.netMode != NetmodeID.Server)
+            {
+                var modPlayer = Main.LocalPlayer.GetModPlayer<BossPlayer>();
+                modPlayer.NextAttack = "";//Empty the UI text.
+                modPlayer.CastTime = 0;
+            }
+
+            npc.localAI[3] = 0;//Reset the cast.
+            npc.ai[1] = 120;//Reset the internal clock before the next attack. Higher values means less of a delay before the next attack.
+            npc.ai[2] += 1;//Increment the rotation counter.
+            npc.ai[3] = 0f;
+            boss.DashDestination = Vector2.Zero;
+            npc.netUpdate = true;//NetUpdate for good measure.
+        }
+
         public static void InkOver(Player target, NPC npc)//
         {
             var modPlayer = Main.LocalPlayer.GetModPlayer<BossPlayer>();
@@ -8885,13 +9010,13 @@ namespace StarsAbove.NPCs.AttackLibrary
                                      //The NPC will recieve the message when this code is run: "Oh, I'm casting."
                                      //Then it will think "I'm going to wait the cast time, then ask the Library what to do next."
 
-                if (npc.type == ModContent.NPCType<PenthesileaBoss>())
-                {
-                    if (npc.type == ModContent.NPCType<PenthesileaBoss>())
-                        if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.Penthesilea_WhatColor, npc.Center);
+                //if (npc.type == ModContent.NPCType<PenthesileaBoss>())
+                //{
+                    //if (npc.type == ModContent.NPCType<PenthesileaBoss>())
+                        //SoundEngine.PlaySound(StarsAboveAudio.Penthesilea_WhatColor, npc.Center);
 
 
-                }
+                //}
 
                 return;
             }
@@ -8991,13 +9116,13 @@ namespace StarsAbove.NPCs.AttackLibrary
                                      //The NPC will recieve the message when this code is run: "Oh, I'm casting."
                                      //Then it will think "I'm going to wait the cast time, then ask the Library what to do next."
 
-                if (npc.type == ModContent.NPCType<PenthesileaBoss>())
-                {
-                    if (npc.type == ModContent.NPCType<PenthesileaBoss>())
-                        if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.Penthesilea_IDontThinkYoullLikeWhatComesNext, npc.Center);
+                //if (npc.type == ModContent.NPCType<PenthesileaBoss>())
+                //{
+                    //if (npc.type == ModContent.NPCType<PenthesileaBoss>())
+                        //SoundEngine.PlaySound(StarsAboveAudio.Penthesilea_IDontThinkYoullLikeWhatComesNext, npc.Center);
 
 
-                }
+                //}
 
                 return;
             }
@@ -9107,11 +9232,12 @@ namespace StarsAbove.NPCs.AttackLibrary
 
                 if (npc.HasValidTarget && Main.netMode != NetmodeID.MultiplayerClient)
                 {
+                    Vector2 arenaCenter = npc.type == NPCType<PenthesileaBoss>() ? PenthesileaArenaNPC.GetArenaCenter(npc) : target.position;
                     for (int i = 0; i < 5; i++)
                     {
                         float Speed = -i - 6;  //projectile speed
                                                //Vector2 vector8 = new Vector2(npc.position.X + (npc.width / 2), npc.position.Y + (npc.height / 2));
-                        Vector2 position = new Vector2(target.position.X + Main.rand.Next(-300, 300), target.position.Y - Main.rand.Next(100, 500) - (i * 50));
+                        Vector2 position = new Vector2(arenaCenter.X + Main.rand.Next(-300, 300), arenaCenter.Y - Main.rand.Next(100, 500) - (i * 50));
                         int damage = 0;  //projectile damage
                         int type = ProjectileType<Geometry>();
 
@@ -9153,6 +9279,12 @@ namespace StarsAbove.NPCs.AttackLibrary
 
             //Global attack-specific variables
 
+            if (Main.netMode == NetmodeID.MultiplayerClient && npc.ModNPC is PenthesileaBoss boss && boss.ShowCastStart)
+            {
+                modPlayer.NextAttack = LangHelper.GetTextValue($"BossAttacks.SplatteredSundering");//The name of the attack.
+                SoundEngine.PlaySound(SoundID.DD2_BookStaffCast, npc.Center);
+            }
+
             if (npc.ai[0] == (float)ActionState.Idle && npc.ai[1] > 0)//If this is the first time the attack is being called.
             {
 
@@ -9170,37 +9302,38 @@ namespace StarsAbove.NPCs.AttackLibrary
                                      //Then it will think "I'm going to wait the cast time, then ask the Library what to do next."
 
                 SoundEngine.PlaySound(SoundID.DD2_BookStaffCast, npc.Center);
-                if (npc.type == ModContent.NPCType<PenthesileaBoss>())
-                {
-                    if (npc.type == ModContent.NPCType<PenthesileaBoss>())
-                        if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.Penthesilea_AlrightMyTurn, npc.Center);
+                //if (npc.type == ModContent.NPCType<PenthesileaBoss>())
+                //{
+                    //if (npc.type == ModContent.NPCType<PenthesileaBoss>())
+                        //SoundEngine.PlaySound(StarsAboveAudio.Penthesilea_AlrightMyTurn, npc.Center);
 
 
-                }
+                //}
                 if (npc.HasValidTarget && Main.netMode != NetmodeID.MultiplayerClient)
                 {
+                    Vector2 arenaCenter = PenthesileaArenaNPC.GetArenaCenter(npc);
                     int nextType = 0;
                     if (!ColorblindEnabled)
                     {
                         for (int d = 0; d < 5040; d += 420)
                         {
 
-                            Vector2 placement = new Vector2((npc.Center.X) + d, npc.position.Y);
+                            Vector2 placement = new Vector2(arenaCenter.X + d, arenaCenter.Y);
                             int type;
                             if (nextType == 1)
                             {
                                 type = ProjectileType<RedSplatter>();
-                                if (Main.netMode != NetmodeID.MultiplayerClient) { Projectile.NewProjectile(npc.GetSource_FromAI(), placement.X - 2500, placement.Y, 0, 0, type, 0, 0f, Main.myPlayer); }
+                                if (Main.netMode != NetmodeID.MultiplayerClient) { Projectile.NewProjectile(npc.GetSource_FromAI(), placement.X - 2520, placement.Y, 0, 0, type, 0, 0f, Main.myPlayer); }
                             }
                             if (nextType == 2)
                             {
                                 type = ProjectileType<BlueSplatter>();
-                                if (Main.netMode != NetmodeID.MultiplayerClient) { Projectile.NewProjectile(npc.GetSource_FromAI(), placement.X - 2500, placement.Y, 0, 0, type, 0, 0f, Main.myPlayer); }
+                                if (Main.netMode != NetmodeID.MultiplayerClient) { Projectile.NewProjectile(npc.GetSource_FromAI(), placement.X - 2520, placement.Y, 0, 0, type, 0, 0f, Main.myPlayer); }
                             }
                             if (nextType == 3)
                             {
                                 type = ProjectileType<YellowSplatter>();
-                                if (Main.netMode != NetmodeID.MultiplayerClient) { Projectile.NewProjectile(npc.GetSource_FromAI(), placement.X - 2500, placement.Y, 0, 0, type, 0, 0f, Main.myPlayer); }
+                                if (Main.netMode != NetmodeID.MultiplayerClient) { Projectile.NewProjectile(npc.GetSource_FromAI(), placement.X - 2520, placement.Y, 0, 0, type, 0, 0f, Main.myPlayer); }
                                 nextType = 0;
                             }
 
@@ -9212,7 +9345,7 @@ namespace StarsAbove.NPCs.AttackLibrary
                         for (int d = 0; d < 3500; d += 500)
                         {
 
-                            Vector2 placement = new Vector2((npc.Center.X) + d, npc.position.Y);
+                            Vector2 placement = new Vector2(arenaCenter.X + d, arenaCenter.Y);
                             int type;
                             type = ProjectileType<RendHeaven>();
                             if (Main.netMode != NetmodeID.MultiplayerClient) { Projectile.NewProjectile(npc.GetSource_FromAI(), placement.X - 1500, placement.Y, 0, 0, type, 0, 0f, Main.myPlayer); }
@@ -9285,19 +9418,20 @@ namespace StarsAbove.NPCs.AttackLibrary
                 npc.netUpdate = true;//NetUpdate for good measure.
                                      //The NPC will recieve the message when this code is run: "Oh, I'm casting."
                                      //Then it will think "I'm going to wait the cast time, then ask the Library what to do next."
-                if (npc.type == ModContent.NPCType<PenthesileaBoss>())
-                    if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.Penthesilea_QuicklyNow, npc.Center);
+                //if (npc.type == ModContent.NPCType<PenthesileaBoss>())
+                    //SoundEngine.PlaySound(StarsAboveAudio.Penthesilea_QuicklyNow, npc.Center);
 
+                Vector2 arenaCenter = npc.type == NPCType<PenthesileaBoss>() ? PenthesileaArenaNPC.GetArenaCenter(npc) : npc.Center;
                 float dustAmount = 60f;
                 for (int i = 0; (float)i < dustAmount; i++)
                 {
                     Vector2 spinningpoint5 = Vector2.UnitX * 0f;
                     spinningpoint5 += -Vector2.UnitY.RotatedBy((float)i * ((float)Math.PI * 2f / dustAmount)) * new Vector2(4f, 4f);
                     spinningpoint5 = spinningpoint5.RotatedBy(npc.velocity.ToRotation());
-                    int dust = Dust.NewDust(npc.Center, 0, 0, DustID.GemTopaz);
+                    int dust = Dust.NewDust(arenaCenter, 0, 0, DustID.GemTopaz);
                     Main.dust[dust].scale = 2f;
                     Main.dust[dust].noGravity = true;
-                    Main.dust[dust].position = npc.Center + spinningpoint5;
+                    Main.dust[dust].position = arenaCenter + spinningpoint5;
                     Main.dust[dust].velocity = npc.velocity * 0f + spinningpoint5.SafeNormalize(Vector2.UnitY) * 30f;
                 }
 
@@ -9312,20 +9446,20 @@ namespace StarsAbove.NPCs.AttackLibrary
             {
 
                 #region attack
+                Vector2 StartPosition = npc.type == NPCType<PenthesileaBoss>() ? PenthesileaArenaNPC.GetArenaCenter(npc) : npc.Center;
                 for (int d = 0; d < 30; d++)
                 {
-                    Dust.NewDust(npc.Center, 0, 0, DustID.FireworkFountain_Yellow, 0f + Main.rand.Next(-20, 20), 0f + Main.rand.Next(-20, 20), 150, default(Color), 1.5f);
+                    Dust.NewDust(StartPosition, 0, 0, DustID.FireworkFountain_Yellow, 0f + Main.rand.Next(-20, 20), 0f + Main.rand.Next(-20, 20), 150, default(Color), 1.5f);
                 }
 
                 float Speed = 6f;  //projectile speed
-                Vector2 StartPosition = new Vector2(npc.Center.X, npc.Center.Y);
                 int damage = npc.damage;  //projectile damage
                 int type = ProjectileType<PenthBrush>(); //Type of projectile
 
                 float rotation = (float)Math.Atan2(StartPosition.Y - (target.position.Y + (target.height * 0.5f)), StartPosition.X - (target.position.X + (target.width * 0.5f)));
                 Vector2 velocity = new Vector2((float)((Math.Cos(rotation) * Speed) * -1), (float)((Math.Sin(rotation) * Speed) * -1));
 
-                SoundEngine.PlaySound(SoundID.Item43, npc.Center);
+                SoundEngine.PlaySound(SoundID.Item43, StartPosition);
 
                 if (Main.netMode != NetmodeID.MultiplayerClient)
                 {
@@ -9378,18 +9512,19 @@ namespace StarsAbove.NPCs.AttackLibrary
                 npc.netUpdate = true;//NetUpdate for good measure.
                                      //The NPC will recieve the message when this code is run: "Oh, I'm casting."
                                      //Then it will think "I'm going to wait the cast time, then ask the Library what to do next."
-                if (npc.type == ModContent.NPCType<PenthesileaBoss>())
-                    if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.Penthesilea_WrappedThingsUp, npc.Center);
+                //if (npc.type == ModContent.NPCType<PenthesileaBoss>())
+                    //SoundEngine.PlaySound(StarsAboveAudio.Penthesilea_WrappedThingsUp, npc.Center);
+                Vector2 arenaCenter = npc.type == NPCType<PenthesileaBoss>() ? PenthesileaArenaNPC.GetArenaCenter(npc) : npc.Center;
                 float dustAmount = 60f;
                 for (int i = 0; (float)i < dustAmount; i++)
                 {
                     Vector2 spinningpoint5 = Vector2.UnitX * 0f;
                     spinningpoint5 += -Vector2.UnitY.RotatedBy((float)i * ((float)Math.PI * 2f / dustAmount)) * new Vector2(4f, 4f);
                     spinningpoint5 = spinningpoint5.RotatedBy(npc.velocity.ToRotation());
-                    int dust = Dust.NewDust(npc.Center, 0, 0, DustID.GemTopaz);
+                    int dust = Dust.NewDust(arenaCenter, 0, 0, DustID.GemTopaz);
                     Main.dust[dust].scale = 2f;
                     Main.dust[dust].noGravity = true;
-                    Main.dust[dust].position = npc.Center + spinningpoint5;
+                    Main.dust[dust].position = arenaCenter + spinningpoint5;
                     Main.dust[dust].velocity = npc.velocity * 0f + spinningpoint5.SafeNormalize(Vector2.UnitY) * 30f;
                 }
 
@@ -9404,20 +9539,20 @@ namespace StarsAbove.NPCs.AttackLibrary
             {
 
                 #region attack
+                Vector2 StartPosition = npc.type == NPCType<PenthesileaBoss>() ? PenthesileaArenaNPC.GetArenaCenter(npc) : npc.Center;
                 for (int d = 0; d < 30; d++)
                 {
-                    Dust.NewDust(npc.Center, 0, 0, DustID.FireworkFountain_Yellow, 0f + Main.rand.Next(-20, 20), 0f + Main.rand.Next(-20, 20), 150, default(Color), 1.5f);
+                    Dust.NewDust(StartPosition, 0, 0, DustID.FireworkFountain_Yellow, 0f + Main.rand.Next(-20, 20), 0f + Main.rand.Next(-20, 20), 150, default(Color), 1.5f);
                 }
 
                 float Speed = 6f;  //projectile speed
-                Vector2 StartPosition = new Vector2(npc.Center.X, npc.Center.Y);
                 int damage = npc.damage;  //projectile damage
                 int type = ProjectileType<PenthBrush>(); //Type of projectile
 
                 float rotation = (float)Math.Atan2(StartPosition.Y - (target.position.Y + (target.height * 0.5f)), StartPosition.X - (target.position.X + (target.width * 0.5f)));
                 Vector2 velocity = new Vector2((float)((Math.Cos(rotation) * Speed) * -1), (float)((Math.Sin(rotation) * Speed) * -1));
 
-                SoundEngine.PlaySound(SoundID.Item43, npc.Center);
+                SoundEngine.PlaySound(SoundID.Item43, StartPosition);
 
                 if (Main.netMode != NetmodeID.MultiplayerClient)
                 {
@@ -9472,18 +9607,18 @@ namespace StarsAbove.NPCs.AttackLibrary
                                      //The NPC will recieve the message when this code is run: "Oh, I'm casting."
                                      //Then it will think "I'm going to wait the cast time, then ask the Library what to do next."
 
-                if (Main.rand.NextBool())
-                {
-                    if (npc.type == ModContent.NPCType<PenthesileaBoss>())
-                        if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.Penthesilea_WouldntItBeSoFunny, npc.Center);
+                //if (Main.rand.NextBool())
+                //{
+                    //if (npc.type == ModContent.NPCType<PenthesileaBoss>())
+                        //SoundEngine.PlaySound(StarsAboveAudio.Penthesilea_WouldntItBeSoFunny, npc.Center);
 
-                }
-                else
-                {
-                    if (npc.type == ModContent.NPCType<PenthesileaBoss>())
-                        if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.Penthesilea_MoreWhereThatCameFrom, npc.Center);
+                //}
+                //else
+                //{
+                    //if (npc.type == ModContent.NPCType<PenthesileaBoss>())
+                        //SoundEngine.PlaySound(StarsAboveAudio.Penthesilea_MoreWhereThatCameFrom, npc.Center);
 
-                }
+                //}
 
                 return;
             }
@@ -9496,20 +9631,20 @@ namespace StarsAbove.NPCs.AttackLibrary
             {
 
                 #region attack
+                Vector2 StartPosition = PenthesileaArenaNPC.GetArenaCenter(npc);
                 for (int d = 0; d < 30; d++)
                 {
-                    Dust.NewDust(npc.Center, 0, 0, DustID.FireworkFountain_Yellow, 0f + Main.rand.Next(-20, 20), 0f + Main.rand.Next(-20, 20), 150, default(Color), 1.5f);
+                    Dust.NewDust(StartPosition, 0, 0, DustID.FireworkFountain_Yellow, 0f + Main.rand.Next(-20, 20), 0f + Main.rand.Next(-20, 20), 150, default(Color), 1.5f);
                 }
 
                 float Speed = 6f;  //projectile speed
-                Vector2 StartPosition = new Vector2(npc.Center.X, npc.Center.Y);
                 int damage = npc.damage;  //projectile damage
                 int type = ProjectileType<PenthBrush>(); //Type of projectile
 
                 float rotation = (float)Math.Atan2(StartPosition.Y - (target.position.Y + (target.height * 0.5f)), StartPosition.X - (target.position.X + (target.width * 0.5f)));
                 Vector2 velocity = new Vector2((float)((Math.Cos(rotation) * Speed) * -1), (float)((Math.Sin(rotation) * Speed) * -1));
 
-                SoundEngine.PlaySound(SoundID.Item43, npc.Center);
+                SoundEngine.PlaySound(SoundID.Item43, StartPosition);
 
                 if (Main.netMode != NetmodeID.MultiplayerClient)
                 {
@@ -9569,8 +9704,8 @@ namespace StarsAbove.NPCs.AttackLibrary
                                      //Then it will think "I'm going to wait the cast time, then ask the Library what to do next."
 
                 SoundEngine.PlaySound(SoundID.DD2_BookStaffCast, npc.Center);
-                if (npc.type == ModContent.NPCType<PenthesileaBoss>())
-                    if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.Penthesilea_RainButPrettier, npc.Center);
+                //if (npc.type == ModContent.NPCType<PenthesileaBoss>())
+                    //SoundEngine.PlaySound(StarsAboveAudio.Penthesilea_RainButPrettier, npc.Center);
 
                 if (Main.netMode != NetmodeID.MultiplayerClient)
                 {
@@ -9594,13 +9729,14 @@ namespace StarsAbove.NPCs.AttackLibrary
 
                 if (npc.HasValidTarget && Main.netMode != NetmodeID.MultiplayerClient)
                 {
+                    Vector2 arenaCenter = PenthesileaArenaNPC.GetArenaCenter(npc);
                     int type = ProjectileType<PenthesileaInkRain>();
                     int damage = npc.damage;
                     var entitySource = npc.GetSource_FromAI();
 
                     for (int ir = 0; ir < 50; ir++)
                     {
-                        Vector2 positionNew = Vector2.Lerp(npc.Center, new Vector2(npc.Center.X, npc.Center.Y - 600), (float)ir / 30);
+                        Vector2 positionNew = Vector2.Lerp(arenaCenter, new Vector2(arenaCenter.X, arenaCenter.Y - 600), (float)ir / 30);
 
                         Dust da = Dust.NewDustPerfect(positionNew, DustID.FireworkFountain_Pink, null, 240, default(Color), 1.7f);
                         da.fadeIn = 0.3f;
@@ -9609,7 +9745,7 @@ namespace StarsAbove.NPCs.AttackLibrary
 
                     }
                     
-                    Projectile.NewProjectile(entitySource, new Vector2(npc.Center.X, npc.Center.Y - 600), Vector2.Zero, type, damage, 0f, Main.myPlayer);
+                    Projectile.NewProjectile(entitySource, new Vector2(arenaCenter.X, arenaCenter.Y - 600), Vector2.Zero, type, damage, 0f, Main.myPlayer);
 
 
                 }
@@ -9657,8 +9793,8 @@ namespace StarsAbove.NPCs.AttackLibrary
                                      //Then it will think "I'm going to wait the cast time, then ask the Library what to do next."
 
                 SoundEngine.PlaySound(SoundID.DD2_BookStaffCast, npc.Center);
-                if (npc.type == ModContent.NPCType<PenthesileaBoss>())
-                    if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.Penthesilea_HandsOn, npc.Center);
+                //if (npc.type == ModContent.NPCType<PenthesileaBoss>())
+                    //SoundEngine.PlaySound(StarsAboveAudio.Penthesilea_HandsOn, npc.Center);
 
                 if (Main.netMode != NetmodeID.MultiplayerClient)
                 {
@@ -9781,13 +9917,14 @@ namespace StarsAbove.NPCs.AttackLibrary
 
                 if (npc.HasValidTarget && Main.netMode != NetmodeID.MultiplayerClient)
                 {
-                    SoundEngine.PlaySound(SoundID.DD2_BookStaffCast, npc.Center);
+                    Vector2 arenaCenter = PenthesileaArenaNPC.GetArenaCenter(npc);
+                    SoundEngine.PlaySound(SoundID.DD2_BookStaffCast, arenaCenter);
 
                     
                     if (Main.netMode != NetmodeID.MultiplayerClient)
 					{
                         float Speed = 8f;  //projectile speed
-                        Vector2 StartPosition = new Vector2(npc.Center.X - 800, npc.Center.Y);
+                        Vector2 StartPosition = new Vector2(arenaCenter.X - 800, arenaCenter.Y);
                         int damage = npc.damage / 2;  //projectile damage
                         int type = ProjectileType<InkBlot>();
                         int type2 = ProjectileType<InkClot>();
@@ -9825,7 +9962,7 @@ namespace StarsAbove.NPCs.AttackLibrary
                     if (Main.netMode != NetmodeID.MultiplayerClient)
                     {
                         float Speed = 8f;  //projectile speed
-                        Vector2 StartPosition = new Vector2(npc.Center.X + 800, npc.Center.Y);
+                        Vector2 StartPosition = new Vector2(arenaCenter.X + 800, arenaCenter.Y);
                         int damage = npc.damage / 2;  //projectile damage
                         int type = ProjectileType<InkBlot>();
                         int type2 = ProjectileType<InkClot>();
@@ -9889,6 +10026,12 @@ namespace StarsAbove.NPCs.AttackLibrary
 
             //Global attack-specific variables
 
+            if (Main.netMode == NetmodeID.MultiplayerClient && npc.ModNPC is PenthesileaBoss boss && boss.ShowCastStart)
+            {
+                modPlayer.NextAttack = LangHelper.GetTextValue($"BossAttacks.ChromaticCascade");//The name of the attack.
+                SoundEngine.PlaySound(SoundID.DD2_BookStaffCast, npc.Center);
+            }
+
             if (npc.ai[0] == (float)ActionState.Idle && npc.ai[1] > 0)//If this is the first time the attack is being called.
             {
 
@@ -9898,7 +10041,7 @@ namespace StarsAbove.NPCs.AttackLibrary
                 //CombatText.NewText(textPos, new Color(43, 255, 43, 240), $"{LangHelper.GetTextValue($"BossDialogue.Vagrant.Microcosmos")}", false, false);
 
                 modPlayer.NextAttack = LangHelper.GetTextValue($"BossAttacks.ChromaticCascade");//The name of the attack.
-                npc.ai[3] = 120;//This is the time it takes for the cast to finish.
+                npc.ai[3] = npc.type == NPCType<PenthesileaBoss>() ? 20 : 120;//This is the time it takes for the cast to finish.
                 npc.localAI[3] = 0;//This resets the cast time.
                 npc.ai[0] = (float)ActionState.Casting;//The boss is now in a "casting" state, and can run different animations, etc.
                 npc.netUpdate = true;//NetUpdate for good measure.
@@ -9906,8 +10049,8 @@ namespace StarsAbove.NPCs.AttackLibrary
                                      //Then it will think "I'm going to wait the cast time, then ask the Library what to do next."
 
                 SoundEngine.PlaySound(SoundID.DD2_BookStaffCast, npc.Center);
-                if (npc.type == ModContent.NPCType<PenthesileaBoss>())
-                    if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.Penthesilea_TooMuchColor, npc.Center);
+                //if (npc.type == ModContent.NPCType<PenthesileaBoss>())
+                    //SoundEngine.PlaySound(StarsAboveAudio.Penthesilea_TooMuchColor, npc.Center);
 
                 if (Main.netMode != NetmodeID.MultiplayerClient)
                 {
@@ -9937,7 +10080,7 @@ namespace StarsAbove.NPCs.AttackLibrary
                 }
 
                 float Speed = 4f;  //projectile speed
-                Vector2 StartPosition = new Vector2(target.Center.X, target.Center.Y);
+                Vector2 StartPosition = npc.type == NPCType<PenthesileaBoss>() ? npc.Center : target.Center;
                 int damage = npc.damage;  //projectile damage
                 int type = ProjectileType<InkClot>(); //Type of projectile
 
@@ -10035,7 +10178,7 @@ namespace StarsAbove.NPCs.AttackLibrary
 				}
 				if(DownedBossSystem.downedTsuki)//doesn't work yet?
                 {
-					if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.Tsukiyomi_TakeThisOutside, npc.Center);
+					//SoundEngine.PlaySound(StarsAboveAudio.Tsukiyomi_TakeThisOutside, npc.Center);
 
 				}
 
@@ -10129,7 +10272,7 @@ namespace StarsAbove.NPCs.AttackLibrary
 
 
 				}
-				if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.Tsukiyomi_Insignificant, npc.Center);
+				//SoundEngine.PlaySound(StarsAboveAudio.Tsukiyomi_Insignificant, npc.Center);
 
 				if (Main.netMode != NetmodeID.MultiplayerClient)
 				{
@@ -10151,7 +10294,7 @@ namespace StarsAbove.NPCs.AttackLibrary
 				if (Main.netMode != NetmodeID.MultiplayerClient)
 				{
 					npc.localAI[0] = 2;
-					//if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.Tsukiyomi_Tedious, npc.Center);
+					//SoundEngine.PlaySound(StarsAboveAudio.Tsukiyomi_Tedious, npc.Center);
 				}
 				npc.AddBuff(BuffType<TsukiyomiTeleportBuff>(), 180);
 
@@ -10197,7 +10340,7 @@ namespace StarsAbove.NPCs.AttackLibrary
 				npc.netUpdate = true;//NetUpdate for good measure.
 									 //The NPC will recieve the message when this code is run: "Oh, I'm casting."
 									 //Then it will think "I'm going to wait the cast time, then ask the Library what to do next."
-				if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.Tsukiyomi_ForgettingSomething, npc.Center);
+				//SoundEngine.PlaySound(StarsAboveAudio.Tsukiyomi_ForgettingSomething, npc.Center);
 
 				if (Main.netMode != NetmodeID.MultiplayerClient)
 				{
@@ -10722,7 +10865,7 @@ namespace StarsAbove.NPCs.AttackLibrary
 				npc.netUpdate = true;//NetUpdate for good measure.
 									 //The NPC will recieve the message when this code is run: "Oh, I'm casting."
 									 //Then it will think "I'm going to wait the cast time, then ask the Library what to do next."
-				if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.Tsukiyomi_NowhereYouCanRun, npc.Center);
+				//SoundEngine.PlaySound(StarsAboveAudio.Tsukiyomi_NowhereYouCanRun, npc.Center);
 
 				if (Main.netMode != NetmodeID.MultiplayerClient)
 				{
@@ -10810,7 +10953,7 @@ namespace StarsAbove.NPCs.AttackLibrary
 				npc.netUpdate = true;//NetUpdate for good measure.
 									 //The NPC will recieve the message when this code is run: "Oh, I'm casting."
 									 //Then it will think "I'm going to wait the cast time, then ask the Library what to do next."
-				if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.Tsukiyomi_NowhereYouCanRun, npc.Center);
+				//SoundEngine.PlaySound(StarsAboveAudio.Tsukiyomi_NowhereYouCanRun, npc.Center);
 
 				if (Main.netMode != NetmodeID.MultiplayerClient)
 				{
@@ -10901,11 +11044,11 @@ namespace StarsAbove.NPCs.AttackLibrary
 									 //The NPC will recieve the message when this code is run: "Oh, I'm casting."
 									 //Then it will think "I'm going to wait the cast time, then ask the Library what to do next."
 
-				if(npc.type == NPCType<TsukiyomiBoss>())
-				{
-                    if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.Tsukiyomi_ThousandStars, npc.Center);
+				//if(npc.type == NPCType<TsukiyomiBoss>())
+				//{
+                    //SoundEngine.PlaySound(StarsAboveAudio.Tsukiyomi_ThousandStars, npc.Center);
 
-                }
+                //}
                 if (Main.netMode != NetmodeID.MultiplayerClient)
 				{
 
@@ -11014,7 +11157,7 @@ namespace StarsAbove.NPCs.AttackLibrary
 				npc.netUpdate = true;//NetUpdate for good measure.
 									 //The NPC will recieve the message when this code is run: "Oh, I'm casting."
 									 //Then it will think "I'm going to wait the cast time, then ask the Library what to do next."
-				if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.Tsukiyomi_ThousandStars, npc.Center);
+				//SoundEngine.PlaySound(StarsAboveAudio.Tsukiyomi_ThousandStars, npc.Center);
 
 				if (Main.netMode != NetmodeID.MultiplayerClient)
 				{
@@ -11125,7 +11268,7 @@ namespace StarsAbove.NPCs.AttackLibrary
 				npc.netUpdate = true;//NetUpdate for good measure.
 									 //The NPC will recieve the message when this code is run: "Oh, I'm casting."
 									 //Then it will think "I'm going to wait the cast time, then ask the Library what to do next."
-				if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.Tsukiyomi_Struggle, npc.Center);
+				//SoundEngine.PlaySound(StarsAboveAudio.Tsukiyomi_Struggle, npc.Center);
 
 				if (Main.netMode != NetmodeID.MultiplayerClient)
 				{
@@ -11315,7 +11458,7 @@ namespace StarsAbove.NPCs.AttackLibrary
 				npc.netUpdate = true;//NetUpdate for good measure.
 									 //The NPC will recieve the message when this code is run: "Oh, I'm casting."
 									 //Then it will think "I'm going to wait the cast time, then ask the Library what to do next."
-				if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.Tsukiyomi_TryHarder, npc.Center);
+				//SoundEngine.PlaySound(StarsAboveAudio.Tsukiyomi_TryHarder, npc.Center);
 
 				if (Main.netMode != NetmodeID.MultiplayerClient)
 				{
@@ -11441,7 +11584,7 @@ namespace StarsAbove.NPCs.AttackLibrary
 
 				if (Main.netMode != NetmodeID.MultiplayerClient)
 				{
-					//if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.Tsukiyomi_TryHarder, npc.Center);
+					//SoundEngine.PlaySound(StarsAboveAudio.Tsukiyomi_TryHarder, npc.Center);
 
 					if (npc.HasValidTarget && Main.netMode != NetmodeID.MultiplayerClient)
 					{
@@ -11560,7 +11703,7 @@ namespace StarsAbove.NPCs.AttackLibrary
 				npc.netUpdate = true;//NetUpdate for good measure.
 									 //The NPC will recieve the message when this code is run: "Oh, I'm casting."
 									 //Then it will think "I'm going to wait the cast time, then ask the Library what to do next."
-				if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.Tsukiyomi_AfraidOfTheDark, npc.Center);
+				//SoundEngine.PlaySound(StarsAboveAudio.Tsukiyomi_AfraidOfTheDark, npc.Center);
 
 				if (Main.netMode != NetmodeID.MultiplayerClient)
 				{
@@ -11636,7 +11779,7 @@ namespace StarsAbove.NPCs.AttackLibrary
 				npc.netUpdate = true;//NetUpdate for good measure.
 									 //The NPC will recieve the message when this code is run: "Oh, I'm casting."
 									 //Then it will think "I'm going to wait the cast time, then ask the Library what to do next."
-				if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.Tsukiyomi_TryHarder, npc.Center);
+				//SoundEngine.PlaySound(StarsAboveAudio.Tsukiyomi_TryHarder, npc.Center);
 
 				if (Main.netMode != NetmodeID.MultiplayerClient)
 				{
@@ -11707,8 +11850,8 @@ namespace StarsAbove.NPCs.AttackLibrary
 				npc.netUpdate = true;//NetUpdate for good measure.
                                      //The NPC will recieve the message when this code is run: "Oh, I'm casting."
                                      //Then it will think "I'm going to wait the cast time, then ask the Library what to do next."
-                if (npc.type == ModContent.NPCType<TsukiyomiBoss>())
-                    if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.Tsukiyomi_CarianDarkMoon, npc.Center);
+                //if (npc.type == ModContent.NPCType<TsukiyomiBoss>())
+                    //SoundEngine.PlaySound(StarsAboveAudio.Tsukiyomi_CarianDarkMoon, npc.Center);
 
 				if (Main.netMode != NetmodeID.MultiplayerClient)
 				{
@@ -11806,7 +11949,7 @@ namespace StarsAbove.NPCs.AttackLibrary
 									 //The NPC will recieve the message when this code is run: "Oh, I'm casting."
 									 //Then it will think "I'm going to wait the cast time, then ask the Library what to do next."
 
-				if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.Tsukiyomi_CarianDarkMoon, npc.Center);
+				//SoundEngine.PlaySound(StarsAboveAudio.Tsukiyomi_CarianDarkMoon, npc.Center);
 
 				if (Main.netMode != NetmodeID.MultiplayerClient)
 				{
@@ -11902,7 +12045,7 @@ namespace StarsAbove.NPCs.AttackLibrary
 									 //The NPC will recieve the message when this code is run: "Oh, I'm casting."
 									 //Then it will think "I'm going to wait the cast time, then ask the Library what to do next."
 
-				if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.Tsukiyomi_CaesuraOfDespair, npc.Center);
+				//SoundEngine.PlaySound(StarsAboveAudio.Tsukiyomi_CaesuraOfDespair, npc.Center);
 
 				if (Main.netMode != NetmodeID.MultiplayerClient)
 				{
@@ -11985,7 +12128,7 @@ namespace StarsAbove.NPCs.AttackLibrary
 				npc.netUpdate = true;//NetUpdate for good measure.
 									 //The NPC will recieve the message when this code is run: "Oh, I'm casting."
 									 //Then it will think "I'm going to wait the cast time, then ask the Library what to do next."
-				if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.Tsukiyomi_KeyOfTheKingsLaw, npc.Center);
+				//SoundEngine.PlaySound(StarsAboveAudio.Tsukiyomi_KeyOfTheKingsLaw, npc.Center);
 
 
 				if (Main.netMode != NetmodeID.MultiplayerClient)
@@ -12064,7 +12207,7 @@ namespace StarsAbove.NPCs.AttackLibrary
 				npc.netUpdate = true;//NetUpdate for good measure.
 									 //The NPC will recieve the message when this code is run: "Oh, I'm casting."
 									 //Then it will think "I'm going to wait the cast time, then ask the Library what to do next."
-				if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.Tsukiyomi_KeyOfTheKingsLaw, npc.Center);
+				//SoundEngine.PlaySound(StarsAboveAudio.Tsukiyomi_KeyOfTheKingsLaw, npc.Center);
 
 
 				if (Main.netMode != NetmodeID.MultiplayerClient)
@@ -12145,16 +12288,16 @@ namespace StarsAbove.NPCs.AttackLibrary
 				npc.netUpdate = true;//NetUpdate for good measure.
 									 //The NPC will recieve the message when this code is run: "Oh, I'm casting."
 									 //Then it will think "I'm going to wait the cast time, then ask the Library what to do next."
-				if (Main.rand.NextBool())
-				{
-					if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.Tsukiyomi_StygianNymph, npc.Center);
+				//if (Main.rand.NextBool())
+				//{
+					//SoundEngine.PlaySound(StarsAboveAudio.Tsukiyomi_StygianNymph, npc.Center);
 
-				}
-				else
-				{
-					if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.Tsukiyomi_MementoMuse, npc.Center);
+				//}
+				//else
+				//{
+					//SoundEngine.PlaySound(StarsAboveAudio.Tsukiyomi_MementoMuse, npc.Center);
 
-				}
+				//}
 				if (Main.netMode != NetmodeID.MultiplayerClient)
 				{
 					for (int d = 0; d < 30; d++)
@@ -12230,16 +12373,16 @@ namespace StarsAbove.NPCs.AttackLibrary
 				npc.netUpdate = true;//NetUpdate for good measure.
 									 //The NPC will recieve the message when this code is run: "Oh, I'm casting."
 									 //Then it will think "I'm going to wait the cast time, then ask the Library what to do next."
-				if (Main.rand.NextBool())
-				{
-					if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.Tsukiyomi_StygianNymph, npc.Center);
+				//if (Main.rand.NextBool())
+				//{
+					//SoundEngine.PlaySound(StarsAboveAudio.Tsukiyomi_StygianNymph, npc.Center);
 
-				}
-				else
-				{
-					if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.Tsukiyomi_MementoMuse, npc.Center);
+				//}
+				//else
+				//{
+					//SoundEngine.PlaySound(StarsAboveAudio.Tsukiyomi_MementoMuse, npc.Center);
 
-				}
+				//}
 				if (Main.netMode != NetmodeID.MultiplayerClient)
 				{
 					for (int d = 0; d < 30; d++)
@@ -12317,7 +12460,7 @@ namespace StarsAbove.NPCs.AttackLibrary
 				npc.netUpdate = true;//NetUpdate for good measure.
 									 //The NPC will recieve the message when this code is run: "Oh, I'm casting."
 									 //Then it will think "I'm going to wait the cast time, then ask the Library what to do next."
-				if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.Tsukiyomi_VoiceOfTheOutbreak, npc.Center);
+				//SoundEngine.PlaySound(StarsAboveAudio.Tsukiyomi_VoiceOfTheOutbreak, npc.Center);
 
 				if (Main.netMode != NetmodeID.MultiplayerClient)
 				{
@@ -12394,7 +12537,7 @@ namespace StarsAbove.NPCs.AttackLibrary
 				npc.netUpdate = true;//NetUpdate for good measure.
 									 //The NPC will recieve the message when this code is run: "Oh, I'm casting."
 									 //Then it will think "I'm going to wait the cast time, then ask the Library what to do next."
-				if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.Tsukiyomi_VoiceOfTheOutbreak, npc.Center);
+				//SoundEngine.PlaySound(StarsAboveAudio.Tsukiyomi_VoiceOfTheOutbreak, npc.Center);
 
 				if (Main.netMode != NetmodeID.MultiplayerClient)
 				{
@@ -12474,7 +12617,7 @@ namespace StarsAbove.NPCs.AttackLibrary
 									 //The NPC will recieve the message when this code is run: "Oh, I'm casting."
 									 //Then it will think "I'm going to wait the cast time, then ask the Library what to do next."
 
-				if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.Tsukiyomi_ShadowlessCerulean, npc.Center);
+				//SoundEngine.PlaySound(StarsAboveAudio.Tsukiyomi_ShadowlessCerulean, npc.Center);
 				if (Main.netMode != NetmodeID.MultiplayerClient)
 				{
 					for (int d = 0; d < 30; d++)
@@ -12587,7 +12730,7 @@ namespace StarsAbove.NPCs.AttackLibrary
 					}
                     if (npc.type == ModContent.NPCType<TsukiyomiBoss>())
                     {
-                        if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.Tsukiyomi_Takonomicon, npc.Center);
+                        //SoundEngine.PlaySound(StarsAboveAudio.Tsukiyomi_Takonomicon, npc.Center);
                         Projectile.NewProjectile(npc.GetSource_FromAI(), npc.Center, Vector2.Zero, ProjectileType<TsukiTakonomicon>(), 0, 0f, Main.myPlayer, 120);
                         Projectile.NewProjectile(npc.GetSource_FromAI(), npc.Center, Vector2.Zero, ProjectileType<TsukiWings>(), 0, 0f, Main.myPlayer, 120);
                     }
@@ -12674,7 +12817,7 @@ namespace StarsAbove.NPCs.AttackLibrary
 									 //The NPC will recieve the message when this code is run: "Oh, I'm casting."
 									 //Then it will think "I'm going to wait the cast time, then ask the Library what to do next."
 
-				//if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.Tsukiyomi_Takonomicon, npc.Center);
+				//SoundEngine.PlaySound(StarsAboveAudio.Tsukiyomi_Takonomicon, npc.Center);
 				if (Main.netMode != NetmodeID.MultiplayerClient)
 				{
 					for (int d = 0; d < 30; d++)
@@ -12764,7 +12907,7 @@ namespace StarsAbove.NPCs.AttackLibrary
 									 //The NPC will recieve the message when this code is run: "Oh, I'm casting."
 									 //Then it will think "I'm going to wait the cast time, then ask the Library what to do next."
 
-				if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.Tsukiyomi_LuminaryWand, npc.Center);
+				//SoundEngine.PlaySound(StarsAboveAudio.Tsukiyomi_LuminaryWand, npc.Center);
 				if (Main.netMode != NetmodeID.MultiplayerClient)
 				{
 					for (int d = 0; d < 30; d++)
@@ -12841,7 +12984,7 @@ namespace StarsAbove.NPCs.AttackLibrary
 				npc.netUpdate = true;//NetUpdate for good measure.
 									 //The NPC will recieve the message when this code is run: "Oh, I'm casting."
 									 //Then it will think "I'm going to wait the cast time, then ask the Library what to do next."
-				if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.Tsukiyomi_TheOnlyThingIKnowForReal, npc.Center);
+				//SoundEngine.PlaySound(StarsAboveAudio.Tsukiyomi_TheOnlyThingIKnowForReal, npc.Center);
 
 				if (Main.netMode != NetmodeID.MultiplayerClient)
 				{
@@ -12967,7 +13110,7 @@ namespace StarsAbove.NPCs.AttackLibrary
 					}
                     if (npc.type == ModContent.NPCType<TsukiyomiBoss>())
                     {
-                        if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.Tsukiyomi_BuryTheLight, npc.Center);
+                        //SoundEngine.PlaySound(StarsAboveAudio.Tsukiyomi_BuryTheLight, npc.Center);
                         Projectile.NewProjectile(npc.GetSource_FromAI(), npc.Center, Vector2.Zero, ProjectileType<TsukiBuryTheLight>(), 0, 0f, Main.myPlayer, 120);
                         Projectile.NewProjectile(npc.GetSource_FromAI(), npc.Center, Vector2.Zero, ProjectileType<TsukiWings>(), 0, 0f, Main.myPlayer, 120);
                     }
@@ -13074,7 +13217,7 @@ namespace StarsAbove.NPCs.AttackLibrary
 									 //The NPC will recieve the message when this code is run: "Oh, I'm casting."
 									 //Then it will think "I'm going to wait the cast time, then ask the Library what to do next."
 
-				if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.Tsukiyomi_BuryTheLight, npc.Center);
+				//SoundEngine.PlaySound(StarsAboveAudio.Tsukiyomi_BuryTheLight, npc.Center);
 				if (Main.netMode != NetmodeID.MultiplayerClient)
 				{
 					for (int d = 0; d < 30; d++)
@@ -13194,7 +13337,7 @@ namespace StarsAbove.NPCs.AttackLibrary
 									 //The NPC will recieve the message when this code is run: "Oh, I'm casting."
 									 //Then it will think "I'm going to wait the cast time, then ask the Library what to do next."
 
-				if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.Tsukiyomi_DeathInFourActs, npc.Center);
+				//SoundEngine.PlaySound(StarsAboveAudio.Tsukiyomi_DeathInFourActs, npc.Center);
 				SoundEngine.PlaySound(StarsAboveAudio.SFX_DeathInFourActsReload, npc.Center);
 
 				if (Main.netMode != NetmodeID.MultiplayerClient)
@@ -13259,7 +13402,7 @@ namespace StarsAbove.NPCs.AttackLibrary
 									 //The NPC will recieve the message when this code is run: "Oh, I'm casting."
 									 //Then it will think "I'm going to wait the cast time, then ask the Library what to do next."
 
-				if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.Tsukiyomi_DeathInFourActs, npc.Center);
+				//SoundEngine.PlaySound(StarsAboveAudio.Tsukiyomi_DeathInFourActs, npc.Center);
 				SoundEngine.PlaySound(StarsAboveAudio.SFX_DeathInFourActsReload, npc.Center);
 
 				if (Main.netMode != NetmodeID.MultiplayerClient)
@@ -13333,14 +13476,14 @@ namespace StarsAbove.NPCs.AttackLibrary
 					//Sprite animation. Easier to work with, because it's not tied to the main sprite sheet.
 					if (npc.type == ModContent.NPCType<WarriorOfLightBoss>())
                     {
-                        if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.WarriorOfLight_TheBitterEnd, npc.Center);
+                        WarriorOfLightBoss.PlayVoice(StarsAboveAudio.WarriorOfLight_TheBitterEnd, npc.Center);
 
                         Projectile.NewProjectile(npc.GetSource_FromAI(), npc.Center.X, npc.Center.Y, 0, 0, ModContent.ProjectileType<WarriorOfLightSwingingSprite>(), 0, 0, Main.myPlayer, 40);
 
 					}
 					if (npc.type == ModContent.NPCType<WarriorOfLightBossFinalPhase>())
                     {
-                        if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.WarriorOfLight_TheBitterEnd, npc.Center);
+                        WarriorOfLightBoss.PlayVoice(StarsAboveAudio.WarriorOfLight_TheBitterEnd, npc.Center);
 
                         Projectile.NewProjectile(npc.GetSource_FromAI(), npc.Center.X, npc.Center.Y, 0, 0, ModContent.ProjectileType<WarriorOfLightFinalPhaseSwingingSprite>(), 0, 0, Main.myPlayer, 40);
 
@@ -13447,7 +13590,7 @@ namespace StarsAbove.NPCs.AttackLibrary
 				npc.netUpdate = true;//NetUpdate for good measure.
 									 //The NPC will recieve the message when this code is run: "Oh, I'm casting."
 									 //Then it will think "I'm going to wait the cast time, then ask the Library what to do next."
-				if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.WarriorOfLight_BegoneSpawnOfShadow, npc.Center);
+				WarriorOfLightBoss.PlayVoice(StarsAboveAudio.WarriorOfLight_BegoneSpawnOfShadow, npc.Center);
 				SoundEngine.PlaySound(StarsAboveAudio.SFX_prototokiaActive, npc.Center);
 
 				if (Main.netMode != NetmodeID.MultiplayerClient)
@@ -13486,7 +13629,7 @@ namespace StarsAbove.NPCs.AttackLibrary
 			}
 			if (npc.ai[0] == (float)ActionState.Casting && npc.localAI[3] >= npc.ai[3])//If this attack is called again (which means the cast finished)
 			{
-				//if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.Nalhaun_Fools, npc.Center);
+				//SoundEngine.PlaySound(StarsAboveAudio.Nalhaun_Fools, npc.Center);
 
 				#region attack
 				//Sprite animation. Easier to work with, because it's not tied to the main sprite sheet.
@@ -13565,7 +13708,7 @@ namespace StarsAbove.NPCs.AttackLibrary
 				npc.netUpdate = true;//NetUpdate for good measure.
 									 //The NPC will recieve the message when this code is run: "Oh, I'm casting."
 									 //Then it will think "I'm going to wait the cast time, then ask the Library what to do next."
-				if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.WarriorOfLight_BegoneSpawnOfShadow, npc.Center);
+				WarriorOfLightBoss.PlayVoice(StarsAboveAudio.WarriorOfLight_BegoneSpawnOfShadow, npc.Center);
 				SoundEngine.PlaySound(StarsAboveAudio.SFX_prototokiaActive, npc.Center);
 
 				if (Main.netMode != NetmodeID.MultiplayerClient)
@@ -13595,7 +13738,7 @@ namespace StarsAbove.NPCs.AttackLibrary
 			}
 			if (npc.ai[0] == (float)ActionState.Casting && npc.localAI[3] >= npc.ai[3])//If this attack is called again (which means the cast finished)
 			{
-				//if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.Nalhaun_Fools, npc.Center);
+				//SoundEngine.PlaySound(StarsAboveAudio.Nalhaun_Fools, npc.Center);
 
 				#region attack
 				//Sprite animation. Easier to work with, because it's not tied to the main sprite sheet.
@@ -13679,7 +13822,7 @@ namespace StarsAbove.NPCs.AttackLibrary
 					if (npc.type == ModContent.NPCType<WarriorOfLightBoss>())
 					{
 						Projectile.NewProjectile(npc.GetSource_FromAI(), npc.Center.X, npc.Center.Y, 0, 0, ProjectileType<WarriorOfLightCastingSprite>(), 0, 0, Main.myPlayer, 120);
-						if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.WarriorOfLight_RadiantBraver, npc.Center);
+						WarriorOfLightBoss.PlayVoice(StarsAboveAudio.WarriorOfLight_RadiantBraver, npc.Center);
 
 					}
 					if (npc.type == ModContent.NPCType<WarriorOfLightBossFinalPhase>())
@@ -13713,7 +13856,7 @@ namespace StarsAbove.NPCs.AttackLibrary
 			}
 			if (npc.ai[0] == (float)ActionState.Casting && npc.localAI[3] >= npc.ai[3])//If this attack is called again (which means the cast finished)
 			{
-				//if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.Nalhaun_Fools, npc.Center);
+				//SoundEngine.PlaySound(StarsAboveAudio.Nalhaun_Fools, npc.Center);
 
 				#region attack
 				//Sprite animation. Easier to work with, because it's not tied to the main sprite sheet.
@@ -13770,12 +13913,12 @@ namespace StarsAbove.NPCs.AttackLibrary
 					if (npc.type == ModContent.NPCType<WarriorOfLightBoss>())
 					{
 						Projectile.NewProjectile(npc.GetSource_FromAI(), npc.Center.X, npc.Center.Y, 0, 0, ModContent.ProjectileType<WarriorOfLightSwingingSprite>(), 0, 0, Main.myPlayer, 180);
-						if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.WarriorOfLight_BegoneSpawnOfShadow, npc.Center);
+						WarriorOfLightBoss.PlayVoice(StarsAboveAudio.WarriorOfLight_BegoneSpawnOfShadow, npc.Center);
 
 					}
 					if (npc.type == ModContent.NPCType<WarriorOfLightBossFinalPhase>())
 					{
-						if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.WarriorOfLight_RadiantBraver, npc.Center);
+						WarriorOfLightBoss.PlayVoice(StarsAboveAudio.WarriorOfLight_RadiantBraver, npc.Center);
 
 						Projectile.NewProjectile(npc.GetSource_FromAI(), npc.Center.X, npc.Center.Y, 0, 0, ModContent.ProjectileType<WarriorOfLightFinalPhaseSwingingSprite>(), 0, 0, Main.myPlayer, 180);
 
@@ -13802,7 +13945,7 @@ namespace StarsAbove.NPCs.AttackLibrary
 			}
 			if (npc.ai[0] == (float)ActionState.Casting && npc.localAI[3] >= npc.ai[3])//If this attack is called again (which means the cast finished)
 			{
-				//if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.Nalhaun_Fools, npc.Center);
+				//SoundEngine.PlaySound(StarsAboveAudio.Nalhaun_Fools, npc.Center);
 
 				#region attack
 				//Sprite animation. Easier to work with, because it's not tied to the main sprite sheet.
@@ -14074,7 +14217,7 @@ namespace StarsAbove.NPCs.AttackLibrary
 									 //The NPC will recieve the message when this code is run: "Oh, I'm casting."
 									 //Then it will think "I'm going to wait the cast time, then ask the Library what to do next."
 
-				if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.WarriorOfLight_RefulgentEther, npc.Center);
+				WarriorOfLightBoss.PlayVoice(StarsAboveAudio.WarriorOfLight_RefulgentEther, npc.Center);
 
 				if (Main.netMode != NetmodeID.MultiplayerClient)
 				{
@@ -14195,7 +14338,7 @@ namespace StarsAbove.NPCs.AttackLibrary
                                      //The NPC will recieve the message when this code is run: "Oh, I'm casting."
                                      //Then it will think "I'm going to wait the cast time, then ask the Library what to do next."
                 if (npc.type == ModContent.NPCType<WarriorOfLightBoss>() || (npc.type == ModContent.NPCType<WarriorOfLightBossFinalPhase>()))
-                    if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.WarriorOfLight_RadiantBraver, npc.Center);
+                    WarriorOfLightBoss.PlayVoice(StarsAboveAudio.WarriorOfLight_RadiantBraver, npc.Center);
 
 				if (Main.netMode != NetmodeID.MultiplayerClient)
 				{
@@ -14337,12 +14480,12 @@ namespace StarsAbove.NPCs.AttackLibrary
 					if (npc.type == ModContent.NPCType<WarriorOfLightBoss>())
 					{
 						Projectile.NewProjectile(npc.GetSource_FromAI(), npc.Center.X, npc.Center.Y, 0, 0, ProjectileType<WarriorOfLightCastingSprite>(), 0, 0, Main.myPlayer, 120);
-						if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.WarriorOfLight_ToMeWarriorsOfLight, npc.Center);
+						WarriorOfLightBoss.PlayVoice(StarsAboveAudio.WarriorOfLight_ToMeWarriorsOfLight, npc.Center);
 
 					}
 					if (npc.type == ModContent.NPCType<WarriorOfLightBossFinalPhase>())
 					{
-						if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.WarriorOfLight_NowToTakeYourMeasure, npc.Center);
+						WarriorOfLightBoss.PlayVoice(StarsAboveAudio.WarriorOfLight_NowToTakeYourMeasure, npc.Center);
 
 						Projectile.NewProjectile(npc.GetSource_FromAI(), npc.Center.X, npc.Center.Y, 0, 0, ProjectileType<WarriorOfLightFinalPhaseCastingSprite>(), 0, 0, Main.myPlayer, 120);
 
@@ -14492,12 +14635,12 @@ namespace StarsAbove.NPCs.AttackLibrary
 					if (npc.type == ModContent.NPCType<WarriorOfLightBoss>())
 					{
 						Projectile.NewProjectile(npc.GetSource_FromAI(), npc.Center.X, npc.Center.Y, 0, 0, ProjectileType<WarriorOfLightCastingSprite>(), 0, 0, Main.myPlayer, 120);
-						if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.WarriorOfLight_ToMeWarriorsOfLight, npc.Center);
+						WarriorOfLightBoss.PlayVoice(StarsAboveAudio.WarriorOfLight_ToMeWarriorsOfLight, npc.Center);
 
 					}
 					if (npc.type == ModContent.NPCType<WarriorOfLightBossFinalPhase>())
 					{
-						if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.WarriorOfLight_NowToTakeYourMeasure, npc.Center);
+						WarriorOfLightBoss.PlayVoice(StarsAboveAudio.WarriorOfLight_NowToTakeYourMeasure, npc.Center);
 
 						Projectile.NewProjectile(npc.GetSource_FromAI(), npc.Center.X, npc.Center.Y, 0, 0, ProjectileType<WarriorOfLightFinalPhaseCastingSprite>(), 0, 0, Main.myPlayer, 120);
 
@@ -14645,12 +14788,12 @@ namespace StarsAbove.NPCs.AttackLibrary
 					if (npc.type == ModContent.NPCType<WarriorOfLightBoss>())
 					{
 						Projectile.NewProjectile(npc.GetSource_FromAI(), npc.Center.X, npc.Center.Y, 0, 0, ProjectileType<WarriorOfLightCastingSprite>(), 0, 0, Main.myPlayer, 120);
-						if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.WarriorOfLight_ToMeWarriorsOfLight, npc.Center);
+						WarriorOfLightBoss.PlayVoice(StarsAboveAudio.WarriorOfLight_ToMeWarriorsOfLight, npc.Center);
 
 					}
 					if (npc.type == ModContent.NPCType<WarriorOfLightBossFinalPhase>())
 					{
-						if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.WarriorOfLight_NowToTakeYourMeasure, npc.Center);
+						WarriorOfLightBoss.PlayVoice(StarsAboveAudio.WarriorOfLight_NowToTakeYourMeasure, npc.Center);
 
 						Projectile.NewProjectile(npc.GetSource_FromAI(), npc.Center.X, npc.Center.Y, 0, 0, ProjectileType<WarriorOfLightFinalPhaseCastingSprite>(), 0, 0, Main.myPlayer, 120);
 
@@ -14779,7 +14922,7 @@ namespace StarsAbove.NPCs.AttackLibrary
 				npc.netUpdate = true;//NetUpdate for good measure.
 									 //The NPC will recieve the message when this code is run: "Oh, I'm casting."
 									 //Then it will think "I'm going to wait the cast time, then ask the Library what to do next."
-				if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.WarriorOfLight_GleamingSteelLightMyPath, npc.Center);
+				WarriorOfLightBoss.PlayVoice(StarsAboveAudio.WarriorOfLight_GleamingSteelLightMyPath, npc.Center);
 
 				if (Main.netMode != NetmodeID.MultiplayerClient)
 				{
@@ -14898,7 +15041,7 @@ namespace StarsAbove.NPCs.AttackLibrary
 				npc.netUpdate = true;//NetUpdate for good measure.
 									 //The NPC will recieve the message when this code is run: "Oh, I'm casting."
 									 //Then it will think "I'm going to wait the cast time, then ask the Library what to do next."
-				if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.WarriorOfLight_GleamingSteelLightMyPath, npc.Center);
+				WarriorOfLightBoss.PlayVoice(StarsAboveAudio.WarriorOfLight_GleamingSteelLightMyPath, npc.Center);
 
 				if (Main.netMode != NetmodeID.MultiplayerClient)
 				{
@@ -15017,7 +15160,7 @@ namespace StarsAbove.NPCs.AttackLibrary
 				npc.netUpdate = true;//NetUpdate for good measure.
 									 //The NPC will recieve the message when this code is run: "Oh, I'm casting."
 									 //Then it will think "I'm going to wait the cast time, then ask the Library what to do next."
-				SoundEngine.PlaySound(StarsAboveAudio.WarriorOfLight_IWillStrikeYouDown, null);
+				WarriorOfLightBoss.PlayVoice(StarsAboveAudio.WarriorOfLight_IWillStrikeYouDown, null);
 				if (Main.netMode != NetmodeID.Server) { Main.NewText(LangHelper.GetTextValue($"CombatText.WarriorOfLight.PhaseChange"), 232, 65, 65); }
 				npc.localAI[1] = 1;
 				for (int d = 0; d < 30; d++)
@@ -15116,7 +15259,7 @@ namespace StarsAbove.NPCs.AttackLibrary
 				npc.netUpdate = true;//NetUpdate for good measure.
 									 //The NPC will recieve the message when this code is run: "Oh, I'm casting."
 									 //Then it will think "I'm going to wait the cast time, then ask the Library what to do next."
-				SoundEngine.PlaySound(StarsAboveAudio.WarriorOfLight_ForVictory, null);
+				WarriorOfLightBoss.PlayVoice(StarsAboveAudio.WarriorOfLight_ForVictory, null);
 				npc.localAI[1] = 1;
 
 				if (Main.netMode != NetmodeID.MultiplayerClient)
@@ -15214,7 +15357,7 @@ namespace StarsAbove.NPCs.AttackLibrary
                                      //The NPC will recieve the message when this code is run: "Oh, I'm casting."
                                      //Then it will think "I'm going to wait the cast time, then ask the Library what to do next."
                 if (npc.type == ModContent.NPCType<WarriorOfLightBoss>() || (npc.type == ModContent.NPCType<WarriorOfLightBossFinalPhase>()))
-                    if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.WarriorOfLight_DarknessMustBeDestroyed, npc.Center);
+                    WarriorOfLightBoss.PlayVoice(StarsAboveAudio.WarriorOfLight_DarknessMustBeDestroyed, npc.Center);
 				float Speed = 12f;  //projectile speed
 				Vector2 StartPosition = new Vector2(npc.Center.X, npc.Center.Y);
 				int damage = npc.damage/2 + 0/2;  //projectile damage
@@ -15331,7 +15474,7 @@ namespace StarsAbove.NPCs.AttackLibrary
                                      //The NPC will recieve the message when this code is run: "Oh, I'm casting."
                                      //Then it will think "I'm going to wait the cast time, then ask the Library what to do next."
                 if (npc.type == ModContent.NPCType<WarriorOfLightBoss>() || (npc.type == ModContent.NPCType<WarriorOfLightBossFinalPhase>()))
-                    if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.WarriorOfLight_DarknessMustBeDestroyed, npc.Center);
+                    WarriorOfLightBoss.PlayVoice(StarsAboveAudio.WarriorOfLight_DarknessMustBeDestroyed, npc.Center);
 				if (npc.type == ModContent.NPCType<WarriorOfLightBoss>())
 				{
 					Projectile.NewProjectile(npc.GetSource_FromAI(), npc.Center.X, npc.Center.Y, 0, 0, ModContent.ProjectileType<WarriorOfLightSwingingSprite>(), 0, 0, Main.myPlayer, 120);
@@ -15434,7 +15577,7 @@ namespace StarsAbove.NPCs.AttackLibrary
                                      //The NPC will recieve the message when this code is run: "Oh, I'm casting."
                                      //Then it will think "I'm going to wait the cast time, then ask the Library what to do next."
                 if (npc.type == ModContent.NPCType<WarriorOfLightBoss>() || (npc.type == ModContent.NPCType<WarriorOfLightBossFinalPhase>()))
-                    if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.WarriorOfLight_MySoulKnowsNoSurrender, npc.Center);
+                    WarriorOfLightBoss.PlayVoice(StarsAboveAudio.WarriorOfLight_MySoulKnowsNoSurrender, npc.Center);
                 if (npc.type == ModContent.NPCType<WarriorOfLightBoss>())
 				{
 					Projectile.NewProjectile(npc.GetSource_FromAI(), npc.Center.X, npc.Center.Y, 0, 0, ModContent.ProjectileType<WarriorOfLightSwingingSprite>(), 0, 0, Main.myPlayer, 120);
@@ -15538,7 +15681,7 @@ namespace StarsAbove.NPCs.AttackLibrary
 				npc.netUpdate = true;//NetUpdate for good measure.
 									 //The NPC will recieve the message when this code is run: "Oh, I'm casting."
 									 //Then it will think "I'm going to wait the cast time, then ask the Library what to do next."
-				if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.WarriorOfLight_MySoulKnowsNoSurrender, npc.Center);
+				WarriorOfLightBoss.PlayVoice(StarsAboveAudio.WarriorOfLight_MySoulKnowsNoSurrender, npc.Center);
 				if (Main.netMode != NetmodeID.MultiplayerClient)
 				{
 					if (npc.type == ModContent.NPCType<WarriorOfLightBoss>())
@@ -15641,7 +15784,7 @@ namespace StarsAbove.NPCs.AttackLibrary
 				npc.netUpdate = true;//NetUpdate for good measure.
 									 //The NPC will recieve the message when this code is run: "Oh, I'm casting."
 									 //Then it will think "I'm going to wait the cast time, then ask the Library what to do next."
-				if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.WarriorOfLight_MySoulKnowsNoSurrender, npc.Center);
+				WarriorOfLightBoss.PlayVoice(StarsAboveAudio.WarriorOfLight_MySoulKnowsNoSurrender, npc.Center);
 
 				if (Main.netMode != NetmodeID.MultiplayerClient)
 				{
@@ -15818,7 +15961,7 @@ namespace StarsAbove.NPCs.AttackLibrary
                                      //The NPC will recieve the message when this code is run: "Oh, I'm casting."
                                      //Then it will think "I'm going to wait the cast time, then ask the Library what to do next."
                 if (npc.type == ModContent.NPCType<WarriorOfLightBoss>() || (npc.type == ModContent.NPCType<WarriorOfLightBossFinalPhase>()))
-                    if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.WarriorOfLight_TheBitterEnd, npc.Center);
+                    WarriorOfLightBoss.PlayVoice(StarsAboveAudio.WarriorOfLight_TheBitterEnd, npc.Center);
 
 				if (npc.type == ModContent.NPCType<WarriorOfLightBoss>())
 				{
@@ -15916,7 +16059,7 @@ namespace StarsAbove.NPCs.AttackLibrary
 				npc.netUpdate = true;//NetUpdate for good measure.
 									 //The NPC will recieve the message when this code is run: "Oh, I'm casting."
 									 //Then it will think "I'm going to wait the cast time, then ask the Library what to do next."
-				SoundEngine.PlaySound(StarsAboveAudio.WarriorOfLight_PowerFromBeyond, null);
+				WarriorOfLightBoss.PlayVoice(StarsAboveAudio.WarriorOfLight_PowerFromBeyond, null);
 				if (Main.netMode != NetmodeID.Server) { Main.NewText(LangHelper.GetTextValue($"CombatText.WarriorOfLight.ChargeNova"), 255, 185, 0); }
 
 				if (Main.netMode != NetmodeID.MultiplayerClient)
@@ -16029,7 +16172,7 @@ namespace StarsAbove.NPCs.AttackLibrary
 				{
                     if (npc.type == ModContent.NPCType<WarriorOfLightBoss>() || (npc.type == ModContent.NPCType<WarriorOfLightBossFinalPhase>()))
                     {
-                        if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.WarriorOfLight_TheBitterEnd, npc.Center);
+                        WarriorOfLightBoss.PlayVoice(StarsAboveAudio.WarriorOfLight_TheBitterEnd, npc.Center);
 
                     }
 					SoundEngine.PlaySound(StarsAboveAudio.SFX_prototokiaActive, target.Center);
@@ -16122,7 +16265,7 @@ namespace StarsAbove.NPCs.AttackLibrary
 
 
 				#region attack
-				if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.WarriorOfLight_EveryDream, npc.Center);
+				WarriorOfLightBoss.PlayVoice(StarsAboveAudio.WarriorOfLight_EveryDream, npc.Center);
 
 				SoundEngine.PlaySound(StarsAboveAudio.SFX_GardenOfAvalonActivated, npc.Center);
 				if (Main.netMode != NetmodeID.Server) { Main.NewText(LangHelper.GetTextValue($"CombatText.WarriorOfLight.GardenOfAvalon"), 255, 185, 0); }
@@ -16183,7 +16326,7 @@ namespace StarsAbove.NPCs.AttackLibrary
 				npc.netUpdate = true;//NetUpdate for good measure.
 									 //The NPC will recieve the message when this code is run: "Oh, I'm casting."
 									 //Then it will think "I'm going to wait the cast time, then ask the Library what to do next."
-				if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.WarriorOfLight_FlamesOfBattle, npc.Center);
+				WarriorOfLightBoss.PlayVoice(StarsAboveAudio.WarriorOfLight_FlamesOfBattle, npc.Center);
 
 				if (npc.type == ModContent.NPCType<WarriorOfLightBoss>())
 				{
@@ -16297,7 +16440,7 @@ namespace StarsAbove.NPCs.AttackLibrary
 
 				if (Main.netMode != NetmodeID.Server) { Main.NewText(LangHelper.GetTextValue($"CombatText.WarriorOfLight.ChargeStarfarer"), 255, 80, 199); }
 
-				if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.WarriorOfLight_TheseMagicksAreNotForYou, npc.Center);
+				WarriorOfLightBoss.PlayVoice(StarsAboveAudio.WarriorOfLight_TheseMagicksAreNotForYou, npc.Center);
 
 				if (npc.type == ModContent.NPCType<WarriorOfLightBoss>())
 				{
@@ -16437,7 +16580,7 @@ namespace StarsAbove.NPCs.AttackLibrary
 
 				if (Main.netMode != NetmodeID.Server) { Main.NewText(LangHelper.GetTextValue($"CombatText.WarriorOfLight.ChargeStarfarer"), 255, 80, 199); }
 
-				if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.WarriorOfLight_WillLightEmbrace, npc.Center);
+				WarriorOfLightBoss.PlayVoice(StarsAboveAudio.WarriorOfLight_WillLightEmbrace, npc.Center);
 
 				if (npc.type == ModContent.NPCType<WarriorOfLightBoss>())
 				{
@@ -16528,53 +16671,24 @@ namespace StarsAbove.NPCs.AttackLibrary
 		#endregion
         public static void CandleOfPromiseLeft(Player target, NPC npc)
         {
-            CastCandleOfPromise(npc, -1);
-        }
-
-        public static void CandleOfPromiseRight(Player target, NPC npc)
-        {
-            CastCandleOfPromise(npc, 1);
-        }
-
-        public static void CandleOfPromiseRandomSide(Player target, NPC npc)
-        {
-            CastCandleOfPromise(npc, 0);
-        }
-
-        private static void CastCandleOfPromise(NPC npc, int side)
-        {
-            if (npc.ModNPC is not GoddessOfMemoryBoss boss)
+            var boss = (GoddessOfMemoryBoss)npc.ModNPC;
+            if (boss.ShowCastStart)
             {
-                return;
+                var modPlayer = Main.LocalPlayer.GetModPlayer<BossPlayer>();
+                modPlayer.NextAttack = LangHelper.GetTextValue($"BossAttacks.CandleOfPromiseLeft");//The name of the attack.
+                GoddessOfMemoryArenaSystem.TryPlayMemoryVoice();
             }
-
-            var modPlayer = Main.netMode != NetmodeID.Server ? Main.LocalPlayer.GetModPlayer<BossPlayer>() : null;
-            if (side == 0)
-            {
-                side = npc.ai[0] == (float)ActionState.Idle && npc.ai[1] > 0f && Main.netMode != NetmodeID.MultiplayerClient
-                    ? (Main.rand.NextBool() ? -1 : 1)
-                    : boss.CandleOfPromiseSide;
-            }
-
-            string attackName = LangHelper.GetTextValue(side < 0 ? "BossAttacks.CandleOfPromiseLeft" : "BossAttacks.CandleOfPromiseRight");
 
             if (npc.ai[0] == (float)ActionState.Idle && npc.ai[1] > 0f && Main.netMode != NetmodeID.MultiplayerClient)
             {
-                if (modPlayer != null)
-                {
-                    modPlayer.NextAttack = attackName;//The name of the attack.
-                }
-
-                npc.ai[3] = BossCandleOfPromise.CastDuration;//This is the time it takes for the cast to finish.
+                npc.ai[3] = 120;//This is the time it takes for the cast to finish.
                 npc.localAI[3] = 0f;//This resets the cast time.
                 npc.ai[0] = (float)ActionState.Casting;//The boss is now in a "casting" state, and can run different animations, etc.
-                boss.CandleOfPromiseSide = side;
 
                 int damage = npc.damage / 2 + 50 / 2;
-                npc.localAI[0] = Projectile.NewProjectile(npc.GetSource_FromAI(), npc.Center + new Vector2(side * 40f, -40f), Vector2.Zero,
-                    ProjectileType<BossCandleOfPromise>(), damage, 0f, Main.myPlayer, npc.whoAmI, side) + 1;
+                npc.localAI[0] = Projectile.NewProjectile(npc.GetSource_FromAI(), npc.Center + new Vector2(-40f, -40f), Vector2.Zero,
+                    ProjectileType<BossCandleOfPromise>(), damage, 0f, Main.myPlayer, ai1: -1f) + 1;
                 npc.netUpdate = true;//NetUpdate for good measure.
-                TryPlayGoddessOfMemoryVoice(GoddessOfMemoryVoice.MemoryCast);
             }
 
             if (npc.ai[0] != (float)ActionState.Casting)
@@ -16584,9 +16698,10 @@ namespace StarsAbove.NPCs.AttackLibrary
 
             npc.noGravity = true;
             npc.velocity = Vector2.Zero;
-            if (modPlayer != null)
+
+            if (!Main.dedServ && npc.localAI[3] == npc.ai[3])
             {
-                modPlayer.NextAttack = attackName;//The name of the attack.
+                SoundEngine.PlaySound(SoundID.DD2_PhantomPhoenixShot with { Variants = new[] { 0 } }, npc.Center);
             }
 
             if (Main.netMode == NetmodeID.MultiplayerClient || npc.localAI[3] < npc.ai[3])
@@ -16598,16 +16713,345 @@ namespace StarsAbove.NPCs.AttackLibrary
             if (projectileIndex >= 0 && projectileIndex < Main.maxProjectiles)
             {
                 Projectile projectile = Main.projectile[projectileIndex];
-                if (projectile.active && projectile.ModProjectile is BossCandleOfPromise gun && gun.BossIndex == npc.whoAmI)
+                if (projectile.active && projectile.ModProjectile is BossCandleOfPromise gun)
                 {
                     gun.StartSweep();
                 }
             }
 
             npc.ai[0] = (float)ActionState.Idle;//If the attack continues, change ActionState to PersistentCast instead
-            if (modPlayer != null)
+            if (Main.netMode != NetmodeID.Server)
             {
-                modPlayer.NextAttack = "";//Empty the UI text.
+                Main.LocalPlayer.GetModPlayer<BossPlayer>().NextAttack = "";//Empty the UI text.
+            }
+
+            npc.localAI[3] = 0f;//Reset the cast.
+            npc.ai[1] = Main.expertMode ? -10f : -12f;//Reset the internal clock before the next attack. Higher values means less of a delay before the next attack.
+            npc.ai[2]++;//Increment the rotation counter.
+            npc.ai[3] = 0f;
+            npc.localAI[0] = 0f;
+            npc.netUpdate = true;//NetUpdate for good measure.
+        }
+
+        public static void CandleOfPromiseRight(Player target, NPC npc)
+        {
+            var boss = (GoddessOfMemoryBoss)npc.ModNPC;
+            if (boss.ShowCastStart)
+            {
+                var modPlayer = Main.LocalPlayer.GetModPlayer<BossPlayer>();
+                modPlayer.NextAttack = LangHelper.GetTextValue($"BossAttacks.CandleOfPromiseRight");//The name of the attack.
+                GoddessOfMemoryArenaSystem.TryPlayMemoryVoice();
+            }
+
+            if (npc.ai[0] == (float)ActionState.Idle && npc.ai[1] > 0f && Main.netMode != NetmodeID.MultiplayerClient)
+            {
+                npc.ai[3] = 120;//This is the time it takes for the cast to finish.
+                npc.localAI[3] = 0f;//This resets the cast time.
+                npc.ai[0] = (float)ActionState.Casting;//The boss is now in a "casting" state, and can run different animations, etc.
+
+                int damage = npc.damage / 2 + 50 / 2;
+                npc.localAI[0] = Projectile.NewProjectile(npc.GetSource_FromAI(), npc.Center + new Vector2(40f, -40f), Vector2.Zero,
+                    ProjectileType<BossCandleOfPromise>(), damage, 0f, Main.myPlayer, ai1: 1f) + 1;
+                npc.netUpdate = true;//NetUpdate for good measure.
+            }
+
+            if (npc.ai[0] != (float)ActionState.Casting)
+            {
+                return;
+            }
+
+            npc.noGravity = true;
+            npc.velocity = Vector2.Zero;
+
+            if (!Main.dedServ && npc.localAI[3] == npc.ai[3])
+            {
+                SoundEngine.PlaySound(SoundID.DD2_PhantomPhoenixShot with { Variants = new[] { 0 } }, npc.Center);
+            }
+
+            if (Main.netMode == NetmodeID.MultiplayerClient || npc.localAI[3] < npc.ai[3])
+            {
+                return;
+            }
+
+            int projectileIndex = (int)npc.localAI[0] - 1;
+            if (projectileIndex >= 0 && projectileIndex < Main.maxProjectiles)
+            {
+                Projectile projectile = Main.projectile[projectileIndex];
+                if (projectile.active && projectile.ModProjectile is BossCandleOfPromise gun)
+                {
+                    gun.StartSweep();
+                }
+            }
+
+            npc.ai[0] = (float)ActionState.Idle;//If the attack continues, change ActionState to PersistentCast instead
+            if (Main.netMode != NetmodeID.Server)
+            {
+                Main.LocalPlayer.GetModPlayer<BossPlayer>().NextAttack = "";//Empty the UI text.
+            }
+
+            npc.localAI[3] = 0f;//Reset the cast.
+            npc.ai[1] = Main.expertMode ? -10f : -12f;//Reset the internal clock before the next attack. Higher values means less of a delay before the next attack.
+            npc.ai[2]++;//Increment the rotation counter.
+            npc.ai[3] = 0f;
+            npc.localAI[0] = 0f;
+            npc.netUpdate = true;//NetUpdate for good measure.
+        }
+
+        public static void CandleOfPromiseRandomSide(Player target, NPC npc)
+        {
+            var boss = (GoddessOfMemoryBoss)npc.ModNPC;
+            int side = npc.ai[0] == (float)ActionState.Idle && npc.ai[1] > 0f && Main.netMode != NetmodeID.MultiplayerClient
+                ? (Main.rand.NextBool() ? -1 : 1)
+                : boss.CandleOfPromiseSide;
+            if (boss.ShowCastStart)
+            {
+                var modPlayer = Main.LocalPlayer.GetModPlayer<BossPlayer>();
+                modPlayer.NextAttack = LangHelper.GetTextValue(side < 0 ? $"BossAttacks.CandleOfPromiseLeft" : $"BossAttacks.CandleOfPromiseRight");//The name of the attack.
+                GoddessOfMemoryArenaSystem.TryPlayMemoryVoice();
+            }
+
+            if (npc.ai[0] == (float)ActionState.Idle && npc.ai[1] > 0f && Main.netMode != NetmodeID.MultiplayerClient)
+            {
+                npc.ai[3] = 120;//This is the time it takes for the cast to finish.
+                npc.localAI[3] = 0f;//This resets the cast time.
+                npc.ai[0] = (float)ActionState.Casting;//The boss is now in a "casting" state, and can run different animations, etc.
+                boss.CandleOfPromiseSide = side;
+
+                int damage = npc.damage / 2 + 50 / 2;
+                npc.localAI[0] = Projectile.NewProjectile(npc.GetSource_FromAI(), npc.Center + new Vector2(side * 40f, -40f), Vector2.Zero,
+                    ProjectileType<BossCandleOfPromise>(), damage, 0f, Main.myPlayer, ai1: side) + 1;
+                npc.netUpdate = true;//NetUpdate for good measure.
+            }
+
+            if (npc.ai[0] != (float)ActionState.Casting)
+            {
+                return;
+            }
+
+            npc.noGravity = true;
+            npc.velocity = Vector2.Zero;
+
+            if (!Main.dedServ && npc.localAI[3] == npc.ai[3])
+            {
+                SoundEngine.PlaySound(SoundID.DD2_PhantomPhoenixShot with { Variants = new[] { 0 } }, npc.Center);
+            }
+
+            if (Main.netMode == NetmodeID.MultiplayerClient || npc.localAI[3] < npc.ai[3])
+            {
+                return;
+            }
+
+            int projectileIndex = (int)npc.localAI[0] - 1;
+            if (projectileIndex >= 0 && projectileIndex < Main.maxProjectiles)
+            {
+                Projectile projectile = Main.projectile[projectileIndex];
+                if (projectile.active && projectile.ModProjectile is BossCandleOfPromise gun)
+                {
+                    gun.StartSweep();
+                }
+            }
+
+            npc.ai[0] = (float)ActionState.Idle;//If the attack continues, change ActionState to PersistentCast instead
+            if (Main.netMode != NetmodeID.Server)
+            {
+                Main.LocalPlayer.GetModPlayer<BossPlayer>().NextAttack = "";//Empty the UI text.
+            }
+
+            npc.localAI[3] = 0f;//Reset the cast.
+            npc.ai[1] = Main.expertMode ? -10f : -12f;//Reset the internal clock before the next attack. Higher values means less of a delay before the next attack.
+            npc.ai[2]++;//Increment the rotation counter.
+            npc.ai[3] = 0f;
+            npc.localAI[0] = 0f;
+            boss.CandleOfPromiseSide = 0;
+            npc.netUpdate = true;//NetUpdate for good measure.
+        }
+
+        public static void CandleOfPromiseLeftPhase2(Player target, NPC npc)
+        {
+            var boss = (GoddessOfMemoryBoss)npc.ModNPC;
+            if (boss.ShowCastStart)
+            {
+                var modPlayer = Main.LocalPlayer.GetModPlayer<BossPlayer>();
+                modPlayer.NextAttack = LangHelper.GetTextValue($"BossAttacks.CandleOfPromiseLeft");//The name of the attack.
+                GoddessOfMemoryArenaSystem.TryPlayMemoryVoice();
+            }
+
+            if (npc.ai[0] == (float)ActionState.Idle && npc.ai[1] > 0f && Main.netMode != NetmodeID.MultiplayerClient)
+            {
+                npc.ai[3] = 60;//This is the time it takes for the cast to finish.
+                npc.localAI[3] = 0f;//This resets the cast time.
+                npc.ai[0] = (float)ActionState.Casting;//The boss is now in a "casting" state, and can run different animations, etc.
+
+                int damage = npc.damage / 2 + 50 / 2;
+                npc.localAI[0] = Projectile.NewProjectile(npc.GetSource_FromAI(), npc.Center + new Vector2(-40f, -40f), Vector2.Zero,
+                    ProjectileType<BossCandleOfPromise>(), damage, 0f, Main.myPlayer, ai1: -1f) + 1;
+                npc.netUpdate = true;//NetUpdate for good measure.
+            }
+
+            if (npc.ai[0] != (float)ActionState.Casting)
+            {
+                return;
+            }
+
+            npc.noGravity = true;
+            npc.velocity = Vector2.Zero;
+
+            if (!Main.dedServ && npc.localAI[3] == npc.ai[3])
+            {
+                SoundEngine.PlaySound(SoundID.DD2_PhantomPhoenixShot with { Variants = new[] { 0 } }, npc.Center);
+            }
+
+            if (Main.netMode == NetmodeID.MultiplayerClient || npc.localAI[3] < npc.ai[3])
+            {
+                return;
+            }
+
+            int projectileIndex = (int)npc.localAI[0] - 1;
+            if (projectileIndex >= 0 && projectileIndex < Main.maxProjectiles)
+            {
+                Projectile projectile = Main.projectile[projectileIndex];
+                if (projectile.active && projectile.ModProjectile is BossCandleOfPromise gun)
+                {
+                    gun.StartSweep();
+                }
+            }
+
+            npc.ai[0] = (float)ActionState.Idle;//If the attack continues, change ActionState to PersistentCast instead
+            if (Main.netMode != NetmodeID.Server)
+            {
+                Main.LocalPlayer.GetModPlayer<BossPlayer>().NextAttack = "";//Empty the UI text.
+            }
+
+            npc.localAI[3] = 0f;//Reset the cast.
+            npc.ai[1] = Main.expertMode ? -10f : -12f;//Reset the internal clock before the next attack. Higher values means less of a delay before the next attack.
+            npc.ai[2]++;//Increment the rotation counter.
+            npc.ai[3] = 0f;
+            npc.localAI[0] = 0f;
+            npc.netUpdate = true;//NetUpdate for good measure.
+        }
+
+        public static void CandleOfPromiseRightPhase2(Player target, NPC npc)
+        {
+            var boss = (GoddessOfMemoryBoss)npc.ModNPC;
+            if (boss.ShowCastStart)
+            {
+                var modPlayer = Main.LocalPlayer.GetModPlayer<BossPlayer>();
+                modPlayer.NextAttack = LangHelper.GetTextValue($"BossAttacks.CandleOfPromiseRight");//The name of the attack.
+                GoddessOfMemoryArenaSystem.TryPlayMemoryVoice();
+            }
+
+            if (npc.ai[0] == (float)ActionState.Idle && npc.ai[1] > 0f && Main.netMode != NetmodeID.MultiplayerClient)
+            {
+                npc.ai[3] = 60;//This is the time it takes for the cast to finish.
+                npc.localAI[3] = 0f;//This resets the cast time.
+                npc.ai[0] = (float)ActionState.Casting;//The boss is now in a "casting" state, and can run different animations, etc.
+
+                int damage = npc.damage / 2 + 50 / 2;
+                npc.localAI[0] = Projectile.NewProjectile(npc.GetSource_FromAI(), npc.Center + new Vector2(40f, -40f), Vector2.Zero,
+                    ProjectileType<BossCandleOfPromise>(), damage, 0f, Main.myPlayer, ai1: 1f) + 1;
+                npc.netUpdate = true;//NetUpdate for good measure.
+            }
+
+            if (npc.ai[0] != (float)ActionState.Casting)
+            {
+                return;
+            }
+
+            npc.noGravity = true;
+            npc.velocity = Vector2.Zero;
+
+            if (!Main.dedServ && npc.localAI[3] == npc.ai[3])
+            {
+                SoundEngine.PlaySound(SoundID.DD2_PhantomPhoenixShot with { Variants = new[] { 0 } }, npc.Center);
+            }
+
+            if (Main.netMode == NetmodeID.MultiplayerClient || npc.localAI[3] < npc.ai[3])
+            {
+                return;
+            }
+
+            int projectileIndex = (int)npc.localAI[0] - 1;
+            if (projectileIndex >= 0 && projectileIndex < Main.maxProjectiles)
+            {
+                Projectile projectile = Main.projectile[projectileIndex];
+                if (projectile.active && projectile.ModProjectile is BossCandleOfPromise gun)
+                {
+                    gun.StartSweep();
+                }
+            }
+
+            npc.ai[0] = (float)ActionState.Idle;//If the attack continues, change ActionState to PersistentCast instead
+            if (Main.netMode != NetmodeID.Server)
+            {
+                Main.LocalPlayer.GetModPlayer<BossPlayer>().NextAttack = "";//Empty the UI text.
+            }
+
+            npc.localAI[3] = 0f;//Reset the cast.
+            npc.ai[1] = Main.expertMode ? -10f : -12f;//Reset the internal clock before the next attack. Higher values means less of a delay before the next attack.
+            npc.ai[2]++;//Increment the rotation counter.
+            npc.ai[3] = 0f;
+            npc.localAI[0] = 0f;
+            npc.netUpdate = true;//NetUpdate for good measure.
+        }
+
+        public static void CandleOfPromiseRandomSidePhase2(Player target, NPC npc)
+        {
+            var boss = (GoddessOfMemoryBoss)npc.ModNPC;
+            int side = npc.ai[0] == (float)ActionState.Idle && npc.ai[1] > 0f && Main.netMode != NetmodeID.MultiplayerClient
+                ? (Main.rand.NextBool() ? -1 : 1)
+                : boss.CandleOfPromiseSide;
+            if (boss.ShowCastStart)
+            {
+                var modPlayer = Main.LocalPlayer.GetModPlayer<BossPlayer>();
+                modPlayer.NextAttack = LangHelper.GetTextValue(side < 0 ? $"BossAttacks.CandleOfPromiseLeft" : $"BossAttacks.CandleOfPromiseRight");//The name of the attack.
+                GoddessOfMemoryArenaSystem.TryPlayMemoryVoice();
+            }
+
+            if (npc.ai[0] == (float)ActionState.Idle && npc.ai[1] > 0f && Main.netMode != NetmodeID.MultiplayerClient)
+            {
+                npc.ai[3] = 60;//This is the time it takes for the cast to finish.
+                npc.localAI[3] = 0f;//This resets the cast time.
+                npc.ai[0] = (float)ActionState.Casting;//The boss is now in a "casting" state, and can run different animations, etc.
+                boss.CandleOfPromiseSide = side;
+
+                int damage = npc.damage / 2 + 50 / 2;
+                npc.localAI[0] = Projectile.NewProjectile(npc.GetSource_FromAI(), npc.Center + new Vector2(side * 40f, -40f), Vector2.Zero,
+                    ProjectileType<BossCandleOfPromise>(), damage, 0f, Main.myPlayer, ai1: side) + 1;
+                npc.netUpdate = true;//NetUpdate for good measure.
+            }
+
+            if (npc.ai[0] != (float)ActionState.Casting)
+            {
+                return;
+            }
+
+            npc.noGravity = true;
+            npc.velocity = Vector2.Zero;
+
+            if (!Main.dedServ && npc.localAI[3] == npc.ai[3])
+            {
+                SoundEngine.PlaySound(SoundID.DD2_PhantomPhoenixShot with { Variants = new[] { 0 } }, npc.Center);
+            }
+
+            if (Main.netMode == NetmodeID.MultiplayerClient || npc.localAI[3] < npc.ai[3])
+            {
+                return;
+            }
+
+            int projectileIndex = (int)npc.localAI[0] - 1;
+            if (projectileIndex >= 0 && projectileIndex < Main.maxProjectiles)
+            {
+                Projectile projectile = Main.projectile[projectileIndex];
+                if (projectile.active && projectile.ModProjectile is BossCandleOfPromise gun)
+                {
+                    gun.StartSweep();
+                }
+            }
+
+            npc.ai[0] = (float)ActionState.Idle;//If the attack continues, change ActionState to PersistentCast instead
+            if (Main.netMode != NetmodeID.Server)
+            {
+                Main.LocalPlayer.GetModPlayer<BossPlayer>().NextAttack = "";//Empty the UI text.
             }
 
             npc.localAI[3] = 0f;//Reset the cast.
@@ -16621,56 +17065,30 @@ namespace StarsAbove.NPCs.AttackLibrary
 
         public static void HammerOfRecognition(Player target, NPC npc)
         {
-            CastHammerOfRecognition(target, npc, false);
-        }
-
-        public static void HammerOfRecognitionFocusTarget(Player target, NPC npc)
-        {
-            CastHammerOfRecognition(target, npc, true);
-        }
-
-        private static void CastHammerOfRecognition(Player target, NPC npc, bool focusTarget)
-        {
-            if (npc.ModNPC is not GoddessOfMemoryBoss boss)
+            if (((GoddessOfMemoryBoss)npc.ModNPC).ShowCastStart)
             {
-                return;
+                var modPlayer = Main.LocalPlayer.GetModPlayer<BossPlayer>();
+                modPlayer.NextAttack = LangHelper.GetTextValue($"BossAttacks.HammerOfRecognition");//The name of the attack.
+                GoddessOfMemoryArenaSystem.TryPlayMemoryVoice();
             }
-
-            var modPlayer = Main.netMode != NetmodeID.Server ? Main.LocalPlayer.GetModPlayer<BossPlayer>() : null;
-            string attackName = LangHelper.GetTextValue(focusTarget ? "BossAttacks.HammerOfRecognitionFocusTarget" : "BossAttacks.HammerOfRecognition");
 
             if (npc.ai[0] == (float)ActionState.Idle && npc.ai[1] > 0f && Main.netMode != NetmodeID.MultiplayerClient)
             {
-                if (modPlayer != null)
-                {
-                    modPlayer.NextAttack = attackName;//The name of the attack.
-                }
-
-                npc.ai[3] = BossHammerOfRecognition.CastDuration;//This is the time it takes for the cast to finish.
+                npc.ai[3] = 24;//This is the time it takes for the cast to finish.
                 npc.localAI[3] = 0f;//This resets the cast time.
                 npc.ai[0] = (float)ActionState.Casting;//The boss is now in a "casting" state, and can run different animations, etc.
-                boss.BeginHammerOfRecognition();
-                Vector2 markerCenter = focusTarget ? target.Center : npc.Center;
+                ((GoddessOfMemoryBoss)npc.ModNPC).BeginHammerOfRecognition();
                 for (int i = 0; i < 8; i++)
                 {
-                    Vector2 position;
-                    if (focusTarget)
-                    {
-                        position = markerCenter + Main.rand.NextVector2Circular(150f, 150f);
-                    }
-                    else
-                    {
-                        float angle = Main.rand.NextFloat(MathHelper.TwoPi);
-                        float radius = Main.rand.NextFloat(160f, 640f);
-                        position = markerCenter + angle.ToRotationVector2() * radius;
-                    }
+                    float angle = Main.rand.NextFloat(MathHelper.TwoPi);
+                    float radius = Main.rand.NextFloat(160f, 640f);
+                    Vector2 position = npc.Center + angle.ToRotationVector2() * radius;
 
                     Projectile.NewProjectile(npc.GetSource_FromAI(), position, Vector2.Zero,
-                        ProjectileType<BossHammerOfRecognitionMark>(), 0, 0f, Main.myPlayer, npc.whoAmI);
+                        ProjectileType<BossHammerOfRecognitionMark>(), 0, 0f, Main.myPlayer);
                 }
 
                 npc.netUpdate = true;//NetUpdate for good measure.
-                TryPlayGoddessOfMemoryVoice(GoddessOfMemoryVoice.MemoryCast);
             }
 
             if (npc.ai[0] != (float)ActionState.Casting)
@@ -16680,10 +17098,6 @@ namespace StarsAbove.NPCs.AttackLibrary
 
             npc.noGravity = true;
             npc.velocity = Vector2.Zero;
-            if (modPlayer != null)
-            {
-                modPlayer.NextAttack = attackName;//The name of the attack.
-            }
 
             if (Main.netMode == NetmodeID.MultiplayerClient || npc.localAI[3] < npc.ai[3])
             {
@@ -16695,17 +17109,17 @@ namespace StarsAbove.NPCs.AttackLibrary
             for (int i = 0; i < Main.maxProjectiles; i++)
             {
                 Projectile projectile = Main.projectile[i];
-                if (projectile.active && projectile.ModProjectile is BossHammerOfRecognitionMark mark && mark.BossIndex == npc.whoAmI)
+                if (projectile.active && projectile.ModProjectile is BossHammerOfRecognitionMark mark)
                 {
                     mark.QueueLaunch(damage, throwDelay);
-                    throwDelay += BossHammerOfRecognitionMark.ThrowInterval;
+                    throwDelay += 3;
                 }
             }
 
             npc.ai[0] = (float)ActionState.Idle;//If the attack continues, change ActionState to PersistentCast instead
-            if (modPlayer != null)
+            if (Main.netMode != NetmodeID.Server)
             {
-                modPlayer.NextAttack = "";//Empty the UI text.
+                Main.LocalPlayer.GetModPlayer<BossPlayer>().NextAttack = "";//Empty the UI text.
             }
 
             npc.localAI[3] = 0f;//Reset the cast.
@@ -16715,43 +17129,2303 @@ namespace StarsAbove.NPCs.AttackLibrary
             npc.netUpdate = true;//NetUpdate for good measure.
         }
 
+        public static void HammerOfRecognitionFocusTarget(Player target, NPC npc)
+        {
+            if (((GoddessOfMemoryBoss)npc.ModNPC).ShowCastStart)
+            {
+                var modPlayer = Main.LocalPlayer.GetModPlayer<BossPlayer>();
+                modPlayer.NextAttack = LangHelper.GetTextValue($"BossAttacks.HammerOfRecognitionFocusTarget");//The name of the attack.
+                GoddessOfMemoryArenaSystem.TryPlayMemoryVoice();
+            }
+
+            if (npc.ai[0] == (float)ActionState.Idle && npc.ai[1] > 0f && Main.netMode != NetmodeID.MultiplayerClient)
+            {
+                npc.ai[3] = 24;//This is the time it takes for the cast to finish.
+                npc.localAI[3] = 0f;//This resets the cast time.
+                npc.ai[0] = (float)ActionState.Casting;//The boss is now in a "casting" state, and can run different animations, etc.
+                ((GoddessOfMemoryBoss)npc.ModNPC).BeginHammerOfRecognition();
+                for (int i = 0; i < 8; i++)
+                {
+                    Vector2 position = target.Center + Main.rand.NextVector2Circular(150f, 150f);
+
+                    Projectile.NewProjectile(npc.GetSource_FromAI(), position, Vector2.Zero,
+                        ProjectileType<BossHammerOfRecognitionMark>(), 0, 0f, Main.myPlayer);
+                }
+
+                npc.netUpdate = true;//NetUpdate for good measure.
+            }
+
+            if (npc.ai[0] != (float)ActionState.Casting)
+            {
+                return;
+            }
+
+            npc.noGravity = true;
+            npc.velocity = Vector2.Zero;
+
+            if (Main.netMode == NetmodeID.MultiplayerClient || npc.localAI[3] < npc.ai[3])
+            {
+                return;
+            }
+
+            int damage = npc.damage / 2 + 50 / 2;
+            int throwDelay = 0;
+            for (int i = 0; i < Main.maxProjectiles; i++)
+            {
+                Projectile projectile = Main.projectile[i];
+                if (projectile.active && projectile.ModProjectile is BossHammerOfRecognitionMark mark)
+                {
+                    mark.QueueLaunch(damage, throwDelay);
+                    throwDelay += 3;
+                }
+            }
+
+            npc.ai[0] = (float)ActionState.Idle;//If the attack continues, change ActionState to PersistentCast instead
+            if (Main.netMode != NetmodeID.Server)
+            {
+                Main.LocalPlayer.GetModPlayer<BossPlayer>().NextAttack = "";//Empty the UI text.
+            }
+
+            npc.localAI[3] = 0f;//Reset the cast.
+            npc.ai[1] = Main.expertMode ? -129f : -141f;//Reset the internal clock before the next attack. Higher values means less of a delay before the next attack.
+            npc.ai[2]++;//Increment the rotation counter.
+            npc.ai[3] = 0f;
+            npc.netUpdate = true;//NetUpdate for good measure.
+        }
+
+        public static void ScytheOfCausality(Player target, NPC npc)
+        {
+            if (((GoddessOfMemoryBoss)npc.ModNPC).ShowCastStart)
+            {
+                var modPlayer = Main.LocalPlayer.GetModPlayer<BossPlayer>();
+                modPlayer.NextAttack = LangHelper.GetTextValue($"BossAttacks.ScytheOfCausality");//The name of the attack.
+                GoddessOfMemoryArenaSystem.TryPlayMemoryVoice();
+            }
+
+            if (npc.ai[0] == (float)ActionState.Idle && npc.ai[1] > 0f && Main.netMode != NetmodeID.MultiplayerClient)
+            {
+                npc.ai[3] = 60;//This is the time it takes for the cast to finish.
+                npc.localAI[3] = 0f;//This resets the cast time.
+                npc.ai[0] = (float)ActionState.Casting;//The boss is now in a "casting" state, and can run different animations, etc.
+                npc.localAI[0] = target.Center.X;
+                npc.localAI[1] = target.Center.Y;
+                npc.netUpdate = true;//NetUpdate for good measure.
+            }
+
+            if (npc.ai[0] != (float)ActionState.Casting)
+            {
+                return;
+            }
+
+            npc.noGravity = true;
+            npc.velocity = Vector2.Zero;
+
+            if (!Main.dedServ && npc.localAI[3] == npc.ai[3])
+            {
+                SoundEngine.PlaySound(SoundID.DD2_PhantomPhoenixShot with { Variants = new[] { 0 } }, npc.Center);
+            }
+
+            if (Main.netMode == NetmodeID.MultiplayerClient || npc.localAI[3] < npc.ai[3])
+            {
+                return;
+            }
+
+            int damage = npc.damage / 2 + 50 / 2;
+            Vector2 impactCenter = new Vector2(npc.localAI[0], npc.localAI[1]);
+            Projectile.NewProjectile(npc.GetSource_FromAI(), impactCenter - Vector2.UnitY * Projectiles.Bosses.GoddessOfMemory.ScytheOfCausality.FallHeight,
+                Vector2.Zero, ProjectileType<ScytheOfCausality>(), damage, 0f, Main.myPlayer);
+
+            npc.ai[0] = (float)ActionState.Idle;//If the attack continues, change ActionState to PersistentCast instead
+            if (Main.netMode != NetmodeID.Server)
+            {
+                Main.LocalPlayer.GetModPlayer<BossPlayer>().NextAttack = "";//Empty the UI text.
+            }
+
+            npc.localAI[3] = 0f;//Reset the cast.
+            npc.ai[1] = -78;//Reset the internal clock before the next attack. Higher values means less of a delay before the next attack.
+            npc.ai[2] += 1;//Increment the rotation counter.
+            npc.ai[3] = 0f;
+            npc.localAI[0] = 0f;
+            npc.localAI[1] = 0f;
+            npc.netUpdate = true;//NetUpdate for good measure.
+        }
+
+        public static void ScytheOfCausalityBigButterflyArena3(Player target, NPC npc)
+        {
+            bool inArena = GoddessOfMemoryArenaSystem.IsActive && GoddessOfMemoryArenaSystem.ActiveIsPhase &&
+                GoddessOfMemoryArenaSystem.ActiveArena == 3;
+            if (!inArena && npc.ai[0] == (float)ActionState.Idle)
+            {
+                return;
+            }
+
+            if (((GoddessOfMemoryBoss)npc.ModNPC).ShowCastStart)
+            {
+                var modPlayer = Main.LocalPlayer.GetModPlayer<BossPlayer>();
+                modPlayer.NextAttack = LangHelper.GetTextValue($"BossAttacks.ScytheOfCausality");//The name of the attack.
+                GoddessOfMemoryArenaSystem.TryPlayMemoryVoice();
+            }
+
+            if (npc.ai[0] == (float)ActionState.Idle && npc.ai[1] > 0f && Main.netMode != NetmodeID.MultiplayerClient)
+            {
+                npc.ai[3] = 60;//This is the time it takes for the cast to finish.
+                npc.localAI[3] = 0f;//This resets the cast time.
+                npc.ai[0] = (float)ActionState.Casting;//The boss is now in a "casting" state, and can run different animations, etc.
+                npc.netUpdate = true;//NetUpdate for good measure.
+            }
+
+            if (npc.ai[0] != (float)ActionState.Casting)
+            {
+                return;
+            }
+
+            npc.noGravity = true;
+            npc.velocity = Vector2.Zero;
+
+            if (!Main.dedServ && npc.localAI[3] == npc.ai[3])
+            {
+                SoundEngine.PlaySound(SoundID.DD2_PhantomPhoenixShot with { Variants = new[] { 0 } }, npc.Center);
+            }
+
+            if (Main.netMode == NetmodeID.MultiplayerClient || npc.localAI[3] < npc.ai[3])
+            {
+                return;
+            }
+
+            int damage = npc.damage / 2 + 50 / 2;
+            if (inArena)
+            {
+                Vector2 center = GoddessOfMemoryArenaSystem.ActiveCenter;
+                Vector2 fallOffset = Vector2.UnitY * Projectiles.Bosses.GoddessOfMemory.ScytheOfCausality.FallHeight;
+                var source = npc.GetSource_FromAI();
+                int type = ProjectileType<ScytheOfCausalityBigButterflyArena3>();
+                Projectile.NewProjectile(source, center + new Vector2(-346f, -228f) - fallOffset, Vector2.Zero,
+                    type, damage, 0f, Main.myPlayer);
+                Projectile.NewProjectile(source, center + new Vector2(346f, -228f) - fallOffset, Vector2.Zero,
+                    type, damage, 0f, Main.myPlayer);
+                Projectile.NewProjectile(source, center + new Vector2(0f, 192f) - fallOffset, Vector2.Zero,
+                    type, damage, 0f, Main.myPlayer);
+            }
+
+            npc.ai[0] = (float)ActionState.Idle;//If the attack continues, change ActionState to PersistentCast instead
+            if (Main.netMode != NetmodeID.Server)
+            {
+                Main.LocalPlayer.GetModPlayer<BossPlayer>().NextAttack = "";//Empty the UI text.
+            }
+
+            npc.localAI[3] = 0f;//Reset the cast.
+            npc.ai[1] = -78;//Reset the internal clock before the next attack. Higher values means less of a delay before the next attack.
+            npc.ai[2] += 1;//Increment the rotation counter.
+            npc.ai[3] = 0f;
+            npc.netUpdate = true;//NetUpdate for good measure.
+        }
+
+        public static void ScytheOfCausalityBigButterfly(Player target, NPC npc)
+        {
+            if (((GoddessOfMemoryBoss)npc.ModNPC).ShowCastStart)
+            {
+                var modPlayer = Main.LocalPlayer.GetModPlayer<BossPlayer>();
+                modPlayer.NextAttack = LangHelper.GetTextValue($"BossAttacks.ScytheOfCausality");//The name of the attack.
+                GoddessOfMemoryArenaSystem.TryPlayMemoryVoice();
+            }
+
+            if (npc.ai[0] == (float)ActionState.Idle && npc.ai[1] > 0f && Main.netMode != NetmodeID.MultiplayerClient)
+            {
+                npc.ai[3] = 60;//This is the time it takes for the cast to finish.
+                npc.localAI[3] = 0f;//This resets the cast time.
+                npc.ai[0] = (float)ActionState.Casting;//The boss is now in a "casting" state, and can run different animations, etc.
+                npc.localAI[0] = target.Center.X;
+                npc.localAI[1] = target.Center.Y;
+                npc.netUpdate = true;//NetUpdate for good measure.
+            }
+
+            if (npc.ai[0] != (float)ActionState.Casting)
+            {
+                return;
+            }
+
+            npc.noGravity = true;
+            npc.velocity = Vector2.Zero;
+
+            if (!Main.dedServ && npc.localAI[3] == npc.ai[3])
+            {
+                SoundEngine.PlaySound(SoundID.DD2_PhantomPhoenixShot with { Variants = new[] { 0 } }, npc.Center);
+            }
+
+            if (Main.netMode == NetmodeID.MultiplayerClient || npc.localAI[3] < npc.ai[3])
+            {
+                return;
+            }
+
+            int damage = npc.damage / 2 + 50 / 2;
+            Vector2 impactCenter = new Vector2(npc.localAI[0], npc.localAI[1]);
+            Projectile.NewProjectile(npc.GetSource_FromAI(), impactCenter - Vector2.UnitY * Projectiles.Bosses.GoddessOfMemory.ScytheOfCausality.FallHeight,
+                Vector2.Zero, ProjectileType<ScytheOfCausalityBigButterfly>(), damage, 0f, Main.myPlayer);
+
+            npc.ai[0] = (float)ActionState.Idle;//If the attack continues, change ActionState to PersistentCast instead
+            if (Main.netMode != NetmodeID.Server)
+            {
+                Main.LocalPlayer.GetModPlayer<BossPlayer>().NextAttack = "";//Empty the UI text.
+            }
+
+            npc.localAI[3] = 0f;//Reset the cast.
+            npc.ai[1] = -78;//Reset the internal clock before the next attack. Higher values means less of a delay before the next attack.
+            npc.ai[2] += 1;//Increment the rotation counter.
+            npc.ai[3] = 0f;
+            npc.localAI[0] = 0f;
+            npc.localAI[1] = 0f;
+            npc.netUpdate = true;//NetUpdate for good measure.
+        }
+
+        public static void ScytheOfCausalityTrio(Player target, NPC npc)
+        {
+            if (((GoddessOfMemoryBoss)npc.ModNPC).ShowCastStart)
+            {
+                var modPlayer = Main.LocalPlayer.GetModPlayer<BossPlayer>();
+                modPlayer.NextAttack = LangHelper.GetTextValue($"BossAttacks.ScytheOfCausality");//The name of the attack.
+                GoddessOfMemoryArenaSystem.TryPlayMemoryVoice();
+            }
+
+            if (npc.ai[0] == (float)ActionState.Idle && npc.ai[1] > 0f && Main.netMode != NetmodeID.MultiplayerClient)
+            {
+                npc.ai[3] = 3 * 60;//This is the time it takes for the cast to finish.
+                npc.localAI[3] = 0f;//This resets the cast time.
+                npc.ai[0] = (float)ActionState.Casting;//The boss is now in a "casting" state, and can run different animations, etc.
+                npc.netUpdate = true;//NetUpdate for good measure.
+            }
+
+            if (npc.ai[0] != (float)ActionState.Casting)
+            {
+                return;
+            }
+
+            npc.noGravity = true;
+            npc.velocity = Vector2.Zero;
+
+            if (!Main.dedServ && npc.localAI[3] == npc.ai[3])
+            {
+                SoundEngine.PlaySound(SoundID.DD2_PhantomPhoenixShot with { Variants = new[] { 0 } }, npc.Center);
+            }
+
+            if (Main.netMode == NetmodeID.MultiplayerClient || npc.localAI[3] < npc.ai[3])
+            {
+                return;
+            }
+
+            int damage = npc.damage / 2 + 50 / 2;
+            Projectile.NewProjectile(npc.GetSource_FromAI(), npc.Center, Vector2.Zero,
+                ProjectileType<ScytheOfCausalityTrio>(), damage, 0f, Main.myPlayer);
+
+            npc.ai[0] = (float)ActionState.Idle;//If the attack continues, change ActionState to PersistentCast instead
+            if (Main.netMode != NetmodeID.Server)
+            {
+                Main.LocalPlayer.GetModPlayer<BossPlayer>().NextAttack = "";//Empty the UI text.
+            }
+
+            npc.localAI[3] = 0f;//Reset the cast.
+            npc.ai[1] = -78;//Reset the internal clock before the next attack. Higher values means less of a delay before the next attack.
+            npc.ai[2] += 1;//Increment the rotation counter.
+            npc.ai[3] = 0f;
+            npc.netUpdate = true;//NetUpdate for good measure.
+        }
+
+        public static void AuthorityOfMemories1(Player target, NPC npc)
+        {
+            var boss = (GoddessOfMemoryBoss)npc.ModNPC;
+            const float arenaHalfHeight = 552f;
+            if (boss.ShowCastStart)
+            {
+                var modPlayer = Main.LocalPlayer.GetModPlayer<BossPlayer>();
+                modPlayer.NextAttack = LangHelper.GetTextValue($"BossAttacks.AuthorityOfMemories1");//The name of the attack.
+                GoddessOfMemoryBoss.PlayVoice(StarsAboveAudio.GoddessOfMemory_Beginnings);
+                Main.NewText(LangHelper.GetTextValue($"CombatText.GoddessOfMemory.Recollection"), 239, 221, 106);
+            }
+
+            if (npc.ai[0] == (float)ActionState.Idle && npc.ai[1] > 0f && Main.netMode != NetmodeID.MultiplayerClient)
+            {
+                npc.ai[3] = 2 * 60;//This is the time it takes for the cast to finish.
+                npc.localAI[3] = 0f;//This resets the cast time.
+                npc.ai[0] = (float)ActionState.Casting;//The boss is now in a "casting" state, and can run different animations, etc.
+                boss.SkullSpawnX = target.Center.X;
+                npc.netUpdate = true;//NetUpdate for good measure.
+            }
+
+            if (npc.ai[0] != (float)ActionState.Casting && npc.ai[0] != (float)ActionState.PersistentCast)
+            {
+                return;
+            }
+
+            npc.noGravity = true;
+            npc.velocity = Vector2.Zero;
+            Vector2 center = GoddessOfMemoryArenaSystem.IsActive ? GoddessOfMemoryArenaSystem.ActiveCenter : npc.Center;
+            int damage = npc.damage / 2 + 50 / 2;
+            if (npc.ai[0] == (float)ActionState.Casting)
+            {
+                if (!Main.dedServ && boss.SkullSpawnX != 0f && npc.localAI[3] < npc.ai[3] && (int)npc.localAI[3] % 3 == 0)
+                {
+                    Vector2 markerCenter = new Vector2(boss.SkullSpawnX, center.Y + arenaHalfHeight - 50f);
+                    for (int i = 0; i < 40; i++)
+                    {
+                        Vector2 position = markerCenter + (MathHelper.TwoPi * i / 40f).ToRotationVector2() * 50f;
+                        Dust dust = Dust.NewDustPerfect(position, DustID.GemRuby, Vector2.Zero, 0, Color.White, 1.3f);
+                        dust.noGravity = true;
+                        dust.noLight = false;
+                    }
+                }
+
+                if (Main.netMode == NetmodeID.MultiplayerClient || npc.localAI[3] < npc.ai[3])
+                {
+                    return;
+                }
+
+                npc.ai[0] = (float)ActionState.PersistentCast;//If the attack continues, change ActionState to PersistentCast instead
+                if (Main.netMode != NetmodeID.Server)
+                {
+                    Main.LocalPlayer.GetModPlayer<BossPlayer>().NextAttack = "";//Empty the UI text.
+                }
+
+                npc.localAI[3] = 0f;//Reset the cast.
+                var source = npc.GetSource_FromAI();
+                Vector2 wallOffset = Vector2.UnitX * GoddessOfMemoryFleshWall.SpawnOffset;
+                Vector2 wallCenter = center + Vector2.UnitY * (arenaHalfHeight - GoddessOfMemoryFleshWall.SpriteHeight * 0.5f);
+                Projectile.NewProjectile(source, wallCenter - wallOffset, Vector2.Zero,
+                    ProjectileType<GoddessOfMemoryFleshWall>(), damage, 0f, Main.myPlayer, ai1: -1f);
+                Projectile.NewProjectile(source, wallCenter + wallOffset, Vector2.Zero,
+                    ProjectileType<GoddessOfMemoryFleshWall>(), damage, 0f, Main.myPlayer, ai1: 1f);
+                Vector2 skullPosition = new Vector2(boss.SkullSpawnX, center.Y + arenaHalfHeight + 64f);
+                Projectile.NewProjectile(source, skullPosition, -Vector2.UnitY * ScytheOfCausalityButterflyBig.FlightSpeed,
+                    ProjectileType<GoddessOfMemorySkeletronBoss>(), damage, 0f, Main.myPlayer);
+                npc.netUpdate = true;//NetUpdate for good measure.
+            }
+
+            boss.KeepCastSprite = true;
+
+            if (Main.netMode == NetmodeID.MultiplayerClient)
+            {
+                return;
+            }
+
+            int attackTimer = (int)npc.localAI[3]++;
+            if (attackTimer % (2 * 60) == 0 && npc.HasValidTarget)
+            {
+                var source = npc.GetSource_FromAI();
+                Vector2 focus = target.Center;
+                for (int i = 0; i < 4; i++)
+                {
+                    Vector2 direction = i switch
+                    {
+                        0 => Vector2.UnitY,
+                        1 => -Vector2.UnitY,
+                        2 => -Vector2.UnitX,
+                        _ => Vector2.UnitX
+                    };
+                    direction = direction.RotatedByRandom(MathHelper.ToRadians(15f));
+                    Vector2 position = focus - direction * arenaHalfHeight;
+                    Projectile.NewProjectile(source, position, direction,
+                        ProjectileType<GoddessOfMemoryEyeBoss>(), damage, 0f, Main.myPlayer, ai1: i);
+                }
+            }
+
+            if (npc.localAI[3] < 480)
+            {
+                return;
+            }
+
+            npc.ai[0] = (float)ActionState.Idle;//If the attack continues, change ActionState to PersistentCast instead
+            if (Main.netMode != NetmodeID.Server)
+            {
+                Main.LocalPlayer.GetModPlayer<BossPlayer>().NextAttack = "";//Empty the UI text.
+            }
+
+            npc.localAI[3] = 0f;//Reset the cast.
+            npc.ai[1] = -1;//Reset the internal clock before the next attack. Higher values means less of a delay before the next attack.
+            npc.ai[2] += 1;//Increment the rotation counter.
+            npc.ai[3] = 0f;
+            npc.netUpdate = true;//NetUpdate for good measure.
+        }
+
+        public static void AuthorityOfMemories2(Player target, NPC npc)
+        {
+            if (((GoddessOfMemoryBoss)npc.ModNPC).ShowCastStart)
+            {
+                var modPlayer = Main.LocalPlayer.GetModPlayer<BossPlayer>();
+                modPlayer.NextAttack = LangHelper.GetTextValue($"BossAttacks.AuthorityOfMemories2");//The name of the attack.
+                GoddessOfMemoryBoss.PlayVoice(StarsAboveAudio.GoddessOfMemory_LongJourney);
+                Main.NewText(LangHelper.GetTextValue($"CombatText.GoddessOfMemory.Recollection"), 239, 221, 106);
+            }
+
+            if (npc.ai[0] == (float)ActionState.Idle && npc.ai[1] > 0f && Main.netMode != NetmodeID.MultiplayerClient)
+            {
+                npc.ai[3] = 2 * 60;//This is the time it takes for the cast to finish.
+                npc.localAI[3] = 0f;//This resets the cast time.
+                npc.ai[0] = (float)ActionState.Casting;//The boss is now in a "casting" state, and can run different animations, etc.
+                npc.netUpdate = true;//NetUpdate for good measure.
+            }
+
+            if (npc.ai[0] != (float)ActionState.Casting && npc.ai[0] != (float)ActionState.PersistentCast)
+            {
+                return;
+            }
+
+            npc.noGravity = true;
+            npc.velocity = Vector2.Zero;
+            int damage = npc.damage / 2 + 50 / 2;
+            if (npc.ai[0] == (float)ActionState.Casting)
+            {
+                Vector2 headPosition = npc.Center - Vector2.UnitY * GoddessOfMemoryGolemHead.HoverHeight;
+                if (!Main.dedServ && npc.localAI[3] < npc.ai[3] && (int)npc.localAI[3] % 6 == 0)
+                {
+                    float offset = (int)npc.localAI[3] % 18 / 18f;
+                    for (int orbit = 0; orbit < 3; orbit++)
+                    {
+                        float radius = orbit switch
+                        {
+                            0 => 700f,
+                            1 => 1100f,
+                            _ => 1400f
+                        };
+                        for (int i = 0; i < 120; i++)
+                        {
+                            Vector2 position = npc.Center + (MathHelper.TwoPi * (i + offset) / 120f).ToRotationVector2() * radius;
+                            Dust dust = Dust.NewDustPerfect(position, DustID.GemRuby, Vector2.Zero, 0, Color.White, 1.3f);
+                            dust.noGravity = true;
+                            dust.noLight = false;
+                        }
+                    }
+                }
+
+                if (!Main.dedServ && npc.localAI[3] < npc.ai[3] && (int)npc.localAI[3] % 3 == 0)
+                {
+                    for (int i = 0; i < 40; i++)
+                    {
+                        Vector2 position = headPosition + (MathHelper.TwoPi * i / 40f).ToRotationVector2() * 75f;
+                        Dust dust = Dust.NewDustPerfect(position, DustID.GemRuby, Vector2.Zero, 0, Color.White, 1.3f);
+                        dust.noGravity = true;
+                        dust.noLight = false;
+                    }
+                }
+
+                if (Main.netMode == NetmodeID.MultiplayerClient || npc.localAI[3] < npc.ai[3])
+                {
+                    return;
+                }
+
+                npc.ai[0] = (float)ActionState.PersistentCast;//If the attack continues, change ActionState to PersistentCast instead
+                if (Main.netMode != NetmodeID.Server)
+                {
+                    Main.LocalPlayer.GetModPlayer<BossPlayer>().NextAttack = "";//Empty the UI text.
+                }
+
+                npc.localAI[3] = 0f;//Reset the cast.
+                var source = npc.GetSource_FromAI();
+                Projectile.NewProjectile(source, npc.Center + Vector2.UnitX * 700f, Vector2.Zero,
+                    ProjectileType<GoddessOfMemoryDuke>(), damage, 0f, Main.myPlayer, ai2: 0);
+                Projectile.NewProjectile(source, npc.Center + Vector2.UnitX * 1100f, Vector2.Zero,
+                    ProjectileType<GoddessOfMemoryDuke>(), damage, 0f, Main.myPlayer, ai2: 1);
+                Projectile.NewProjectile(source, npc.Center + Vector2.UnitX * 1400f, Vector2.Zero,
+                    ProjectileType<GoddessOfMemoryDuke>(), damage, 0f, Main.myPlayer, ai2: 2);
+                Projectile.NewProjectile(source, headPosition, Vector2.Zero,
+                    ProjectileType<GoddessOfMemoryGolemHead>(), damage, 0f, Main.myPlayer);
+                Vector2 center = GoddessOfMemoryArenaSystem.IsActive ? GoddessOfMemoryArenaSystem.ActiveCenter : npc.Center;
+                Vector2 floorPosition = center + Vector2.UnitY * (552f - GoddessOfMemoryPlantera.SpriteHeight * 0.5f);
+                Projectile.NewProjectile(source, floorPosition + Vector2.UnitY * GoddessOfMemoryPlantera.RiseDistance, Vector2.Zero,
+                    ProjectileType<GoddessOfMemoryPlantera>(), damage, 0f, Main.myPlayer, ai2: floorPosition.Y);
+                npc.netUpdate = true;//NetUpdate for good measure.
+            }
+
+            ((GoddessOfMemoryBoss)npc.ModNPC).KeepCastSprite = true;
+
+            if (Main.netMode == NetmodeID.MultiplayerClient)
+            {
+                return;
+            }
+
+            if (++npc.localAI[3] < 480)
+            {
+                return;
+            }
+
+            npc.ai[0] = (float)ActionState.Idle;//If the attack continues, change ActionState to PersistentCast instead
+            if (Main.netMode != NetmodeID.Server)
+            {
+                Main.LocalPlayer.GetModPlayer<BossPlayer>().NextAttack = "";//Empty the UI text.
+            }
+
+            npc.localAI[3] = 0f;//Reset the cast.
+            npc.ai[1] = -1;//Reset the internal clock before the next attack. Higher values means less of a delay before the next attack.
+            npc.ai[2] += 1;//Increment the rotation counter.
+            npc.ai[3] = 0f;
+            npc.netUpdate = true;//NetUpdate for good measure.
+        }
+
+        public static void AuthorityOfMemories3(Player target, NPC npc)
+        {
+            if (((GoddessOfMemoryBoss)npc.ModNPC).ShowCastStart)
+            {
+                var modPlayer = Main.LocalPlayer.GetModPlayer<BossPlayer>();
+                modPlayer.NextAttack = LangHelper.GetTextValue($"BossAttacks.AuthorityOfMemories3");//The name of the attack.
+                GoddessOfMemoryBoss.PlayVoice(StarsAboveAudio.GoddessOfMemory_SeeToYourEnd);
+                Main.NewText(LangHelper.GetTextValue($"CombatText.GoddessOfMemory.Recollection"), 239, 221, 106);
+            }
+
+            if (npc.ai[0] == (float)ActionState.Idle && npc.ai[1] > 0f && Main.netMode != NetmodeID.MultiplayerClient)
+            {
+                npc.ai[3] = 2 * 60;//This is the time it takes for the cast to finish.
+                npc.localAI[3] = 0f;//This resets the cast time.
+                npc.ai[0] = (float)ActionState.Casting;//The boss is now in a "casting" state, and can run different animations, etc.
+
+                if (npc.HasValidTarget)
+                {
+                    var source = npc.GetSource_FromAI();
+                    for (int i = 0; i < 9; i++)
+                    {
+                        Vector2 position = Vector2.Lerp(npc.Center + new Vector2(800, -800), npc.Center + new Vector2(800, 800), i / 9f);
+                        Projectile.NewProjectile(source, position, -Vector2.UnitX * 40f, ProjectileType<BladeworkIndicator>(), npc.damage / 2, 0f, Main.myPlayer);
+                    }
+                    for (int i = 0; i < 7; i++)
+                    {
+                        Vector2 position = Vector2.Lerp(npc.Center + new Vector2(-800, 800), npc.Center + new Vector2(-800, -800), i / 7f);
+                        Projectile.NewProjectile(source, position, Vector2.UnitX * 40f, ProjectileType<BladeworkIndicator>(), npc.damage / 2, 0f, Main.myPlayer);
+                    }
+                }
+
+                npc.netUpdate = true;//NetUpdate for good measure.
+            }
+
+            if (npc.ai[0] != (float)ActionState.Casting && npc.ai[0] != (float)ActionState.PersistentCast)
+            {
+                return;
+            }
+
+            npc.noGravity = true;
+            npc.velocity = Vector2.Zero;
+            if (npc.ai[0] == (float)ActionState.Casting)
+            {
+                if (!Main.dedServ && npc.HasValidTarget && npc.localAI[3] == npc.ai[3])
+                {
+                    GoddessOfMemoryArenaSystem.PlayAuthorityOfMemories3BurstLocally(npc.Center, false);
+                }
+
+                if (Main.netMode == NetmodeID.MultiplayerClient || npc.localAI[3] < npc.ai[3])
+                {
+                    return;
+                }
+
+                npc.ai[0] = (float)ActionState.PersistentCast;//If the attack continues, change ActionState to PersistentCast instead
+                if (Main.netMode != NetmodeID.Server)
+                {
+                    Main.LocalPlayer.GetModPlayer<BossPlayer>().NextAttack = "";//Empty the UI text.
+                }
+
+                npc.localAI[3] = 0f;//Reset the cast.
+                npc.netUpdate = true;//NetUpdate for good measure.
+            }
+
+            ((GoddessOfMemoryBoss)npc.ModNPC).KeepCastSprite = true;
+
+            int attackTimer = (int)npc.localAI[3]++;
+            if (!Main.dedServ && npc.HasValidTarget && attackTimer == 180)
+            {
+                GoddessOfMemoryArenaSystem.PlayAuthorityOfMemories3BurstLocally(npc.Center, true);
+            }
+
+            if (Main.netMode == NetmodeID.MultiplayerClient)
+            {
+                return;
+            }
+
+            if (attackTimer == 0 && npc.HasValidTarget)
+            {
+                var source = npc.GetSource_FromAI();
+                int damage = npc.damage / 2 + 20 / 2;
+                for (int i = 0; i < 9; i++)
+                {
+                    Vector2 position = Vector2.Lerp(npc.Center + new Vector2(800, -800), npc.Center + new Vector2(800, 800), i / 9f);
+                    Projectile.NewProjectile(source, position, -Vector2.UnitX * 7f, ProjectileType<TsukiyomiStar>(), damage, 0f, Main.myPlayer);
+                }
+                for (int i = 0; i < 7; i++)
+                {
+                    Vector2 position = Vector2.Lerp(npc.Center + new Vector2(-800, 800), npc.Center + new Vector2(-800, -800), i / 7f);
+                    Projectile.NewProjectile(source, position, Vector2.UnitX * 7f, ProjectileType<TsukiyomiStar>(), damage, 0f, Main.myPlayer);
+                }
+
+                damage = npc.damage / 2 + 30 / 2;
+                for (int i = 0; i < 36; i++)
+                {
+                    if (i < 28 || i > 32)
+                    {
+                        Projectile.NewProjectile(source, npc.Center, Vector2.Zero, ProjectileType<TsukiExpandingBoltDelay>(), damage, 0f, Main.myPlayer, 200, i * 10, npc.whoAmI + 1);
+                    }
+                }
+                for (int i = 0; i < 36; i++)
+                {
+                    if (i < 18 || i > 22)
+                    {
+                        Projectile.NewProjectile(source, npc.Center, Vector2.Zero, ProjectileType<TsukiExpandingBoltDelay>(), damage, 0f, Main.myPlayer, 100, i * 10, npc.whoAmI + 1);
+                    }
+                }
+                for (int i = 0; i < 36; i++)
+                {
+                    if (i < 10 || i > 16)
+                    {
+                        Projectile.NewProjectile(source, npc.Center, Vector2.Zero, ProjectileType<TsukiExpandingBoltDelay>(), damage, 0f, Main.myPlayer, 1, i * 10, npc.whoAmI + 1);
+                    }
+                }
+            }
+            else if (attackTimer == 180 && npc.HasValidTarget)
+            {
+                var source = npc.GetSource_FromAI();
+                int damage = npc.damage / 2 + 40 / 2;
+                Vector2 position = target.Center - Vector2.UnitY * 280f;
+                Projectile.NewProjectile(source, position, Vector2.UnitY * 10f, ProjectileType<PlusPlanet>(), damage, 0f, Main.myPlayer);
+                Projectile.NewProjectile(source, position - Vector2.UnitX * 250f, Vector2.UnitY * 10f, ProjectileType<PlusPlanet>(), damage, 0f, Main.myPlayer);
+                Projectile.NewProjectile(source, position + Vector2.UnitX * 250f, Vector2.UnitY * 10f, ProjectileType<PlusPlanet>(), damage, 0f, Main.myPlayer);
+
+                damage = npc.damage / 2 + 30 / 2;
+                for (int i = 0; i < 12; i++)
+                {
+                    //For this attack = ai[0] is the starting rotation, ai[1] is the rotation starting position
+                    Projectile.NewProjectile(source, npc.Center, Vector2.Zero, ProjectileType<TsukiExpandingBolt>(), damage, 0f, Main.myPlayer, i * 5, i * 30, npc.whoAmI + 1);
+                }
+            }
+
+            if (npc.localAI[3] < 480)
+            {
+                return;
+            }
+
+            npc.ai[0] = (float)ActionState.Idle;//If the attack continues, change ActionState to PersistentCast instead
+            if (Main.netMode != NetmodeID.Server)
+            {
+                Main.LocalPlayer.GetModPlayer<BossPlayer>().NextAttack = "";//Empty the UI text.
+            }
+
+            npc.localAI[3] = 0f;//Reset the cast.
+            npc.ai[1] = -1;//Reset the internal clock before the next attack. Higher values means less of a delay before the next attack.
+            npc.ai[2] += 1;//Increment the rotation counter.
+            npc.ai[3] = 0f;
+            npc.netUpdate = true;//NetUpdate for good measure.
+        }
+
+        public static void FirstAndFinalStarfarerEye(Player target, NPC npc)
+        {
+            var boss = (GoddessOfMemoryBoss)npc.ModNPC;
+            if (boss.ShowCastStart)
+            {
+                var modPlayer = Main.LocalPlayer.GetModPlayer<BossPlayer>();
+                modPlayer.NextAttack = LangHelper.GetTextValue($"BossAttacks.FirstAndFinalStarfarer");//The name of the attack.
+                GoddessOfMemoryBoss.PlayVoice(StarsAboveAudio.GoddessOfMemory_ForVictoryIRenderUpMyAll);
+                Main.NewText(LangHelper.GetTextValue($"CombatText.GoddessOfMemory.Recollection"), 239, 221, 106);
+            }
+
+            if (npc.ai[0] == (float)ActionState.Idle && npc.ai[1] > 0f && Main.netMode != NetmodeID.MultiplayerClient)
+            {
+                npc.ai[3] = 2 * 60;//This is the time it takes for the cast to finish.
+                npc.localAI[3] = 0f;//This resets the cast time.
+                npc.ai[0] = (float)ActionState.Casting;//The boss is now in a "casting" state, and can run different animations, etc.
+                npc.netUpdate = true;//NetUpdate for good measure.
+            }
+
+            if (npc.ai[0] != (float)ActionState.Casting)
+            {
+                return;
+            }
+
+            npc.noGravity = true;
+            npc.velocity = Vector2.Zero;
+
+            if (Main.netMode == NetmodeID.MultiplayerClient || npc.localAI[3] < npc.ai[3])
+            {
+                return;
+            }
+
+            int damage = npc.damage / 2 + 50 / 2;
+            var source = npc.GetSource_FromAI();
+            if (npc.HasValidTarget)
+            {
+                Vector2 focus = target.Center;
+                for (int i = 0; i < 4; i++)
+                {
+                    Vector2 direction = i switch
+                    {
+                        0 => Vector2.UnitY,
+                        1 => -Vector2.UnitY,
+                        2 => -Vector2.UnitX,
+                        _ => Vector2.UnitX
+                    };
+                    direction = direction.RotatedByRandom(MathHelper.ToRadians(15f));
+                    Vector2 position = focus - direction * 552f;
+                    Projectile.NewProjectile(source, position, direction,
+                        ProjectileType<GoddessOfMemoryEyeBoss>(), damage, 0f, Main.myPlayer, ai1: i);
+                }
+            }
+
+            npc.ai[0] = (float)ActionState.Idle;//If the attack continues, change ActionState to PersistentCast instead
+            if (Main.netMode != NetmodeID.Server)
+            {
+                Main.LocalPlayer.GetModPlayer<BossPlayer>().NextAttack = "";//Empty the UI text.
+            }
+
+            npc.localAI[3] = 0f;//Reset the cast.
+            npc.ai[1] = -120;//Reset the internal clock before the next attack. Higher values means less of a delay before the next attack.
+            npc.ai[2] += 1;//Increment the rotation counter.
+            npc.ai[3] = 0f;
+            npc.netUpdate = true;//NetUpdate for good measure.
+        }
+
+        public static void FirstAndFinalStarfarerRandomWall(Player target, NPC npc)
+        {
+            var boss = (GoddessOfMemoryBoss)npc.ModNPC;
+            if (boss.ShowCastStart)
+            {
+                var modPlayer = Main.LocalPlayer.GetModPlayer<BossPlayer>();
+                modPlayer.NextAttack = LangHelper.GetTextValue($"BossAttacks.FirstAndFinalStarfarer");//The name of the attack.
+                GoddessOfMemoryBoss.PlayVoice(StarsAboveAudio.GoddessOfMemory_ForVictoryIRenderUpMyAll);
+                Main.NewText(LangHelper.GetTextValue($"CombatText.GoddessOfMemory.Recollection"), 239, 221, 106);
+            }
+
+            if (npc.ai[0] == (float)ActionState.Idle && npc.ai[1] > 0f && Main.netMode != NetmodeID.MultiplayerClient)
+            {
+                npc.ai[3] = 2 * 60;//This is the time it takes for the cast to finish.
+                npc.localAI[3] = 0f;//This resets the cast time.
+                npc.ai[0] = (float)ActionState.Casting;//The boss is now in a "casting" state, and can run different animations, etc.
+                npc.netUpdate = true;//NetUpdate for good measure.
+            }
+
+            if (npc.ai[0] != (float)ActionState.Casting)
+            {
+                return;
+            }
+
+            npc.noGravity = true;
+            npc.velocity = Vector2.Zero;
+
+            if (Main.netMode == NetmodeID.MultiplayerClient || npc.localAI[3] < npc.ai[3])
+            {
+                return;
+            }
+
+            int damage = npc.damage / 2 + 50 / 2;
+            var source = npc.GetSource_FromAI();
+            Vector2 center = GoddessOfMemoryArenaSystem.IsActive ? GoddessOfMemoryArenaSystem.ActiveCenter : npc.Center;
+            int side = Main.rand.NextBool() ? -1 : 1;
+            float wallX = GoddessOfMemoryArenaSystem.FindArenaSideX(center, side, GoddessOfMemoryFleshWall.SpawnOffset);
+            Vector2 wallPosition = new Vector2(wallX, target.Center.Y);
+            Projectile.NewProjectile(source, wallPosition, Vector2.Zero,
+                ProjectileType<GoddessOfMemoryFleshWall>(), damage, 0f, Main.myPlayer, ai1: side * GoddessOfMemoryFleshWall.ToCenter);
+
+            npc.ai[0] = (float)ActionState.Idle;//If the attack continues, change ActionState to PersistentCast instead
+            if (Main.netMode != NetmodeID.Server)
+            {
+                Main.LocalPlayer.GetModPlayer<BossPlayer>().NextAttack = "";//Empty the UI text.
+            }
+
+            npc.localAI[3] = 0f;//Reset the cast.
+            npc.ai[1] = -120;//Reset the internal clock before the next attack. Higher values means less of a delay before the next attack.
+            npc.ai[2] += 1;//Increment the rotation counter.
+            npc.ai[3] = 0f;
+            npc.netUpdate = true;//NetUpdate for good measure.
+        }
+
+        public static void FirstAndFinalStarfarerPlantera(Player target, NPC npc)
+        {
+            var boss = (GoddessOfMemoryBoss)npc.ModNPC;
+            if (boss.ShowCastStart)
+            {
+                var modPlayer = Main.LocalPlayer.GetModPlayer<BossPlayer>();
+                modPlayer.NextAttack = LangHelper.GetTextValue($"BossAttacks.FirstAndFinalStarfarer");//The name of the attack.
+                GoddessOfMemoryBoss.PlayVoice(StarsAboveAudio.GoddessOfMemory_ForVictoryIRenderUpMyAll);
+                Main.NewText(LangHelper.GetTextValue($"CombatText.GoddessOfMemory.Recollection"), 239, 221, 106);
+            }
+
+            if (npc.ai[0] == (float)ActionState.Idle && npc.ai[1] > 0f && Main.netMode != NetmodeID.MultiplayerClient)
+            {
+                npc.ai[3] = 2 * 60;//This is the time it takes for the cast to finish.
+                npc.localAI[3] = 0f;//This resets the cast time.
+                npc.ai[0] = (float)ActionState.Casting;//The boss is now in a "casting" state, and can run different animations, etc.
+                npc.netUpdate = true;//NetUpdate for good measure.
+            }
+
+            if (npc.ai[0] != (float)ActionState.Casting)
+            {
+                return;
+            }
+
+            npc.noGravity = true;
+            npc.velocity = Vector2.Zero;
+
+            if (!Main.dedServ && npc.localAI[3] == npc.ai[3])
+            {
+                SoundEngine.PlaySound(SoundID.DD2_PhantomPhoenixShot with { Variants = new[] { 0 } }, npc.Center);
+            }
+
+            if (Main.netMode == NetmodeID.MultiplayerClient || npc.localAI[3] < npc.ai[3])
+            {
+                return;
+            }
+
+            int damage = npc.damage / 2 + 50 / 2;
+            var source = npc.GetSource_FromAI();
+            Vector2 center = GoddessOfMemoryArenaSystem.IsActive ? GoddessOfMemoryArenaSystem.ActiveCenter : npc.Center;
+            float floorY = GoddessOfMemoryArenaSystem.FindArenaFloorY(center);
+            Vector2 floorPosition = new Vector2(center.X, floorY - GoddessOfMemoryPlantera.SpriteHeight * 0.5f);
+            Projectile.NewProjectile(source, floorPosition + Vector2.UnitY * GoddessOfMemoryPlantera.RiseDistance, Vector2.Zero,
+                ProjectileType<FirstAndFinalStarfarerPlantera>(), damage, 0f, Main.myPlayer, ai2: floorPosition.Y);
+
+            npc.ai[0] = (float)ActionState.Idle;//If the attack continues, change ActionState to PersistentCast instead
+            if (Main.netMode != NetmodeID.Server)
+            {
+                Main.LocalPlayer.GetModPlayer<BossPlayer>().NextAttack = "";//Empty the UI text.
+            }
+
+            npc.localAI[3] = 0f;//Reset the cast.
+            npc.ai[1] = -120;//Reset the internal clock before the next attack. Higher values means less of a delay before the next attack.
+            npc.ai[2] += 1;//Increment the rotation counter.
+            npc.ai[3] = 0f;
+            npc.netUpdate = true;//NetUpdate for good measure.
+        }
+
+        public static void FirstAndFinalStarfarerSkeletron(Player target, NPC npc)
+        {
+            var boss = (GoddessOfMemoryBoss)npc.ModNPC;
+            if (boss.ShowCastStart)
+            {
+                var modPlayer = Main.LocalPlayer.GetModPlayer<BossPlayer>();
+                modPlayer.NextAttack = LangHelper.GetTextValue($"BossAttacks.FirstAndFinalStarfarer");//The name of the attack.
+                GoddessOfMemoryBoss.PlayVoice(StarsAboveAudio.GoddessOfMemory_ForVictoryIRenderUpMyAll);
+                Main.NewText(LangHelper.GetTextValue($"CombatText.GoddessOfMemory.Recollection"), 239, 221, 106);
+            }
+
+            if (npc.ai[0] == (float)ActionState.Idle && npc.ai[1] > 0f && Main.netMode != NetmodeID.MultiplayerClient)
+            {
+                npc.ai[3] = 2 * 60;//This is the time it takes for the cast to finish.
+                npc.localAI[3] = 0f;//This resets the cast time.
+                npc.ai[0] = (float)ActionState.Casting;//The boss is now in a "casting" state, and can run different animations, etc.
+                boss.SkullSpawnX = 0f;
+                npc.netUpdate = true;//NetUpdate for good measure.
+            }
+
+            if (npc.ai[0] != (float)ActionState.Casting)
+            {
+                return;
+            }
+
+            npc.noGravity = true;
+            npc.velocity = Vector2.Zero;
+
+            Vector2 center = GoddessOfMemoryArenaSystem.IsActive ? GoddessOfMemoryArenaSystem.ActiveCenter : npc.Center;
+            float floorY = center.Y + 552f;
+            if (npc.localAI[3] >= npc.ai[3] - 60f)
+            {
+                if (Main.netMode != NetmodeID.MultiplayerClient && boss.SkullSpawnX == 0f)
+                {
+                    boss.SkullSpawnX = target.Center.X;
+                    npc.netUpdate = true;//NetUpdate for good measure.
+                }
+
+                Vector2 floorOrigin = new Vector2(boss.SkullSpawnX, center.Y);
+                floorY = GoddessOfMemoryArenaSystem.FindArenaFloorY(floorOrigin);
+                if (!Main.dedServ && boss.SkullSpawnX != 0f && npc.localAI[3] < npc.ai[3] && (int)npc.localAI[3] % 3 == 0)
+                {
+                    Vector2 markerCenter = new Vector2(boss.SkullSpawnX, floorY - 50f);
+                    for (int i = 0; i < 40; i++)
+                    {
+                        Vector2 position = markerCenter + (MathHelper.TwoPi * i / 40f).ToRotationVector2() * 50f;
+                        Dust dust = Dust.NewDustPerfect(position, DustID.GemRuby, Vector2.Zero, 0, Color.White, 1.3f);
+                        dust.noGravity = true;
+                        dust.noLight = false;
+                    }
+                }
+            }
+
+            if (Main.netMode == NetmodeID.MultiplayerClient || npc.localAI[3] < npc.ai[3])
+            {
+                return;
+            }
+
+            int damage = npc.damage / 2 + 50 / 2;
+            var source = npc.GetSource_FromAI();
+            Vector2 skullPosition = new Vector2(boss.SkullSpawnX, floorY + 64f);
+            Projectile.NewProjectile(source, skullPosition, -Vector2.UnitY * ScytheOfCausalityButterflyBig.FlightSpeed,
+                ProjectileType<FirstAndFinalStarfarerSkeletron>(), damage, 0f, Main.myPlayer);
+
+            npc.ai[0] = (float)ActionState.Idle;//If the attack continues, change ActionState to PersistentCast instead
+            if (Main.netMode != NetmodeID.Server)
+            {
+                Main.LocalPlayer.GetModPlayer<BossPlayer>().NextAttack = "";//Empty the UI text.
+            }
+
+            npc.localAI[3] = 0f;//Reset the cast.
+            npc.ai[1] = -120;//Reset the internal clock before the next attack. Higher values means less of a delay before the next attack.
+            npc.ai[2] += 1;//Increment the rotation counter.
+            npc.ai[3] = 0f;
+            npc.netUpdate = true;//NetUpdate for good measure.
+        }
+
+        public static void TomeOfStorms(Player target, NPC npc)
+        {
+            if (((GoddessOfMemoryBoss)npc.ModNPC).ShowCastStart)
+            {
+                var modPlayer = Main.LocalPlayer.GetModPlayer<BossPlayer>();
+                modPlayer.NextAttack = LangHelper.GetTextValue($"BossAttacks.TomeOfStorms");//The name of the attack.
+                GoddessOfMemoryArenaSystem.TryPlayMemoryVoice();
+            }
+
+            if (npc.ai[0] == (float)ActionState.Idle && npc.ai[1] > 0f && Main.netMode != NetmodeID.MultiplayerClient)
+            {
+                npc.ai[3] = 60;//This is the time it takes for the cast to finish.
+                npc.localAI[3] = 0f;//This resets the cast time.
+                npc.ai[0] = (float)ActionState.Casting;//The boss is now in a "casting" state, and can run different animations, etc.
+                npc.netUpdate = true;//NetUpdate for good measure.
+            }
+
+            if (npc.ai[0] != (float)ActionState.Casting)
+            {
+                return;
+            }
+
+            npc.noGravity = true;
+            npc.velocity = Vector2.Zero;
+
+            if (!Main.dedServ && npc.localAI[3] == npc.ai[3])
+            {
+                SoundEngine.PlaySound(SoundID.DD2_PhantomPhoenixShot with { Variants = new[] { 0 } }, npc.Center);
+            }
+
+            if (Main.netMode == NetmodeID.MultiplayerClient || npc.localAI[3] < npc.ai[3])
+            {
+                return;
+            }
+
+            int damage = npc.damage / 2 + 50 / 2;
+            Projectile.NewProjectile(npc.GetSource_FromAI(), npc.Center - Vector2.UnitY * 80f, Vector2.Zero,
+                ProjectileType<TomeOfStorms>(), damage, 0f, Main.myPlayer);
+
+            npc.ai[0] = (float)ActionState.Idle;//If the attack continues, change ActionState to PersistentCast instead
+            if (Main.netMode != NetmodeID.Server)
+            {
+                Main.LocalPlayer.GetModPlayer<BossPlayer>().NextAttack = "";//Empty the UI text.
+            }
+
+            npc.localAI[3] = 0f;//Reset the cast.
+            npc.ai[1] = -61;//Reset the internal clock before the next attack. Higher values means less of a delay before the next attack.
+            npc.ai[2] += 1;//Increment the rotation counter.
+            npc.ai[3] = 0f;
+            npc.netUpdate = true;//NetUpdate for good measure.
+        }
+
+        public static void HungeringVoid(Player target, NPC npc)
+        {
+            if (((GoddessOfMemoryBoss)npc.ModNPC).ShowCastStart)
+            {
+                var modPlayer = Main.LocalPlayer.GetModPlayer<BossPlayer>();
+                modPlayer.NextAttack = LangHelper.GetTextValue($"BossAttacks.HungeringVoid");//The name of the attack.
+                GoddessOfMemoryBoss.PlayVoice(StarsAboveAudio.GoddessOfMemory_StruggleAllYoudLike);
+            }
+
+            if (npc.ai[0] == (float)ActionState.Idle && npc.ai[1] > 0f && Main.netMode != NetmodeID.MultiplayerClient)
+            {
+                npc.ai[3] = VoidPortal.FadeInDuration;//This is the time it takes for the cast to finish.
+                npc.localAI[3] = 0f;//This resets the cast time.
+                npc.ai[0] = (float)ActionState.Casting;//The boss is now in a "casting" state, and can run different animations, etc.
+                int damage = npc.damage / 2 + 50 / 2;
+                var source = npc.GetSource_FromAI();
+                for (int i = 0; i < 2; i++)
+                {
+                    float angle = i * MathHelper.Pi;
+                    Vector2 position = npc.Center + angle.ToRotationVector2() * VoidPortal.OrbitRadius;
+                    Projectile.NewProjectile(source, position, Vector2.Zero, ProjectileType<VoidPortal>(), damage, 0f, Main.myPlayer, ai1: angle);
+                }
+
+                npc.netUpdate = true;//NetUpdate for good measure.
+            }
+
+            if (npc.ai[0] != (float)ActionState.Casting)
+            {
+                return;
+            }
+
+            npc.noGravity = true;
+            npc.velocity = Vector2.Zero;
+
+            if (!Main.dedServ && npc.localAI[3] == npc.ai[3])
+            {
+                SoundEngine.PlaySound(SoundID.DD2_EtherianPortalSpawnEnemy, npc.Center);
+            }
+
+            if (Main.netMode == NetmodeID.MultiplayerClient || npc.localAI[3] < npc.ai[3])
+            {
+                return;
+            }
+
+            npc.ai[0] = (float)ActionState.Idle;//If the attack continues, change ActionState to PersistentCast instead
+            if (Main.netMode != NetmodeID.Server)
+            {
+                Main.LocalPlayer.GetModPlayer<BossPlayer>().NextAttack = "";//Empty the UI text.
+            }
+
+            npc.localAI[3] = 0f;//Reset the cast.
+            npc.ai[1] = -60;//Reset the internal clock before the next attack. Higher values means less of a delay before the next attack.
+            npc.ai[2] += 1;//Increment the rotation counter.
+            npc.ai[3] = 0f;
+            npc.netUpdate = true;//NetUpdate for good measure.
+        }
+
+        public static void EndlessLamentPhase1(Player target, NPC npc)
+        {
+            if (((GoddessOfMemoryBoss)npc.ModNPC).ShowCastStart)
+            {
+                var modPlayer = Main.LocalPlayer.GetModPlayer<BossPlayer>();
+                modPlayer.NextAttack = LangHelper.GetTextValue($"BossAttacks.EndlessLament");//The name of the attack.
+                GoddessOfMemoryBoss.PlayVoice(StarsAboveAudio.GoddessOfMemory_AReverieForAllWeHaveLost);
+            }
+
+            if (npc.ai[0] == (float)ActionState.Idle && npc.ai[1] > 0f && Main.netMode != NetmodeID.MultiplayerClient)
+            {
+                npc.ai[3] = 2 * 60;//This is the time it takes for the cast to finish.
+                npc.localAI[3] = 0f;//This resets the cast time.
+                npc.ai[0] = (float)ActionState.Casting;//The boss is now in a "casting" state, and can run different animations, etc.
+                npc.netUpdate = true;//NetUpdate for good measure.
+            }
+
+            if (npc.ai[0] != (float)ActionState.Casting)
+            {
+                return;
+            }
+
+            npc.noGravity = true;
+            npc.velocity = Vector2.Zero;
+
+            if (!Main.dedServ && npc.localAI[3] == npc.ai[3])
+            {
+                SoundEngine.PlaySound(SoundID.DD2_PhantomPhoenixShot with { Variants = new[] { 0 } }, npc.Center);
+            }
+
+            Vector2 center = GoddessOfMemoryArenaSystem.IsActive ? GoddessOfMemoryArenaSystem.ActiveCenter : npc.Center;
+            if (!Main.dedServ && npc.localAI[3] < npc.ai[3] && (int)npc.localAI[3] % 3 == 0)
+            {
+                for (int i = 0; i < 40; i++)
+                {
+                    Vector2 position = center + (MathHelper.TwoPi * i / 40f).ToRotationVector2() * 100f;
+                    Dust dust = Dust.NewDustPerfect(position, DustID.GemRuby, Vector2.Zero, 0, Color.White, 1.3f);
+                    dust.noGravity = true;
+                    dust.noLight = false;
+                }
+            }
+
+            if (Main.netMode == NetmodeID.MultiplayerClient || npc.localAI[3] < npc.ai[3])
+            {
+                return;
+            }
+
+            int damage = npc.damage / 2 + 50 / 2;
+            Projectile.NewProjectile(npc.GetSource_FromAI(), center, Vector2.Zero, ProjectileType<VoidPortalOscillation>(),
+                damage, 0f, Main.myPlayer);
+
+            npc.ai[0] = (float)ActionState.Idle;//If the attack continues, change ActionState to PersistentCast instead
+            if (Main.netMode != NetmodeID.Server)
+            {
+                Main.LocalPlayer.GetModPlayer<BossPlayer>().NextAttack = "";//Empty the UI text.
+            }
+
+            npc.localAI[3] = 0f;//Reset the cast.
+            npc.ai[1] = -60;//Reset the internal clock before the next attack. Higher values means less of a delay before the next attack.
+            npc.ai[2] += 1;//Increment the rotation counter.
+            npc.ai[3] = 0f;
+            npc.netUpdate = true;//NetUpdate for good measure.
+        }
+
+        public static void EndlessLamentPhase2(Player target, NPC npc)
+        {
+            if (((GoddessOfMemoryBoss)npc.ModNPC).ShowCastStart)
+            {
+                var modPlayer = Main.LocalPlayer.GetModPlayer<BossPlayer>();
+                modPlayer.NextAttack = LangHelper.GetTextValue($"BossAttacks.EndlessLament");//The name of the attack.
+                GoddessOfMemoryBoss.PlayVoice(StarsAboveAudio.GoddessOfMemory_AReverieForAllWeHaveLost);
+            }
+
+            if (npc.ai[0] == (float)ActionState.Idle && npc.ai[1] > 0f && Main.netMode != NetmodeID.MultiplayerClient)
+            {
+                npc.ai[3] = 2 * 60;//This is the time it takes for the cast to finish.
+                npc.localAI[3] = 0f;//This resets the cast time.
+                npc.ai[0] = (float)ActionState.Casting;//The boss is now in a "casting" state, and can run different animations, etc.
+                npc.netUpdate = true;//NetUpdate for good measure.
+            }
+
+            if (npc.ai[0] != (float)ActionState.Casting)
+            {
+                return;
+            }
+
+            npc.noGravity = true;
+            npc.velocity = Vector2.Zero;
+
+            if (!Main.dedServ && npc.localAI[3] == npc.ai[3])
+            {
+                SoundEngine.PlaySound(SoundID.DD2_PhantomPhoenixShot with { Variants = new[] { 0 } }, npc.Center);
+            }
+
+            Vector2 center = GoddessOfMemoryArenaSystem.IsActive ? GoddessOfMemoryArenaSystem.ActiveCenter : npc.Center;
+            if (!Main.dedServ && npc.localAI[3] < npc.ai[3] && (int)npc.localAI[3] % 3 == 0)
+            {
+                for (int i = 0; i < 40; i++)
+                {
+                    Vector2 position = center + (MathHelper.TwoPi * i / 40f).ToRotationVector2() * 100f;
+                    Dust dust = Dust.NewDustPerfect(position, DustID.GemRuby, Vector2.Zero, 0, Color.White, 1.3f);
+                    dust.noGravity = true;
+                    dust.noLight = false;
+                }
+            }
+
+            if (Main.netMode == NetmodeID.MultiplayerClient || npc.localAI[3] < npc.ai[3])
+            {
+                return;
+            }
+
+            int damage = npc.damage / 2 + 50 / 2;
+            Projectile.NewProjectile(npc.GetSource_FromAI(), center, Vector2.Zero, ProjectileType<VoidPortalOscillation>(),
+                damage, 0f, Main.myPlayer, ai0: npc.whoAmI + 1);
+
+            npc.ai[0] = (float)ActionState.Idle;//If the attack continues, change ActionState to PersistentCast instead
+            if (Main.netMode != NetmodeID.Server)
+            {
+                Main.LocalPlayer.GetModPlayer<BossPlayer>().NextAttack = "";//Empty the UI text.
+            }
+
+            npc.localAI[3] = 0f;//Reset the cast.
+            npc.ai[1] = -60;//Reset the internal clock before the next attack. Higher values means less of a delay before the next attack.
+            npc.ai[2] += 1;//Increment the rotation counter.
+            npc.ai[3] = 0f;
+            npc.netUpdate = true;//NetUpdate for good measure.
+        }
+
+        public static void CurseOfTheArdor(Player target, NPC npc)
+        {
+            if (((GoddessOfMemoryBoss)npc.ModNPC).ShowCastStart)
+            {
+                var modPlayer = Main.LocalPlayer.GetModPlayer<BossPlayer>();
+                modPlayer.NextAttack = LangHelper.GetTextValue($"BossAttacks.CurseOfTheArdor");//The name of the attack.
+                GoddessOfMemoryBoss.PlayVoice(StarsAboveAudio.GoddessOfMemory_TheBitterCold);
+            }
+
+            if (npc.ai[0] == (float)ActionState.Idle && npc.ai[1] > 0f && Main.netMode != NetmodeID.MultiplayerClient)
+            {
+                npc.ai[3] = 2 * 60;//This is the time it takes for the cast to finish.
+                npc.localAI[3] = 0f;//This resets the cast time.
+                npc.ai[0] = (float)ActionState.Casting;//The boss is now in a "casting" state, and can run different animations, etc.
+                npc.netUpdate = true;//NetUpdate for good measure.
+            }
+
+            if (npc.ai[0] != (float)ActionState.Casting)
+            {
+                return;
+            }
+
+            npc.noGravity = true;
+            npc.velocity = Vector2.Zero;
+
+            if (Main.netMode == NetmodeID.MultiplayerClient || npc.localAI[3] < npc.ai[3])
+            {
+                return;
+            }
+
+            Vector2 center = GoddessOfMemoryArenaSystem.IsActive ? GoddessOfMemoryArenaSystem.ActiveCenter : npc.Center;
+            int damage = npc.damage / 2 + 50 / 2;
+            Projectile.NewProjectile(npc.GetSource_FromAI(), center, Vector2.Zero, ProjectileType<CurseOfTheArdorEmitter>(),
+                damage, 0f, Main.myPlayer);
+
+            npc.ai[0] = (float)ActionState.Idle;//If the attack continues, change ActionState to PersistentCast instead
+            if (Main.netMode != NetmodeID.Server)
+            {
+                Main.LocalPlayer.GetModPlayer<BossPlayer>().NextAttack = "";//Empty the UI text.
+            }
+
+            npc.localAI[3] = 0f;//Reset the cast.
+            npc.ai[1] = -60;//Reset the internal clock before the next attack. Higher values means less of a delay before the next attack.
+            npc.ai[2] += 1;//Increment the rotation counter.
+            npc.ai[3] = 0f;
+            npc.netUpdate = true;//NetUpdate for good measure.
+        }
+
+        public static void PistolsOfGravity(Player target, NPC npc)
+        {
+            if (((GoddessOfMemoryBoss)npc.ModNPC).ShowCastStart)
+            {
+                var modPlayer = Main.LocalPlayer.GetModPlayer<BossPlayer>();
+                modPlayer.NextAttack = LangHelper.GetTextValue($"BossAttacks.PistolsOfGravity");//The name of the attack.
+                GoddessOfMemoryArenaSystem.TryPlayMemoryVoice();
+            }
+
+            if (npc.ai[0] == (float)ActionState.Idle && npc.ai[1] > 0f && Main.netMode != NetmodeID.MultiplayerClient)
+            {
+                npc.ai[3] = 60;//This is the time it takes for the cast to finish.
+                npc.localAI[3] = 0f;//This resets the cast time.
+                npc.ai[0] = (float)ActionState.Casting;//The boss is now in a "casting" state, and can run different animations, etc.
+                npc.netUpdate = true;//NetUpdate for good measure.
+            }
+
+            if (npc.ai[0] != (float)ActionState.Casting)
+            {
+                return;
+            }
+
+            npc.noGravity = true;
+            npc.velocity = Vector2.Zero;
+
+            if (!Main.dedServ && npc.localAI[3] == npc.ai[3])
+            {
+                SoundEngine.PlaySound(SoundID.DD2_PhantomPhoenixShot with { Variants = new[] { 0 } }, npc.Center);
+            }
+
+            if (Main.netMode == NetmodeID.MultiplayerClient || npc.localAI[3] < npc.ai[3])
+            {
+                return;
+            }
+
+            int damage = npc.damage / 2 + 50 / 2;
+            for (int side = -1; side <= 1; side += 2)
+            {
+                Projectile.NewProjectile(npc.GetSource_FromAI(), npc.Center + Vector2.UnitX * (side * PistolOfGravity.OrbitRadius), Vector2.Zero,
+                    ProjectileType<PistolOfGravity>(), damage, 0f, Main.myPlayer, ai1: side, ai2: -PistolOfGravity.SpawnDelay);
+            }
+
+            npc.ai[0] = (float)ActionState.Idle;//If the attack continues, change ActionState to PersistentCast instead
+            if (Main.netMode != NetmodeID.Server)
+            {
+                Main.LocalPlayer.GetModPlayer<BossPlayer>().NextAttack = "";//Empty the UI text.
+            }
+
+            npc.localAI[3] = 0f;//Reset the cast.
+            npc.ai[1] = -61;//Reset the internal clock before the next attack. Higher values means less of a delay before the next attack.
+            npc.ai[2] += 1;//Increment the rotation counter.
+            npc.ai[3] = 0f;
+            npc.netUpdate = true;//NetUpdate for good measure.
+        }
+
+        public static void LyreOfNature(Player target, NPC npc)
+        {
+            if (((GoddessOfMemoryBoss)npc.ModNPC).ShowCastStart)
+            {
+                var modPlayer = Main.LocalPlayer.GetModPlayer<BossPlayer>();
+                modPlayer.NextAttack = LangHelper.GetTextValue($"BossAttacks.LyreOfNature");//The name of the attack.
+                GoddessOfMemoryArenaSystem.TryPlayMemoryVoice();
+            }
+
+            if (npc.ai[0] == (float)ActionState.Idle && npc.ai[1] > 0f && Main.netMode != NetmodeID.MultiplayerClient)
+            {
+                npc.ai[3] = 60;//This is the time it takes for the cast to finish.
+                npc.localAI[3] = 0f;//This resets the cast time.
+                npc.ai[0] = (float)ActionState.Casting;//The boss is now in a "casting" state, and can run different animations, etc.
+                npc.netUpdate = true;//NetUpdate for good measure.
+            }
+
+            if (npc.ai[0] != (float)ActionState.Casting)
+            {
+                return;
+            }
+
+            npc.noGravity = true;
+            npc.velocity = Vector2.Zero;
+
+            if (!Main.dedServ && npc.localAI[3] == npc.ai[3])
+            {
+                SoundEngine.PlaySound(SoundID.DD2_PhantomPhoenixShot with { Variants = new[] { 0 } }, npc.Center);
+            }
+
+            if (Main.netMode == NetmodeID.MultiplayerClient || npc.localAI[3] < npc.ai[3])
+            {
+                return;
+            }
+
+            int damage = npc.damage / 2 + 50 / 2;
+            Projectile.NewProjectile(npc.GetSource_FromAI(), npc.Center - Vector2.UnitY * Projectiles.Bosses.GoddessOfMemory.LyreOfNature.OrbitRadius, Vector2.Zero,
+                ProjectileType<LyreOfNature>(), damage, 0f, Main.myPlayer);
+
+            npc.ai[0] = (float)ActionState.Idle;//If the attack continues, change ActionState to PersistentCast instead
+            if (Main.netMode != NetmodeID.Server)
+            {
+                Main.LocalPlayer.GetModPlayer<BossPlayer>().NextAttack = "";//Empty the UI text.
+            }
+
+            npc.localAI[3] = 0f;//Reset the cast.
+            npc.ai[1] = -61;//Reset the internal clock before the next attack. Higher values means less of a delay before the next attack.
+            npc.ai[2] += 1;//Increment the rotation counter.
+            npc.ai[3] = 0f;
+            npc.netUpdate = true;//NetUpdate for good measure.
+        }
+
+        public static void SpearOfNavigationThrown(Player target, NPC npc)
+        {
+            if (((GoddessOfMemoryBoss)npc.ModNPC).ShowCastStart)
+            {
+                var modPlayer = Main.LocalPlayer.GetModPlayer<BossPlayer>();
+                modPlayer.NextAttack = LangHelper.GetTextValue($"BossAttacks.SpearOfNavigation");//The name of the attack.
+                GoddessOfMemoryArenaSystem.TryPlayMemoryVoice();
+            }
+
+            if (npc.ai[0] == (float)ActionState.Idle && npc.ai[1] > 0f && Main.netMode != NetmodeID.MultiplayerClient)
+            {
+                npc.ai[3] = 60;//This is the time it takes for the cast to finish.
+                npc.localAI[3] = 0f;//This resets the cast time.
+                npc.ai[0] = (float)ActionState.Casting;//The boss is now in a "casting" state, and can run different animations, etc.
+                npc.netUpdate = true;//NetUpdate for good measure.
+            }
+
+            if (npc.ai[0] != (float)ActionState.Casting)
+            {
+                return;
+            }
+
+            npc.noGravity = true;
+            npc.velocity = Vector2.Zero;
+
+            if (!Main.dedServ && npc.localAI[3] == npc.ai[3])
+            {
+                SoundEngine.PlaySound(SoundID.DD2_PhantomPhoenixShot with { Variants = new[] { 0 } }, npc.Center);
+            }
+
+            if (Main.netMode == NetmodeID.MultiplayerClient || npc.localAI[3] < npc.ai[3])
+            {
+                return;
+            }
+
+            int damage = npc.damage / 2 + 50 / 2;
+            Projectile.NewProjectile(npc.GetSource_FromAI(), npc.Center, Vector2.Zero,
+                ProjectileType<SpearOfNavigationVolley>(), damage, 0f, Main.myPlayer);
+
+            npc.ai[0] = (float)ActionState.Idle;//If the attack continues, change ActionState to PersistentCast instead
+            if (Main.netMode != NetmodeID.Server)
+            {
+                Main.LocalPlayer.GetModPlayer<BossPlayer>().NextAttack = "";//Empty the UI text.
+            }
+
+            npc.localAI[3] = 0f;//Reset the cast.
+            npc.ai[1] = -61;//Reset the internal clock before the next attack. Higher values means less of a delay before the next attack.
+            npc.ai[2] += 1;//Increment the rotation counter.
+            npc.ai[3] = 0f;
+            npc.netUpdate = true;//NetUpdate for good measure.
+        }
+
+        public static void TerminusAxiomLaser(Player target, NPC npc)
+        {
+            if (((GoddessOfMemoryBoss)npc.ModNPC).ShowCastStart)
+            {
+                var modPlayer = Main.LocalPlayer.GetModPlayer<BossPlayer>();
+                modPlayer.NextAttack = LangHelper.GetTextValue($"BossAttacks.TerminusAxiom");//The name of the attack.
+                GoddessOfMemoryBoss.PlayVoice(StarsAboveAudio.GoddessOfMemory_BeSilent);
+            }
+
+            if (npc.ai[0] == (float)ActionState.Idle && npc.ai[1] > 0f && Main.netMode != NetmodeID.MultiplayerClient)
+            {
+                npc.ai[3] = 60;//This is the time it takes for the cast to finish.
+                npc.localAI[3] = 0f;//This resets the cast time.
+                npc.ai[0] = (float)ActionState.Casting;//The boss is now in a "casting" state, and can run different animations, etc.
+                Vector2 origin = npc.Center - Vector2.UnitY * Projectiles.Bosses.GoddessOfMemory.SpearOfNavigationThrown.WindupHeight;
+                float angle = (target.Center - origin).SafeNormalize(Vector2.UnitY).ToRotation();
+                int damage = npc.damage / 2 + 50 / 2;
+                Projectile.NewProjectile(npc.GetSource_FromAI(), origin, Vector2.Zero, ProjectileType<TerminusAxiomLaserCannon>(),
+                    damage, 0f, Main.myPlayer, ai1: angle);
+                npc.netUpdate = true;//NetUpdate for good measure.
+            }
+
+            if (npc.ai[0] != (float)ActionState.Casting)
+            {
+                return;
+            }
+
+            npc.noGravity = true;
+            npc.velocity = Vector2.Zero;
+
+            if (Main.netMode == NetmodeID.MultiplayerClient || npc.localAI[3] < npc.ai[3])
+            {
+                return;
+            }
+
+            npc.ai[0] = (float)ActionState.Idle;//If the attack continues, change ActionState to PersistentCast instead
+            if (Main.netMode != NetmodeID.Server)
+            {
+                Main.LocalPlayer.GetModPlayer<BossPlayer>().NextAttack = "";//Empty the UI text.
+            }
+
+            npc.localAI[3] = 0f;//Reset the cast.
+            npc.ai[1] = -60;//Reset the internal clock before the next attack. Higher values means less of a delay before the next attack.
+            npc.ai[2] += 1;//Increment the rotation counter.
+            npc.ai[3] = 0f;
+            npc.netUpdate = true;//NetUpdate for good measure.
+        }
+
+        public static void TerminusAxiomConstantBeam(Player target, NPC npc)
+        {
+            if (((GoddessOfMemoryBoss)npc.ModNPC).ShowCastStart)
+            {
+                var modPlayer = Main.LocalPlayer.GetModPlayer<BossPlayer>();
+                modPlayer.NextAttack = LangHelper.GetTextValue($"BossAttacks.TerminusAxiom");//The name of the attack.
+                GoddessOfMemoryBoss.PlayVoice(StarsAboveAudio.GoddessOfMemory_WontLetYouStopMe);
+            }
+
+            if (npc.ai[0] == (float)ActionState.Idle && npc.ai[1] > 0f && Main.netMode != NetmodeID.MultiplayerClient)
+            {
+                npc.ai[3] = 2 * 60;//This is the time it takes for the cast to finish.
+                npc.localAI[3] = 0f;//This resets the cast time.
+                npc.ai[0] = (float)ActionState.Casting;//The boss is now in a "casting" state, and can run different animations, etc.
+                Vector2 center = GoddessOfMemoryArenaSystem.IsActive ? GoddessOfMemoryArenaSystem.ActiveCenter : npc.Center;
+                int damage = npc.damage / 2 + 50 / 2;
+                Projectile.NewProjectile(npc.GetSource_FromAI(), center, Vector2.Zero, ProjectileType<TerminusAxiomBeamLaserCannon>(),
+                    damage, 0f, Main.myPlayer, ai1: -MathHelper.PiOver2);
+                npc.netUpdate = true;//NetUpdate for good measure.
+            }
+
+            if (npc.ai[0] != (float)ActionState.Casting)
+            {
+                return;
+            }
+
+            npc.noGravity = true;
+            npc.velocity = Vector2.Zero;
+
+            if (Main.netMode == NetmodeID.MultiplayerClient || npc.localAI[3] < npc.ai[3])
+            {
+                return;
+            }
+
+            npc.ai[0] = (float)ActionState.Idle;//If the attack continues, change ActionState to PersistentCast instead
+            if (Main.netMode != NetmodeID.Server)
+            {
+                Main.LocalPlayer.GetModPlayer<BossPlayer>().NextAttack = "";//Empty the UI text.
+            }
+
+            npc.localAI[3] = 0f;//Reset the cast.
+            npc.ai[1] = -60;//Reset the internal clock before the next attack. Higher values means less of a delay before the next attack.
+            npc.ai[2] += 1;//Increment the rotation counter.
+            npc.ai[3] = 0f;
+            npc.netUpdate = true;//NetUpdate for good measure.
+        }
+
+        public static void TerminusAxiomSlash(Player target, NPC npc)
+        {
+            if (((GoddessOfMemoryBoss)npc.ModNPC).ShowCastStart)
+            {
+                var modPlayer = Main.LocalPlayer.GetModPlayer<BossPlayer>();
+                modPlayer.NextAttack = LangHelper.GetTextValue($"BossAttacks.TerminusAxiom");//The name of the attack.
+                GoddessOfMemoryBoss.PlayVoice(StarsAboveAudio.GoddessOfMemory_HopeGrantMeStrength);
+            }
+
+            if (npc.ai[0] == (float)ActionState.Idle && npc.ai[1] > 0f && Main.netMode != NetmodeID.MultiplayerClient)
+            {
+                npc.ai[3] = Projectiles.Bosses.GoddessOfMemory.TerminusAxiomSlash.CastDuration;//This is the time it takes for the cast to finish.
+                npc.localAI[3] = 0f;//This resets the cast time.
+                npc.ai[0] = (float)ActionState.Casting;//The boss is now in a "casting" state, and can run different animations, etc.
+                int damage = npc.damage / 2 + 50 / 2;
+                Projectile.NewProjectile(npc.GetSource_FromAI(), npc.Center - Vector2.UnitY * Projectiles.Bosses.GoddessOfMemory.TerminusAxiomSlash.SpawnHeight,
+                    Vector2.Zero, ProjectileType<TerminusAxiomSlash>(), damage, 0f, Main.myPlayer, ai1: npc.ai[2]);
+                npc.netUpdate = true;//NetUpdate for good measure.
+            }
+
+            if (npc.ai[0] == (float)ActionState.Casting)
+            {
+                npc.noGravity = true;
+                npc.velocity = Vector2.Zero;
+
+                if (Main.netMode == NetmodeID.MultiplayerClient || npc.localAI[3] < npc.ai[3])
+                {
+                    return;
+                }
+
+                npc.ai[0] = (float)ActionState.PersistentCast;//If the attack continues, change ActionState to PersistentCast instead
+                if (Main.netMode != NetmodeID.Server)
+                {
+                    Main.LocalPlayer.GetModPlayer<BossPlayer>().NextAttack = "";//Empty the UI text.
+                }
+
+                npc.localAI[3] = 0f;//Reset the cast.
+                npc.ai[3] = npc.direction;
+                if (npc.HasValidTarget)
+                {
+                    npc.velocity = (target.Center - npc.Center).SafeNormalize(Vector2.UnitX * npc.direction) * 8f;
+                }
+
+                npc.netUpdate = true;//NetUpdate for good measure.
+            }
+
+            if (npc.ai[0] != (float)ActionState.PersistentCast)
+            {
+                return;
+            }
+
+            npc.noGravity = true;
+
+            if (npc.localAI[3] < Projectiles.Bosses.GoddessOfMemory.TerminusAxiomSlash.SwingDuration)
+            {
+                ((GoddessOfMemoryBoss)npc.ModNPC).KeepCastSprite = true;
+                npc.localAI[3]++;
+                return;
+            }
+
+            npc.velocity = Vector2.Zero;
+            if (Main.netMode == NetmodeID.MultiplayerClient)
+            {
+                return;
+            }
+
+            npc.ai[0] = (float)ActionState.Idle;//If the attack continues, change ActionState to PersistentCast instead
+            if (Main.netMode != NetmodeID.Server)
+            {
+                Main.LocalPlayer.GetModPlayer<BossPlayer>().NextAttack = "";//Empty the UI text.
+            }
+
+            npc.localAI[3] = 0f;//Reset the cast.
+            npc.ai[1] = -90;//Reset the internal clock before the next attack. Higher values means less of a delay before the next attack.
+            npc.ai[2] += 1;//Increment the rotation counter.
+            npc.ai[3] = 0f;
+            npc.netUpdate = true;//NetUpdate for good measure.
+        }
+
+        public static void StarRainCenter(Player target, NPC npc)
+        {
+            if (((GoddessOfMemoryBoss)npc.ModNPC).ShowCastStart)
+            {
+                var modPlayer = Main.LocalPlayer.GetModPlayer<BossPlayer>();
+                modPlayer.NextAttack = LangHelper.GetTextValue($"BossAttacks.StarRainCenter");//The name of the attack.
+                GoddessOfMemoryBoss.PlayVoice(StarsAboveAudio.GoddessOfMemory_LookToTheHeavens);
+            }
+
+            if (npc.ai[0] == (float)ActionState.Idle && npc.ai[1] > 0f && Main.netMode != NetmodeID.MultiplayerClient)
+            {
+                npc.ai[3] = 3 * 60;//This is the time it takes for the cast to finish.
+                npc.localAI[3] = 0f;//This resets the cast time.
+                npc.ai[0] = (float)ActionState.Casting;//The boss is now in a "casting" state, and can run different animations, etc.
+                npc.netUpdate = true;//NetUpdate for good measure.
+            }
+
+            if (npc.ai[0] != (float)ActionState.Casting)
+            {
+                return;
+            }
+
+            npc.noGravity = true;
+            npc.velocity = Vector2.Zero;
+
+            if (!Main.dedServ && npc.localAI[3] == npc.ai[3])
+            {
+                SoundEngine.PlaySound(SoundID.DD2_EtherianPortalSpawnEnemy, npc.Center);
+            }
+
+            if (Main.netMode == NetmodeID.MultiplayerClient || npc.localAI[3] < npc.ai[3])
+            {
+                return;
+            }
+
+            if (npc.HasValidTarget)
+            {
+                int damage = npc.damage / 2 + 50 / 2;
+                var source = npc.GetSource_FromAI();
+                Vector2 origin = target.Center - Vector2.UnitY * 480f;
+                for (int i = 0; i < 18; i++)
+                {
+                    int wave = (i + 1) / 2;
+                    int side = i % 2 == 1 ? npc.direction : -npc.direction;
+                    Vector2 position = origin + Vector2.UnitX * (side * wave * 112f);
+                    Projectile.NewProjectile(source, position, Vector2.UnitY * 4.5f,
+                        ProjectileType<GoddessOfMemoryFallingStar>(), damage, 0f, Main.myPlayer, ai1: wave * 6);
+                }
+            }
+
+            npc.ai[0] = (float)ActionState.Idle;//If the attack continues, change ActionState to PersistentCast instead
+            if (Main.netMode != NetmodeID.Server)
+            {
+                Main.LocalPlayer.GetModPlayer<BossPlayer>().NextAttack = "";//Empty the UI text.
+            }
+
+            npc.localAI[3] = 0f;//Reset the cast.
+            npc.ai[1] = -60;//Reset the internal clock before the next attack. Higher values means less of a delay before the next attack.
+            npc.ai[2] += 1;//Increment the rotation counter.
+            npc.ai[3] = 0f;
+            npc.netUpdate = true;//NetUpdate for good measure.
+        }
+
+        public static void RailgunOfSymphonics(Player target, NPC npc)
+        {
+            if (((GoddessOfMemoryBoss)npc.ModNPC).ShowCastStart)
+            {
+                var modPlayer = Main.LocalPlayer.GetModPlayer<BossPlayer>();
+                modPlayer.NextAttack = LangHelper.GetTextValue($"BossAttacks.RailgunOfSymphonics");//The name of the attack.
+                GoddessOfMemoryArenaSystem.TryPlayMemoryVoice();
+            }
+
+            if (npc.ai[0] == (float)ActionState.Idle && npc.ai[1] > 0f && Main.netMode != NetmodeID.MultiplayerClient)
+            {
+                npc.ai[3] = 60;//This is the time it takes for the cast to finish.
+                npc.localAI[3] = 0f;//This resets the cast time.
+                npc.ai[0] = (float)ActionState.Casting;//The boss is now in a "casting" state, and can run different animations, etc.
+                npc.netUpdate = true;//NetUpdate for good measure.
+            }
+
+            if (npc.ai[0] != (float)ActionState.Casting)
+            {
+                return;
+            }
+
+            npc.noGravity = true;
+            npc.velocity = Vector2.Zero;
+
+            if (!Main.dedServ && npc.localAI[3] == npc.ai[3])
+            {
+                SoundEngine.PlaySound(SoundID.DD2_PhantomPhoenixShot with { Variants = new[] { 0 } }, npc.Center);
+            }
+
+            if (Main.netMode == NetmodeID.MultiplayerClient || npc.localAI[3] < npc.ai[3])
+            {
+                return;
+            }
+
+            if (npc.HasValidTarget)
+            {
+                int damage = npc.damage / 2 + 50 / 2;
+                Vector2 facing = new Vector2(npc.direction < 0 ? -1f : 1f, 0f);
+                Vector2 wallCenter = npc.Center - facing * 540f;
+                Vector2 direction = (target.Center - wallCenter).SafeNormalize(facing);
+                Vector2 wallAxis = new Vector2(-direction.Y, direction.X);
+                var source = npc.GetSource_FromAI();
+                for (int i = 0; i < 12; i++)
+                {
+                    float alongWall = (i - 5.5f) * 144f;
+                    Vector2 position = wallCenter + wallAxis * alongWall;
+                    Projectile.NewProjectile(source, position, direction,
+                        ProjectileType<RailgunOfSymphonics>(), damage, 0f, Main.myPlayer);
+                }
+            }
+
+            npc.ai[0] = (float)ActionState.Idle;//If the attack continues, change ActionState to PersistentCast instead
+            if (Main.netMode != NetmodeID.Server)
+            {
+                Main.LocalPlayer.GetModPlayer<BossPlayer>().NextAttack = "";//Empty the UI text.
+            }
+
+            npc.localAI[3] = 0f;//Reset the cast.
+            npc.ai[1] = -20;//Reset the internal clock before the next attack. Higher values means less of a delay before the next attack.
+            npc.ai[2] += 1;//Increment the rotation counter.
+            npc.ai[3] = 0f;
+            npc.netUpdate = true;//NetUpdate for good measure.
+        }
+
+        public static void GoddessOfMemoryPhase2Move(Player target, NPC npc)
+        {
+            var boss = (GoddessOfMemoryBoss)npc.ModNPC;
+            if (boss.ShowCastStart)
+            {
+                var modPlayer = Main.LocalPlayer.GetModPlayer<BossPlayer>();
+                modPlayer.NextAttack = "";//The name of the attack.
+            }
+
+            if (npc.ai[0] == (float)ActionState.Idle && npc.ai[1] > 0f && Main.netMode != NetmodeID.MultiplayerClient)
+            {
+                if (!npc.HasValidTarget)
+                {
+                    return;
+                }
+
+                npc.ai[3] = 60;//This is the time it takes for the cast to finish.
+                npc.localAI[3] = 0;//This resets the cast time.
+                npc.ai[0] = (float)ActionState.Casting;//The boss is now in a "casting" state, and can run different animations, etc.
+                boss.Phase2MoveDestination = target.Top - Vector2.UnitY * (npc.height * 0.5f + 48f);
+                npc.noGravity = true;
+                npc.velocity = Vector2.Zero;
+                npc.netUpdate = true;//NetUpdate for good measure.
+                return;
+            }
+
+            if (npc.ai[0] != (float)ActionState.Casting)
+            {
+                return;
+            }
+
+            npc.noGravity = true;
+            npc.velocity = Vector2.Zero;
+
+            int castTimer = (int)npc.localAI[3];
+            int timeLeft = Math.Max(1, (int)npc.ai[3] - castTimer + 1);
+            npc.Center = timeLeft == 1
+                ? boss.Phase2MoveDestination
+                : Vector2.Lerp(npc.Center, boss.Phase2MoveDestination, EaseHelper.OutQuad(1f / timeLeft));
+            if (Main.netMode == NetmodeID.MultiplayerClient || castTimer < npc.ai[3])
+            {
+                return;
+            }
+
+            npc.ai[0] = (float)ActionState.Idle;//If the attack continues, change ActionState to PersistentCast instead
+            if (Main.netMode != NetmodeID.Server)
+            {
+                Main.LocalPlayer.GetModPlayer<BossPlayer>().NextAttack = "";//Empty the UI text.
+            }
+
+            npc.localAI[3] = 0;//Reset the cast.
+            npc.ai[1] = -1;//Reset the internal clock before the next attack. Higher values means less of a delay before the next attack.
+            npc.ai[2] += 1;//Increment the rotation counter.
+            npc.ai[3] = 0f;
+            boss.Phase2MoveDestination = Vector2.Zero;
+            npc.netUpdate = true;//NetUpdate for good measure.
+        }
+
+        public static void GoddessOfMemoryPhase2MoveToCenter(Player target, NPC npc)
+        {
+            var boss = (GoddessOfMemoryBoss)npc.ModNPC;
+            if (boss.ShowCastStart)
+            {
+                var modPlayer = Main.LocalPlayer.GetModPlayer<BossPlayer>();
+                modPlayer.NextAttack = "";//The name of the attack.
+            }
+
+            if (npc.ai[0] == (float)ActionState.Idle && npc.ai[1] > 0f && Main.netMode != NetmodeID.MultiplayerClient)
+            {
+                npc.ai[3] = 60;//This is the time it takes for the cast to finish.
+                npc.localAI[3] = 0;//This resets the cast time.
+                npc.ai[0] = (float)ActionState.Casting;//The boss is now in a "casting" state, and can run different animations, etc.
+                boss.Phase2MoveDestination = GoddessOfMemoryArenaSystem.IsActive ? GoddessOfMemoryArenaSystem.ActiveCenter : npc.Center;
+                npc.noGravity = true;
+                npc.velocity = Vector2.Zero;
+                npc.netUpdate = true;//NetUpdate for good measure.
+                return;
+            }
+
+            if (npc.ai[0] != (float)ActionState.Casting)
+            {
+                return;
+            }
+
+            npc.noGravity = true;
+            npc.velocity = Vector2.Zero;
+
+            int castTimer = (int)npc.localAI[3];
+            int timeLeft = Math.Max(1, (int)npc.ai[3] - castTimer + 1);
+            npc.Center = timeLeft == 1
+                ? boss.Phase2MoveDestination
+                : Vector2.Lerp(npc.Center, boss.Phase2MoveDestination, EaseHelper.OutQuad(1f / timeLeft));
+            if (Main.netMode == NetmodeID.MultiplayerClient || castTimer < npc.ai[3])
+            {
+                return;
+            }
+
+            npc.ai[0] = (float)ActionState.Idle;//If the attack continues, change ActionState to PersistentCast instead
+            if (Main.netMode != NetmodeID.Server)
+            {
+                Main.LocalPlayer.GetModPlayer<BossPlayer>().NextAttack = "";//Empty the UI text.
+            }
+
+            npc.localAI[3] = 0;//Reset the cast.
+            npc.ai[1] = -1;//Reset the internal clock before the next attack. Higher values means less of a delay before the next attack.
+            npc.ai[2] += 1;//Increment the rotation counter.
+            npc.ai[3] = 0f;
+            boss.Phase2MoveDestination = Vector2.Zero;
+            npc.netUpdate = true;//NetUpdate for good measure.
+        }
+
         public static void ConstellationMirroredTarget(Player target, NPC npc)
         {
-            CastConstellation(target, npc, ConstellationPattern.MirroredTarget);
+            var boss = (GoddessOfMemoryBoss)npc.ModNPC;
+            if (boss.ShowCastStart)
+            {
+                var modPlayer = Main.LocalPlayer.GetModPlayer<BossPlayer>();
+                modPlayer.NextAttack = LangHelper.GetTextValue($"BossAttacks.Constellation");//The name of the attack.
+                SoundEngine.PlaySound(SoundID.DD2_EtherianPortalSpawnEnemy, npc.Center);
+            }
+
+            if (npc.ai[0] == (float)ActionState.Idle && npc.ai[1] > 0f && Main.netMode != NetmodeID.MultiplayerClient)//If this is the first time the attack is being called.
+            {
+                int starCount = Main.rand.Next(5, 8);
+                npc.ai[3] = (starCount - 1) * BossConstellationAttackStar.SpawnInterval + BossConstellationAttackStar.ActivationDelay;//This is the time it takes for the cast to finish.
+                npc.localAI[3] = 0f;//This resets the cast time.
+                npc.ai[0] = (float)ActionState.Casting;//The boss is now in a "casting" state, and can run different animations, etc.
+                boss.ConstellationPaths.Clear();
+                Vector2[] targetPath = CreateConstellationPath(npc.Center, target.Center, starCount);
+                for (int mirrorX = 1; mirrorX >= -1; mirrorX -= 2)
+                {
+                    for (int mirrorY = 1; mirrorY >= -1; mirrorY -= 2)
+                    {
+                        Vector2[] path = new Vector2[starCount];
+                        for (int i = 0; i < starCount; i++)
+                        {
+                            Vector2 offset = targetPath[i] - npc.Center;
+                            path[i] = npc.Center + new Vector2(offset.X * mirrorX, offset.Y * mirrorY);
+                        }
+
+                        boss.ConstellationPaths.Add(path);
+                    }
+                }
+
+                npc.localAI[0] = 0f;
+                npc.localAI[1] = 0f;
+                npc.localAI[2] = 0f;
+                npc.netUpdate = true;//NetUpdate for good measure.
+            }
+
+            if (npc.ai[0] != (float)ActionState.Casting)
+            {
+                return;
+            }
+
+            npc.noGravity = true;
+            npc.velocity = Vector2.Zero;
+
+            if (!Main.dedServ && npc.localAI[3] == npc.ai[3])
+            {
+                SoundEngine.PlaySound(SoundID.DD2_PhantomPhoenixShot with { Variants = new[] { 0 } }, npc.Center);
+                if (Main.rand.NextBool())
+                {
+                    GoddessOfMemoryBoss.PlayVoice(StarsAboveAudio.GoddessOfMemory_Attack);
+                }
+            }
+
+            if (Main.netMode == NetmodeID.MultiplayerClient)
+            {
+                return;
+            }
+
+			//Create stars, link them, then detonate the final one. Animation is handled in the star proj..
+            int totalStars = (int)(npc.ai[3] - BossConstellationAttackStar.ActivationDelay) / BossConstellationAttackStar.SpawnInterval + 1;
+            int starIndex = (int)npc.localAI[0];
+            if (starIndex >= 0 && starIndex < totalStars && npc.localAI[3] >= starIndex * BossConstellationAttackStar.SpawnInterval)
+            {
+                int damage = npc.damage / 2 + 50 / 2;
+                float detonationDelay = npc.ai[3] - npc.localAI[3];
+                for (int pathIndex = 0; pathIndex < boss.ConstellationPaths.Count; pathIndex++)
+                {
+                    Vector2[] path = boss.ConstellationPaths[pathIndex];
+                    bool isLastStar = starIndex == path.Length - 1;
+                    Projectile.NewProjectile(npc.GetSource_FromAI(), path[starIndex], starIndex > 0 ? path[starIndex - 1] - path[starIndex] : Vector2.Zero,
+                        ProjectileType<BossConstellationAttackStar>(), damage, 0f, Main.myPlayer, 0f, detonationDelay, isLastStar ? 1f : 0f);
+                }
+
+                npc.localAI[0]++;
+            }
+
+            if (npc.localAI[3] < npc.ai[3])
+            {
+                return;
+            }
+
+            npc.ai[0] = (float)ActionState.Idle;//If the attack continues, change ActionState to PersistentCast instead
+            if (Main.netMode != NetmodeID.Server)
+            {
+                Main.LocalPlayer.GetModPlayer<BossPlayer>().NextAttack = "";//Empty the UI text.
+            }
+
+            npc.localAI[3] = 0f;//Reset the cast.
+            npc.ai[1] = Main.expertMode ? -60f : -72f;//Reset the internal clock before the next attack. Higher values means less of a delay before the next attack.
+            npc.ai[2]++;//Increment the rotation counter.
+            npc.ai[3] = 0f;
+            npc.localAI[0] = 0f;
+            npc.localAI[1] = 0f;
+            npc.localAI[2] = 0f;
+            boss.ConstellationPaths.Clear();
+            npc.netUpdate = true;//NetUpdate for good measure.
         }
 
         public static void ConstellationCardinalIntercardinal(Player target, NPC npc)
         {
-            CastConstellation(target, npc, ConstellationPattern.CardinalIntercardinal);
+            var boss = (GoddessOfMemoryBoss)npc.ModNPC;
+            if (boss.ShowCastStart)
+            {
+                var modPlayer = Main.LocalPlayer.GetModPlayer<BossPlayer>();
+                modPlayer.NextAttack = LangHelper.GetTextValue($"BossAttacks.Constellation");//The name of the attack.
+                SoundEngine.PlaySound(SoundID.DD2_EtherianPortalSpawnEnemy, npc.Center);
+            }
+
+            if (npc.ai[0] == (float)ActionState.Idle && npc.ai[1] > 0f && Main.netMode != NetmodeID.MultiplayerClient)//If this is the first time the attack is being called.
+            {
+                int starCount = Main.rand.Next(5, 8);
+                npc.ai[3] = (starCount - 1) * BossConstellationAttackStar.SpawnInterval + BossConstellationAttackStar.ActivationDelay + 30;//This is the time it takes for the cast to finish.
+                npc.localAI[3] = 0f;//This resets the cast time.
+                npc.ai[0] = (float)ActionState.Casting;//The boss is now in a "casting" state, and can run different animations, etc.
+                boss.ConstellationPaths.Clear();
+                for (int i = 0; i < 8; i++)
+                {
+                    Vector2 direction = (MathHelper.PiOver4 * i).ToRotationVector2();
+                    Vector2 targetPosition = npc.Center + direction * 435.2f;
+                    boss.ConstellationPaths.Add(CreateConstellationPath(npc.Center, targetPosition, starCount, true));
+                }
+
+                npc.localAI[0] = 0f;
+                npc.localAI[1] = 0f;
+                npc.localAI[2] = 0f;
+                npc.netUpdate = true;//NetUpdate for good measure.
+            }
+
+            if (npc.ai[0] != (float)ActionState.Casting)
+            {
+                return;
+            }
+
+            npc.noGravity = true;
+            npc.velocity = Vector2.Zero;
+
+            if (!Main.dedServ && npc.localAI[3] == npc.ai[3])
+            {
+                SoundEngine.PlaySound(SoundID.DD2_PhantomPhoenixShot with { Variants = new[] { 0 } }, npc.Center);
+                if (Main.rand.NextBool())
+                {
+                    GoddessOfMemoryBoss.PlayVoice(StarsAboveAudio.GoddessOfMemory_Attack);
+                }
+            }
+
+            if (Main.netMode == NetmodeID.MultiplayerClient)
+            {
+                return;
+            }
+
+			//Create stars, link them, then detonate the final one. Animation is handled in the star proj..
+            int totalStars = (int)(npc.ai[3] - BossConstellationAttackStar.ActivationDelay - 30) / BossConstellationAttackStar.SpawnInterval + 1;
+            int starIndex = (int)npc.localAI[0];
+            if (starIndex >= 0 && starIndex < totalStars && npc.localAI[3] >= starIndex * BossConstellationAttackStar.SpawnInterval)
+            {
+                int damage = npc.damage / 2 + 50 / 2;
+                float detonationDelay = npc.ai[3] - npc.localAI[3];
+                for (int pathIndex = 0; pathIndex < boss.ConstellationPaths.Count; pathIndex++)
+                {
+                    Vector2[] path = boss.ConstellationPaths[pathIndex];
+                    bool isLastStar = starIndex == path.Length - 1;
+                    Projectile.NewProjectile(npc.GetSource_FromAI(), path[starIndex], starIndex > 0 ? path[starIndex - 1] - path[starIndex] : Vector2.Zero,
+                        ProjectileType<BossConstellationAttackStar>(), damage, 0f, Main.myPlayer, 0f, detonationDelay, isLastStar ? 1f : 0f);
+                }
+
+                npc.localAI[0]++;
+            }
+
+            if (npc.localAI[3] < npc.ai[3])
+            {
+                return;
+            }
+
+            npc.ai[0] = (float)ActionState.Idle;//If the attack continues, change ActionState to PersistentCast instead
+            if (Main.netMode != NetmodeID.Server)
+            {
+                Main.LocalPlayer.GetModPlayer<BossPlayer>().NextAttack = "";//Empty the UI text.
+            }
+
+            npc.localAI[3] = 0f;//Reset the cast.
+            npc.ai[1] = Main.expertMode ? -60f : -72f;//Reset the internal clock before the next attack. Higher values means less of a delay before the next attack.
+            npc.ai[2]++;//Increment the rotation counter.
+            npc.ai[3] = 0f;
+            npc.localAI[0] = 0f;
+            npc.localAI[1] = 0f;
+            npc.localAI[2] = 0f;
+            boss.ConstellationPaths.Clear();
+            npc.netUpdate = true;//NetUpdate for good measure.
         }
 
         public static void ConstellationCardinalFocusPlayers(Player target, NPC npc)
         {
-            CastConstellation(target, npc, ConstellationPattern.FocusPlayers);
+            var boss = (GoddessOfMemoryBoss)npc.ModNPC;
+            if (boss.ShowCastStart)
+            {
+                var modPlayer = Main.LocalPlayer.GetModPlayer<BossPlayer>();
+                modPlayer.NextAttack = LangHelper.GetTextValue($"BossAttacks.Constellation");//The name of the attack.
+                SoundEngine.PlaySound(SoundID.DD2_EtherianPortalSpawnEnemy, npc.Center);
+            }
+
+            if (npc.ai[0] == (float)ActionState.Idle && npc.ai[1] > 0f && Main.netMode != NetmodeID.MultiplayerClient)//If this is the first time the attack is being called.
+            {
+                int starCount = Main.rand.Next(5, 8);
+                npc.ai[3] = (starCount - 1) * BossConstellationAttackStar.SpawnInterval + BossConstellationAttackStar.ActivationDelay;//This is the time it takes for the cast to finish.
+                npc.localAI[3] = 0f;//This resets the cast time.
+                npc.ai[0] = (float)ActionState.Casting;//The boss is now in a "casting" state, and can run different animations, etc.
+                boss.ConstellationPaths.Clear();
+                for (int i = 0; i < Main.maxPlayers; i++)
+                {
+                    Player player = Main.player[i];
+                    if (player.active && !player.dead)
+                    {
+                        boss.ConstellationPaths.Add(CreateConstellationPath(npc.Center, player.Center, starCount, true));
+                    }
+                }
+
+                npc.localAI[0] = 0f;
+                npc.localAI[1] = 0f;
+                npc.localAI[2] = 0f;
+                npc.netUpdate = true;//NetUpdate for good measure.
+            }
+
+            if (npc.ai[0] != (float)ActionState.Casting)
+            {
+                return;
+            }
+
+            npc.noGravity = true;
+            npc.velocity = Vector2.Zero;
+
+            if (!Main.dedServ && npc.localAI[3] == npc.ai[3])
+            {
+                SoundEngine.PlaySound(SoundID.DD2_PhantomPhoenixShot with { Variants = new[] { 0 } }, npc.Center);
+                if (Main.rand.NextBool())
+                {
+                    GoddessOfMemoryBoss.PlayVoice(StarsAboveAudio.GoddessOfMemory_Attack);
+                }
+            }
+
+            if (Main.netMode == NetmodeID.MultiplayerClient)
+            {
+                return;
+            }
+
+			//Create stars, link them, then detonate the final one. Animation is handled in the star proj..
+            int totalStars = (int)(npc.ai[3] - BossConstellationAttackStar.ActivationDelay) / BossConstellationAttackStar.SpawnInterval + 1;
+            int starIndex = (int)npc.localAI[0];
+            if (starIndex >= 0 && starIndex < totalStars && npc.localAI[3] >= starIndex * BossConstellationAttackStar.SpawnInterval)
+            {
+                int damage = npc.damage / 2 + 50 / 2;
+                float detonationDelay = npc.ai[3] - npc.localAI[3];
+                for (int pathIndex = 0; pathIndex < boss.ConstellationPaths.Count; pathIndex++)
+                {
+                    Vector2[] path = boss.ConstellationPaths[pathIndex];
+                    bool isLastStar = starIndex == path.Length - 1;
+                    Projectile.NewProjectile(npc.GetSource_FromAI(), path[starIndex], starIndex > 0 ? path[starIndex - 1] - path[starIndex] : Vector2.Zero,
+                        ProjectileType<BossConstellationAttackStar>(), damage, 0f, Main.myPlayer, 0f, detonationDelay, isLastStar ? 1f : 0f);
+                }
+
+                npc.localAI[0]++;
+            }
+
+            if (npc.localAI[3] < npc.ai[3])
+            {
+                return;
+            }
+
+            npc.ai[0] = (float)ActionState.Idle;//If the attack continues, change ActionState to PersistentCast instead
+            if (Main.netMode != NetmodeID.Server)
+            {
+                Main.LocalPlayer.GetModPlayer<BossPlayer>().NextAttack = "";//Empty the UI text.
+            }
+
+            npc.localAI[3] = 0f;//Reset the cast.
+            npc.ai[1] = Main.expertMode ? -60f : -72f;//Reset the internal clock before the next attack. Higher values means less of a delay before the next attack.
+            npc.ai[2]++;//Increment the rotation counter.
+            npc.ai[3] = 0f;
+            npc.localAI[0] = 0f;
+            npc.localAI[1] = 0f;
+            npc.localAI[2] = 0f;
+            boss.ConstellationPaths.Clear();
+            npc.netUpdate = true;//NetUpdate for good measure.
         }
 
         public static void ConstellationTrailing(Player target, NPC npc)
         {
-            CastConstellation(target, npc, ConstellationPattern.Trailing);
+            var boss = (GoddessOfMemoryBoss)npc.ModNPC;
+            if (boss.ShowCastStart)
+            {
+                var modPlayer = Main.LocalPlayer.GetModPlayer<BossPlayer>();
+                modPlayer.NextAttack = LangHelper.GetTextValue($"BossAttacks.ChasingConstellation");//The name of the attack.
+                SoundEngine.PlaySound(SoundID.DD2_EtherianPortalSpawnEnemy, npc.Center);
+            }
+
+            if (npc.ai[0] == (float)ActionState.Idle && npc.ai[1] > 0f && Main.netMode != NetmodeID.MultiplayerClient)//If this is the first time the attack is being called.
+            {
+                int starCount = Main.rand.Next(5, 8);
+                npc.ai[3] = (starCount - 1) * BossConstellationAttackStar.SpawnInterval + BossConstellationAttackStar.ActivationDelay;//This is the time it takes for the cast to finish.
+                npc.localAI[3] = 0f;//This resets the cast time.
+                npc.ai[0] = (float)ActionState.Casting;//The boss is now in a "casting" state, and can run different animations, etc.
+                boss.ConstellationPaths.Clear();
+                boss.ConstellationPaths.Add(CreateConstellationPath(npc.Center, target.Center, starCount, true));
+
+                npc.localAI[0] = 0f;
+                npc.localAI[1] = target.whoAmI;
+                npc.localAI[2] = 0f;
+                npc.netUpdate = true;//NetUpdate for good measure.
+            }
+
+            if (npc.ai[0] != (float)ActionState.Casting)
+            {
+                return;
+            }
+
+            npc.noGravity = true;
+            npc.velocity = Vector2.Zero;
+
+            if (!Main.dedServ && npc.localAI[3] == npc.ai[3])
+            {
+                SoundEngine.PlaySound(SoundID.DD2_PhantomPhoenixShot with { Variants = new[] { 0 } }, npc.Center);
+                if (Main.rand.NextBool())
+                {
+                    GoddessOfMemoryBoss.PlayVoice(StarsAboveAudio.GoddessOfMemory_Attack);
+                }
+            }
+
+            if (Main.netMode == NetmodeID.MultiplayerClient)
+            {
+                return;
+            }
+
+			//Create stars, link them, then detonate the final one. Animation is handled in the star proj..
+            int totalStars = (int)(npc.ai[3] - BossConstellationAttackStar.ActivationDelay) / BossConstellationAttackStar.SpawnInterval + 1;
+            int starIndex = (int)npc.localAI[0];
+            if (starIndex >= 0 && starIndex < totalStars && npc.localAI[3] >= starIndex * BossConstellationAttackStar.SpawnInterval)
+            {
+                int damage = npc.damage / 2 + 50 / 2;
+                float detonationDelay = npc.ai[3] - npc.localAI[3];
+                for (int pathIndex = 0; pathIndex < boss.ConstellationPaths.Count; pathIndex++)
+                {
+                    Vector2[] path = boss.ConstellationPaths[pathIndex];
+                    bool isLastStar = starIndex == path.Length - 1;
+                    Projectile.NewProjectile(npc.GetSource_FromAI(), path[starIndex], starIndex > 0 ? path[starIndex - 1] - path[starIndex] : Vector2.Zero,
+                        ProjectileType<BossConstellationAttackStar>(), damage, 0f, Main.myPlayer, 0f, detonationDelay, isLastStar ? 1f : 0f);
+                }
+
+                npc.localAI[0]++;
+            }
+
+            if (npc.localAI[3] < npc.ai[3])
+            {
+                return;
+            }
+
+            if (boss.ConstellationPaths.Count > 0)
+            {
+                Vector2 explosionPosition = boss.ConstellationPaths[0][^1];
+                int damage = npc.damage / 2 + 50 / 2;
+                Projectile.NewProjectile(npc.GetSource_FromAI(), explosionPosition, Vector2.Zero, ProjectileType<BossConstellationTrailing>(), damage, 0f, Main.myPlayer, npc.localAI[1], 3f);
+            }
+
+            npc.ai[0] = (float)ActionState.Idle;//If the attack continues, change ActionState to PersistentCast instead
+            if (Main.netMode != NetmodeID.Server)
+            {
+                Main.LocalPlayer.GetModPlayer<BossPlayer>().NextAttack = "";//Empty the UI text.
+            }
+
+            npc.localAI[3] = 0f;//Reset the cast.
+            npc.ai[1] = Main.expertMode ? -60f : -72f;//Reset the internal clock before the next attack. Higher values means less of a delay before the next attack.
+            npc.ai[2]++;//Increment the rotation counter.
+            npc.ai[3] = 0f;
+            npc.localAI[0] = 0f;
+            npc.localAI[1] = 0f;
+            npc.localAI[2] = 0f;
+            boss.ConstellationPaths.Clear();
+            npc.netUpdate = true;//NetUpdate for good measure.
+        }
+
+        public static void ChaoticConstellation(Player target, NPC npc)
+        {
+            var boss = (GoddessOfMemoryBoss)npc.ModNPC;
+            const int columns = 10;
+            const int rows = 3;
+
+            if (boss.ShowCastStart)
+            {
+                var modPlayer = Main.LocalPlayer.GetModPlayer<BossPlayer>();
+                modPlayer.NextAttack = LangHelper.GetTextValue($"BossAttacks.ChaoticConstellation");//The name of the attack.
+                SoundEngine.PlaySound(SoundID.DD2_EtherianPortalSpawnEnemy, npc.Center);
+
+                var radiate = new FadingParticle();
+                radiate.SetBasicInfo(TextureAssets.Projectile[ProjectileType<fastRadiate>()], null, Vector2.Zero, npc.Center);
+                radiate.SetTypeInfo(45f);
+                radiate.Scale = new Vector2(0.1f);
+                radiate.ScaleVelocity = new Vector2(0.1f);
+                radiate.RotationVelocity = MathHelper.ToRadians(0.7f * 6f);
+                radiate.ColorTint = Lighting.GetColor(npc.Center.ToTileCoordinates()) * (120f / 255f);
+                radiate.FadeInNormalizedTime = 30f / 45f;
+                radiate.FadeOutNormalizedTime = 30f / 45f;
+                radiate.Update(ref Main.ParticleSystem_World_BehindPlayers.Settings);
+                Main.ParticleSystem_World_BehindPlayers.Add(radiate);
+            }
+
+            if (npc.ai[0] == (float)ActionState.Idle && npc.ai[1] > 0f && Main.netMode != NetmodeID.MultiplayerClient)
+            {
+                int normalStarCount = Main.rand.Next(5, 8);
+                int normalCastDuration = (normalStarCount - 1) * BossConstellationAttackStar.SpawnInterval + BossConstellationAttackStar.ActivationDelay + 30;
+                npc.ai[3] = normalCastDuration * 2 - 60;//This is the time it takes for the cast to finish.
+                npc.localAI[3] = 0;//This resets the cast time.
+                npc.ai[0] = (float)ActionState.Casting;//The boss is now in a "casting" state, and can run different animations, etc.
+                boss.ConstellationPaths.Clear();
+                Vector2 origin = npc.Center;
+                Vector2 arenaCenter = GoddessOfMemoryArenaSystem.IsActive ? GoddessOfMemoryArenaSystem.ActiveCenter : origin;
+                for (int row = 0; row < rows; row++)
+                {
+                    float y = (row - (rows - 1) * 0.5f) * 281.6f;
+                    for (int column = 0; column < columns; column++)
+                    {
+                        float x = (column - (columns - 1) * 0.5f) * 400f;
+                        Vector2 destination = arenaCenter + new Vector2(x, y) + Main.rand.NextVector2Circular(150f, 150f);
+                        boss.ConstellationPaths.Add(CreateConstellationPath(origin, destination, normalStarCount, true));
+                    }
+                }
+
+                npc.netUpdate = true;//NetUpdate for good measure.
+            }
+
+            if (npc.ai[0] != (float)ActionState.Casting)
+            {
+                return;
+            }
+
+            npc.noGravity = true;
+            npc.velocity = Vector2.Zero;
+
+            if (!Main.dedServ && npc.localAI[3] == npc.ai[3])
+            {
+                SoundEngine.PlaySound(StarsAboveAudio.SFX_EnterDarkness, npc.Center);
+                Main.LocalPlayer.GetModPlayer<StarsAbovePlayer>().screenShakeTimerGlobal = -80;
+                GoddessOfMemoryBoss.PlayVoice(StarsAboveAudio.GoddessOfMemory_FierceGrunt);
+            }
+
+            if (Main.netMode == NetmodeID.MultiplayerClient)
+            {
+                return;
+            }
+
+            int castDuration = (int)npc.ai[3];
+            int castTimer = (int)npc.localAI[3];
+            int pathCount = boss.ConstellationPaths.Count;
+            int lastStarTime = castDuration - 60;
+            if (pathCount > 0 && castTimer <= lastStarTime)
+            {
+                int spawnInterval = BossConstellationAttackStar.SpawnInterval;
+                int pathDuration = (boss.ConstellationPaths[0].Length - 1) * spawnInterval;
+                int lastPathStart = lastStarTime - pathDuration;
+                int damage = npc.damage / 2 + 50 / 2;
+                for (int pathIndex = 0; pathIndex < pathCount; pathIndex++)
+                {
+                    int pathStartTime = pathCount == 1 ? lastPathStart : lastPathStart * pathIndex / (pathCount - 1);
+                    int pathTimer = castTimer - pathStartTime;
+                    if (pathTimer >= 0 && pathTimer <= pathDuration && pathTimer % spawnInterval == 0)
+                    {
+                        int starIndex = pathTimer / spawnInterval;
+                        Vector2[] path = boss.ConstellationPaths[pathIndex];
+                        bool isLastStar = starIndex == path.Length - 1;
+                        int type = isLastStar ? ProjectileType<BossChaoticConstellationAttackStar>() : ProjectileType<BossConstellationAttackStar>();
+                        Projectile.NewProjectile(npc.GetSource_FromAI(), path[starIndex], starIndex > 0 ? path[starIndex - 1] - path[starIndex] : Vector2.Zero,
+                            type, damage, 0f, Main.myPlayer, 0f, castDuration - castTimer + 1, isLastStar ? 1f : 0f);
+                    }
+                }
+            }
+
+            if (castTimer < castDuration)
+            {
+                return;
+            }
+
+            npc.ai[0] = (float)ActionState.Idle;//If the attack continues, change ActionState to PersistentCast instead
+            if (Main.netMode != NetmodeID.Server)
+            {
+                Main.LocalPlayer.GetModPlayer<BossPlayer>().NextAttack = "";//Empty the UI text.
+            }
+
+            npc.localAI[3] = 0;//Reset the cast.
+            npc.ai[1] = Main.expertMode ? -60f : -72f;//Reset the internal clock before the next attack. Higher values means less of a delay before the next attack.
+            npc.ai[2] += 1;//Increment the rotation counter.
+            npc.ai[3] = 0f;
+            boss.ConstellationPaths.Clear();
+            npc.netUpdate = true;//NetUpdate for good measure.
         }
 
 
         public static void Expungence(Player target, NPC npc)
         {
-            if (npc.ModNPC is not GoddessOfMemoryBoss)
+            if (((GoddessOfMemoryBoss)npc.ModNPC).ShowCastStart)
             {
-                return;
+                var modPlayer = Main.LocalPlayer.GetModPlayer<BossPlayer>();
+                modPlayer.NextAttack = LangHelper.GetTextValue($"BossAttacks.Expungence");//The name of the attack.
+                SoundEngine.PlaySound(SoundID.DD2_EtherianPortalSpawnEnemy, npc.Center);
             }
-
-            var modPlayer = Main.netMode != NetmodeID.Server ? Main.LocalPlayer.GetModPlayer<BossPlayer>() : null;
 
             if (npc.ai[0] == (float)ActionState.Idle && npc.ai[1] > 0f && Main.netMode != NetmodeID.MultiplayerClient)
             {
-                if (modPlayer != null)
-                {
-                    modPlayer.NextAttack = LangHelper.GetTextValue($"BossAttacks.Expungence");//The name of the attack.
-                }
-
                 npc.ai[3] = 120f;//This is the time it takes for the cast to finish.
                 npc.localAI[3] = 0f;//This resets the cast time.
                 npc.ai[0] = (float)ActionState.Casting;//The boss is now in a "casting" state, and can run different animations, etc.
@@ -16766,16 +19440,11 @@ namespace StarsAbove.NPCs.AttackLibrary
                         continue;
                     }
 
-                    int projectileIndex = Projectile.NewProjectile(npc.GetSource_FromAI(), player.Center, Vector2.Zero, ProjectileType<BossExpungenceMark>(), 0, 0f, Main.myPlayer, player.whoAmI);
-                    if (projectileIndex >= 0 && projectileIndex < Main.maxProjectiles && Main.projectile[projectileIndex].ModProjectile is BossExpungenceMark mark)
-                    {
-                        mark.BossIndex = npc.whoAmI;
-                        Main.projectile[projectileIndex].netUpdate = true;
-                    }
+                    Projectile.NewProjectile(npc.GetSource_FromAI(), player.Center, Vector2.Zero,
+                        ProjectileType<BossExpungenceMark>(), 0, 0f, Main.myPlayer, player.whoAmI);
                 }
 
                 npc.netUpdate = true;//NetUpdate for good measure.
-                PlayConstellationSound(npc.Center, false);
             }
 
             if (npc.ai[0] != (float)ActionState.Casting)
@@ -16785,9 +19454,10 @@ namespace StarsAbove.NPCs.AttackLibrary
 
             npc.noGravity = true;
             npc.velocity = Vector2.Zero;
-            if (modPlayer != null)
+
+            if (!Main.dedServ && npc.localAI[3] == npc.ai[3])
             {
-                modPlayer.NextAttack = LangHelper.GetTextValue($"BossAttacks.Expungence");//The name of the attack.
+                SoundEngine.PlaySound(SoundID.DD2_PhantomPhoenixShot with { Variants = new[] { 0 } }, npc.Center);
             }
 
             if (Main.netMode == NetmodeID.MultiplayerClient || npc.localAI[3] < npc.ai[3])
@@ -16795,20 +19465,19 @@ namespace StarsAbove.NPCs.AttackLibrary
                 return;
             }
 
-            PlayConstellationSound(npc.Center, true);
             for (int i = 0; i < Main.maxProjectiles; i++)
             {
                 Projectile projectile = Main.projectile[i];
-                if (projectile.active && projectile.ModProjectile is BossExpungenceMark mark && mark.BossIndex == npc.whoAmI)
+                if (projectile.active && projectile.ModProjectile is BossExpungenceMark mark)
                 {
                     mark.Detonate();
                 }
             }
 
             npc.ai[0] = (float)ActionState.Idle;//If the attack continues, change ActionState to PersistentCast instead
-            if (modPlayer != null)
+            if (Main.netMode != NetmodeID.Server)
             {
-                modPlayer.NextAttack = "";//Empty the UI text.
+                Main.LocalPlayer.GetModPlayer<BossPlayer>().NextAttack = "";//Empty the UI text.
             }
 
             npc.localAI[3] = 0f;//Reset the cast.
@@ -16823,20 +19492,16 @@ namespace StarsAbove.NPCs.AttackLibrary
 
         public static void EdictOfTheEnd(Player target, NPC npc)
         {
-            if (npc.ModNPC is not GoddessOfMemoryBoss)
+            if (((GoddessOfMemoryBoss)npc.ModNPC).ShowCastStart)
             {
-                return;
+                var modPlayer = Main.LocalPlayer.GetModPlayer<BossPlayer>();
+                modPlayer.NextAttack = LangHelper.GetTextValue($"BossAttacks.EdictOfTheEnd");//The name of the attack.
+                SoundEngine.PlaySound(SoundID.DD2_EtherianPortalSpawnEnemy, npc.Center);
+                GoddessOfMemoryBoss.PlayVoice(StarsAboveAudio.GoddessOfMemory_BaskInWarmth);
             }
-
-            var modPlayer = Main.netMode != NetmodeID.Server ? Main.LocalPlayer.GetModPlayer<BossPlayer>() : null;
 
             if (npc.ai[0] == (float)ActionState.Idle && npc.ai[1] > 0f && Main.netMode != NetmodeID.MultiplayerClient)//If this is the first time the attack is being called.
             {//Trying resets to hopefully make multiplayer more stable
-                if (modPlayer != null)
-                {
-                    modPlayer.NextAttack = LangHelper.GetTextValue($"BossAttacks.EdictOfTheEnd");//The name of the attack.
-                }
-
                 npc.ai[3] = 180f;//This is the time it takes for the cast to finish.
                 npc.localAI[3] = 0f;//This resets the cast time.
                 npc.ai[0] = (float)ActionState.Casting;//The boss is now in a "casting" state, and can run different animations, etc.
@@ -16844,8 +19509,6 @@ namespace StarsAbove.NPCs.AttackLibrary
                 npc.localAI[1] = 0f;
                 npc.localAI[2] = 0f;
                 npc.netUpdate = true;//NetUpdate for good measure.
-                PlayConstellationSound(npc.Center, false);
-                GoddessOfMemoryArenaSystem.PlayVoice(GoddessOfMemoryVoice.BaskInWarmth);
             }
 
             if (npc.ai[0] != (float)ActionState.Casting)
@@ -16855,9 +19518,10 @@ namespace StarsAbove.NPCs.AttackLibrary
 
             npc.noGravity = true;
             npc.velocity = Vector2.Zero;
-            if (modPlayer != null)
+
+            if (!Main.dedServ && npc.localAI[3] == npc.ai[3])
             {
-                modPlayer.NextAttack = LangHelper.GetTextValue($"BossAttacks.EdictOfTheEnd");//The name of the attack.
+                SoundEngine.PlaySound(SoundID.DD2_PhantomPhoenixShot with { Variants = new[] { 0 } }, npc.Center);
             }
 
             if (Main.netMode == NetmodeID.MultiplayerClient || npc.localAI[3] < npc.ai[3])
@@ -16865,7 +19529,6 @@ namespace StarsAbove.NPCs.AttackLibrary
                 return;
             }
 
-            PlayConstellationSound(npc.Center, true);
             //Yes this is a mechanic from Everkeep Extreme
             const int columns = 6;
             const int rows = 3;
@@ -16894,12 +19557,10 @@ namespace StarsAbove.NPCs.AttackLibrary
                     spawnWave++;
                 }
 
-                int projectileIndex = Projectile.NewProjectile(npc.GetSource_FromAI(), npc.Center + positions[i], Vector2.Zero, ProjectileType<EdictMark>(), damage, 0f, Main.myPlayer, npc.whoAmI);
+                int projectileIndex = Projectile.NewProjectile(npc.GetSource_FromAI(), npc.Center + positions[i], Vector2.Zero, ProjectileType<EdictMark>(), damage, 0f, Main.myPlayer, ai0: -spawnWave * EdictMark.SpawnInterval);
                 if (projectileIndex >= 0 && projectileIndex < Main.maxProjectiles && Main.projectile[projectileIndex].ModProjectile is EdictMark mark)
                 {
-                    mark.SpawnDelay = spawnWave * EdictMark.SpawnInterval;
                     mark.AttackIdentity = attackIdentity;
-                    Main.projectile[projectileIndex].netUpdate = true;
                     marksSpawned = true;
                 }
             }
@@ -16916,19 +19577,18 @@ namespace StarsAbove.NPCs.AttackLibrary
                     Vector2 position = new Vector2(side == 0 ? leftX : rightX, npc.Center.Y);
                     float destinationX = side == 0 ? rightX : leftX;
                     int projectileType = side == 0 ? leftType : rightType;
-                    int projectileIndex = Projectile.NewProjectile(npc.GetSource_FromAI(), position, Vector2.Zero, projectileType, 0, 0f, Main.myPlayer, npc.whoAmI, destinationX, -spawnWave * EdictMark.SpawnInterval);
+                    int projectileIndex = Projectile.NewProjectile(npc.GetSource_FromAI(), position, Vector2.Zero, projectileType, 0, 0f, Main.myPlayer, ai1: destinationX, ai2: -spawnWave * EdictMark.SpawnInterval);
                     if (projectileIndex >= 0 && projectileIndex < Main.maxProjectiles && Main.projectile[projectileIndex].ModProjectile is EdictTriggerDonut trigger)
                     {
                         trigger.AttackIdentity = attackIdentity;
-                        Main.projectile[projectileIndex].netUpdate = true;
                     }
                 }
             }
 
             npc.ai[0] = (float)ActionState.Idle;//If the attack continues, change ActionState to PersistentCast instead
-            if (modPlayer != null)
+            if (Main.netMode != NetmodeID.Server)
             {
-                modPlayer.NextAttack = "";//Empty the UI text.
+                Main.LocalPlayer.GetModPlayer<BossPlayer>().NextAttack = "";//Empty the UI text.
             }
 
             npc.localAI[3] = 0f;//Reset the cast.
@@ -16939,188 +19599,6 @@ namespace StarsAbove.NPCs.AttackLibrary
             npc.localAI[1] = 0f;
             npc.localAI[2] = 0f;
             npc.netUpdate = true;//NetUpdate for good measure.
-        }
-
-        private enum ConstellationPattern
-        {
-            MirroredTarget,
-            CardinalIntercardinal,
-            FocusPlayers,
-            Trailing
-        }
-
-        private static void CastConstellation(Player target, NPC npc, ConstellationPattern pattern)
-        {
-            if (npc.ModNPC is not GoddessOfMemoryBoss boss)
-            {
-                return;
-            }
-
-            var modPlayer = Main.netMode != NetmodeID.Server ? Main.LocalPlayer.GetModPlayer<BossPlayer>() : null;
-
-            int activationDelay = BossConstellationAttackStar.ActivationDelay + (pattern == ConstellationPattern.CardinalIntercardinal ? 30 : 0);
-            if (npc.ai[0] == (float)ActionState.Idle && npc.ai[1] > 0f && Main.netMode != NetmodeID.MultiplayerClient)//If this is the first time the attack is being called.
-            {
-                int starCount = Main.rand.Next(5, 8);
-                boss.ConstellationPaths.Clear();
-                switch (pattern)
-                {
-                    case ConstellationPattern.MirroredTarget:
-                        Vector2[] targetPath = CreateConstellationPath(npc.Center, target.Center, starCount);
-                        for (int mirrorX = 1; mirrorX >= -1; mirrorX -= 2)
-                        {
-                            for (int mirrorY = 1; mirrorY >= -1; mirrorY -= 2)
-                            {
-                                Vector2[] path = new Vector2[starCount];
-                                for (int i = 0; i < starCount; i++)
-                                {
-                                    Vector2 offset = targetPath[i] - npc.Center;
-                                    path[i] = npc.Center + new Vector2(offset.X * mirrorX, offset.Y * mirrorY);
-                                }
-
-                                boss.ConstellationPaths.Add(path);
-                            }
-                        }
-                        break;
-                    case ConstellationPattern.CardinalIntercardinal:
-                        for (int i = 0; i < 8; i++)
-                        {
-                            Vector2 direction = (MathHelper.PiOver4 * i).ToRotationVector2();
-                            Vector2 targetPosition = npc.Center + direction * 435.2f;
-                            boss.ConstellationPaths.Add(CreateConstellationPath(npc.Center, targetPosition, starCount, true));
-                        }
-                        break;
-                    case ConstellationPattern.FocusPlayers:
-                        for (int i = 0; i < Main.maxPlayers; i++)
-                        {
-                            Player player = Main.player[i];
-                            if (player.active && !player.dead)
-                            {
-                                boss.ConstellationPaths.Add(CreateConstellationPath(npc.Center, player.Center, starCount, true));
-                            }
-                        }
-                        break;
-                    case ConstellationPattern.Trailing:
-                        boss.ConstellationPaths.Add(CreateConstellationPath(npc.Center, target.Center, starCount, true));
-                        break;
-                }
-
-                if (modPlayer != null)
-                {
-                    modPlayer.NextAttack = LangHelper.GetTextValue(pattern == ConstellationPattern.Trailing ? $"BossAttacks.ChasingConstellation" : $"BossAttacks.Constellation");//The name of the attack.
-                }
-
-                npc.ai[3] = (starCount - 1) * BossConstellationAttackStar.SpawnInterval + activationDelay;//This is the time it takes for the cast to finish.
-                npc.localAI[3] = 0f;//This resets the cast time.
-                npc.ai[0] = (float)ActionState.Casting;//The boss is now in a "casting" state, and can run different animations, etc.
-                npc.localAI[0] = 0f;
-                npc.localAI[1] = pattern == ConstellationPattern.Trailing ? target.whoAmI : 0f;
-                npc.localAI[2] = 0f;
-                npc.netUpdate = true;//NetUpdate for good measure.
-                PlayConstellationSound(npc.Center, false);
-            }
-
-            if (npc.ai[0] != (float)ActionState.Casting)
-            {
-                return;
-            }
-
-            npc.noGravity = true;
-            npc.velocity = Vector2.Zero;
-            if (modPlayer != null)
-            {
-                modPlayer.NextAttack = LangHelper.GetTextValue(pattern == ConstellationPattern.Trailing ? $"BossAttacks.ChasingConstellation" : $"BossAttacks.Constellation");//The name of the attack.
-            }
-
-            if (Main.netMode == NetmodeID.MultiplayerClient)
-            {
-                return;
-            }
-
-			//Create stars, link them, then detonate the final one. Animation is handled in the star proj..
-            int totalStars = (int)(npc.ai[3] - activationDelay) / BossConstellationAttackStar.SpawnInterval + 1;
-            int starIndex = (int)npc.localAI[0];
-            if (starIndex < totalStars && npc.localAI[3] >= starIndex * BossConstellationAttackStar.SpawnInterval)
-            {
-                int damage = npc.damage / 2 + 50 / 2;
-                float detonationDelay = npc.ai[3] - npc.localAI[3];
-                for (int pathIndex = 0; pathIndex < boss.ConstellationPaths.Count; pathIndex++)
-                {
-                    SpawnConstellationStar(npc.GetSource_FromAI(), boss.ConstellationPaths[pathIndex], starIndex, damage, detonationDelay);
-                }
-
-                npc.localAI[0]++;
-            }
-
-            if (npc.localAI[3] < npc.ai[3])
-            {
-                return;
-            }
-
-            PlayConstellationSound(npc.Center, true);
-            if (pattern == ConstellationPattern.Trailing && boss.ConstellationPaths.Count > 0)
-            {
-                Vector2 explosionPosition = boss.ConstellationPaths[0][^1];
-                int damage = npc.damage / 2 + 50 / 2;
-                Projectile.NewProjectile(npc.GetSource_FromAI(), explosionPosition, Vector2.Zero, ProjectileType<BossConstellationTrailing>(), damage, 0f, Main.myPlayer, npc.localAI[1], 3f, npc.whoAmI);
-            }
-
-            npc.ai[0] = (float)ActionState.Idle;//If the attack continues, change ActionState to PersistentCast instead
-            if (modPlayer != null)
-            {
-                modPlayer.NextAttack = "";//Empty the UI text.
-            }
-
-            npc.localAI[3] = 0f;//Reset the cast.
-            npc.ai[1] = Main.expertMode ? -60f : -72f;//Reset the internal clock before the next attack. Higher values means less of a delay before the next attack.
-            npc.ai[2]++;//Increment the rotation counter.
-            npc.ai[3] = 0f;
-            npc.localAI[0] = 0f;
-            npc.localAI[1] = 0f;
-            npc.localAI[2] = 0f;
-            boss.ConstellationPaths.Clear();
-            npc.netUpdate = true;//NetUpdate for good measure.
-            TryPlayGoddessOfMemoryVoice(GoddessOfMemoryVoice.Attack);
-        }
-
-        private static void TryPlayGoddessOfMemoryVoice(GoddessOfMemoryVoice cue)
-        {
-            if (Main.rand.NextBool())
-            {
-                GoddessOfMemoryArenaSystem.PlayVoice(cue);
-            }
-        }
-
-        internal static void SpawnConstellationStar(IEntitySource source, Vector2[] path, int starIndex, int damage, float detonationDelay)
-        {
-            float starRole = starIndex == path.Length - 1 ? 1f : 0f;
-            int projectileIndex = Projectile.NewProjectile(source, path[starIndex], Vector2.Zero, ProjectileType<BossConstellationAttackStar>(), damage, 0f, Main.myPlayer, 0f, detonationDelay, starRole);
-            if (starIndex > 0 && projectileIndex >= 0 && projectileIndex < Main.maxProjectiles && Main.projectile[projectileIndex].ModProjectile is BossConstellationAttackStar star)
-            {
-                star.PreviousStarPosition = path[starIndex - 1];
-                Main.projectile[projectileIndex].netUpdate = true;
-            }
-        }
-
-        internal static void PlayConstellationSound(Vector2 position, bool castFinished)
-        {
-            if (Main.netMode == NetmodeID.Server)
-            {
-                if (SoundID.IndexByName == null)
-                {
-                    SoundID.FillAccessMap();
-                }
-
-                string soundName = castFinished ? nameof(SoundID.DD2_PhantomPhoenixShot) : nameof(SoundID.DD2_EtherianPortalSpawnEnemy);
-                NetMessage.PlayNetSound(new NetMessage.NetSoundInfo(position, SoundID.IndexByName[soundName], style: castFinished ? 0 : -1));
-            }
-            else if (Main.netMode == NetmodeID.SinglePlayer)
-            {
-                SoundStyle sound = castFinished
-                    ? SoundID.DD2_PhantomPhoenixShot with { Variants = new[] { 0 } }
-                    : SoundID.DD2_EtherianPortalSpawnEnemy;
-                SoundEngine.PlaySound(sound, position);
-            }
         }
 
         internal static Vector2[] CreateConstellationPath(Vector2 origin, Vector2 targetPosition, int starCount, bool exactTarget = false)
@@ -17154,25 +19632,27 @@ namespace StarsAbove.NPCs.AttackLibrary
 
         public static void Phase2Transition(NPC npc)
         {
-            if (npc.ModNPC is not GoddessOfMemoryBoss boss)
+            var boss = (GoddessOfMemoryBoss)npc.ModNPC;
+            const int castDuration = 5 * 60;
+            if (boss.ShowCastStart)
             {
-                return;
+                var modPlayer = Main.LocalPlayer.GetModPlayer<BossPlayer>();
+                modPlayer.NextAttack = LangHelper.GetTextValue($"BossAttacks.TheStarsAbove");//The name of the attack.
             }
 
-            const int castDuration = 5 * 60;
-            var modPlayer = Main.netMode != NetmodeID.Server ? Main.LocalPlayer.GetModPlayer<BossPlayer>() : null;
-            string attackName = LangHelper.GetTextValue("BossAttacks.TheStarsAbove");
             if (npc.ai[0] == (float)ActionState.Idle && Main.netMode != NetmodeID.MultiplayerClient)
             {
-                if (modPlayer != null)
-                {
-                    modPlayer.NextAttack = attackName;//The name of the attack.
-                }
-
                 npc.ai[3] = castDuration;//This is the time it takes for the cast to finish.
                 npc.localAI[3] = 0f;//This resets the cast time.
                 npc.ai[0] = (float)ActionState.Casting;//The boss is now in a "casting" state, and can run different animations, etc.
                 boss.BeginPhase2TransitionCast();
+                foreach (Projectile projectile in Main.ActiveProjectiles)
+                {
+                    if (projectile.ModProjectile is TerminusAxiomBeamLaserCannon or CurseOfTheArdorEmitter)
+                    {
+                        projectile.Kill();
+                    }
+                }
                 npc.netUpdate = true;//NetUpdate for good measure.
             }
 
@@ -17181,25 +19661,31 @@ namespace StarsAbove.NPCs.AttackLibrary
                 return;
             }
 
-            npc.noGravity = true;
-            npc.velocity = Vector2.Zero;
-            if (modPlayer != null)
+            int castTimer = Math.Min((int)npc.localAI[3], castDuration);
+            int invincibilityDuration = castDuration - castTimer + GoddessOfMemoryBoss.Phase2TransitionCutsceneDuration;
+            for (int i = 0; i < Main.maxPlayers; i++)
             {
-                modPlayer.NextAttack = attackName;//The name of the attack.
+                Player player = Main.player[i];
+                if (player.active && !player.dead && !player.ghost)
+                {
+                    player.AddBuff(BuffType<Buffs.Invincibility>(), invincibilityDuration, quiet: true);
+                }
             }
 
-            int elapsedTicks = Math.Min((int)npc.localAI[3], castDuration);
+            npc.noGravity = true;
+            npc.velocity = Vector2.Zero;
+
             int startingLife = boss.Phase2TransitionStartingLife;
-            npc.life = startingLife + (int)((npc.lifeMax - (long)startingLife) * elapsedTicks / castDuration);
-            if (Main.netMode == NetmodeID.MultiplayerClient || elapsedTicks < castDuration)
+            npc.life = startingLife + (int)((npc.lifeMax - (long)startingLife) * castTimer / castDuration);
+            if (Main.netMode == NetmodeID.MultiplayerClient || castTimer < castDuration)
             {
                 return;
             }
 
             npc.ai[0] = (float)ActionState.Idle;//If the attack continues, change ActionState to PersistentCast instead
-            if (modPlayer != null)
+            if (Main.netMode != NetmodeID.Server)
             {
-                modPlayer.NextAttack = "";//Empty the UI text.
+                Main.LocalPlayer.GetModPlayer<BossPlayer>().NextAttack = "";//Empty the UI text.
             }
 
             npc.localAI[3] = 0f;//Reset the cast.
@@ -17212,68 +19698,28 @@ namespace StarsAbove.NPCs.AttackLibrary
 
         public static void ArenaChangeIntermission(Player target, NPC npc)
         {
-            GoddessOfMemoryArenaChange(npc, false);
-        }
-
-        public static void ArenaChangePhase(Player target, NPC npc)
-        {
-            GoddessOfMemoryArenaChange(npc, true);
-        }
-
-        public static void ArenaChangePhase1(Player target, NPC npc)
-        {
-            GoddessOfMemoryArenaChange(npc, true, 1);
-        }
-
-        public static void ArenaChangePhase2(Player target, NPC npc)
-        {
-            GoddessOfMemoryArenaChange(npc, true, 2);
-        }
-
-        public static void ArenaChangePhase3(Player target, NPC npc)
-        {
-            GoddessOfMemoryArenaChange(npc, true, 3);
-        }
-
-        public static void ArenaChangePhase4(Player target, NPC npc)
-        {
-            GoddessOfMemoryArenaChange(npc, true, 4);
-        }
-
-        private static void GoddessOfMemoryArenaChange(NPC npc, bool isPhase, int arena = 0)
-        {
-            var modPlayer = Main.netMode != NetmodeID.Server ? Main.LocalPlayer.GetModPlayer<BossPlayer>() : null;
+            var boss = (GoddessOfMemoryBoss)npc.ModNPC;
+            if (boss.ShowCastStart)
+            {
+                var modPlayer = Main.LocalPlayer.GetModPlayer<BossPlayer>();
+                modPlayer.NextAttack = LangHelper.GetTextValue($"BossAttacks.ArenaChangeIntermission");//The name of the attack.
+                Main.NewText(LangHelper.GetTextValue($"CombatText.GoddessOfMemory.ArenaChange"), 239, 221, 106);
+            }
 
             if (npc.ai[0] == (float)ActionState.Idle && Main.netMode != NetmodeID.MultiplayerClient)//If this is the first time the attack is being called.
             {
-                if (modPlayer != null)
-                {
-                    modPlayer.NextAttack = LangHelper.GetTextValue(isPhase
-                        ? "BossAttacks.ArenaChangePhase"
-                        : "BossAttacks.ArenaChangeIntermission");//The name of the attack.
-                }
-
                 npc.ai[3] = 120f;//This is the time it takes for the cast to finish.
                 npc.localAI[3] = 0f;//This resets the cast time.
                 npc.ai[0] = (float)ActionState.Casting;//The boss is now in a "casting" state, and can run different animations, etc.
                 npc.localAI[0] = 0f;
+                foreach (Projectile projectile in Main.ActiveProjectiles)
+                {
+                    if (projectile.ModProjectile is TerminusAxiomBeamLaserCannon or CurseOfTheArdorEmitter)
+                    {
+                        projectile.Kill();
+                    }
+                }
                 npc.netUpdate = true;//NetUpdate for good measure.
-
-                if (isPhase && npc.ModNPC is GoddessOfMemoryBoss)
-                {
-                    GoddessOfMemoryArenaSystem.PlayVoice(GoddessOfMemoryVoice.IHaveNoRegrets);
-                }
-
-                const string flavorTextKey = "CombatText.GoddessOfMemory.ArenaChange";
-                Color flavorTextColor = new Color(239, 221, 106);
-                if (Main.netMode == NetmodeID.Server)
-                {
-                    ChatHelper.BroadcastChatMessage(NetworkText.FromKey($"Mods.StarsAbove.{flavorTextKey}"), flavorTextColor);
-                }
-                else
-                {
-                    Main.NewText(LangHelper.GetTextValue(flavorTextKey), flavorTextColor);
-                }
             }
 
             if (npc.ai[0] != (float)ActionState.Casting)
@@ -17281,19 +19727,9 @@ namespace StarsAbove.NPCs.AttackLibrary
                 return;
             }
 
-            if (npc.ModNPC is GoddessOfMemoryBoss castingBoss)
-            {
-                castingBoss.SuppressCastSprite = true;
-            }
-
+            boss.SuppressCastSprite = true;
             npc.noGravity = true;
             npc.velocity = Vector2.Zero;
-            if (modPlayer != null)
-            {
-                modPlayer.NextAttack = LangHelper.GetTextValue(isPhase
-                    ? "BossAttacks.ArenaChangePhase"
-                    : "BossAttacks.ArenaChangeIntermission");//The name of the attack.
-            }
 
             if (Main.netMode == NetmodeID.MultiplayerClient)
             {
@@ -17310,15 +19746,347 @@ namespace StarsAbove.NPCs.AttackLibrary
                 return;
             }
 
-            if (npc.ModNPC is GoddessOfMemoryBoss boss)
-            {
-                boss.ChangeArena(isPhase, arena);
-            }
+            boss.ChangeArena(false);
 
             npc.ai[0] = (float)ActionState.Idle;//If the attack continues, change ActionState to PersistentCast instead
-            if (modPlayer != null)
+            if (Main.netMode != NetmodeID.Server)
             {
-                modPlayer.NextAttack = "";//Empty the UI text.
+                Main.LocalPlayer.GetModPlayer<BossPlayer>().NextAttack = "";//Empty the UI text.
+            }
+
+            npc.localAI[3] = 0f;//Reset the cast.
+            npc.ai[1] = 0f;//Reset the internal clock before the next attack. Higher values means less of a delay before the next attack.
+            npc.ai[2]++;//Increment the rotation counter.
+            npc.ai[3] = 0f;
+            npc.localAI[0] = 0f;
+            npc.netUpdate = true;//NetUpdate for good measure.
+        }
+
+        public static void ArenaChangePhase(Player target, NPC npc)
+        {
+            var boss = (GoddessOfMemoryBoss)npc.ModNPC;
+            if (boss.ShowCastStart)
+            {
+                var modPlayer = Main.LocalPlayer.GetModPlayer<BossPlayer>();
+                modPlayer.NextAttack = LangHelper.GetTextValue($"BossAttacks.ArenaChangePhase");//The name of the attack.
+                GoddessOfMemoryBoss.PlayVoice(StarsAboveAudio.GoddessOfMemory_IHaveNoRegrets);
+                Main.NewText(LangHelper.GetTextValue($"CombatText.GoddessOfMemory.ArenaChange"), 239, 221, 106);
+            }
+
+            if (npc.ai[0] == (float)ActionState.Idle && Main.netMode != NetmodeID.MultiplayerClient)//If this is the first time the attack is being called.
+            {
+                npc.ai[3] = 120f;//This is the time it takes for the cast to finish.
+                npc.localAI[3] = 0f;//This resets the cast time.
+                npc.ai[0] = (float)ActionState.Casting;//The boss is now in a "casting" state, and can run different animations, etc.
+                npc.localAI[0] = 0f;
+                foreach (Projectile projectile in Main.ActiveProjectiles)
+                {
+                    if (projectile.ModProjectile is TerminusAxiomBeamLaserCannon or CurseOfTheArdorEmitter)
+                    {
+                        projectile.Kill();
+                    }
+                }
+                npc.netUpdate = true;//NetUpdate for good measure.
+            }
+
+            if (npc.ai[0] != (float)ActionState.Casting)
+            {
+                return;
+            }
+
+            boss.SuppressCastSprite = true;
+            npc.noGravity = true;
+            npc.velocity = Vector2.Zero;
+
+            if (Main.netMode == NetmodeID.MultiplayerClient)
+            {
+                return;
+            }
+
+            if (npc.localAI[0] == 0f && npc.localAI[3] >= npc.ai[3] - GoddessOfMemorySpinfade.Midpoint)
+            {
+                npc.localAI[0] = Projectile.NewProjectile(npc.GetSource_FromAI(), npc.Center, Vector2.Zero, ProjectileType<GoddessOfMemorySpinfade>(), 0, 0f, Main.myPlayer) + 1;
+            }
+
+            if (npc.localAI[3] < npc.ai[3])
+            {
+                return;
+            }
+
+            boss.ChangeArena(true);
+
+            npc.ai[0] = (float)ActionState.Idle;//If the attack continues, change ActionState to PersistentCast instead
+            if (Main.netMode != NetmodeID.Server)
+            {
+                Main.LocalPlayer.GetModPlayer<BossPlayer>().NextAttack = "";//Empty the UI text.
+            }
+
+            npc.localAI[3] = 0f;//Reset the cast.
+            npc.ai[1] = 0f;//Reset the internal clock before the next attack. Higher values means less of a delay before the next attack.
+            npc.ai[2]++;//Increment the rotation counter.
+            npc.ai[3] = 0f;
+            npc.localAI[0] = 0f;
+            npc.netUpdate = true;//NetUpdate for good measure.
+        }
+
+        public static void ArenaChangePhase1(Player target, NPC npc)
+        {
+            var boss = (GoddessOfMemoryBoss)npc.ModNPC;
+            if (boss.ShowCastStart)
+            {
+                var modPlayer = Main.LocalPlayer.GetModPlayer<BossPlayer>();
+                modPlayer.NextAttack = LangHelper.GetTextValue($"BossAttacks.ArenaChangePhase");//The name of the attack.
+                GoddessOfMemoryBoss.PlayVoice(StarsAboveAudio.GoddessOfMemory_IHaveNoRegrets);
+                Main.NewText(LangHelper.GetTextValue($"CombatText.GoddessOfMemory.ArenaChange"), 239, 221, 106);
+            }
+
+            if (npc.ai[0] == (float)ActionState.Idle && Main.netMode != NetmodeID.MultiplayerClient)//If this is the first time the attack is being called.
+            {
+                npc.ai[3] = 120f;//This is the time it takes for the cast to finish.
+                npc.localAI[3] = 0f;//This resets the cast time.
+                npc.ai[0] = (float)ActionState.Casting;//The boss is now in a "casting" state, and can run different animations, etc.
+                npc.localAI[0] = 0f;
+                foreach (Projectile projectile in Main.ActiveProjectiles)
+                {
+                    if (projectile.ModProjectile is TerminusAxiomBeamLaserCannon or CurseOfTheArdorEmitter)
+                    {
+                        projectile.Kill();
+                    }
+                }
+                npc.netUpdate = true;//NetUpdate for good measure.
+            }
+
+            if (npc.ai[0] != (float)ActionState.Casting)
+            {
+                return;
+            }
+
+            boss.SuppressCastSprite = true;
+            npc.noGravity = true;
+            npc.velocity = Vector2.Zero;
+
+            if (Main.netMode == NetmodeID.MultiplayerClient)
+            {
+                return;
+            }
+
+            if (npc.localAI[0] == 0f && npc.localAI[3] >= npc.ai[3] - GoddessOfMemorySpinfade.Midpoint)
+            {
+                npc.localAI[0] = Projectile.NewProjectile(npc.GetSource_FromAI(), npc.Center, Vector2.Zero, ProjectileType<GoddessOfMemorySpinfade>(), 0, 0f, Main.myPlayer) + 1;
+            }
+
+            if (npc.localAI[3] < npc.ai[3])
+            {
+                return;
+            }
+
+            boss.ChangeArena(true, 1);
+
+            npc.ai[0] = (float)ActionState.Idle;//If the attack continues, change ActionState to PersistentCast instead
+            if (Main.netMode != NetmodeID.Server)
+            {
+                Main.LocalPlayer.GetModPlayer<BossPlayer>().NextAttack = "";//Empty the UI text.
+            }
+
+            npc.localAI[3] = 0f;//Reset the cast.
+            npc.ai[1] = 0f;//Reset the internal clock before the next attack. Higher values means less of a delay before the next attack.
+            npc.ai[2]++;//Increment the rotation counter.
+            npc.ai[3] = 0f;
+            npc.localAI[0] = 0f;
+            npc.netUpdate = true;//NetUpdate for good measure.
+        }
+
+        public static void ArenaChangePhase2(Player target, NPC npc)
+        {
+            var boss = (GoddessOfMemoryBoss)npc.ModNPC;
+            if (boss.ShowCastStart)
+            {
+                var modPlayer = Main.LocalPlayer.GetModPlayer<BossPlayer>();
+                modPlayer.NextAttack = LangHelper.GetTextValue($"BossAttacks.ArenaChangePhase");//The name of the attack.
+                GoddessOfMemoryBoss.PlayVoice(StarsAboveAudio.GoddessOfMemory_IHaveNoRegrets);
+                Main.NewText(LangHelper.GetTextValue($"CombatText.GoddessOfMemory.ArenaChange"), 239, 221, 106);
+            }
+
+            if (npc.ai[0] == (float)ActionState.Idle && Main.netMode != NetmodeID.MultiplayerClient)//If this is the first time the attack is being called.
+            {
+                npc.ai[3] = 120f;//This is the time it takes for the cast to finish.
+                npc.localAI[3] = 0f;//This resets the cast time.
+                npc.ai[0] = (float)ActionState.Casting;//The boss is now in a "casting" state, and can run different animations, etc.
+                npc.localAI[0] = 0f;
+                foreach (Projectile projectile in Main.ActiveProjectiles)
+                {
+                    if (projectile.ModProjectile is TerminusAxiomBeamLaserCannon or CurseOfTheArdorEmitter)
+                    {
+                        projectile.Kill();
+                    }
+                }
+                npc.netUpdate = true;//NetUpdate for good measure.
+            }
+
+            if (npc.ai[0] != (float)ActionState.Casting)
+            {
+                return;
+            }
+
+            boss.SuppressCastSprite = true;
+            npc.noGravity = true;
+            npc.velocity = Vector2.Zero;
+
+            if (Main.netMode == NetmodeID.MultiplayerClient)
+            {
+                return;
+            }
+
+            if (npc.localAI[0] == 0f && npc.localAI[3] >= npc.ai[3] - GoddessOfMemorySpinfade.Midpoint)
+            {
+                npc.localAI[0] = Projectile.NewProjectile(npc.GetSource_FromAI(), npc.Center, Vector2.Zero, ProjectileType<GoddessOfMemorySpinfade>(), 0, 0f, Main.myPlayer) + 1;
+            }
+
+            if (npc.localAI[3] < npc.ai[3])
+            {
+                return;
+            }
+
+            boss.ChangeArena(true, 2);
+
+            npc.ai[0] = (float)ActionState.Idle;//If the attack continues, change ActionState to PersistentCast instead
+            if (Main.netMode != NetmodeID.Server)
+            {
+                Main.LocalPlayer.GetModPlayer<BossPlayer>().NextAttack = "";//Empty the UI text.
+            }
+
+            npc.localAI[3] = 0f;//Reset the cast.
+            npc.ai[1] = 0f;//Reset the internal clock before the next attack. Higher values means less of a delay before the next attack.
+            npc.ai[2]++;//Increment the rotation counter.
+            npc.ai[3] = 0f;
+            npc.localAI[0] = 0f;
+            npc.netUpdate = true;//NetUpdate for good measure.
+        }
+
+        public static void ArenaChangePhase3(Player target, NPC npc)
+        {
+            var boss = (GoddessOfMemoryBoss)npc.ModNPC;
+            if (boss.ShowCastStart)
+            {
+                var modPlayer = Main.LocalPlayer.GetModPlayer<BossPlayer>();
+                modPlayer.NextAttack = LangHelper.GetTextValue($"BossAttacks.ArenaChangePhase");//The name of the attack.
+                GoddessOfMemoryBoss.PlayVoice(StarsAboveAudio.GoddessOfMemory_IHaveNoRegrets);
+                Main.NewText(LangHelper.GetTextValue($"CombatText.GoddessOfMemory.ArenaChange"), 239, 221, 106);
+            }
+
+            if (npc.ai[0] == (float)ActionState.Idle && Main.netMode != NetmodeID.MultiplayerClient)//If this is the first time the attack is being called.
+            {
+                npc.ai[3] = 120f;//This is the time it takes for the cast to finish.
+                npc.localAI[3] = 0f;//This resets the cast time.
+                npc.ai[0] = (float)ActionState.Casting;//The boss is now in a "casting" state, and can run different animations, etc.
+                npc.localAI[0] = 0f;
+                foreach (Projectile projectile in Main.ActiveProjectiles)
+                {
+                    if (projectile.ModProjectile is TerminusAxiomBeamLaserCannon or CurseOfTheArdorEmitter)
+                    {
+                        projectile.Kill();
+                    }
+                }
+                npc.netUpdate = true;//NetUpdate for good measure.
+            }
+
+            if (npc.ai[0] != (float)ActionState.Casting)
+            {
+                return;
+            }
+
+            boss.SuppressCastSprite = true;
+            npc.noGravity = true;
+            npc.velocity = Vector2.Zero;
+
+            if (Main.netMode == NetmodeID.MultiplayerClient)
+            {
+                return;
+            }
+
+            if (npc.localAI[0] == 0f && npc.localAI[3] >= npc.ai[3] - GoddessOfMemorySpinfade.Midpoint)
+            {
+                npc.localAI[0] = Projectile.NewProjectile(npc.GetSource_FromAI(), npc.Center, Vector2.Zero, ProjectileType<GoddessOfMemorySpinfade>(), 0, 0f, Main.myPlayer) + 1;
+            }
+
+            if (npc.localAI[3] < npc.ai[3])
+            {
+                return;
+            }
+
+            boss.ChangeArena(true, 3);
+
+            npc.ai[0] = (float)ActionState.Idle;//If the attack continues, change ActionState to PersistentCast instead
+            if (Main.netMode != NetmodeID.Server)
+            {
+                Main.LocalPlayer.GetModPlayer<BossPlayer>().NextAttack = "";//Empty the UI text.
+            }
+
+            npc.localAI[3] = 0f;//Reset the cast.
+            npc.ai[1] = 0f;//Reset the internal clock before the next attack. Higher values means less of a delay before the next attack.
+            npc.ai[2]++;//Increment the rotation counter.
+            npc.ai[3] = 0f;
+            npc.localAI[0] = 0f;
+            npc.netUpdate = true;//NetUpdate for good measure.
+        }
+
+        public static void ArenaChangePhase4(Player target, NPC npc)
+        {
+            var boss = (GoddessOfMemoryBoss)npc.ModNPC;
+            if (boss.ShowCastStart)
+            {
+                var modPlayer = Main.LocalPlayer.GetModPlayer<BossPlayer>();
+                modPlayer.NextAttack = LangHelper.GetTextValue($"BossAttacks.ArenaChangePhase");//The name of the attack.
+                GoddessOfMemoryBoss.PlayVoice(StarsAboveAudio.GoddessOfMemory_IHaveNoRegrets);
+                Main.NewText(LangHelper.GetTextValue($"CombatText.GoddessOfMemory.ArenaChange"), 239, 221, 106);
+            }
+
+            if (npc.ai[0] == (float)ActionState.Idle && Main.netMode != NetmodeID.MultiplayerClient)//If this is the first time the attack is being called.
+            {
+                npc.ai[3] = 120f;//This is the time it takes for the cast to finish.
+                npc.localAI[3] = 0f;//This resets the cast time.
+                npc.ai[0] = (float)ActionState.Casting;//The boss is now in a "casting" state, and can run different animations, etc.
+                npc.localAI[0] = 0f;
+                foreach (Projectile projectile in Main.ActiveProjectiles)
+                {
+                    if (projectile.ModProjectile is TerminusAxiomBeamLaserCannon or CurseOfTheArdorEmitter)
+                    {
+                        projectile.Kill();
+                    }
+                }
+                npc.netUpdate = true;//NetUpdate for good measure.
+            }
+
+            if (npc.ai[0] != (float)ActionState.Casting)
+            {
+                return;
+            }
+
+            boss.SuppressCastSprite = true;
+            npc.noGravity = true;
+            npc.velocity = Vector2.Zero;
+
+            if (Main.netMode == NetmodeID.MultiplayerClient)
+            {
+                return;
+            }
+
+            if (npc.localAI[0] == 0f && npc.localAI[3] >= npc.ai[3] - GoddessOfMemorySpinfade.Midpoint)
+            {
+                npc.localAI[0] = Projectile.NewProjectile(npc.GetSource_FromAI(), npc.Center, Vector2.Zero, ProjectileType<GoddessOfMemorySpinfade>(), 0, 0f, Main.myPlayer) + 1;
+            }
+
+            if (npc.localAI[3] < npc.ai[3])
+            {
+                return;
+            }
+
+            boss.ChangeArena(true, 4);
+
+            npc.ai[0] = (float)ActionState.Idle;//If the attack continues, change ActionState to PersistentCast instead
+            if (Main.netMode != NetmodeID.Server)
+            {
+                Main.LocalPlayer.GetModPlayer<BossPlayer>().NextAttack = "";//Empty the UI text.
             }
 
             npc.localAI[3] = 0f;//Reset the cast.
@@ -17331,37 +20099,32 @@ namespace StarsAbove.NPCs.AttackLibrary
 
         public static void SpearOfNavigation(Player target, NPC npc)
         {
-            if (npc.ModNPC is not GoddessOfMemoryBoss boss)
-            {
-                return;
-            }
+            var boss = (GoddessOfMemoryBoss)npc.ModNPC;
 
-            var modPlayer = Main.netMode != NetmodeID.Server ? Main.LocalPlayer.GetModPlayer<BossPlayer>() : null;
-            string attackName = LangHelper.GetTextValue("BossAttacks.SpearOfNavigation");
+            if (boss.ShowCastStart)
+            {
+                var modPlayer = Main.LocalPlayer.GetModPlayer<BossPlayer>();
+                modPlayer.NextAttack = LangHelper.GetTextValue($"BossAttacks.SpearOfNavigation");//The name of the attack.
+            }
 
             if (npc.ai[0] == (float)ActionState.Idle && npc.ai[1] > 0f && Main.netMode != NetmodeID.MultiplayerClient)
             {
-                if (modPlayer != null)
-                {
-                    modPlayer.NextAttack = attackName;//The name of the attack.
-                }
-
                 npc.ai[3] = 63f;//This is the time it takes for the cast to finish.
                 npc.localAI[3] = 0f;//This resets the cast time.
                 npc.ai[0] = (float)ActionState.Casting;//The boss is now in a "casting" state, and can run different animations, etc.
                 boss.SpearChargeDestination = npc.Center + (target.Center - npc.Center).SafeNormalize(new Vector2(npc.direction, 0f)) * GoddessOfMemorySpearCharge.ChargeDistance;
                 npc.velocity = Vector2.Zero;
                 npc.netUpdate = true;//NetUpdate for good measure.
-                TryPlayGoddessOfMemoryVoice(GoddessOfMemoryVoice.MemoryCast);
             }
 
             if (npc.ai[0] == (float)ActionState.Casting)
             {
                 npc.noGravity = true;
                 npc.velocity = Vector2.Zero;
-                if (modPlayer != null)
+
+                if (!Main.dedServ && npc.localAI[3] == npc.ai[3])
                 {
-                    modPlayer.NextAttack = attackName;//The name of the attack.
+                    GoddessOfMemoryBoss.PlayVoice(StarsAboveAudio.GoddessOfMemory_StrongAttack);
                 }
 
                 if (!Main.dedServ && (int)npc.localAI[3] % 3 == 0)
@@ -17392,15 +20155,15 @@ namespace StarsAbove.NPCs.AttackLibrary
 
                 Vector2 direction = (boss.SpearChargeDestination - npc.Center).SafeNormalize(new Vector2(npc.direction, 0f));
                 npc.ai[0] = (float)ActionState.PersistentCast;//If the attack continues, change ActionState to PersistentCast instead
-                if (modPlayer != null)
+                if (Main.netMode != NetmodeID.Server)
                 {
-                    modPlayer.NextAttack = "";//Empty the UI text.
+                    Main.LocalPlayer.GetModPlayer<BossPlayer>().NextAttack = "";//Empty the UI text.
                 }
 
                 npc.localAI[3] = 0f;//Reset the cast.
                 npc.ai[3] = direction.ToRotation();
                 Projectile.NewProjectile(npc.GetSource_FromAI(), npc.Center, Vector2.Zero, ProjectileType<GoddessOfMemorySpearCharge>(),
-                    0, 0f, Main.myPlayer, npc.whoAmI, npc.ai[3]);
+                    0, 0f, Main.myPlayer, ai1: npc.ai[3]);
                 npc.netUpdate = true;//NetUpdate for good measure.
             }
 
@@ -17411,10 +20174,6 @@ namespace StarsAbove.NPCs.AttackLibrary
 
             boss.SuppressCastSprite = true;
             npc.noGravity = true;
-            if (modPlayer != null)
-            {
-                modPlayer.NextAttack = "";//Empty the UI text.
-            }
 
             if (npc.localAI[3] < GoddessOfMemorySpearCharge.ChargeDuration)
             {
@@ -17422,23 +20181,21 @@ namespace StarsAbove.NPCs.AttackLibrary
                 float nextRemaining = 1f - (npc.localAI[3] + 1f) / GoddessOfMemorySpearCharge.ChargeDuration;
                 float speed = GoddessOfMemorySpearCharge.ChargeDistance * (remaining * remaining * remaining - nextRemaining * nextRemaining * nextRemaining);
                 npc.velocity = npc.ai[3].ToRotationVector2() * speed;
-                npc.noTileCollide = true;
                 boss.IsSpearCharging = true;
                 npc.localAI[3]++;
                 return;
             }
 
             npc.velocity = Vector2.Zero;
-            npc.noTileCollide = false;
             if (Main.netMode == NetmodeID.MultiplayerClient)
             {
                 return;
             }
 
             npc.ai[0] = (float)ActionState.Idle;//If the attack continues, change ActionState to PersistentCast instead
-            if (modPlayer != null)
+            if (Main.netMode != NetmodeID.Server)
             {
-                modPlayer.NextAttack = "";//Empty the UI text.
+                Main.LocalPlayer.GetModPlayer<BossPlayer>().NextAttack = "";//Empty the UI text.
             }
 
             npc.localAI[3] = 0f;//Reset the cast.
@@ -17451,21 +20208,14 @@ namespace StarsAbove.NPCs.AttackLibrary
 
         public static void GoddessOfMemoryTeleportToArenaCenter(Player target, NPC npc)
         {
-            if (npc.ModNPC is not GoddessOfMemoryBoss boss)
+            if (((GoddessOfMemoryBoss)npc.ModNPC).ShowCastStart)
             {
-                return;
+                var modPlayer = Main.LocalPlayer.GetModPlayer<BossPlayer>();
+                modPlayer.NextAttack = LangHelper.GetTextValue($"BossAttacks.Transplacement");//The name of the attack.
             }
-
-            var modPlayer = Main.netMode != NetmodeID.Server ? Main.LocalPlayer.GetModPlayer<BossPlayer>() : null;
-            string attackName = LangHelper.GetTextValue("BossAttacks.Transplacement");
 
             if (npc.ai[0] == (float)ActionState.Idle && npc.ai[1] > 0f && Main.netMode != NetmodeID.MultiplayerClient)
             {
-                if (modPlayer != null)
-                {
-                    modPlayer.NextAttack = attackName;//The name of the attack.
-                }
-
                 npc.ai[3] = GoddessOfMemorySpinfade.Midpoint;//This is the time it takes for the cast to finish.
                 npc.localAI[3] = 0f;//This resets the cast time.
                 npc.ai[0] = (float)ActionState.Casting;//The boss is now in a "casting" state, and can run different animations, etc.
@@ -17479,13 +20229,9 @@ namespace StarsAbove.NPCs.AttackLibrary
                 return;
             }
 
-            boss.SuppressCastSprite = true;
+            ((GoddessOfMemoryBoss)npc.ModNPC).SuppressCastSprite = true;
             npc.noGravity = true;
             npc.velocity = Vector2.Zero;
-            if (modPlayer != null)
-            {
-                modPlayer.NextAttack = npc.ai[0] == (float)ActionState.Casting ? attackName : "";//The name of the attack.
-            }
 
             if (npc.ai[0] == (float)ActionState.PersistentCast)
             {
@@ -17521,9 +20267,9 @@ namespace StarsAbove.NPCs.AttackLibrary
                 }
 
                 npc.ai[0] = (float)ActionState.PersistentCast;//If the attack continues, change ActionState to PersistentCast instead
-                if (modPlayer != null)
+                if (Main.netMode != NetmodeID.Server)
                 {
-                    modPlayer.NextAttack = "";//Empty the UI text.
+                    Main.LocalPlayer.GetModPlayer<BossPlayer>().NextAttack = "";//Empty the UI text.
                 }
 
                 npc.localAI[3] = 0f;//Reset the cast.
@@ -17537,9 +20283,9 @@ namespace StarsAbove.NPCs.AttackLibrary
             }
 
             npc.ai[0] = (float)ActionState.Idle;//If the attack continues, change ActionState to PersistentCast instead
-            if (modPlayer != null)
+            if (Main.netMode != NetmodeID.Server)
             {
-                modPlayer.NextAttack = "";//Empty the UI text.
+                Main.LocalPlayer.GetModPlayer<BossPlayer>().NextAttack = "";//Empty the UI text.
             }
 
             npc.localAI[3] = 0f;//Reset the cast.
@@ -17552,15 +20298,14 @@ namespace StarsAbove.NPCs.AttackLibrary
 
         public static void GoddessOfMemoryTeleportToPlayer(Player target, NPC npc)
         {
-            var modPlayer = Main.netMode != NetmodeID.Server ? Main.LocalPlayer.GetModPlayer<BossPlayer>() : null;
+            if (((GoddessOfMemoryBoss)npc.ModNPC).ShowCastStart)
+            {
+                var modPlayer = Main.LocalPlayer.GetModPlayer<BossPlayer>();
+                modPlayer.NextAttack = LangHelper.GetTextValue($"BossAttacks.GoddessOfMemoryTeleportToPlayer");//The name of the attack.
+            }
 
             if (npc.ai[0] == (float)ActionState.Idle && npc.ai[1] > 0f && Main.netMode != NetmodeID.MultiplayerClient)//If this is the first time the attack is being called.
             {
-                if (modPlayer != null)
-                {
-                    modPlayer.NextAttack = LangHelper.GetTextValue("BossAttacks.GoddessOfMemoryTeleportToPlayer");//The name of the attack.
-                }
-
                 npc.ai[3] = GoddessOfMemorySpinfade.Midpoint;//This is the time it takes for the cast to finish.
                 npc.localAI[3] = 0f;//This resets the cast time.
                 npc.ai[0] = (float)ActionState.Casting;//The boss is now in a "casting" state, and can run different animations, etc.
@@ -17575,11 +20320,6 @@ namespace StarsAbove.NPCs.AttackLibrary
 
             npc.noGravity = true;
             npc.velocity = Vector2.Zero;
-
-            if (modPlayer != null)
-            {
-                modPlayer.NextAttack = LangHelper.GetTextValue("BossAttacks.GoddessOfMemoryTeleportToPlayer");//The name of the attack.
-            }
 
             if (Main.netMode == NetmodeID.MultiplayerClient)
             {
@@ -17600,7 +20340,12 @@ namespace StarsAbove.NPCs.AttackLibrary
                         }
 
                         npc.ai[0] = (float)ActionState.PersistentCast;//If the attack continues, change ActionState to PersistentCast instead
-                        npc.localAI[3] = npc.ai[3];
+                        if (Main.netMode != NetmodeID.Server)
+                        {
+                            Main.LocalPlayer.GetModPlayer<BossPlayer>().NextAttack = "";//Empty the UI text.
+                        }
+
+                        npc.localAI[3] = 0f;//Reset the cast.
                         npc.netUpdate = true;//NetUpdate for good measure.
                     }
 
@@ -17614,13 +20359,13 @@ namespace StarsAbove.NPCs.AttackLibrary
             npc.noGravity = true;
             npc.velocity = Vector2.Zero;
             npc.ai[0] = (float)ActionState.Idle;//If the attack continues, change ActionState to PersistentCast instead
-            if (modPlayer != null)
+            if (Main.netMode != NetmodeID.Server)
             {
-                modPlayer.NextAttack = "";//Empty the UI text.
+                Main.LocalPlayer.GetModPlayer<BossPlayer>().NextAttack = "";//Empty the UI text.
             }
 
             npc.localAI[3] = 0f;//Reset the cast.
-            npc.ai[1] = 0f;//Reset the internal clock before the next attack. Higher values means less of a delay before the next attack.
+            npc.ai[1] = -18f;//Reset the internal clock before the next attack. Higher values means less of a delay before the next attack.
             npc.ai[2]++;//Increment the rotation counter.
             npc.ai[3] = 0f;
             npc.localAI[0] = 0f;

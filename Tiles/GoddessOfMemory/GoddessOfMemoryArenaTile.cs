@@ -1,5 +1,6 @@
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using StarsAbove.Systems;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.Enums;
@@ -43,6 +44,15 @@ namespace StarsAbove.Tiles.GoddessOfMemory
             TileObjectData.addTile(Type);
 
             AddMapEntry(MarkerColor, CreateMapEntryName());
+        }
+
+        public override bool TileFrame(int i, int j, ref bool resetFrame, ref bool noBreak)
+        {
+            if (!Main.dedServ)
+            {
+                ModContent.GetInstance<GoddessOfMemoryVFXSystem>().TrackArenaTile(i, j);
+            }
+            return true;
         }
 
         public override bool CanDrop(int i, int j)

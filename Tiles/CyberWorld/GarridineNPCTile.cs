@@ -157,6 +157,42 @@ namespace StarsAbove.Tiles.CyberWorld
                         player.andyerQuestProgress++;
                         StartVNDialogue(player);
                     }
+                    else if (player.andyerHallowDialogue == 2 && player.andyerStellaglyphQuestProgress == 0)
+                    {
+                        if (player.chosenStarfarer == 1)
+                        {
+                            player.sceneID = 43;
+                            StartVNDialogue(player);
+                        }
+                        else if (player.chosenStarfarer == 2)
+                        {
+                            player.sceneID = 44;
+                            StartVNDialogue(player);
+                        }
+                    }
+                    else if (player.andyerStellaglyphQuestProgress == 1)
+                    {
+                        player.sceneID = 45;
+                        StartVNDialogue(player);
+                    }
+                    else if (player.andyerStellaglyphQuestProgress == 2)
+                    {
+                        if (player.chosenStarfarer == 1)
+                        {
+                            player.sceneID = 46;
+                            StartVNDialogue(player);
+                        }
+                        else if (player.chosenStarfarer == 2)
+                        {
+                            player.sceneID = 47;
+                            StartVNDialogue(player);
+                        }
+                    }
+                    else if (player.andyerStellaglyphQuestProgress == 3)
+                    {
+                        player.sceneID = 48;
+                        StartVNDialogue(player);
+                    }
                     else
                     {
                         //End of questline idle dialogue.

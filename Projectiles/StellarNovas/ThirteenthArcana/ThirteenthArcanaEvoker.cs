@@ -14,12 +14,6 @@ namespace StarsAbove.Projectiles.StellarNovas.ThirteenthArcana
 {
     public class ThirteenthArcanaEvoker : ModProjectile
     {
-        private const int RaiseDuration = 42;
-        private const int SkyHoldDuration = 12;
-        private const int AimDuration = 13;
-        private const int FireTime = RaiseDuration + SkyHoldDuration + AimDuration;
-        private const int RecoilDuration = 14;
-        private const int Duration = FireTime + 30;
         private static readonly Vector2 GripOrigin = new Vector2(26f, 11f);
         private static readonly Vector2 MuzzleOffset = new Vector2(2f, 20f) - GripOrigin;
 
@@ -32,10 +26,9 @@ namespace StarsAbove.Projectiles.StellarNovas.ThirteenthArcana
             Projectile.friendly = false;
             Projectile.hostile = false;
             Projectile.penetrate = -1;
-            Projectile.timeLeft = Duration;
+            Projectile.timeLeft = 97;
             Projectile.scale = 0.65f;
             Projectile.hide = true;
-            Projectile.netImportant = true;
             Projectile.ignoreWater = true;
             Projectile.tileCollide = false;
         }
@@ -93,8 +86,8 @@ namespace StarsAbove.Projectiles.StellarNovas.ThirteenthArcana
                 }
             }
 
-            float progress = EaseHelper.OutQuad(MathHelper.Clamp(Projectile.ai[0] / RaiseDuration, 0f, 1f));
-            float aimProgress = EaseHelper.OutQuad(MathHelper.Clamp((Projectile.ai[0] - RaiseDuration - SkyHoldDuration) / AimDuration, 0f, 1f));
+            float progress = EaseHelper.OutQuad(MathHelper.Clamp(Projectile.ai[0] / 42f, 0f, 1f));
+            float aimProgress = EaseHelper.OutQuad(MathHelper.Clamp((Projectile.ai[0] - 54f) / 13f, 0f, 1f));
             float raisedArmRotation = -MathHelper.ToRadians(170f) * player.direction;
             float armRotation = MathHelper.Lerp(raisedArmRotation * progress, -MathHelper.PiOver2 * player.direction, aimProgress);
             player.SetCompositeArmBack(true, Player.CompositeArmStretchAmount.Full, armRotation);
@@ -128,27 +121,23 @@ namespace StarsAbove.Projectiles.StellarNovas.ThirteenthArcana
             Projectile.rotation = MathHelper.Lerp(spinRotation * progress, spinRotation + MathHelper.WrapAngle(aimRotation - spinRotation), aimProgress);
             Vector2 burstDirection = barrelDirection.RotatedBy(Projectile.rotation);
             Vector2 burstPosition = headPosition + burstDirection * 10f;
-            if (Projectile.ai[0] >= FireTime)
+            if (Projectile.ai[0] >= 67f)
             {
-                float recoilProgress = MathHelper.Clamp((Projectile.ai[0] - FireTime) / RecoilDuration, 0f, 1f);
+                float recoilProgress = MathHelper.Clamp((Projectile.ai[0] - 67f) / 14f, 0f, 1f);
                 Projectile.rotation += MathHelper.ToRadians(28f) * spinDirection * (1f - EaseHelper.OutQuad(recoilProgress));
             }
-            Projectile.alpha = (int)(255f * Utils.GetLerpValue(FireTime + 10, Duration, Projectile.ai[0], true));
+            Projectile.alpha = (int)(255f * Utils.GetLerpValue(77f, 97f, Projectile.ai[0], true));
 
-            if (Projectile.localAI[0] == 0f)
+            if (!Main.dedServ && Projectile.ai[0] == 0f)
             {
-                Projectile.localAI[0] = 1f;
-                if (!Main.dedServ)
+                for (int i = 0; i < 6; i++)
                 {
-                    for (int i = 0; i < 6; i++)
-                    {
-                        Dust dust = Dust.NewDustPerfect(Projectile.Center, DustID.GemSapphire, Main.rand.NextVector2Circular(1.5f, 1.5f), 100, default, 0.6f);
-                        dust.noGravity = true;
-                    }
+                    Dust dust = Dust.NewDustPerfect(Projectile.Center, DustID.GemSapphire, Main.rand.NextVector2Circular(1.5f, 1.5f), 100, default, 0.6f);
+                    dust.noGravity = true;
                 }
             }
 
-            if (Projectile.ai[0] >= FireTime && Projectile.localAI[1] == 0f)
+            if (Projectile.ai[0] >= 67f && Projectile.localAI[1] == 0f)
             {
                 Projectile.localAI[1] = 1f;
                 if (!Main.dedServ)
@@ -172,7 +161,7 @@ namespace StarsAbove.Projectiles.StellarNovas.ThirteenthArcana
                 }
             }
 
-            if (!Main.dedServ && Projectile.localAI[2] < 3f && Projectile.ai[0] >= FireTime + Projectile.localAI[2] * 4f)
+            if (!Main.dedServ && Projectile.localAI[2] < 3f && Projectile.ai[0] >= 67f + Projectile.localAI[2] * 4f)
             {
                 float pulse = Projectile.localAI[2];
                 float pulseRotation = Main.rand.NextFloat(MathHelper.TwoPi);
@@ -189,10 +178,6 @@ namespace StarsAbove.Projectiles.StellarNovas.ThirteenthArcana
             }
 
             Projectile.ai[0]++;
-            if (Projectile.ai[0] >= Duration)
-            {
-                Projectile.Kill();
-            }
         }
 
         public override void DrawBehind(int index, List<int> behindNPCsAndTiles, List<int> behindNPCs, List<int> behindProjectiles, List<int> overPlayers, List<int> overWiresUI)
@@ -202,7 +187,7 @@ namespace StarsAbove.Projectiles.StellarNovas.ThirteenthArcana
 
         public override bool PreDraw(ref Color lightColor)
         {
-            Texture2D texture = TextureAssets.Projectile[Type].Value;
+            Texture2D texture = TextureAssets.Projectile[Projectile.type].Value;
             Vector2 origin = GripOrigin;
             SpriteEffects spriteEffects = SpriteEffects.None;
             if (Projectile.spriteDirection == -1)

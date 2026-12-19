@@ -24,6 +24,7 @@ namespace StarsAbove.Projectiles.Summon.Pod
             AIType = 0;
             Projectile.width = 62;
             Projectile.height = 62;
+            Projectile.DamageType = DamageClass.Summon;
             Projectile.minion = true;
             Projectile.minionSlots = 2f;
             Projectile.timeLeft = 240;

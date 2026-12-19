@@ -1,9 +1,14 @@
+using Terraria;
+using Terraria.ModLoader;
+
 namespace StarsAbove.Buffs.GoddessOfMemory
 {
-    public class MoiraesReflection : GoddessOfMemoryBuff
+    public class MoiraesReflection : ModBuff
     {
-        public override string Texture => "StarsAbove/Buffs/SubworldModifiers/AnomalyBuff";
-        protected override string BuffName => "Moirae's Reflection";
-        protected override string BuffDescription => "Your surroundings reflect the Observatory";
+        public override void SetStaticDefaults()
+        {
+            Main.buffNoTimeDisplay[Type] = true;
+            Main.debuff[Type] = false;
+        }
     }
 }

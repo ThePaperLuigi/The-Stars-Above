@@ -72,47 +72,45 @@ namespace StarsAbove.Items.Weapons.Summon
 		public override void HoldItem(Player player)
 		{
 			player.AddBuff(BuffType<Buffs.Summon.CaesuraOfDespair.IrysBuff>(), 2);
-			if (player.ownedProjectileCounts[ProjectileType<Projectiles.Summon.CaesuraOfDespair.Irys>()] < 1)
+			bool summonIrys = player.ownedProjectileCounts[ProjectileType<Projectiles.Summon.CaesuraOfDespair.Irys>()] < 1;
+			bool summonMainCrystal = player.ownedProjectileCounts[ProjectileType<Projectiles.Summon.CaesuraOfDespair.IrysCrystalMain>()] < 1;
+			bool summonCrystal1 = player.ownedProjectileCounts[ProjectileType<Projectiles.Summon.CaesuraOfDespair.IrysCrystal1>()] < 1;
+			bool summonCrystal2 = player.ownedProjectileCounts[ProjectileType<Projectiles.Summon.CaesuraOfDespair.IrysCrystal2>()] < 1;
+			bool summonCrystal3 = player.ownedProjectileCounts[ProjectileType<Projectiles.Summon.CaesuraOfDespair.IrysCrystal3>()] < 1;
+			if (summonIrys || summonMainCrystal || summonCrystal1 || summonCrystal2 || summonCrystal3)
 			{
-
-				int index = Projectile.NewProjectile(player.GetSource_ItemUse(player.HeldItem), player.position.X, player.position.Y, 0, 0, ProjectileType<Projectiles.Summon.CaesuraOfDespair.Irys>(), 0, 4, player.whoAmI, 0f);
-				Main.projectile[index].originalDamage = Item.damage;
-
+				StarsAboveGlobalItem.ApplyWeaponDamage(Item, player, out int originalDamage, out DamageClass damageType);
+				if (summonIrys)
+				{
+					int index = Projectile.NewProjectile(player.GetSource_ItemUse(player.HeldItem), player.position.X, player.position.Y, 0, 0, ProjectileType<Projectiles.Summon.CaesuraOfDespair.Irys>(), 0, 4, player.whoAmI, 0f);
+					Main.projectile[index].originalDamage = originalDamage;
+					Main.projectile[index].DamageType = damageType;
+				}
+				if (summonMainCrystal)
+				{
+					int index = Projectile.NewProjectile(player.GetSource_ItemUse(player.HeldItem), player.position.X, player.position.Y, 0, 0, ProjectileType<Projectiles.Summon.CaesuraOfDespair.IrysCrystalMain>(), 0, 4, player.whoAmI, 0f);
+					Main.projectile[index].originalDamage = originalDamage;
+					Main.projectile[index].DamageType = damageType;
+				}
+				if (summonCrystal1)
+				{
+					int index = Projectile.NewProjectile(player.GetSource_ItemUse(player.HeldItem), player.position.X, player.position.Y, 0, 0, ProjectileType<Projectiles.Summon.CaesuraOfDespair.IrysCrystal1>(), originalDamage, 4, player.whoAmI, 0f);
+					Main.projectile[index].originalDamage = originalDamage;
+					Main.projectile[index].DamageType = damageType;
+				}
+				if (summonCrystal2)
+				{
+					int index = Projectile.NewProjectile(player.GetSource_ItemUse(player.HeldItem), player.position.X, player.position.Y, 0, 0, ProjectileType<Projectiles.Summon.CaesuraOfDespair.IrysCrystal2>(), originalDamage, 4, player.whoAmI, 0f);
+					Main.projectile[index].originalDamage = originalDamage;
+					Main.projectile[index].DamageType = damageType;
+				}
+				if (summonCrystal3)
+				{
+					int index = Projectile.NewProjectile(player.GetSource_ItemUse(player.HeldItem), player.position.X, player.position.Y, 0, 0, ProjectileType<Projectiles.Summon.CaesuraOfDespair.IrysCrystal3>(), originalDamage, 4, player.whoAmI, 0f);
+					Main.projectile[index].originalDamage = originalDamage;
+					Main.projectile[index].DamageType = damageType;
+				}
 			}
-			if (player.ownedProjectileCounts[ProjectileType<Projectiles.Summon.CaesuraOfDespair.IrysCrystalMain>()] < 1)
-			{
-				int index = Projectile.NewProjectile(player.GetSource_ItemUse(player.HeldItem), player.position.X, player.position.Y, 0, 0, ProjectileType<Projectiles.Summon.CaesuraOfDespair.IrysCrystalMain>(), 0, 4, player.whoAmI, 0f);
-
-				Main.projectile[index].originalDamage = Item.damage;
-
-			}
-			if (player.ownedProjectileCounts[ProjectileType<Projectiles.Summon.CaesuraOfDespair.IrysCrystal1>()] < 1)
-			{
-
-				int index = Projectile.NewProjectile(player.GetSource_ItemUse(player.HeldItem), player.position.X, player.position.Y, 0, 0, ProjectileType<Projectiles.Summon.CaesuraOfDespair.IrysCrystal1>(), player.GetWeaponDamage(Item), 4, player.whoAmI, 0f);
-
-
-				Main.projectile[index].originalDamage = Item.damage;
-			}
-			if (player.ownedProjectileCounts[ProjectileType<Projectiles.Summon.CaesuraOfDespair.IrysCrystal2>()] < 1)
-			{
-				
-				int index = Projectile.NewProjectile(player.GetSource_ItemUse(player.HeldItem), player.position.X, player.position.Y, 0, 0, ProjectileType<Projectiles.Summon.CaesuraOfDespair.IrysCrystal2>(), player.GetWeaponDamage(Item), 4, player.whoAmI, 0f);
-
-				Main.projectile[index].originalDamage = Item.damage;
-
-			}
-			if (player.ownedProjectileCounts[ProjectileType<Projectiles.Summon.CaesuraOfDespair.IrysCrystal3>()] < 1)
-			{
-				int index = Projectile.NewProjectile(player.GetSource_ItemUse(player.HeldItem), player.position.X, player.position.Y, 0, 0, ProjectileType<Projectiles.Summon.CaesuraOfDespair.IrysCrystal3>(), player.GetWeaponDamage(Item), 4, player.whoAmI, 0f);
-
-
-				Main.projectile[index].originalDamage = Item.damage;
-
-			}
-
-
-
 			base.HoldItem(player);
 		}
 		public override void OnHitNPC(Player player, NPC target, NPC.HitInfo hit, int damageDone)
@@ -142,8 +140,10 @@ namespace StarsAbove.Items.Weapons.Summon
 				int dustIndex = Dust.NewDust(vector8, 0, 0, 90, perturbedSpeed.X, perturbedSpeed.Y, 150, default(Color), 2f);
 				Main.dust[dustIndex].noGravity = true;
 			}
-			int index = Projectile.NewProjectile(source, position, velocity, type, damage, knockback, player.whoAmI);
-			Main.projectile[index].originalDamage = Item.damage;
+			StarsAboveGlobalItem.ApplyWeaponDamage(Item, player, out int originalDamage, out DamageClass damageType);
+			int index = Projectile.NewProjectile(source, position, velocity, type, originalDamage, knockback, player.whoAmI);
+			Main.projectile[index].originalDamage = originalDamage;
+			Main.projectile[index].DamageType = damageType;
 			return false;
             
 		}

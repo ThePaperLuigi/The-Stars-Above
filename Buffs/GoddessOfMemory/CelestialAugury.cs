@@ -1,9 +1,14 @@
+using Terraria;
+using Terraria.ModLoader;
+
 namespace StarsAbove.Buffs.GoddessOfMemory
 {
-    public class CelestialAugury : GoddessOfMemoryBuff
+    public class CelestialAugury : ModBuff
     {
-        public override string Texture => "StarsAbove/Buffs/SubworldModifiers/ChaosTurmoil";
-        protected override string BuffName => "Celestial Augury";
-        protected override string BuffDescription => "Flight time is unlimited";
+        public override void SetStaticDefaults()
+        {
+            Main.buffNoTimeDisplay[Type] = true;
+            Main.debuff[Type] = false;
+        }
     }
 }

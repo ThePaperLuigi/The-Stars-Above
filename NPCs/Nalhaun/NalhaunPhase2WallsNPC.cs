@@ -16,6 +16,7 @@ namespace StarsAbove.NPCs.Nalhaun
 			// DisplayName.SetDefault(" ");
 			
 			NPCID.Sets.MPAllowedEnemies[NPC.type] = true;
+			NPCID.Sets.DoesntDespawnToInactivityAndCountsNPCSlots[NPC.type] = true;
 			NPCID.Sets.NPCBestiaryDrawModifiers bestiaryData = new NPCID.Sets.NPCBestiaryDrawModifiers(0)
 			{
 				Hide = true // Hides this NPC from the bestiary
@@ -37,6 +38,8 @@ namespace StarsAbove.NPCs.Nalhaun
 			NPC.aiStyle = 0;
 			NPC.noGravity = true;
 			NPC.dontTakeDamage = true;
+			NPC.immortal = true;
+			NPC.HideStrikeDamage = true;
 			NPC.ShowNameOnHover = false;
 
 		}

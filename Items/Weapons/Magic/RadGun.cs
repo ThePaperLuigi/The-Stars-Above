@@ -26,7 +26,7 @@ namespace StarsAbove.Items.Weapons.Magic
 		}
 
 		public override void SetDefaults() {
-			Item.damage = 16;
+			Item.damage = 3;
             Item.DamageType = ModContent.GetInstance<Systems.MysticDamageClass>();
             Item.mana = 0;
 			Item.width = 44;
@@ -39,9 +39,10 @@ namespace StarsAbove.Items.Weapons.Magic
 			Item.value = 10;
 			Item.rare = 6;
 			Item.autoReuse = true;
+			Item.noUseGraphic = true;
 			Item.shoot = ProjectileType<NotRadRound>();
 			Item.shootSpeed = 11f;
-			Item.UseSound = SoundID.Item11;
+			Item.UseSound = SoundID.Item11 with { Volume = SoundID.Item11.Volume * 0.3f };
 			Item.value = Item.buyPrice(gold: 1);           //The value of the weapon
 
 		}
@@ -52,6 +53,7 @@ namespace StarsAbove.Items.Weapons.Magic
 		}
 		public override bool CanUseItem(Player player)
 		{
+			Item.noUseGraphic = player.altFunctionUse != 2;
 			
 			if (player.altFunctionUse == 2)
 			{
@@ -143,9 +145,10 @@ namespace StarsAbove.Items.Weapons.Magic
 			}
 			else
 			{
+				Projectile.NewProjectile(source, position.X, position.Y, 0, 0, ProjectileType<RadGunHeld>(), 0, knockback, player.whoAmI, 0f, velocity.X, velocity.Y);
 				if (player.GetModPlayer<WeaponPlayer>().RadReload)
 				{
-					Projectile.NewProjectile(player.GetSource_ItemUse(player.HeldItem),position.X, position.Y, velocity.X, velocity.Y,ProjectileType<RadRound>(), damage + (6 * combo), knockback, player.whoAmI, 0f);
+					Projectile.NewProjectile(player.GetSource_ItemUse(player.HeldItem),position.X, position.Y, velocity.X, velocity.Y,ProjectileType<RadRound>(), damage + (1 * combo), knockback, player.whoAmI, 0f);
 
 
 				}

@@ -1,6 +1,9 @@
 Mods: {
 	StarsAbove: {
-		// Subworlds.Observatory.DisplayName: Observatory Hyperborea
+		Subworlds: {
+			// Observatory.DisplayName: Observatory Hyperborea
+			// GoddessOfMemorySubworld.DisplayName: Goddess of Memory
+		}
 
 		DeathReason: {
 			SanguineDespair: se sont vidés de toute vie.
@@ -12,9 +15,6 @@ Mods: {
 		}
 
 		Boss.WarriorOfLight: Le Guerrier de Lumière descend !
-		// WOTGCheck: Stars Above: You're using Wrath of the Gods in Multiplayer- note that this is known to cause issues and will crash, especially when combined with The Stars Above.
-		// SLUMPDetected: Stars Above: Subworld Library Unofficial Mod Patch detected. Check Subworld transit in Stars Above's Server-side settings to use Subworlds in multiplayer. Note this mod may not fix all issues.
-		// SLUMPNotDetected: Stars Above: It's recommended you install the Subworld Library Unoffical Mod Patch which can fix multiplayer Subworlds. If this isn't enabled, please disable Subworld transit in Mod Settings.
 
 		CombatText: {
 			StellarNovaReady: Stellar Nova est prête !
@@ -87,7 +87,12 @@ Mods: {
 
 			Dioskouroi.Clash: Les Dioskouroi s'affrontent, égalisant leurs HP !
 			Tsukiyomi.FinalPhase: Le Starfarer devant vous libère sa véritable puissance, renforçant ses attaques mais laissant ses défenses ouvertes !
-			// GoddessOfMemory.ArenaChange: A lost world is given form...
+
+			GoddessOfMemory: {
+				// ArenaChange: A lost world is given form...
+				// Recollection: The Goddess of Memory draws upon a recollection of your journey...
+			}
+
 			EasterEgg: Vous avez vaincu le boss en moins de 10 secondes, probablement un nouveau record ! Peut-être êtes-vous un peu trop puissant ?
 
 			KissOfDeath: {
@@ -331,6 +336,13 @@ Mods: {
 				Reset: Reset your selection.
 			}
 
+			// ArrayPenalty: Gain Stellar Array Energy by choosing curses; more dangerous curses grant more Energy. Max 5 Energy.
+			/* ArrayPenaltyOvercap:
+				'''
+				Gain Stellar Array Energy by choosing curses; more dangerous curses grant more Energy. Max 5 Energy.
+				[c/F06746:Curses are currently providing Energy beyond the limit!]
+				''' */
+
 			AspectedDamageType: {
 				Description: Si le type de l'arme a changé, l'arme inflige 10 % de dégâts en moins lorsqu'elle est active. (15 % de moins lorsqu'il est modifié en dégâts de mêlée)
 				LockHover: Le type de dégâts de l'arme aspectée est enregistré même après votre retour dans le monde.
@@ -549,12 +561,94 @@ Mods: {
 					Unlock: "[c/9D9D9D:Locked:] Battez le Seigneur de la Lune en mode Expert"
 				}
 			}
+
+			Banes: {
+				Apathy: {
+					// Name: "[c/FF9999:Tier 1] [c/FFB3B3:'Apathy']"
+					// Description: Non-critical strikes deal 20% less damage.
+				}
+
+				CursedMind: {
+					// Name: "[c/FF9999:Tier 1] [c/FFB3B3:'Cursed Mind']"
+					// Description: All attacks consume 2% of your Max Mana.
+				}
+
+				AchillesHeel: {
+					// Name: "[c/FF9999:Tier 1] [c/FFB3B3:'Achilles' Heel']"
+					// Description: Enemies have a 5% chance to critically strike you for 30% more damage.
+				}
+
+				MiredFighter: {
+					// Name: "[c/FF9999:Tier 1] [c/FFB3B3:'Mired Fighter']"
+					// Description: Deal 30% less damage to enemies without any debuffs.
+				}
+
+				Cowardice: {
+					// Name: "[c/FF9999:Tier 1] [c/FFB3B3:'Cowardice']"
+					// Description: Damage against off-screen bosses is drastically reduced.
+				}
+
+				AMomentsLife: {
+					// Name: "[c/FF9999:Tier 1] [c/FFB3B3:'A Moment's Life']"
+					// Description: Natural health regeneration is disabled while in combat.
+				}
+
+				Stamina: {
+					// Name: "[c/EE6868:Tier 2] [c/FF8585:'Stamina']"
+					// Description: Taking damage reduces Max HP and Mana by 10 until out of combat (Minimum 10 Max HP.)
+				}
+
+				Superimposition: {
+					// Name: "[c/EE6868:Tier 2] [c/FF8585:'Superimposition']"
+					// Description: In combat, a hostile wisp follows your movement with a 3 second delay. Touching it deals 20% Max HP damage.
+				}
+
+				Overconsumption: {
+					// Name: "[c/EE6868:Tier 2] [c/FF8585:'Overconsumption']"
+					// Description: Potion Sickness and Mana Sickness also reduce defense by 35% each.
+				}
+
+				Daredevil: {
+					// Name: "[c/EE6868:Tier 2] [c/FF8585:'Daredevil']"
+					// Description: Outgoing damage is reduced by 30%. When in close proximity to enemies or hostile projectiles, gain the buff Daredevil for 15 seconds, removing this penalty.
+				}
+
+				HeroBane: {
+					// Name: "[c/D44848:Tier 3] [c/EB5252:'Hero's Bane']"
+					// Description: Health restored from consumables is reduced by 80%.
+				}
+
+				CrumblingConstitution: {
+					// Name: "[c/D44848:Tier 3] [c/EB5252:'Crumbling Constitution']"
+					// Description: Invincibility time after taking damage is reduced by 65%.
+				}
+			}
 		}
 
 		Archive: {
 			DefaultIdleDialogue: {
 				Name: Dialogue inactif par défaut
 				Description: Cette boîte de dialogue apparaît lorsque vous avez déjà vu récemment la boîte de dialogue d'inactivité normale.
+			}
+
+			TsukiyomiPostBattle: {
+				// Asphodene: Beginning and End (Asphodene)
+				// Eridani: Beginning and End (Eridani)
+			}
+
+			GoddessOfMemoryPostBattle: {
+				// Asphodene: "{$Mods.StarsAbove.NPCs.GoddessOfMemoryBoss.DisplayName} Post-Battle (Asphodene)"
+				// Eridani: "{$Mods.StarsAbove.NPCs.GoddessOfMemoryBoss.DisplayName} Post-Battle (Eridani)"
+			}
+
+			AndyerInvestigation: {
+				// Asphodene: The Neon Veil's Stranger ({0}) (Asphodene)
+				// Eridani: The Neon Veil's Stranger ({0}) (Eridani)
+				// IntroDescription: Meeting Andyer and Garridine in the Neon Veil.
+				// ConfluxDescription: Andyer wants you to investigate the Confluxes of the Neon Veil.
+				// PrismDescription: Andyer bids you wait while he investigates your find.
+				// NeonVeilDescription: Andyer uncovers the Neon Veil's first secret.
+				// StellaglyphDescription: Andyer links the mysterious Stellaglyph locations together.
 			}
 
 			UnlockConditions: {
@@ -589,6 +683,11 @@ Mods: {
 				EmpressOfLight: Battez l'Impératrice de la Lumière.
 				Pumpking: Battez Citrouille.
 				Deerclops: Battez Cloches de cerf.
+
+				GoddessOfMemory: {
+					// Asphodene: Defeat the {$Mods.StarsAbove.NPCs.GoddessOfMemoryBoss.DisplayName}. (Asphodene)
+					// Eridani: Defeat the {$Mods.StarsAbove.NPCs.GoddessOfMemoryBoss.DisplayName}. (Eridani)
+				}
 			}
 		}
 
@@ -2507,27 +2606,11 @@ Mods: {
 					Asphodene: {
 						// Name: Tsukiyomi Dialogue
 						// Description: Grants a key item
-						1: C'est... c'est fini. Tsukiyomi a disparu. Il nous manque encore tellement d'indices. Elle ne semble pas s'en sortir, alors qu'est-ce qui l'a poussée à faire ce qu'elle a fait ?
-						2: Espérons qu'un jour, nous trouverons les réponses aux questions que nous nous posons... J'ai le sentiment que ce voyage n'est pas encore terminé.
-						3: J'ai rassemblé quelques-uns des résidus du combat. Il sera probablement utilisé comme substitut à une Essence, pour créer une arme.
-
-						4: {
-							$parentVal: Avec cette victoire… la galaxie est sauvée. Il y aura peut-être d’autres maux à venir, mais sachez que rien n’est insurmontable. Nous sommes arrivés jusqu'ici.
-							// E: Happy
-						}
 					}
 
 					Eridani: {
 						// Name: Tsukiyomi Dialogue
 						// Description: Grants a key item
-						1: Nous l'avons enfin fait. La défaite de Tsukiyomi a été confirmée. Elle est partie, mais j'espère que nos ennuis avec elle sont terminés.
-						2: Ce qui me chagrine, ce sont ses motivations... Elle a fait des choses horribles... mais était-ce de la malveillance ou un objectif plus grand... ? J'espère que nous trouverons la réponse.
-						3: J'ai effectué le travail d'absorption d'une partie de l'énergie résiduelle et je l'ai transformée en Mémoire Spatiale. Vous pouvez l'utiliser comme une Essence.
-
-						4: {
-							$parentVal: Il y a encore du travail à faire, mais rassurez-vous ; si nous sommes arrivés jusqu'ici, rien ne peut nous arrêter maintenant.
-							// E: Happy
-						}
 					}
 				}
 
@@ -5369,6 +5452,189 @@ Mods: {
 						}
 					}
 
+					39: {
+						Dialogue: {
+							// 0: We've... finally done it. Now, there's nothing left binding the Ardor to this world except for you... and nothing binding us, either.
+							// 1: Like Perseus said, you tie us to this world now. When you leave, we'll go too. Feel free to take your time if you'd like. If you still need me, I'm in no rush...
+							// 2: Especially with the Ardor being our problem now. I guess it was always our problem, huh?
+							// 3: Don't be sad when we do part ways, though... I said this wasn't a goodbye. We still have some other things to take care of first, right {0}? And...
+							// 4: You've proven yourself to be a bit of a miracle maker. Even if we've gone our separate ways, we'll meet again. I truly believe that.
+							// 5: And during that time, I expect you to be the one helping me out, eh?
+							// 6: Suddenly, you see a bright flash of light, but it is gone in an instant.
+							// 7: In your hands is the Spatial Disk, radiant as always, but it now glimmers...
+							// 8: ...in a hue of brilliant gold.
+						}
+					}
+
+					40: {
+						Dialogue: {
+							// 0: At the end of it all, we've finally accomplished what we were sent here to do. With your departure, the Ardor will leave this world forever... as well as us.
+							// 1: A farewell? Right... that usually precludes a parting- hasn't truly set in yet. I can't say I can find the right words, but here goes.
+							// 2: It's been an honor working with you.
+							// 3: I mean it. Perhaps our alliance was always going to happen, or it was through chance, but either way, you have exceeded all expectations, providence be shirked.
+							// 4: I can't help but hope that our actions led to things becoming better, if only briefly. There will always be more heroes to pick up the slack, though, so I won't lose sleep over it.
+							// 5: Even knowing that we'll go our separate ways, it's safe to assume that, in some fashion, we'll end up meeting again.
+							// 6: It's simple logic, really- an infinite universe begets infinite possibilities, don't you agree?
+							// 7: Until then, don't fret about me. I'm quite adept at getting out of binds... and my sister can be reliable if she tries. We'll find a way to deal with the Ardor.
+							// 8: Hah, I've said all this, but... I'm sure there may be a few loose ends you'd like to tie up... Let's get to work, {0}.
+							// 9: Suddenly, you see a bright flash of light, but it is gone in an instant.
+							// 10: In your hands is the Spatial Disk, radiant as always, but it now glimmers...
+							// 11: ...in a hue of brilliant gold.
+						}
+					}
+
+					// 41.Dialogue.0: I think I sensed a burst of energy where Andyer is... perhaps that's his message? You should check it out when you can.
+
+					42: {
+						Dialogue: {
+							// 0: I can't fully place it, but Andyer must have sent us a message.
+							// 1: I felt a surge of energy from that building in the Neon Veil... we should investigate.
+						}
+					}
+
+					43: {
+						Dialogue: {
+							// 0: You've arrived. I can't say that I sent for you, but it's quite convenient that you are here, as I was about to.
+							// 1: Right. I kind of thought that would be the case, considering that energy blast. So... what happened?
+							// 2: Yes... it concerns that Prism you brought. I confess it was a lot more inscrutable than I thought-
+							// 3: I had to get a bit hands-on to get the information I was looking for. That blast was probably me shattering it.
+							// 4: I had a gamut of tests ready, but it seems my theory was proven right on impact.
+							// 5: The whole of the Neon Veil is mnemetic energy... that is to say, comprised of the energy of memories.
+							// 6: I believe the time to hide things from each other is long past.
+							// 7: It's safe to assume you aren't of this world, yes? You can surmise it is the same with I... and yet...
+							// 8: My mind tells me I was hunting for a way to solve the issue of the Ardor.
+							// 9: While my conscious mind sees no issue with my present circumstance, I can not fathom how I ended up in the Neon Veil...
+							// 10: and I do not remember the Neon Veil being sequestered underground.
+							// 11: Hey... I'm also going through something like that. This has got to be a lead of sorts.
+							// 12: I see. I ratified my theory with Garridine prior, and with your confirmation it must be an ailment that afflicts us,
+							// 13: but not the people who live on this earth naturally.
+							// 14: Although, I am unsure how to proceed with this avenue of thought...
+							// 15: I think I have an idea to find out some more information.
+							// 16: Do tell. I have a feeling that the Ardor is a symptom, not the culprit of our predicament.
+							// 17: If we can construct a strong enough Stellaglyph, we could probably give you all the information you'd need about the surrounding galaxy.
+							// 18: In that case, I will await your return with bated breath.
+							// 19: I actually have a trinket here for your trouble, as well. I hope it comes in handy... I know not where it came from.
+						}
+					}
+
+					44: {
+						Dialogue: {
+							// 0: You've arrived. I can't say that I sent for you, but it's quite convenient that you are here, as I was about to.
+							// 1: You must have sensed that energy dispersion.
+							// 2: Am I right to assume it was because of your experiments with that Prism we brought?
+							// 3: Yes. I confess it was a lot more inscrutable than I thought-
+							// 4: I had to get a bit hands-on to get the information I was looking for. That blast was probably me shattering it.
+							// 5: I had a gamut of tests ready, but it seems my theory was proven right on impact.
+							// 6: The whole of the Neon Veil is mnemetic energy... that is to say, comprised of the energy of memories.
+							// 7: I believe the time to hide things from each other is long past.
+							// 8: It's safe to assume you aren't of this world, yes? You can surmise it is the same with I... and yet...
+							// 9: My mind tells me I was hunting for a way to solve the issue of the Ardor.
+							// 10: While my conscious mind sees no issue with my present circumstance, I can not fathom how I ended up in the Neon Veil...
+							// 11: and I do not remember the Neon Veil being sequestered underground.
+							// 12: I, too, am afflicted by a sort of distortion of memory. This must be related.
+							// 13: I see. I ratified my theory with Garridine prior, and with your confirmation it must be an ailment that afflicts us,
+							// 14: but not the people who live on this earth naturally.
+							// 15: Although, I am unsure how to proceed with this avenue of thought...
+							// 16: There may be a way to verify your ideas, if you are curious.
+							// 17: Do tell. I have a feeling that the Ardor is a symptom, not the culprit of our predicament.
+							// 18: If we can construct a Stellaglyph powerful enough to access the entirety of our celestial surroundings...
+							// 19: We should be able to get all the information you'd need about the nearby celestial bodies.
+							// 20: In that case, I will await your return with bated breath.
+							// 21: I actually have a trinket here for your trouble, as well. I hope it comes in handy... I know not where it came from.
+						}
+					}
+
+					// 45.Dialogue.0: Please let me know at once when you construct that planned Stellaglyph. Strangely, I feel a bit lightheaded...
+
+					46: {
+						Dialogue: {
+							// 0: Thank you again for your hard work. It seems you have your priorities in order.
+							// 1: The locations the Stellaglyph can access are seemingly random... except, they all bear the same unique signature: mnemoria.
+							// 2: While the Ardor doesn't seem to discriminate, it is clear that it's influence is far stronger on these locations.
+							// 3: I have a theory that... anything with a signature of mnemoria were not originally from this galaxy.
+							// 4: The placement and behavior of these locations are anything but natural.
+							// 5: I don't see anything wrong with that claim... explains a lot, actually.
+							// 6: Hm. I thought there would be a substantial amount of pushback or revulsion.
+							// 7: Either way... it stands to reason these galaxies were bridged for some reason... but to what end?
+							// 8: I can see you're about to answer, but you can save it.
+							// 9: Unfortunately, it seems whatever affliction plagues our memories is worsening for me.
+							// 10: I can but trust you'll be able to find a solution. To our memories, to the Ardor, and to this strange superimposition.
+							// 11: Before I slip backwards, I hope this can be of use to you. That will be all.
+						}
+					}
+
+					47: {
+						Dialogue: {
+							// 0: Thank you again for your hard work. It seems you have your priorities in order.
+							// 1: The locations the Stellaglyph can access are seemingly random... except, they all bear the same unique signature: mnemoria.
+							// 2: While the Ardor doesn't seem to discriminate, it is clear that it's influence is far stronger on these locations.
+							// 3: I have a theory that... anything with a signature of mnemoria were not originally from this galaxy.
+							// 4: The placement and behavior of these locations are anything but natural.
+							// 5: I dared not speak it out loud, but I was believing this to be true as well.
+							// 6: Hm. I thought there would be a substantial amount of pushback or revulsion.
+							// 7: Either way... it stands to reason these galaxies were bridged for some reason... but to what end?
+							// 8: I can see you're about to answer, but you can save it.
+							// 9: Unfortunately, it seems whatever affliction plagues our memories is worsening for me.
+							// 10: I can but trust you'll be able to find a solution. To our memories, to the Ardor, and to this strange superimposition.
+							// 11: Before I slip backwards, I hope this can be of use to you. That will be all.
+						}
+					}
+
+					48: {
+						Dialogue: {
+							// 0: Thank you again for your hard work. It seems you have your priorities in order.
+							// 1: ...I can tell we've had this conversation before, hmm?
+							// 2: Worry not for my wellbeing.
+							// 3: I trust you are conducting your heroics to the best of your abilities, or doing your best, whatever you feel sounds better.
+						}
+					}
+
+					49: {
+						Dialogue: {
+							// 0: After everything, we've finally won. The First Starfarer has been defeated... and yet...
+							// 1: The Ardor remains here, as well as so many questions... This can't be right! It was tied to her existence, wasn't it? Perhaps we were wrong...?
+							// 2: No... I get it now. It's not like she has the ability to stop what she started.
+							// 3: She's the Starfarer of Memory. It only makes sense that her actions would outlive her power.
+							// 4: There has to be something we can do... we can't let this moment slip by.
+							// 5: You're listening, aren't you, Perseus? You must have known from the start.
+							// 6: ...You must have already surmised that I, too, have had my memories scattered and corrupted. I truly did believe that the Warrior was the original culprit, and thus did I also stake our victory on the defeat of Tsukiyomi.
+							// 7: While Tsukiyomi's fall did not resolve us of our crisis, it did open the way forward, even if not apparent. To separate our two galaxies again, we must sever her memory itself.
+							// 8: How are we supposed to do that? After everything, we're still at a standstill...
+							// 9: A Starfarer's powers come from Mnemoria, or the energy of memories. We must conjure her memory, in the selfsame manner as an Aspected Weapon.
+							// 10: I no longer recall the reason why my Disk is shattered, but I can surmise it was this task I tried and failed... but now, with the power of your Starbearer, you boast far greater strength than what I can muster now.
+							// 11: This memory will resist. It will be of her the moment before she merges our galaxy with this one, in her desperation to rid her galaxy of the Ardor.
+							// 12: Even if it is but a memory, it will be more tangible and as dangerous as fighting her physical form in this world. As the First Starfarer of the first generation, her domain is, itself, "memory."
+							// 13: While our strength comes from Mnemoria, her domain is where we derive our powers itself... undiluted and pure.
+							// 14: And once this duty is complete... we can not simply tear the memory asunder. It will be entrusted to you, Starbearer, as the liaison between our worlds.
+							// 15: When once you leave this world, our paths will diverge. The scars on the land will remain, but our galaxy itself will be severed. The Ardor will return to where it belongs... with us.
+							// 16: We have no choice. It's... it is our duty to see this to the end.
+							// 17: We need to return and prepare. After that... well, dwelling on it is sure to be bad luck.
+						}
+					}
+
+					50: {
+						Dialogue: {
+							// 0: The First Starfarer has been brought low by your strength.
+							// 1: While this should be cause for celebration... the Ardor did not vanish like we thought it would... why?
+							// 2: Wait... I think it's becoming clearer... There's only one possibility.
+							// 3: Even devoid of her strength and influence, there's only one conclusion to be had.
+							// 4: As the Starfarer of Memory... well, it is in the very nature of memory to last.
+							// 5: Perseus, you must be listening. Was all of this in your "calculations?"
+							// 6: ...You must have already surmised that I, too, have had my memories scattered and corrupted. I truly did believe that the Warrior was the original culprit, and thus did I also stake our victory on the defeat of Tsukiyomi.
+							// 7: While Tsukiyomi's fall did not resolve us of our crisis, it did open the way forward, even if not apparent. To separate our two galaxies again, we must sever her memory itself.
+							// 8: With everything we've accomplished thus far, I see no reason why we would fail, but where to start?
+							// 9: A Starfarer's powers come from Mnemoria, or the energy of memories. We must conjure her memory, in the selfsame manner as an Aspected Weapon.
+							// 10: I no longer recall the reason why my Disk is shattered, but I can surmise it was this task I tried and failed... but now, with the power of your Starbearer, you boast far greater strength than what I can muster now.
+							// 11: This memory will resist. It will be of her the moment before she merges our galaxy with this one, in her desperation to rid her galaxy of the Ardor.
+							// 12: Even if it is but a memory, it will be more tangible and as dangerous as fighting her physical form in this world. As the First Starfarer of the first generation, her domain is, itself, "memory."
+							// 13: While our strength comes from Mnemoria, her domain is where we derive our powers itself... undiluted and pure.
+							// 14: And once this duty is complete... we can not simply tear the memory asunder. It will be entrusted to you, Starbearer, as the liaison between our worlds.
+							// 15: When once you leave this world, our paths will diverge. The scars on the land will remain, but our galaxy itself will be severed. The Ardor will return to where it belongs... with us.
+							// 16: ...We will not shirk this duty. It's up to us to do this.
+							// 17: We must return home and prepare. The fate of all we fought for will be in the balance soon enough.
+						}
+					}
+
 					100: {
 						Dialogue: {
 							0: Le mieux serait d'avoir une image claire de l'Ardour, si vous souhaitez le réparer. Et si on prenait un cours d'histoire, hein ?
@@ -6159,6 +6425,18 @@ Mods: {
 						// Eridani: We can't use this yet.
 					}
 				}
+
+				LamentMournDespair: {
+					Unlocked: {
+						// Asphodene: This Nova executes weak foes to grant powerful lasting buffs for long fights.
+						// Eridani: With this Stellar Nova, you can execute foes to gain powerful lasting buffs for longer fights.
+					}
+
+					Locked: {
+						// Asphodene: We don't have access to this yet.
+						// Eridani: We can't use this yet.
+					}
+				}
 			}
 
 			StellarNovaInfo: {
@@ -6250,6 +6528,14 @@ Mods: {
 					// UmbralBonus: On Crit cast, deal 5% Max HP damage to nearby bosses. Execute bosses below 5% Max HP.
 				}
 
+				LamentMournDespair: {
+					// AbilityName: Lament, Mourn, and Despair
+					// AbilitySubName: "[c/D650FF:The Wild Hunt's Tempest of Anguish]"
+					// AbilityDescription: Kindle wrath and despair to bring ruin to your foes. Upon cast, launch a coffin; if this coffin strikes a non-boss foe, drag and execute while Invincible, gaining 2 stacks of Bereavement (Persists until out of combat.) Bereavement grants 4% increased damage, 2 defense, and 10 Max HP per stack (Max 10.) If the coffin strikes a boss, rain lightning and grant all allies Wild Hunt based on Effect Duration while gaining a stack of Bereavement. Wild Hunt prevents HP from dropping below 1.
+					// AstralBonus: Upon execute, heal 20% Max HP. When striking a boss with the coffin, gain Invincibility for 5 seconds.
+					// UmbralBonus: When taking lethal damage, gain Wild Hunt for 5 seconds and fully charge the Stellar Nova gauge. 4 minute cooldown.
+				}
+
 				BaseDamage: Les dégâts de base
 				BaseEnergyCost: Coût énergétique de base
 				Damage: Dommage
@@ -6263,6 +6549,7 @@ Mods: {
 				CritHealStrength: Force de guérison critique
 				// EffectDuration: Effect Duration
 				// NoNova: No Stellar Nova has been selected.
+				// NoNovaStarstruck: Equipping a Stellar Nova reduces damage against non-Stars Above bosses by 15%.
 			}
 
 			StellarPrisms: {
@@ -6427,6 +6714,7 @@ Mods: {
 			// Wiki: "[Check out the official wiki!]"
 			// Discord: "[Join the mod's Discord for up-to-date info and changelogs!]"
 			// Patreon: "[Support the mod's development and other projects! Note all mod content will always be free!]"
+			// SecondStellar: "[The journey continues in Second Stellar, a 4 player co-op action roguelite! Check it out on Steam!]"
 			Credits:
 				'''
 				Credits
@@ -6435,6 +6723,11 @@ Mods: {
 				[c/FFF6CD:Sunset, Stardust: PaperLuigi]
 				[c/FFF6CD:Legends Yet Unspun: ShadyCicada]
 				[c/FFF6CD:Chart the Cosmos / Even Stars Must Fall: EchoLane]
+				[c/FFF6CD:Even Stars Must Fall - Archetype Apocalypse Arr.: EchoLane (Arr. Anton Kiptily)]
+				[c/FFF6CD:Starfarers: Steve Aiken]
+				[c/FFF6CD:Beasts of No Nation: Mat]
+				[c/FFF6CD:Beasts of No Nation (Alt.) / Beasts of No Nation Side B: Yuda Prasetia N]
+				[c/FFF6CD:The Witch of Ink: Fred C]
 				[c/F19559:- Special Thanks -]
 				[c/DADADA:All Patreon supporters!]
 				[c/DADADA:External Music: Studio EIM, Kairiki Bear, Masayoshi Soken, REVO, Daiki Ishikawa, Nobuo Uematsu, Michael Salvatori]
@@ -6513,6 +6806,7 @@ Mods: {
 			Yojimbo.DisplayName: Yojimbo
 			DioskouroiWallsNPC.DisplayName: Murs de Dioskouroi N P C
 			NalhaunPhase2WallsNPC.DisplayName: Nalhaun Phase2 Murs N P C
+			// PenthesileaArenaNPC.DisplayName: ""
 			VagrantWalls.DisplayName: Murs vagabonds
 			VagrantWallsHorizontal.DisplayName: Murs vagabonds horizontaux
 			VagrantWallsVertical.DisplayName: Murs vagabonds verticaux
@@ -6623,7 +6917,18 @@ Mods: {
 			// Veilcaper.DisplayName: Veilcaper
 			// Veilsniper.DisplayName: Veilsniper
 			// Veilspear.DisplayName: Veilspear
-			// GoddessOfMemoryBoss.DisplayName: Goddess of Memory
+
+			GoddessOfMemoryBoss: {
+				// DisplayName: Goddess of Memory
+
+				BossChecklistIntegration: {
+					// EntryName: Goddess of Memory
+					// SpawnInfo: One True Memory
+					// DespawnMessage: ""
+				}
+			}
+
+			// BossDummy.DisplayName: Boss Dummy
 		}
 
 		BossAttacks: {
@@ -6772,6 +7077,11 @@ Mods: {
 			// ArenaChangeIntermission: A World Remembered
 			// ArenaChangePhase: A World Remembered
 			// Constellation: Constellation
+			// ChaoticConstellation: Chaotic Constellation
+			// AuthorityOfMemories1: Authority Of Memories I
+			// AuthorityOfMemories2: Authority Of Memories II
+			// AuthorityOfMemories3: Authority of Memories III
+			// FirstAndFinalStarfarer: First and Final Starfarer
 			// ChasingConstellation: Chasing Constellation
 			// StarryConstellation: Starry Constellation
 			// TheStarsAbove: The Stars Above
@@ -6785,10 +7095,16 @@ Mods: {
 			// LyreOfNature: Lyre of Nature
 			// ScytheOfCausality: Scythe of Causality
 			// TomeOfEnergy: Home of Energy
+			// TomeOfStorms: Tome of Storms
 			// PistolsOfGravity: Pistols of Gravity
 			// TerminusAxiom: Terminus Axiom
+			// StarRainCenter: Stars Unto Rain
+			// HungeringVoid: Hungering Void
+			// EndlessLament: Endless Lament
+			// CurseOfTheArdor: Curse of the Ardor
 			// SelenicAssault: Selenic Assault
 			// RailgunOfSound: Railgun of Sound
+			// RailgunOfSymphonics: Railgun of Symphonics
 		}
 
 		Tiles: {
@@ -6896,7 +7212,7 @@ Mods: {
 					'''
 					Invoque [c/B875F0:Void Octopi] pour attaquer les ennemis avec des lasers à tête chercheuse
 					Chaque [c/B875F0:Void Octopus] invoqué augmente les dégâts de tous les serviteurs et des armes d'invocation de 1 %
-					Faites un clic droit pour tirer [c/E752B3:Eldritch Blast] vers votre curseur pendant 3 secondes, faisant fondre les ennemis alignés devant vous (temps de recharge de 1 minute).
+					Faites un clic droit pour tirer [c/E752B3:Eldritch Blast] vers votre curseur pendant 3 secondes, faisant fondre les ennemis alignés devant vous (temps de recharge de 30 secondes).
 					Avec au moins un [c/B875F0:Void Octopus] invoqué, la [c/5652E7:Abyssal Gauge] apparaîtra
 					Lorsque [c/B875F0:Void Octopi] ou [c/E752B3:Eldritch Blast] inflige des dégâts, la [c/5652E7:Abyssal Gauge] augmente, même lorsque cette arme n'est pas tenue.
 					Lorsque la [c/5652E7:Jauge abyssale] est pleine, [c/AC49F5:Invocation de l'Ancien] s'activera lorsque cette arme est tenue.
@@ -6909,7 +7225,7 @@ Mods: {
 				/* ShortTooltip:
 					'''
 					Summons void octopi; each active summon slightly increases summon damage
-					Right click to fire a beam towards your cursor (1 minute cooldown)
+					Right click to fire a beam towards your cursor (30 second cooldown)
 					When summons or beam deals damage, charge gauge; at max charge, strike nearby foes with tentacles
 					Damage scales with world progression
 					'We are happy. We are here. We are hype. We are...'
@@ -6951,14 +7267,14 @@ Mods: {
 					Faites un clic droit pour vous imprégner de [c/00FFC1:Seaborn Wrath] pendant 8 secondes.
 					Sous les effets de [c/00FFC1:Seaborn Wrath], les attaques avec cette arme tireront des bulles de manière dispersée.
 					De plus, les serviteurs infligeront le double de dégâts
-					Après utilisation, [c/00FFC1:Seaborn Wrath] a un temps de recharge de 30 secondes.
+					Après utilisation, [c/00FFC1:Seaborn Wrath] a un temps de recharge de 15 secondes.
 					Les dégâts augmentent considérablement avec la progression du monde
 					'''
 				/* ShortTooltip:
 					'''
 					Attacks inflict a debuff that causes minion damage to be empowered
 					Minions inflict a debuff that causes this weapon's hit to be empowered and spew damaging bubbles
-					Right click to empower the weapon for 8 seconds, causing attacks to fire bubbles and empowering minions (30 second cooldown)
+					Right click to empower the weapon for 8 seconds, causing attacks to fire bubbles and empowering minions (15 second cooldown)
 					Damage scales with world progression
 					''' */
 				DisplayName: Apalistique Seaborn
@@ -6992,7 +7308,7 @@ Mods: {
 					'''
 					[c/F592BF:Cette arme n'est pas affectée par la pénalité de type de dommage aspect]
 					Tenir cette arme vous équipera du [c/6EF367:Luminary Armament], augmentant la défense de 30.
-					Faites un clic droit pour invoquer [c/70D38B:Artifice Siren] pendant 15 secondes sur votre curseur (temps de recharge de 1 minute)
+					Faites un clic droit pour invoquer [c/70D38B:Artifice Siren] pendant 15 secondes sur votre curseur (temps de recharge de 30 secondes)
 					[c/70D38B:Artifice Siren] anéantira les ennemis proches avec des faisceaux de lumière hyperpuissants, même lorsque cette arme n'est pas tenue.
 					Le [c/F592BF :Aspected Damage Type] actuel influence les attaques de l'arme.
 					[c/FFAB4D:Mêlée]:L'arme se balance beaucoup plus rapidement et la défense s'ajoute aux dégâts des coups critiques.
@@ -7005,7 +7321,7 @@ Mods: {
 					'''
 					[c/F592BF:This weapon is unaffected by Aspected Damage Type penalty]
 					Gain 30 defense
-					Right click to summon an artifice siren at your cursor for 15 seconds (1 minute cooldown)
+					Right click to summon an artifice siren at your cursor for 15 seconds (30 second cooldown)
 					The current [c/F592BF:Aspected Damage Type] influences the weapon's attacks
 					'For the future!'
 					''' */
@@ -7016,7 +7332,7 @@ Mods: {
 				Tooltip:
 					'''
 					Les attaques transpercent les ennemis et n'ont pas de recul
-					Faites un clic droit pour disparaître, activant [c/926AD9:Ashen Execution] et enregistrant la position de votre curseur (temps de recharge de 1 minute)
+					Faites un clic droit pour disparaître, activant [c/926AD9:Ashen Execution] et enregistrant la position de votre curseur (temps de recharge de 30 secondes)
 					Après un court délai, téléportez-vous vers votre curseur et infligez des dégâts autour de vous, exécutant instantanément les ennemis en dessous des dégâts de base de cette arme * 5
 					Les ennemis en dessous du seuil d'exécution brilleront
 					Vaincre des ennemis de cette manière rafraîchit instantanément le temps de recharge de [c/926AD9:Ashen Execution] (2 secondes minimum) et accorde une pile de [c/812ABA:Call of the Void].
@@ -7178,7 +7494,7 @@ Mods: {
 					Tenir cette arme l'active, conférant le buff [c/EAC0ED:Catalyzed Blade], augmentant la vitesse de déplacement de 10 %
 					Attaquez avec cette arme en bombardant les ennemis avec une myriade de coups infligeant 80 % des dégâts de base, avec 10 % de chances de tirer un [c/F581FE:Prisme chatoyant] qui inflige 50 % des dégâts de base.
 					Le [c/F581FE:Shimmering Prism] transperce jusqu'à 3 ennemis et inflige 30 % de dégâts supplémentaires aux ennemis ayant moins de 50 % de PV.
-					Faites un clic droit pour invoquer un [c/7B48CA:Dazzling Prismic] sur votre curseur qui dure 20 secondes (temps de recharge de 1 minute).
+					Faites un clic droit pour invoquer un [c/7B48CA:Dazzling Prismic] sur votre curseur qui dure 20 secondes (temps de recharge de 30 secondes).
 					Le [c/7B48CA:Dazzling Prismic] se brisera s'il est trop loin
 					Bénéficiez d'une augmentation de 10 % de l'attaque, de 10 de la défense et de 10 % de la vitesse de déplacement lorsque le [c/7B48CA:Dazzling Prismic] est présent.
 					Subir des dégâts redirigera 80% des dégâts vers le [c/7B48CA:Dazzling Prismic], jusqu'à 250 HP
@@ -7193,7 +7509,7 @@ Mods: {
 					'''
 					[c/8AC1F1:This weapon has a unique damage type; inherits bonuses from all damage classes]
 					Attacks have a chance to fire a crystal
-					Right click to conjure a prismic on your cursor, providing minor buffs and absorbing damage taken (1 minute cooldown)
+					Right click to conjure a prismic on your cursor, providing minor buffs and absorbing damage taken (30 second cooldown)
 					Press the Weapon Action key with the prismic present to shatter it, granting HP and increasing melee speed
 					''' */
 				DisplayName: Mémoire du catalyseur
@@ -7223,7 +7539,7 @@ Mods: {
 				/* ShortTooltip:
 					'''
 					[c/8AC1F1:This weapon has a unique damage type; inherits bonuses from all damage classes]
-					Right-click to choose from 3 random weapons from a pool of 9 different weapons, each with unique attack patterns (5 second cooldown)
+					Right-click to choose from 3 random weapons from a pool of 9 different weapons, each with unique attack patterns (2 second cooldown)
 					After choosing a weapon, gain a unique buff based on the chosen weapon that lasts for 12 seconds
 					Once all 9 weapons have been chosen once, press the Weapon Action Key to enter an empowered state, cycling through all weapons briefly
 					'It can't be helped. That's that, and this is this'
@@ -7281,7 +7597,7 @@ Mods: {
 					Ramassez un [c/FCF08F:Yellow Orb] pour déclencher [c/FCF08F:Dazzling Strike]:transpercez les ennemis avec une rafale à distance.
 					Un clic droit avec plusieurs orbes utilisera les orbes dans l'ordre dans lequel vous les avez acquis
 					Après avoir utilisé les 3 orbes en succession rapide, faites un clic droit pour entrer [c/F04040:Blade Will]
-					[c/F04040:Blade Will] draine constamment du mana et a un temps de recharge de 60 secondes à la fin.
+					[c/F04040:Blade Will] draine constamment du mana et a un temps de recharge de 30 secondes à la fin.
 					Pendant [c/F04040:Blade Will], attaquez beaucoup plus rapidement et tirez des projectiles lorsque vous attaquez.
 					[c/F04040:Blade Will] se termine une fois que le mana atteint 0 et le mana ne peut pas être régénéré.
 					Plus vous restez longtemps dans [c/F04040:Blade Will], plus vous aurez besoin d'entretien en mana.
@@ -7294,7 +7610,7 @@ Mods: {
 					'''
 					Skill orbs drop on hit
 					Right click after picking up a skill orb to unleash a unique ability (Orbs last for 20 seconds)
-					After using all 3 orb types in succession, right click to enter an empowered state (60 second cooldown on end)
+					After using all 3 orb types in succession, right click to enter an empowered state (30 second cooldown on end)
 					Empowered attacks are faster and fire sword waves, but Mana drains constantly and empowered state ends when Mana is drained
 					'This is the final journey'
 					''' */
@@ -7635,7 +7951,7 @@ Mods: {
 					Les attaques infligent des dégâts constants et confèrent de l'endurance pendant 3 secondes lorsqu'elles sont touchées.
 					Vaincre des ennemis guérira 5 HP
 					Vaincre des ennemis en dessous de 100 HP soignera à la place 15 HP
-					Faites un clic droit pour activer [c/b03fed:Berserker Mode] pendant 5 secondes, augmentant les dégâts infligés mais vous infligeant des dégâts au fil du temps (temps de recharge de 20 secondes)
+					Faites un clic droit pour activer [c/b03fed:Berserker Mode] pendant 5 secondes, augmentant les dégâts infligés mais vous infligeant des dégâts au fil du temps (temps de recharge de 15 secondes)
 					"Il s'attaque aux doigts égarés"
 					'''
 				/* ShortTooltip:
@@ -7768,14 +8084,14 @@ Mods: {
 					Les alliés au sein de l'aura protectrice bénéficient en outre des effets de [c/88CEFF:Grâce d'Amaterasu]
 					Obtenez la possibilité de lancer [c/0464A7:Amaterasu's Winter] en appuyant deux fois vers le BAS.
 					[c/0464A7:Amaterasu's Winter] fera en sorte que tous les [c/12DAE4:Blizzard Foxfires] attaqueront incroyablement vite.
-					[c/0464A7:L'hiver d'Amaterasu] dure 4 secondes et a un temps de recharge de 40 secondes.
+					[c/0464A7:L'hiver d'Amaterasu] dure 4 secondes et a un temps de recharge de 20 secondes.
 					'''
 				/* ShortTooltip:
 					'''
 					Uses up to 9 minion slots to summon a foxfrost mystic (Form shifts when moving)
 					Attakcs are empowered based on slots consumed
 					Summon grants protective aura to nearby players
-					At 9 minion slots, double tap DOWN to enter an empowered state (40 second cooldown)
+					At 9 minion slots, double tap DOWN to enter an empowered state (20 second cooldown)
 					''' */
 				DisplayName: Kifrosse
 			}
@@ -7810,13 +8126,13 @@ Mods: {
 					Après 3 secondes, la [c/EFCE38:Temporal Gauge] s'allumera, indiquant que la [c/6764F9:Timeframe] est prête.
 					Faites un clic droit avec un [c/6764F9:Timeframe] prêt à revenir instantanément à votre position lors du lancement du [c/6764F9:Timeframe]
 					Cela restaure la santé et le mana aux valeurs présentes lors de la préparation du [c/6764F9:Timeframe]
-					Le [c/6764F9:Timeframe] dure 6 secondes avant d'expirer et son temps de recharge est de 1 minute.
+					Le [c/6764F9:Timeframe] dure 6 secondes avant d'expirer et son temps de recharge est de 30 secondes.
 					'Le temps est venu'
 					'''
 				/* ShortTooltip:
 					'''
 					Timepieces attack nearby foes when held; charges gauge on hit
-					Right click to consume 50 Mana and gauge to mark a position and save current HP and Mana (1 minute cooldown)
+					Right click to consume 50 Mana and gauge to mark a position and save current HP and Mana (30 second cooldown)
 					After 3 seconds, right click again to return to the marked position with the HP and Mana saved
 					'The time.. has come'
 					''' */
@@ -7827,7 +8143,7 @@ Mods: {
 				Tooltip:
 					'''
 					Passer à cette arme confère le buff « [c/FF2B2B:Core of Flames] » pendant 20 secondes.
-					Ce buff a un temps de recharge de 2 minutes, commençant lorsque [c/FF2B2B:Core of Flames] est appliqué.
+					Ce buff a un temps de recharge de 1 minute, commençant lorsque [c/FF2B2B:Core of Flames] est appliqué.
 					Lorsque vous êtes sous l'influence des attaques [c/FF2B2B:Core of Flames], vous provoquez une explosion massive au contact, brûlant les ennemis pendant 3 secondes.
 					Lorsque l'arme est tenue sans que [c/FF2B2B:Core of Flames] soit actif, vous serez brûlé jusqu'à ce que la lame soit rangée.
 					Faites un clic droit pour déclencher [c/AD2500:Scarlet Outburst], projetant de puissantes flammes autour de vous et conférant l'invincibilité pendant 2 secondes.
@@ -7839,7 +8155,7 @@ Mods: {
 					'''
 				/* ShortTooltip:
 					'''
-					Holding this weapon grants a powerful buff for 20 seconds; once obtained, buff can not be re-acquired for 2 minutes
+					Holding this weapon grants a powerful buff for 20 seconds; once obtained, buff can not be re-acquired for 1 minute
 					Without this buff, the weapon deals self damage while held
 					Right click to spray powerful flames and gain Invincibility
 					'Fight to emancipate this world'
@@ -7851,7 +8167,7 @@ Mods: {
 				Tooltip:
 					'''
 					Tirera une lame de lumière qui infligera le double de dégâts et brûlera les ennemis avec 50 mana si du mana est disponible
-					Faites un clic droit pour libérer votre potentiel intérieur et gagner la force inégalée de [c/F1AF42:Limit Break] pendant 20 secondes (temps de recharge de 1 minute)
+					Faites un clic droit pour libérer votre potentiel intérieur et gagner la force inégalée de [c/F1AF42:Limit Break] pendant 20 secondes (temps de recharge de 30 secondes)
 					Sous l'influence de [c/F1AF42:Limit Break], la santé sera convertie en mana sans limite jusqu'à ce que le mana soit plein.
 					De plus, tous les dégâts sont augmentés de 10 % et tous les dégâts magiques sont augmentés de 100 % supplémentaires.
 					"Je te transcenderai!"
@@ -7859,7 +8175,7 @@ Mods: {
 				/* ShortTooltip:
 					'''
 					Attacks optionally consume 50 Mana to fire a blade of light
-					Right click to break limits for 20 seconds (1 minute cooldown)
+					Right click to break limits for 20 seconds (30 second cooldown)
 					While limits are broken, HP is converted to mana constantly and all damage is increased
 					'I shall transcend you!'
 					''' */
@@ -8038,7 +8354,7 @@ Mods: {
 					[c/33AAE6:Sapphire Execution] transforme 10 % des dégâts infligés en santé et en mana (Max 5 par tick)
 					Les coups critiques avec cette arme accordent [c/AD0000:Annihilation State] pendant 3 secondes
 					[c/AD0000:Annihilation State] confère 30 % de dégâts supplémentaires et 10 % de chances de coup critique supplémentaires.
-					Dans [c/AD0000:Annihilation State], faites un clic droit pour libérer [c/B98080:Finale Descends] (temps de recharge de 2 minutes)
+					Dans [c/AD0000:Annihilation State], faites un clic droit pour libérer [c/B98080:Finale Descends] (temps de recharge de 1 minute)
 					Les ennemis coincés entre [c/B98080:Finale Descends] subiront de puissants dégâts au fil du temps jusqu'à ce que l'attaque se résolve.
 					De plus, [c/B98080:Finale Descends] inflige un étourdissement pendant 1 seconde par coup.
 					'Je suis un monstre..'
@@ -8416,13 +8732,13 @@ Mods: {
 					La [c/c2f4ff:Performance Gauge] s'épuisera naturellement avec le temps
 					Se déplacer pendant [c/40b9ff:Stellar Performance] augmentera la [c/c2f4ff:Performance Gauge]
 					La [c/c2f4ff:Performance Gauge] s'épuisera davantage en fonction des dégâts subis (maximum 30 % de la jauge perdue par coup).
-					Si la [c/c2f4ff:Performance Gauge] atteint 0, la [c/40b9ff:Stellar Performance] prendra fin et aura un temps de recharge de 2 minutes.
-					Si le [c/40b9ff:Stellar Performance] est terminé dans son intégralité, vous restaurerez tous les HP et MP et [c/40b9ff:Stellar Performance] verra son temps de recharge réduit de moitié à 1 minute.
+					Si la [c/c2f4ff:Performance Gauge] atteint 0, la [c/40b9ff:Stellar Performance] prendra fin et aura un temps de recharge de 1 minute.
+					Si le [c/40b9ff:Stellar Performance] est terminé dans son intégralité, vous restaurerez tous les HP et MP et [c/40b9ff:Stellar Performance] verra son temps de recharge réduit de moitié à 30 secondes.
 					« Quoi que vous chantiez, c'est mignon comme toujours »
 					'''
 				/* ShortTooltip:
 					'''
-					Expend mana and begin a performance, buffing self and allies (2 minute cooldown on end)
+					Expend mana and begin a performance, buffing self and allies (1 minute cooldown on end)
 					Performance gauge is lost over time and when taking damage, but regained when moving
 					Completing the performance restores all HP and MP and halves cooldown
 					'Whatever you're singing, it's cute as always'
@@ -8518,7 +8834,7 @@ Mods: {
 					[c/14E6FF:Spatial Planets] réapparaissent 2 secondes après l'impact
 					Lorsque vous frappez un ennemi avec une attaque non chargée pendant [c/145BFF:Manipulation universelle], le buff devient [c/14FFB1:Cacophonie céleste] pendant 12 secondes.
 					Lorsque vous utilisez une attaque chargée pendant [c/14FFB1:Cacophonie céleste], la [c/FF14A6:Planète vorpale] inflige des dégâts triples et davantage d'étoiles descendront, consommant [c/14FFB1:Cacophonie céleste].
-					Faites un clic droit pour activer [c/FF9F14:Cosmic Conception] qui fera converger les planètes vers vous, accordant le buff [c/EBDD8D:Superimposed](Rechargement 2 minutes)
+					Faites un clic droit pour activer [c/FF9F14:Cosmic Conception] qui fera converger les planètes vers vous, accordant le buff [c/EBDD8D:Superimposed](Rechargement 1 minute)
 					De plus, les corps spatiaux convergents infligeront des dégâts à tout ennemi pris sur leur chemin.
 					[c/EBDD8D:Superimposé] confère une régénération de santé et une invincibilité incroyables
 					Après 7 secondes, [c/FF9F14:Cosmic Conception] se résoudra, éclatant dans une explosion d'énergie cosmique.				
@@ -8531,7 +8847,7 @@ Mods: {
 					Charged attacks conjure stars and planets to descend
 					Holding this weapon causes planets to orbit you, exploding on contact and granting a special buff
 					Uncharged attacks with the special buff becomes a new buff, empowering charged attacks
-					Right click to converge the cosmos, becoming Invincible, rapidly healing, and dealing damage to all nearby foes (2 minute cooldown)
+					Right click to converge the cosmos, becoming Invincible, rapidly healing, and dealing damage to all nearby foes (1 minute cooldown)
 					'And yet you can walk on'
 					''' */
 				DisplayName: Ultima Thulé
@@ -8551,7 +8867,7 @@ Mods: {
 					[c/8E60D1:Soul Unbound] vous propulsera vers l'avant et vous accordera de la vitesse de déplacement pendant 8 secondes.
 					Une fois que [c/8E60D1:Soul Unbound] se termine, tous les ennemis proches subissent des dégâts égaux à 1/3 des dégâts que vous avez infligés avec cette arme pendant [c/8E60D1:Soul Unbound].
 					Une fois [c/8E60D1:Soul Unbound] terminé, vous serez obligé de revenir à la position où [c/8E60D1:Soul Unbound] a été lancé et les attaques seront désactivées.
-					[c/8E60D1:Soul Unbound] a un temps de recharge de 22 secondes
+					[c/8E60D1:Soul Unbound] a un temps de recharge de 11 secondes
 					"Un à couper, un à sceller"
 					'''
 				/* ShortTooltip:
@@ -8618,7 +8934,7 @@ Mods: {
 					Tenir cette arme fera apparaître la [c/4C3BB6:Virtue Gauge]
 					Les attaques avec cette arme rempliront la [c/4C3BB6:Jauge de vertu] avec [c/49C7EC:Flux astral]
 					Les coups critiques rempliront la [c/4C3BB6:Virtue Gauge] plus rapidement
-					Faites un clic droit lorsque la [c/4C3BB6:Virtue Gauge] est pleine pour fendre une larme dans l'espace-temps, générant un [c/495DEC:Celestial Void] pendant 8 secondes (45 secondes de temps de recharge).
+					Faites un clic droit lorsque la [c/4C3BB6:Virtue Gauge] est pleine pour fendre une larme dans l'espace-temps, générant un [c/495DEC:Celestial Void] pendant 8 secondes (20 secondes de temps de recharge).
 					Le [c/495DEC:Celestial Void] infligera de puissants dégâts à tous les ennemis proches, les entraînant vers l'intérieur.
 					Les attaques avec cette arme pendant cette période rempliront la [c/4C3BB6:Jauge de vertu] avec [c/6C38E3:Flux ombral].
 					Si la [c/4C3BB6:Virtue Gauge] est pleine une fois le [c/495DEC:Celestial Void] terminé, elle s'effondrera dans une explosion massive, infligeant 500 % de dégâts.
@@ -8626,7 +8942,7 @@ Mods: {
 					'''
 				/* ShortTooltip:
 					'''
-					Attacks charge gauge; right click to consume gauge and tear spacetime (45 second cooldown)
+					Attacks charge gauge; right click to consume gauge and tear spacetime (20 second cooldown)
 					Tear will drag foes inwards and deal bonus damage; attacks during this time fill gauge alternatively
 					If gauge is full when the tear disappears, it explodes dramatically
 					'Pierce through all matter!'
@@ -8748,14 +9064,14 @@ Mods: {
 				Tooltip:
 					'''
 					Jouer de cet instrument vous accorde le buff [c/FFE86A:Objectif du voyant] pendant 2 minutes.
-					[c/FFE86A:Off-seer's Purpose] accorde une chance accrue et une chance maximale tout en augmentant les taux d'apparition des ennemis (temps de recharge de 8 minutes)
+					[c/FFE86A:Off-seer's Purpose] accorde une chance accrue et une chance maximale tout en augmentant les taux d'apparition des ennemis (temps de recharge de 4 minutes)
 					Après avoir vaincu un ennemi avec l'Adieu agnien dans votre inventaire pendant que [c/FFE86A:Objectif du voyant] est actif, gagnez le buff [c/FC6969:Adieu aux flammes] pendant 10 secondes.
 					[c/FC6969 : Adieu des flammes] accorde une augmentation supplémentaire de la chance
 					Si utilisé tout en utilisant la force de l'Aspect Astral (via le commerce en multijoueur), augmente encore la puissance de l'augmentation de la Chance de [c/FFE86A:Off-seer's Purpose].
 					'''
 				/* ShortTooltip:
 					'''
-					Gain increased Luck and max Luck while increasing enemy spawn rates for 2 minutes (8 minute cooldown)
+					Gain increased Luck and max Luck while increasing enemy spawn rates for 2 minutes (4 minute cooldown)
 					When defeating foes with this effect active, gain more Luck
 					If used while wielding the strength of the Astral Aspect (through trading in Multiplayer), gain more Luck
 					''' */
@@ -8832,14 +9148,14 @@ Mods: {
 				Tooltip:
 					'''
 					Jouer de cet instrument vous confère le buff [c/69B5FC:Off-seer's Journey] pendant 2 minutes.
-					[c/69B5FC:Off-seer's Journey] accorde une chance accrue et une chance maximale tout en augmentant les taux d'apparition des ennemis (temps de recharge de 8 minutes)
+					[c/69B5FC:Off-seer's Journey] accorde une chance accrue et une chance maximale tout en augmentant les taux d'apparition des ennemis (temps de recharge de 4 minutes)
 					Après avoir vaincu un ennemi avec Kevesi Farewell dans votre inventaire pendant que [c/69B5FC:Off-seer's Journey] est actif, obtenez le buff [c/FC6969:Farewell of Flames] pendant 10 secondes.
 					[c/FC6969 : Adieu des flammes] accorde une augmentation supplémentaire de la chance
 					Si utilisé tout en utilisant la force de l'Aspect Umbral (via le commerce en multijoueur), augmente encore la puissance de l'augmentation de la Chance de [c/69B5FC:Off-seer's Journey].
 					'''
 				/* ShortTooltip:
 					'''
-					Gain increased Luck and max Luck while increasing enemy spawn rates for 2 minutes (8 minute cooldown)
+					Gain increased Luck and max Luck while increasing enemy spawn rates for 2 minutes (4 minute cooldown)
 					When defeating foes with this effect active, gain more Luck
 					If used while wielding the strength of the Umbral Aspect (through trading in Multiplayer), gain more Luck
 					''' */
@@ -8913,7 +9229,7 @@ Mods: {
 					À 100 [c/FC578E:LV], tous les bonus sont supprimés, mais appuyer sur la touche d'action de l'arme déclenchera une [c/C91515:ATTAQUE SPÉCIALE] pendant 15 secondes, consommant tout [c/FC578E:LV]
 					Pendant l'[c/C91515 : ATTAQUE SPÉCIALE], la vitesse d'attaque et les dégâts infligés sont doublés mais les dégâts subis sont triplés.
 					De plus, gagnez un temps de vol infini et 25 % de chances d'esquiver toute attaque.
-					Une fois l'[c/C91515:ATTAQUE SPÉCIALE] terminée, cette arme ne peut plus être utilisée pendant 30 secondes.
+					Une fois l'[c/C91515:ATTAQUE SPÉCIALE] terminée, cette arme ne peut plus être utilisée pendant 15 secondes.
 					'''
 				/* ShortTooltip:
 					'''
@@ -8921,7 +9237,7 @@ Mods: {
 					Right click to unleash a powerful slash while charging gauge
 					As gauge is charged, gain buffs; at max gauge, press the Weapon Action Key to unleash a powerful attack, consuming gauge
 					Additionally, gain potent buffs but damage taken is increased
-					Weapon is disabled for 30 seconds once effect concludes
+					Weapon is disabled for 15 seconds once effect concludes
 					''' */
 				DisplayName: Justice maniaque
 			}
@@ -8936,7 +9252,7 @@ Mods: {
 					Une fois que [c/D53B3B:Emotional Turbulence] est plein, gagnez automatiquement le buff [c/AE0000:E.G.O. Manifestation] tout en devenant Invincible pendant 2 secondes
 					[c/AE0000:E.G.O. Manifestation] octroie 30 % de dégâts supplémentaires, 40 % de vitesse d'attaque augmentée et 90 % de vitesse de déplacement augmentée, mais réduit la défense de 30.
 					Si [c/AE0000:E.G.O. Manifestation] est actif, des attaques uniques [c/FF0046:Great Split] peuvent être effectuées
-					Exécutez [c/FF0046:Great Split:Vertical] avec un clic droit ou [c/FF0046:Great Split:Horizontal] avec la touche d'action de l'arme (les deux attaques partagent un temps de recharge de 1 minute)
+					Exécutez [c/FF0046:Great Split:Vertical] avec un clic droit ou [c/FF0046:Great Split:Horizontal] avec la touche d'action de l'arme (les deux attaques partagent un temps de recharge de 30 secondes)
 					[c/FF0046 : Great Split : Vertical] confère l'invincibilité pendant 1 seconde et inflige 800 % de dégâts critiques à courte portée garantis après un court délai.
 					[c/FF0046 : Great Split : Horizontal] infligera 300 % de dégâts critiques garantis à tous les ennemis à l'écran après un court délai.
 					Les deux attaques [c/FF0046:Great Split] exécuteront tout ennemi autre que le boss ayant moins de 30 % de PV et rempliront en outre [c/D53B3B:Emotional Turbulence] au maximum lors de l'activation.
@@ -8951,7 +9267,7 @@ Mods: {
 					All critical strike damage is increased by 20%
 					Taking or dealing damage charges gauge; defeating foes charges gauge further
 					At max gauge, automatically manifest E.G.O., dramatically buffing stats but reducing defense
-					While manifesting E.G.O. right click to unleash a lethal slash on nearby foes; press the Weapon Action Key to strike in a wide area instead (1 minute cooldown)
+					While manifesting E.G.O. right click to unleash a lethal slash on nearby foes; press the Weapon Action Key to strike in a wide area instead (30 second cooldown)
 					Manifesting E.G.O. drains gauge and E.G.O. is lost when gauge is drained for 3 seconds (Drain increases over time)
 					'Let's start this for real- I'll crush you all...'
 					''' */
@@ -9015,7 +9331,7 @@ Mods: {
 					Après un court délai, le [c/BB3B27:Powder Keg] devient actif et l'attaquer avec cette arme le fera exploser.
 					Cette explosion inflige 400 % de dégâts tout en conférant Rapidité pendant 8 secondes.
 					De plus, les [c/BB3B27:Powder Kegs] à proximité exploseront également, infligeant 50 % de dégâts en plus que s'ils explosaient directement.
-					Appuyez sur la touche d'action de l'arme pour gagner 3 charges de [c/E18121:Cannonfire Deluge] pendant 12 secondes (temps de recharge de 1 minute).
+					Appuyez sur la touche d'action de l'arme pour gagner 3 charges de [c/E18121:Cannonfire Deluge] pendant 12 secondes (temps de recharge de 30 secondes).
 					Avec des piles de [c/E18121:Cannonfire Deluge], appuyer sur la touche d'action d'arme consommera une pile, provoquant une pluie de boulets de canon explosifs sur votre curseur.
 					De plus, gagnez en Rapidité pendant 12 secondes lors de l'activation.
 					Le [c/E18121:Cannonfire Deluge] final se terminera avec un boulet de canon plus gros qui inflige 300 % de dégâts, étourdissant les ennemis pendant 2 secondes.
@@ -9026,7 +9342,7 @@ Mods: {
 					Periodically cleans movement debuffs and increase enemy money drops
 					Attacks alternate between slashes and cannonballs, inflicting debuffs and providing buffs on hit
 					Right click to consume 50 Mana to place a powder keg that can be attacked, causing it and nearby kegs to explode (Up to 2)
-					Press the Weapon Action Key to gain 3 stacks of empowered attacks (1 minute cooldown)
+					Press the Weapon Action Key to gain 3 stacks of empowered attacks (30 second cooldown)
 					Pressing the Weapon Action Key with stacks consumes a stack to rain cannonballs
 					'Neither the flames nor the depths could claim me...'
 					''' */
@@ -9038,7 +9354,7 @@ Mods: {
 					'''
 					Les attaques avec cette arme consomment 10 points de vie par lancement et suivent votre curseur, perçant jusqu'à trois fois (la fuite de santé peut tuer)
 					Tenir cette arme confère le buff [c/EA6B69:Feral Despair], qui augmente les dégâts de 0,5 % par HP manquant.
-					Faites un clic droit pour libérer [c/DA0300:Surging Vampirism], un éclair d'énergie irrégulier qui inflige des dégâts lors d'une explosion massive en frappant un ennemi (30 secondes de recharge)
+					Faites un clic droit pour libérer [c/DA0300:Surging Vampirism], un éclair d'énergie irrégulier qui inflige des dégâts lors d'une explosion massive en frappant un ennemi (15 secondes de recharge)
 					[c/DA0300:Surging Vampirism] inflige des dégâts supplémentaires en fonction des PV manquants (plafonnés à 400 %).
 					De plus, [c/DA0300:Surging Vampirism] soigne en fonction de 30 % des dégâts infligés au premier ennemi touché.
 					L'explosion de [c/DA0300:Surging Vampirism] soigne 5% supplémentaires des dégâts infligés tout en infligeant des Blessures mortelles pendant 8 secondes, infligeant des dégâts sur la durée.
@@ -9084,7 +9400,7 @@ Mods: {
 				Tooltip:
 					'''
 					[c/F592BF:Cette arme n'est pas affectée par la pénalité de type de dommage aspect]
-					Faites un clic droit pour libérer [c/FFC500:Vasavi Shakti], sautant dans les airs, gagnant Featherfall et Invincibilité pendant 2 secondes (1 minute de recharge)
+					Faites un clic droit pour libérer [c/FFC500:Vasavi Shakti], sautant dans les airs, gagnant Featherfall et Invincibilité pendant 2 secondes (30 secondes de recharge)
 					[c/FFC500:Vasavi Shakti] canalise un puissant faisceau d'énergie vers votre curseur pendant 2 secondes
 					[c/FFC500:Vasavi Shakti] se terminera par une explosion colossale, infligeant 200 % de dégâts critiques garantis et infligeant Daybroken pendant 8 secondes.
 					Le [c/F592BF :Aspected Damage Type] actuel influence les attaques de l'arme (l'arme ne peut pas être utilisée sans [c/F592BF :Aspected Damage Type])
@@ -9141,7 +9457,7 @@ Mods: {
 					Infliger des dégâts avec le coup d'arme accordera [c/AF32CF:Timeless Potential] pendant 4 secondes.
 					[c/AF32CF:Potentiel intemporel] donne 30 % de chances aux frappes non critiques de devenir critiques et accorde en outre 10 % de chances d'esquiver les attaques lorsqu'elles sont actives.
 					De plus, si vous mourez suite à des dégâts mortels, [c/AF32CF:Timeless Potential] sera consommé, vous ressuscitant avec 50 HP et 2 secondes d'invincibilité.
-					Si [c/AF32CF:Timeless Potential] est utilisé pour vous ressusciter, [c/AF32CF:Timeless Potential] aura un temps de recharge de 2 minutes jusqu'à ce qu'il puisse être obtenu à nouveau.
+					Si [c/AF32CF:Timeless Potential] est utilisé pour vous ressusciter, [c/AF32CF:Timeless Potential] aura un temps de recharge de 1 minute jusqu'à ce qu'il puisse être obtenu à nouveau.
 					[c/A75BD9:Lames intemporelles] remplit la [c/4A91FF:Jauge intemporelle] de 2 % lorsque vous frappez un ennemi (réduit de moitié lorsque [c/4A91FF:Jauge intemporelle] est supérieur à 50 %)
 					[c/A75BD9:Timeless Blades] transpercera les ennemis jusqu'à 3 fois et ne subira aucune perte de dégâts.
 					Faites un clic droit pour consommer la moitié de la [c/4A91FF:Jauge intemporelle] pour libérer une [c/A75BD9:Lame intemporelle] améliorée qui ne remplit pas la [c/4A91FF:Jauge intemporelle]
@@ -9154,7 +9470,7 @@ Mods: {
 					Attacks unleash piercing blades that charge gauge
 					Right click to consume half gauge to unleash an empowered blade that causes follow up attacks on critical strike
 					Striking foes with the sword grants a buff that allows for non-critical strikes to become critical and some attacks to be dodged
-					Additionally, buff can be consumed to prevent lethal damage (2 minute cooldown if activated)
+					Additionally, buff can be consumed to prevent lethal damage (1 minute cooldown if activated)
 					''' */
 				DisplayName: Ombre
 			}
@@ -9241,7 +9557,7 @@ Mods: {
 					Appuyez sur la touche d'action de l'arme pour lancer un yo-yo vers l'avant, en parcourant une courte distance (le yo-yo revient après deux secondes).
 					Appuyez sur la touche d'action de l'arme après l'arrêt du yo-yo, le mouvement vous lancera vers le yo-yo et le ramènera.
 					De plus, gagnez le buff [c/B9F1FA:Kick Start] pendant 3 secondes, ce qui fait que la prochaine attaque avec cette arme inflige 200 % de dégâts, consommant le buff.
-					Faites un clic droit pour préparer le [c/E08738:Killing Bear], gagnant le buff [c/E03838:Me and My Killing Machine] pendant 8 secondes (30 secondes de recharge)
+					Faites un clic droit pour préparer le [c/E08738:Killing Bear], gagnant le buff [c/E03838:Me and My Killing Machine] pendant 8 secondes (15 secondes de recharge)
 					Pendant ce temps, frapper des ennemis avec cette arme amènera le [c/E08738:Killing Bear] à lancer une attaque de suivi (délai de 1 seconde).
 					Les attaques de suivi du [c/E08738:Killing Bear] accorderont en outre [c/B9F1FA:Kick Start] pendant 2 secondes.
 					'''
@@ -9250,7 +9566,7 @@ Mods: {
 					4 summon tag damage
 					Grants Swiftness on hit
 					Press the Weapon Action Key to sling a yo-yo; pressing the key again launches you towards the yo-yo while empowering the next attack
-					Right click to summon a bear for 8 seconds (30 second cooldown)
+					Right click to summon a bear for 8 seconds (15 second cooldown)
 					During this time, the bear follows up attacks on hit
 					''' */
 			}
@@ -9312,7 +9628,7 @@ Mods: {
 					Appuyez sur la touche d'action de l'arme pour rappeler tous les [c/B6E3F5:Bit Staves] afin de former un bouclier défensif pendant 3 secondes (temps de recharge de 20 secondes).
 					Pendant ce temps, le bouclier suivra votre curseur et détruira tous les projectiles hostiles au contact
 					De plus, lorsque le bouclier est actif, l'effet de [c/3899E1:Réseau défensif aérien] est amplifié de 50 %.
-					Faites un clic droit pour rappeler tous les [c/B6E3F5:Bit Staves], transformant l'arme après un court délai (30 secondes de recharge)
+					Faites un clic droit pour rappeler tous les [c/B6E3F5:Bit Staves], transformant l'arme après un court délai (15 secondes de recharge)
 					Après transformation, libérez un faisceau extrêmement puissant qui ignore les collisions et frappe plusieurs fois.
 					Un seul effet utilisant les [c/B6E3F5:Bit Staves] peut être actif à la fois.
 					'''
@@ -9321,7 +9637,7 @@ Mods: {
 					Gain defense based on current Mana; summons drones when held
 					Attacks fire piercing lasers and mark targets for follow-up attacks
 					Press the Weapon Action Key to transform drones into a shield, destroying hostile projectiles (20 second cooldown)
-					Right click to transform weapon with drones, then unleash a powerful beam (30 second cooldown)
+					Right click to transform weapon with drones, then unleash a powerful beam (15 second cooldown)
 					''' */
 			}
 
@@ -9387,7 +9703,7 @@ Mods: {
 					À certains seuils de [c/D81919:Rebellion], manifestez des parties de [c/EC2B65:Crimson Armor], gagnant 5 de défense par armure.
 					Une fois que [c/D81919:Rebellion] est au maximum et que toutes les parties de [c/EC2B65:Crimson Armor] sont équipées, augmentez encore la défense et accédez à [c/8D0404:Clarent Blood Arthur]
 					De plus, bénéficiez d'une 3ème attaque combo et les ennemis qui frappent éclatent désormais en éclairs rouges (la 3ème frappe combo renforce la foudre).
-					Faites un clic droit pour libérer [c/8D0404:Clarent Blood Arthur], infligeant 200 % de dégâts dans une puissante rafale vers votre curseur après un délai (1 minute de recharge)
+					Faites un clic droit pour libérer [c/8D0404:Clarent Blood Arthur], infligeant 200 % de dégâts dans une puissante rafale vers votre curseur après un délai (30 secondes de recharge)
 					De plus, cette attaque est un coup critique garanti contre les boss.
 					'''
 				/* ShortTooltip:
@@ -9471,7 +9787,7 @@ Mods: {
 				Tooltip:
 					'''
 					[c/F592BF:Cette arme n'est pas affectée par la pénalité de type de dommage aspect]
-					L'utilisation de cette arme marque un emplacement en fonction de votre curseur (temps de recharge de 1 minute)
+					L'utilisation de cette arme marque un emplacement en fonction de votre curseur (temps de recharge de 30 secondes)
 					Pendant que le temps de recharge est actif, la défense et l'attaque sont réduites de 5 %
 					Après 3 secondes, un train orbital anéantira l'emplacement marqué, infligeant des dégâts critiques garantis à tous les ennemis pris entre deux feux.
 					Cette attaque ignore le terrain et détruit les projectiles avec lesquels elle entre en contact.
@@ -9482,7 +9798,7 @@ Mods: {
 				/* ShortTooltip:
 					'''
 					[c/F592BF:This weapon is unaffected by Aspected Damage Type penalty]
-					Mark a location (1 minute cooldown; while on cooldown, attack and defense are slightly reduced)
+					Mark a location (30 second cooldown; while on cooldown, attack and defense are slightly reduced)
 					After 3 seconds, a train will annihilate foes on the marked location, dealing partial bonus damage based on Stellar Nova damage
 					'Cookie powered'
 					''' */
@@ -9636,7 +9952,7 @@ Mods: {
 					Faites un clic droit pendant [c/FFD23B:Paradise Lost] pour déclencher [c/EA1212:Advent], infligeant 200 % de dégâts critiques garantis à tous les ennemis proches.
 					[c/EA1212:Advent] inflige des dégâts bonus en fonction du nombre d'[c/EC9797:Apostles] actifs (le bonus de dégâts est plafonné à 12 [c/EC9797:Apostles])
 					Appuyer sur la touche d'action de l'arme ou échanger des armes dans l'état [c/FFD23B:Paradise Lost] mettra fin à [c/FFD23B:Paradise Lost]
-					De plus, lorsque [c/FFD23B:Paradise Lost] se termine, vous contractez une vulnérabilité pendant 60 secondes, réduisant de moitié la défense ([c/FFD23B:Paradise Lost] ne peut pas être activé lorsque vous êtes vulnérable).
+					De plus, lorsque [c/FFD23B:Paradise Lost] se termine, vous contractez une vulnérabilité pendant 30 secondes, réduisant de moitié la défense ([c/FFD23B:Paradise Lost] ne peut pas être activé lorsque vous êtes vulnérable).
 					"Maintenant, levez-vous, mes serviteurs - Levez-vous et servez-moi"
 					'''
 				/* ShortTooltip:
@@ -9648,7 +9964,7 @@ Mods: {
 					All nearby foes deal less damage and baptised town NPCs are drastically empowered and moved to your position
 					Baptised players gain bonus damage but health regeneration is disabled
 					Right click while ascended to unleash a critical strike upon all nearby foes
-					Press the Weapon Action Key to end ascension; when ascension ends, defense is reduced for 60 seconds and ascension is blocked
+					Press the Weapon Action Key to end ascension; when ascension ends, defense is reduced for 30 seconds and ascension is blocked
 					'Now rise, my servants- Rise and serve me'
 					''' */
 			}
@@ -9790,7 +10106,7 @@ Mods: {
 					[c/F592BF:This weapon is unaffected by Aspected Damage Type penalty when aspected to Ranged or Melee damage]
 					The current [c/F592BF:Aspected Damage Type] influences this weapon's attacks (Can not be used if not Aspected to Ranged or Melee)
 					Critical strikes from this weapon inflict Shadowflame for 3 seconds
-					Right click to activate [c/AAD7EE:Spectral Illusion] for 12 seconds, activating a unique effect based on the current [c/F592BF:Aspected Damage Type] (60 second cooldown)
+					Right click to activate [c/AAD7EE:Spectral Illusion] for 12 seconds, activating a unique effect based on the current [c/F592BF:Aspected Damage Type] (30 second cooldown)
 					During [c/AAD7EE:Spectral Illusion], this weapon's damage type is changed to Chionic, inheriting bonuses from both Ranged and Melee damage at 120% efficiency
 					Additionally, striking foes inflicted with Shadowflame will enhance the debuff into [c/6A6EFF:Spiritflame], which inherits the remaining duration of [c/AAD7EE:Spectral Illusion]
 					[c/FFAB4D:Melee]: The weapon can be channeled, orbiting and striking nearby foes at close range for 300% damage (Range can be adjusted with mouse cursor)
@@ -9823,7 +10139,7 @@ Mods: {
 					After every 5 hits, the next attack summons a falling star to strike the foe, dealing bonus damage
 					When in combat, gain [c/FCD4FF:Benedictio] (Buff is lost for 10 seconds upon taking damage)
 					While under the effect of [c/FCD4FF:Benedictio], spatial bullets become guaranteed critical strikes
-					Right click to activate [c/FF65BB:Call of the Stars] for 8 seconds (3 minute cooldown)
+					Right click to activate [c/FF65BB:Call of the Stars] for 8 seconds (90 second cooldown)
 					During this time, attack speed is increased by 20%, critical strikes deal 30% increased damage, and attacks gain 20% Armor Penetration
 					Additionally, the next instance of damage is negated (Buff is lost upon triggering this effect)
 					Critical strikes with spatial bullets reduce the cooldown of [c/FF65BB:Call of the Stars] by 1 second on hit
@@ -9832,7 +10148,7 @@ Mods: {
 					'''
 					Attacks deal bouns damage based on target Max HP; after every 5 hits, a falling star strikes
 					While in combat, guarantee critical strikes (Effect is lost for 10 seconds when taking damage)
-					Right click to enter an empowered state for 8 seconds (3 minute cooldown)
+					Right click to enter an empowered state for 8 seconds (90 second cooldown)
 					While empowered, attacks are buffed; on taking damage, negate damage but lose empowered state
 					Critical strikes with this weapon reduce empowered state cooldown
 					''' */
@@ -10366,7 +10682,6 @@ Mods: {
 					Les souvenirs combinés des mondes vaincus par le Premier Starfarer
 					Peut être utilisé pour être emmené au [c/7FC1EF:Eternal Confluence]
 					Utilisez à nouveau au centre de [c/7FC1EF:Confluence éternelle] pour invoquer [c/F1AF42:Tsukiyomi, le premier Starfarer]
-					[c/7FC1EF:Invoquera Tsukiyomi normalement en multijoueur]
 					N'est pas consommé lors de l'utilisation
 					'...'               
 					                                   
@@ -10464,6 +10779,7 @@ Mods: {
 					La capacité de manier des armes umbrales ou astrales dépend du [c/F1AF42:Starfarer] choisi.
 					'''
 				DisplayName: Disque spatial
+				// GoldenRecord: The Golden Record
 			}
 
 			SpatialMemoriam: {
@@ -11617,6 +11933,11 @@ Mods: {
 				DisplayName: Chat chaotique
 			}
 
+			Pearto: {
+				Tooltip: Invoque un chanteur électronique
+				// DisplayName: Pearto
+			}
+
 			PetalsOfKur: {
 				Tooltip: Invoque la princesse de Kur
 				DisplayName: Pétales de Kur
@@ -11824,12 +12145,12 @@ Mods: {
 			}
 
 			SunsetStardustMusicBox: {
+				DisplayName: Boîte à musique (étoiles au-dessus de l'écran titre)
 				Tooltip:
 					'''
 					"Sunset, Stardust" - Étoiles au-dessus de l'OST
 					Original
 					'''
-				DisplayName: Boîte à musique (étoiles au-dessus de l'écran titre)
 			}
 
 			ToTheEdgeMusicBox: {
@@ -11863,13 +12184,13 @@ Mods: {
 			}
 
 			VoyageMusicBox: {
+				DisplayName: Boîte à musique (La mer d'étoiles)
 				Tooltip:
 					'''
 					'Un petit pas' - OST de FFXIV Endwalker
 					Composé par Masayoshi Soken
 					                                                                   
 					'''
-				DisplayName: Boîte à musique (La mer d'étoiles)
 			}
 
 			AlchemicPrism: {
@@ -13645,19 +13966,62 @@ Mods: {
 				TooltipAttached: Appuyez sur la touche Relique d'arme pour devenir invincible pendant 6 secondes, mais vous ne pouvez plus utiliser cette arme pendant que vous êtes invincible (temps de recharge de 2 minutes).
 			}
 
+			BeastsOfNoNationMusicBox: {
+				DisplayName: Boîte à musique Beasts of No Nation
+				Tooltip: Beasts of No Nation: Mat
+			}
+
+			BeastsOfNoNationAltMusicBox: {
+				DisplayName: Boîte à musique Beasts of No Nation (Alt.)
+				Tooltip: Beasts of No Nation (Alt.): Yuda Prasetia N
+			}
+
+			BeastsOfNoNationSideBMusicBox: {
+				DisplayName: Boîte à musique Beasts of No Nation Side B
+				Tooltip: Beasts of No Nation Side B: Yuda Prasetia N
+			}
+
+			TheWitchOfInkMusicBox: {
+				DisplayName: Boîte à musique (Penthesilea)
+				Tooltip: The Witch of Ink: Fred C
+			}
+
+			StarfarersMusicBox: {
+				DisplayName: Boîte à musique (Observatoire Hyperborée)
+				Tooltip: Starfarers: Steve Aiken
+			}
+
 			ChartTheCosmosMusicBox: {
 				DisplayName: Tableau La boîte à musique Cosmos
-				Tooltip: ""
+				Tooltip: EchoLane
 			}
 
 			EvenStarsMustFallMusicBox: {
 				DisplayName: Même les étoiles doivent tomber Boîte à musique
-				Tooltip: ""
+				Tooltip: EchoLane
+			}
+
+			EvenStarsMustFallRemixMusicBox: {
+				// DisplayName: Even Stars Must Fall - Archetype Apocalypse Arr. Music Box
+				/* Tooltip:
+					'''
+					'Even Stars Must Fall - Archetype Apocalypse Arr.' - Stars Above OST
+					EchoLane (Arr. Anton Kiptily)
+					''' */
+			}
+
+			StarThatWontLookBackMusicBox: {
+				// DisplayName: Star That Won't Look Back Music Box
+				/* Tooltip:
+					'''
+					'Star That Won't Look Back' - Stars Above OST
+					Schianovus, feat Kasane Teto SV
+					''' */
 			}
 
 			LegendsYetUnspunMusicBox: {
 				DisplayName: Boîte à musique Légendes encore non filées
-				Tooltip: ""
+				Tooltip: ShadyCicada
 			}
 
 			TsukiyomiBossRelicItem: {
@@ -13805,6 +14169,140 @@ Mods: {
 					Les attaques contre les ennemis avec tous leurs PV infligent 30 % de dégâts supplémentaires ; Si cette attaque est un coup critique, infligez à la place 50 % de dégâts supplémentaires.
 					'''
 				TooltipAttached: Les attaques contre les ennemis avec tous leurs PV infligent 30 % de dégâts supplémentaires ; Si cette attaque est un coup critique, infligez à la place 50 % de dégâts supplémentaires.
+			}
+
+			ScipionesPoint: {
+				// DisplayName: Scipiones Point
+				/* Tooltip:
+					'''
+					[c/D294FF:Weapon Memory]
+					When Imprinted into a weapon, gain the following effects:
+					Slightly increase attack speed
+					''' */
+				// TooltipAttached: Slightly increase attack speed
+			}
+
+			FirstAndFinalSpark: {
+				// DisplayName: First and Final Spark
+				/* Tooltip:
+					'''
+					[c/D294FF:Weapon Memory]
+					When Imprinted into a weapon, gain the following effects:
+					All attacks inflict On Fire for 2 seconds
+					''' */
+				// TooltipAttached: All attacks inflict On Fire for 2 seconds
+			}
+
+			RogueLastResort: {
+				// DisplayName: Rogue's Last Resort
+				/* Tooltip:
+					'''
+					[c/D294FF:Weapon Memory]
+					When Imprinted into a weapon, gain the following effects:
+					Press the Weapon Memory Key to consume 20% Max HP
+					The next hit of damage heals 100% damage dealt (12 second cooldown)
+					''' */
+				/* TooltipAttached:
+					'''
+					Press the Weapon Memory Key to consume 20% Max HP
+					The next hit of damage heals 100% damage dealt (12 second cooldown)
+					''' */
+			}
+
+			MoonblossomAstrolabe: {
+				// DisplayName: Moonblossom Astrolabe
+				/* Tooltip:
+					'''
+					[c/D294FF:Weapon Memory]
+					When Imprinted into a weapon, gain the following effects:
+					On hit, a falling star strikes the foe. (6 second cooldown)
+					''' */
+				// TooltipAttached: On hit, a falling star strikes the foe. (6 second cooldown)
+			}
+
+			TimestruckHeart: {
+				// DisplayName: Timestruck Heart
+				/* Tooltip:
+					'''
+					[c/D294FF:Weapon Memory]
+					When Imprinted into a weapon, gain the following effects:
+					Press the Weapon Memory Key to gain Timestruck Focus for 5 seconds, causing the next hit to deal 50% damage again (8 second cooldown)
+					''' */
+				// TooltipAttached: Press the Weapon Memory Key to gain Timestruck Focus for 5 seconds, causing the next hit to deal 50% damage again (8 second cooldown)
+			}
+
+			VoxelliteTemplate: {
+				// DisplayName: Voxellite Template
+				/* Tooltip:
+					'''
+					[c/D294FF:Weapon Memory]
+					When Imprinted into a weapon, gain the following effects:
+					Increases your max number of minions by 1 but reduces outgoing damage by 15%
+					Minion slot is lost when weapon is not held
+					''' */
+				/* TooltipAttached:
+					'''
+					Increases your max number of minions by 1 but reduces outgoing damage by 15%
+					Minion slot is lost when weapon is not held
+					''' */
+			}
+
+			EtherealJudgement: {
+				// DisplayName: Ethereal Judgement
+				/* Tooltip:
+					'''
+					[c/D294FF:Weapon Memory]
+					When Imprinted into a weapon, gain the following effects:
+					Critical strikes inflict Ichor for 3 seconds
+					''' */
+				// TooltipAttached: Critical strikes inflict Ichor for 3 seconds
+			}
+
+			SeveredRedThread: {
+				// DisplayName: Severed Red Thread
+				/* Tooltip:
+					'''
+					[c/D294FF:Weapon Memory]
+					When Imprinted into a weapon, gain the following effects:
+					Increases damage by 50% but reduces Max HP by 1 per hit until death (Does not trigger below 50 Max HP)
+					'Erasing Me, Erasing You'
+					''' */
+				// TooltipAttached: Increases damage by 50% but reduces Max HP by 1 per hit until death (Does not trigger below 50 Max HP)
+			}
+
+			XenoniteFigurine: {
+				// DisplayName: Xenonite Figurine
+				/* Tooltip:
+					'''
+					[c/D294FF:Weapon Memory]
+					When Imprinted into a weapon, gain the following effects:
+					Critical strikes grant 1 Stellar Nova Energy if Stellar Nova is 80% charged
+					'Amaze Amaze Amaze'
+					''' */
+				// TooltipAttached: Critical strikes grant 1 Stellar Nova Energy if Stellar Nova is 80% charged
+			}
+
+			NomaiRelic: {
+				// DisplayName: Nomai Relic
+				/* Tooltip:
+					'''
+					[c/D294FF:Weapon Memory]
+					When Imprinted into a weapon, gain the following effects:
+					If HP is below 100, restore 1 HP on hit
+					'This song is new to me...'
+					''' */
+				// TooltipAttached: If HP is below 100, restore 1 HP on hit
+			}
+
+			TriluneSilver: {
+				// DisplayName: Trilune Silver
+				/* Tooltip:
+					'''
+					[c/D294FF:Weapon Memory]
+					When Imprinted into a weapon, gain the following effects:
+					Weapon mana cost is negated.
+					''' */
+				// TooltipAttached: Weapon mana cost is negated.
 			}
 
 			AsphodeneTrophyItem: {
@@ -14106,8 +14604,12 @@ Mods: {
 			}
 
 			NeonVeilMusicBox: {
-				// DisplayName: Neon Veil Music Box
-				// Tooltip: ""
+				// DisplayName: Analog Memory Music Box
+				/* Tooltip:
+					'''
+					'Analog Memory' - Stars Above OST
+					Yuda Prasetia N
+					''' */
 			}
 
 			ElectrumScissors: {
@@ -14389,9 +14891,34 @@ Mods: {
 				// Tooltip: ""
 			}
 
-			GoddessOfMemorySubworldTestItem: {
-				// DisplayName: Goddess of Memory Subworld Test Item
-				// Tooltip: "[c/F1AF42:Debug item]"
+			OneTrueMemory: {
+				// DisplayName: One True Memory
+				// Tooltip: Is not consumed upon use
+			}
+
+			DummyBossSpawner: {
+				// DisplayName: Dummy Boss Spawner
+				// Tooltip: ""
+			}
+
+			DummyEnemySpawner: {
+				// DisplayName: Dummy Enemy Spawner
+				// Tooltip: ""
+			}
+
+			GoldenFlowerJar: {
+				// DisplayName: Golden Flower Jar
+				/* Tooltip:
+					'''
+					Summons a flower man
+					Plays unique sounds on cast of Stellar Nova
+					'Jarona!'
+					''' */
+			}
+
+			SheathedBlueDagger: {
+				// DisplayName: Sheathed Blue Dagger
+				// Tooltip: Summons a sable assassin
 			}
 		}
 
@@ -14468,12 +14995,14 @@ Mods: {
 			BladeArtDragon.DisplayName: La lame de sang
 			BloodArtPrep.DisplayName: Lame de sang
 			BloodSlash1.DisplayName: Coup de sang1
+			BloodBladeSlashEffect.DisplayName: La lame de sang
 			BloodSlash2.DisplayName: La lame de sang
 			BoilingBurstExplosion.DisplayName: Désir brûlant
 			BoilingBurstPrep1.DisplayName: Désir brûlant
 			BoilingBurstPrep2.DisplayName: Désir brûlant
 			BurningDesireHeld.DisplayName: Désir brûlant
 			BurningDesireSlash1.DisplayName: Désir brûlant
+			BurningDesireSlashEffect.DisplayName: Désir brûlant
 			BurningDesireSlash2.DisplayName: Désir brûlant
 			BurningDesireStab.DisplayName: Désir brûlant
 			BloodstainedCrescent.DisplayName: Croissant taché de sang
@@ -14611,6 +15140,7 @@ Mods: {
 			Melusine.DisplayName: Albion Cœur Creux
 			MelusineBeam.DisplayName: Albion Cœur Creux
 			MementoMuseProjectile.DisplayName: Muse du souvenir
+			MementoMuseSlashEffect.DisplayName: Muse du souvenir
 			mementoSwing.DisplayName: Muse du souvenir
 			MercySlash.DisplayName: Miséricorde
 			MercySlash2.DisplayName: Miséricorde
@@ -14648,6 +15178,7 @@ Mods: {
 			NalhaunSwing.DisplayName: Balançoire Nalhaun
 			NalhaunSwing2.DisplayName: Nalhaun Swing2
 			BigShot.DisplayName: Néo Dealmaker
+			NeoDealmakerGun.DisplayName: Neo Dealmaker
 			SmallShot.DisplayName: Néo Dealmaker
 			NotRadRound.DisplayName: Pistolet à rayons
 			Gateway.DisplayName: passerelle
@@ -14699,6 +15230,7 @@ Mods: {
 			PyraPet.DisplayName: Pyra
 			SanaPet.DisplayName: Astrofille
 			SuiseiPet.DisplayName: Suisei
+			// TetoPet.DisplayName: Teto
 			UmbreonPet.DisplayName: Ombreon
 			VitchPet.DisplayName: Renarde Renarde
 			WarriorPet.DisplayName: Remise guerrier de la lumière
@@ -14725,6 +15257,7 @@ Mods: {
 			radiateDamage.DisplayName: Rayonner
 			radiateOrder.DisplayName: Rayonner
 			RadRound.DisplayName: Pistolet à rayons
+			RadGunHeld.DisplayName: Pistolet à rayons
 			RedMageFocus.DisplayName: Foyers du Mage Rouge
 			RedMageRapier.DisplayName: Rapière du Mage Rouge
 			RedMageRapierFast.DisplayName: Rapière du Mage Rouge
@@ -14770,6 +15303,7 @@ Mods: {
 			SakuraSlashCooling1.DisplayName: La vengeance de Sakura
 			SakuraSlashCooling2.DisplayName: La vengeance de Sakura
 			SakuraSlashEarth1.DisplayName: La vengeance de Sakura
+			SakuraVengeanceSlashEffect.DisplayName: La vengeance de Sakura
 			SakuraSlashEarth2.DisplayName: La vengeance de Sakura
 			SakuraSlashHeaven1.DisplayName: La vengeance de Sakura
 			SakuraSlashHeaven2.DisplayName: La vengeance de Sakura
@@ -14811,6 +15345,7 @@ Mods: {
 			YellowStarBit.DisplayName: Baguette lumineuse
 			StarfarerFollowUp.DisplayName: Aprismisme
 			Starshield.DisplayName: Bouclier stellaire
+			// SuperimpositionWisp.DisplayName: Superimposition
 			SteelTempestSwing.DisplayName: Inoubliable
 			SteelTempestSwing2.DisplayName: Inoubliable
 			SteelTempestSwing3.DisplayName: Inoubliable
@@ -14878,6 +15413,7 @@ Mods: {
 			Titanomachy2.DisplayName: Titanomachie
 			TitanomachyDamage.DisplayName: Titanomachie
 			TruesilverSlash.DisplayName: Taillade de vrai-argent
+			KarlanTruesilverSlashEffect.DisplayName: Karlan Vraiargent
 			AsphodeneBurstC.DisplayName: Asphodène
 			BulletWormhole.DisplayName: Trou de ver
 			BulletWormhole2.DisplayName: Trou de ver
@@ -14925,6 +15461,7 @@ Mods: {
 			SpectralArsenalProjectile3.DisplayName: Démon Vermillon
 			VermillionBlades.DisplayName: Démon Vermillon
 			VermillionSlash1.DisplayName: Démon Vermillon
+			VermillionDaemonSlashEffect.DisplayName: Démon vermillon
 			VermillionSlash2.DisplayName: Démon Vermillon
 			VermillionSlash3.DisplayName: Démon Vermillon
 			WarpStrike.DisplayName: Démon Vermillon
@@ -14943,12 +15480,14 @@ Mods: {
 			WarriorVFX.DisplayName: Aura du guerrier de la lumière
 			WarriorVFX2.DisplayName: Aura du guerrier de la lumière
 			WhisperRound.DisplayName: ChuchotementRonde
+			VoiceOfTheFallenGun.DisplayName: La voix des morts
 			YellowSplatter.DisplayName: Éclaboussures jaunes
 			YellowSplatterDamage.DisplayName: Dégâts des éclaboussures jaunes
 			YoumuCleave.DisplayName: Konpaku Katana
 			YoumuRound.DisplayName: Konpaku Katana
 			YoumuSpin.DisplayName: Konpaku Katana
 			YoumuSpirit.DisplayName: Esprit Youmu
+			YoumuSword.DisplayName: Konpaku Katana
 			yunlaiSwing.DisplayName: Stylet Yunlai
 			AdornmentMinion.DisplayName: Parure du Dieu Chaotique
 			ChaosMagic.DisplayName: Parure du Dieu Chaotique
@@ -15177,6 +15716,7 @@ Mods: {
 			SwordstormFinish.DisplayName: Désir brûlant
 			EnhancedUmbraSwordShoot.DisplayName: Ombre
 			UmbraSlash1.DisplayName: Ombre
+			UmbraSlashEffect.DisplayName: Ombre
 			UmbraSlash2.DisplayName: Ombre
 			UmbraSlashSlow.DisplayName: Ombre
 			UmbraSwordShoot.DisplayName: Ombre
@@ -15498,6 +16038,7 @@ Mods: {
 			// GoddessOfMemorySpin.DisplayName: Goddess Of Memory Spin
 			// GoddessOfMemorySpinfade.DisplayName: Goddess Of Memory Spinfade
 			// BossConstellationAttackStar.DisplayName: Boss Constellation Attack Star
+			// BossChaoticConstellationAttackStar.DisplayName: Boss Constellation Attack Star
 			// BossConstellationTrailing.DisplayName: Boss Constellation Trailing
 			// BossCandleOfPromise.DisplayName: Boss Candle Of Promise
 			// BossCandleOfPromiseFlame.DisplayName: Boss Candle Of Promise Flame
@@ -15513,6 +16054,53 @@ Mods: {
 			// ThirteenthArcanaEvoker.DisplayName: Thirteenth Arcana Evoker
 			// ThirteenthArcanaThanatos.DisplayName: Thirteenth Arcana Thanatos
 			// GoddessOfMemoryBehindHeadEffect.DisplayName: Goddess Of Memory Behind Head Effect
+			// GoddessOfMemoryShot.DisplayName: Goddess Of Memory Shot
+			// GoddessOfMemoryFleshWall.DisplayName: Wall of Flesh
+			// GoddessOfMemorySkeletronBoss.DisplayName: Skeletron
+			// GoddessOfMemoryEyeBoss.DisplayName: Eye of Cthulhu
+			// GoddessOfMemoryDuke.DisplayName: Duke Fishron
+			// GoddessOfMemoryDukeBubbles.DisplayName: Duke Fishron
+			// GoddessOfMemoryGolemHead.DisplayName: Golem
+			// GoddessOfMemoryGolemEmitter.DisplayName: Golem
+			// GoddessOfMemoryGolemLaser.DisplayName: Golem
+			// GoddessOfMemoryPlantera.DisplayName: Plantera
+			// FirstAndFinalStarfarerPlantera.DisplayName: Plantera
+			// FirstAndFinalStarfarerSkeletron.DisplayName: Skeletron
+			// GoddessOfMemoryPlanteraProjectile.DisplayName: Plantera
+			// GoddessOfMemoryFallingStar.DisplayName: Stars Unto Rain
+			// VoidPortal.DisplayName: Hungering Void
+			// VoidPortalOscillation.DisplayName: Endless Lament
+			// EndlessLamentStar.DisplayName: Endless Lament
+			// CurseOfTheArdorEmitter.DisplayName: Curse of the Ardor
+			// GoddessOfMemoryIceLaser.DisplayName: Curse of the Ardor
+			// LyreOfNature.DisplayName: Lyre Of Nature
+			// LyreOfNatureSummon.DisplayName: Lyre Of Nature Summon
+			// PistolOfGravity.DisplayName: Pistol Of Gravity
+			// RailgunOfSymphonics.DisplayName: Railgun Of Symphonics
+			// RailgunOfSymphonicsAxe.DisplayName: Railgun Of Symphonics Axe
+			// ScytheOfCausality.DisplayName: Scythe Of Causality
+			// ScytheOfCausalityBigButterfly.DisplayName: Scythe Of Causality
+			// ScytheOfCausalityBigButterflyArena3.DisplayName: Scythe Of Causality
+			// ScytheOfCausalityTrio.DisplayName: Scythe of Causality
+			// ScytheOfCausalityButterfly.DisplayName: Scythe Of Causality Butterfly
+			// ScytheOfCausalityButterflyBig.DisplayName: Scythe Of Causality Butterfly Big
+			// SpearOfNavigationThrown.DisplayName: Spear of Navigation
+			// SpearOfNavigationVolley.DisplayName: Spear of Navigation
+			// TerminusAxiomLaserCannon.DisplayName: Terminus Axiom
+			// TerminusAxiomBeamLaserCannon.DisplayName: Terminus Axiom
+			// TerminusAxiomLaser.DisplayName: Terminus Axiom
+			// TerminusAxiomSlash.DisplayName: Terminus Axiom
+			// TomeOfStorms.DisplayName: Tome Of Storms
+			// TomeOfStormsCircle.DisplayName: Tome Of Storms Circle
+			// TomeOfStormsLightning.DisplayName: Tome Of Storms Lightning
+			// LamentCoffin.DisplayName: Lament Coffin
+			// LamentDullahan.DisplayName: Lament Dullahan
+			// LamentLightning.DisplayName: Lament Lightning
+			// LamentLightningEmitter.DisplayName: Lament Lightning
+			// LamentSword.DisplayName: Lament Sword
+			// FallingDiskStar.DisplayName: Falling Disk Star
+			// FloweryPet.DisplayName: Flowery
+			// RiceShowerPet.DisplayName: Rice Shower
 		}
 
 		Buffs: {
@@ -15887,6 +16475,11 @@ Mods: {
 				Description: Un dragonnet cramoisi s'occupe de vous
 			}
 
+			Daredevil: {
+				// DisplayName: Daredevil
+				// Description: A graze with death has granted you strength
+			}
+
 			DashInvincibility: {
 				DisplayName: Invincibilité du tiret
 				Description: Vous ne subirez pas de dégâts
@@ -16169,6 +16762,11 @@ Mods: {
 			Invincibility: {
 				DisplayName: Invincibilité
 				Description: Vous ne pouvez pas subir de dégâts
+			}
+
+			InvincibilityNoFlash: {
+				// DisplayName: Invincibility
+				// Description: You can not take incoming damage
 			}
 
 			Invisibility: {
@@ -16484,6 +17082,11 @@ Mods: {
 			SuiseiPetBuff: {
 				DisplayName: Diamant brut
 				Description: Ne pose pas de questions sur la hache
+			}
+
+			TetoPetBuff: {
+				DisplayName: Chanteur électronique
+				Description: Un chanteur électronique vous suit
 			}
 
 			PhymPetBuff: {
@@ -18184,6 +18787,31 @@ Mods: {
 				Description: ""
 			}
 
+			RogueLastResortBuff: {
+				// DisplayName: Rogue's Last Resort
+				// Description: The next hit of damage heals 100% damage dealt.
+			}
+
+			RogueLastResortCooldown: {
+				// DisplayName: "{$Mods.StarsAbove.Items.RogueLastResort.DisplayName} Cooldown"
+				// Description: ""
+			}
+
+			MoonblossomAstrolabeCooldown: {
+				// DisplayName: "{$Mods.StarsAbove.Items.MoonblossomAstrolabe.DisplayName} Cooldown"
+				// Description: ""
+			}
+
+			TimestruckHeartCooldown: {
+				// DisplayName: "{$Mods.StarsAbove.Items.TimestruckHeart.DisplayName} Cooldown"
+				// Description: ""
+			}
+
+			TimestruckFocus: {
+				// DisplayName: Timestruck Focus
+				// Description: The next hit of damage deals 50% damage again.
+			}
+
 			ArbiterSpecialCooldown: {
 				DisplayName: Temps de recharge spécial de l'arbitre
 				Description: ""
@@ -18476,7 +19104,32 @@ Mods: {
 
 			TheThirteenthArcana: {
 				// DisplayName: The Thirteenth Arcana
-				// Description: Mods.StarsAbove.Buffs.TheThirteenthArcana.Description
+				// Description: Wielding death itself; damage taken lowers the cooldown of this buff instead
+			}
+
+			Bereavement: {
+				// DisplayName: Bereavement
+				// Description: Gain 4% increased damage, 2 defense, and 10 Max HP per stack (Max 10.)
+			}
+
+			WildHunt: {
+				// DisplayName: Wild Hunt
+				// Description: Prevents HP from dropping below 1 and grants 10% increased damage.
+			}
+
+			LamentMournDespairCooldown: {
+				// DisplayName: Lament, Mourn, and Despair
+				// Description: Ability is on cooldown
+			}
+
+			FloweryPetBuff: {
+				// DisplayName: Flower Man
+				// Description: Sorry about the guy!
+			}
+
+			RiceShowerPetBuff: {
+				// DisplayName: Sable Assassin
+				// Description: Provides bad luck?
 			}
 		}
 
@@ -18500,6 +19153,7 @@ Mods: {
 			AmethystHeadpiercer: Fantassin d'une organisation paramilitaire de grande envergure, connue sous le nom d'Améthyste. Équipé d'une combinaison motorisée Vortexian équipée d'un jetpack pour faciliter les déplacements, même dans le vide de l'espace.
 			AmethystSwordsinner: Fantassin d'une organisation paramilitaire de grande envergure, connue sous le nom d'Améthyste. Vous utilisez une lame ultra-légère d’une efficacité féroce, spécifiquement pour contrer les attaques à distance.
 			Tsukiyomi2: ???
+			// GoddessOfMemory: ???
 			ThespianBoss: Un alchimiste légendaire mort depuis longtemps réanimé par un terrifiant agent du chaos. Pour quelqu'un d'aussi loin que lui, vous devez agir comme il l'exige, de peur de connaître votre fin prématurée...
 			StarfarerBoss: Oui, c'est nous.
 			// LogicBombEnemy: The payload of a Logic Virus, this bundle of energy tries to dive bomb living creatures to hopefully transform them into more Logic Viruses. However, this works only on robots, so it'll just feel like a ton of hot plasma smacking you in the face, which could be considered worse.
@@ -18779,14 +19433,29 @@ Mods: {
 					// Tooltip: ""
 				}
 
-				DisableBossVoiceLines: {
-					// Label: Disable Boss Voice Lines
-					// Tooltip: Disables the legacy boss voice lines.
+				OriginalBossVoices: {
+					// Label: Original Boss Voices
+					// Tooltip: Enables certain bosses to play voice lines during their fight.
+				}
+
+				LegacyWarriorOfLight: {
+					// Label: Legacy Warrior of Light
+					// Tooltip: Enables the boss voice and music for The Warrior of Light and Everlasting Light, which is not original to the mod.
 				}
 			}
 
 			StarsAboveServersideConfig: {
 				DisplayName: Configuration de Star Above (Côté-serveur)
+
+				StarstruckMode: {
+					// Label: Starstruck Mode
+					// Tooltip: Equipping a Stellar Nova causes you to deal less damage to vanilla and modded bosses (excluding Stars Above bosses) for balancing.
+				}
+
+				UseLegacyStellarArrayEnergy: {
+					// Label: Use Legacy Stellar Array Energy
+					// Tooltip: The Stellar Array starts with 5 Energy instead of 0. Equipping curses do not raise the Energy cap.
+				}
 
 				DisableTypePenalty: {
 					Label: Désactiver la pénalité de dégâts pour la modification des dégâts aspectés
@@ -18835,7 +19504,7 @@ Mods: {
 
 				MultiplayerFallbackSubworlds: {
 					// Label: Multiplayer-Fallback Cosmic Voyages
-					// Tooltip: When enabled, attempting Cosmic Voyages will spawn loot items on a timer. When disabled, allows for players in Multiplayer to undertake Cosmic Voyages. Use at your own risk and/or with the unoffical patch.
+					// Tooltip: When enabled, attempting Cosmic Voyages will spawn loot items on a timer. When disabled, allows for players in Multiplayer to undertake Cosmic Voyages.
 				}
 			}
 

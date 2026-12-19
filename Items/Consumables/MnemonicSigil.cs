@@ -1,8 +1,6 @@
 
-using StarsAbove.Buffs;
 using StarsAbove.NPCs.Tsukiyomi;
 using StarsAbove.Subworlds;
-using StarsAbove.Systems;
 using SubworldLibrary;
 using Terraria;
 using Terraria.ID;
@@ -16,6 +14,8 @@ namespace StarsAbove.Items.Consumables
 
     public class MnemonicSigil : ModItem
 	{
+		internal const byte TravelPacketId = 7;
+
 		public override void SetStaticDefaults()
 		{
 			Terraria.GameContent.Creative.CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 1;
@@ -45,48 +45,23 @@ namespace StarsAbove.Items.Consumables
 			Item.consumable = false;
 		}
 
-		int availableWeapons = 0;
-		int weapon;
-
 		// We use the CanUseItem hook to prevent a player from using this item while the boss is present in the world.
-
-		public override void HoldItem(Player player)
-		{
-
-		}
-
 		public override bool CanUseItem(Player player)
 		{
-			var modPlayer = Main.LocalPlayer.GetModPlayer<StarsAbovePlayer>();
-			//return !NPC.AnyNPCs(NPCType<NPCs.Tsukiyomi>());
-			
-			return (!NPC.AnyNPCs(NPCType<TsukiyomiBoss>()));
+			return !NPC.AnyNPCs(NPCType<TsukiyomiBoss>());
 		}
 
 		public override bool? UseItem(Player player)
 		{
-			var modPlayer = Main.LocalPlayer.GetModPlayer<StarsAbovePlayer>();
-			
-			int type = ModContent.NPCType<TsukiyomiBoss>();
-
-			if (Main.netMode == NetmodeID.MultiplayerClient)
+			if (player.whoAmI != Main.myPlayer)
 			{
-				NetMessage.SendData(MessageID.SpawnBossUseLicenseStartEvent, number: player.whoAmI, number2: type);
-				return false;
+				return true;
 			}
-			else
-            {
-				
 
-			}
-			//var tilePos = player.Bottom.ToTileCoordinates16();
-			//Tile tile = Framing.GetTileSafely(tilePos.X, tilePos.Y);
-			//tile.TileType == TileID.AmethystGemspark &&
 			if (SubworldSystem.IsActive<EternalConfluence>())
 			{
-
+				int type = NPCType<TsukiyomiBoss>();
 				if (Main.netMode != NetmodeID.Server) { Main.NewText(Language.GetTextValue("The expanse around you begins to contract..."), 210, 100, 175); }
-				//if (Main.netMode != NetmodeID.Server) { Main.NewText(Language.GetTextValue("Tsukiyomi appears before you!"), 200, 150, 125); }
 				if (Main.netMode != NetmodeID.MultiplayerClient)
 				{
 					// If the player is not in multiplayer, spawn directly
@@ -95,33 +70,19 @@ namespace StarsAbove.Items.Consumables
 				else
 				{
 					// If the player is in multiplayer, request a spawn
-
 					NetMessage.SendData(MessageID.SpawnBossUseLicenseStartEvent, number: player.whoAmI, number2: type);
 				}
 			}
+			else if (Main.netMode == NetmodeID.MultiplayerClient)
+			{
+				ModPacket packet = Mod.GetPacket();
+				packet.Write(TravelPacketId);
+				packet.Send();
+			}
 			else
 			{
-				SubworldSystem.Enter("StarsAbove/EternalConfluence");
+				SubworldSystem.Enter<EternalConfluence>();
 			}
-
-			/*if(!SubworldSystem.IsActive<EternalConfluence>())
-            {
-				if (Main.netMode == NetmodeID.MultiplayerClient)
-				{
-					NetMessage.SendData(MessageID.SpawnBoss, number: player.whoAmI, number2: type);
-				}
-				else
-				{
-					NPC.SpawnOnPlayer(player.whoAmI, type);
-
-				}
-			}
-			
-			*/
-
-
-
-
 
 			return true;
 		}

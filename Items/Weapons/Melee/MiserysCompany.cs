@@ -29,7 +29,7 @@ namespace StarsAbove.Items.Weapons.Melee
 
 		public override void SetDefaults()
 		{
-			Item.damage = 25;          
+			Item.damage = 51;
 			Item.DamageType = DamageClass.Melee;          
 			Item.width = 108;          
 			Item.height = 118;         

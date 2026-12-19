@@ -8,6 +8,7 @@ using Terraria.Localization;
 
 namespace StarsAbove.Tiles
 {
+    [Autoload(false)]
     internal class UnmatchingPiecesMusicBox : ModTile
 	{
 		public override void SetStaticDefaults()

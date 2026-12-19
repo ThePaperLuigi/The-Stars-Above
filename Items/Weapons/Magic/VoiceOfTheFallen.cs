@@ -26,7 +26,7 @@ namespace StarsAbove.Items.Weapons.Magic
 		}
 
 		public override void SetDefaults() {
-			Item.damage = 110;
+			Item.damage = 205;
             Item.DamageType = ModContent.GetInstance<Systems.MysticDamageClass>();
             Item.width = 100;
 			Item.height = 40;
@@ -37,6 +37,7 @@ namespace StarsAbove.Items.Weapons.Magic
 			Item.knockBack = 4;
 			Item.rare = ItemRarityID.Yellow;
 			Item.autoReuse = true;
+			Item.noUseGraphic = true;
 			Item.shoot = ProjectileType<WhisperRound>();
 			Item.shootSpeed = 86f;
 			Item.crit = 1;
@@ -70,6 +71,7 @@ namespace StarsAbove.Items.Weapons.Magic
 		// Uzi/Molten Fury style: Replace normal Bullets with Highvelocity
 		public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
 		{
+			Projectile.NewProjectile(source, position.X, position.Y, 0, 0, ProjectileType<VoiceOfTheFallenGun>(), 0, knockback, player.whoAmI, 0f, velocity.X, velocity.Y);
 			Vector2 shotKnockback = Vector2.Normalize(new Vector2(velocity.X, velocity.Y)) * 3f * -1f;
 			player.velocity += shotKnockback;
 			player.GetModPlayer<WeaponPlayer>().whisperShotCount++;

@@ -115,7 +115,9 @@ namespace StarsAbove.NPCs.WarriorOfLight
 			//NPC.DeathSound = SoundID.NPCDeath52;
 
 
-			Music = MusicLoader.GetMusicSlot(Mod, "Sounds/Music/Boss/WarriorOfLight/FleetingMoment");
+			Music = ModContent.GetInstance<StarsAboveConfigClient>().LegacyWarriorOfLight
+				? MusicLoader.GetMusicSlot(Mod, "Sounds/Music/Boss/WarriorOfLight/FleetingMoment")
+				: MusicLoader.GetMusicSlot(Mod, "Sounds/Music/Boss/Starfarers/LegendsYetUnspun");
 			SpawnModBiomes = new int[1] { ModContent.GetInstance<Biomes.SeaOfStarsBiome>().Type };
 			NPC.netAlways = true;
 		}
@@ -215,7 +217,7 @@ namespace StarsAbove.NPCs.WarriorOfLight
 		{
 			if (NPC.ai[0] != (float)ActionState.Dying) //If the boss is defeated, but the death animation hasn't played yet, play the death animation.
 			{
-				SoundEngine.PlaySound(StarsAboveAudio.WarriorOfLight_WarriorOfLightDeathQuote, NPC.Center);
+				WarriorOfLightBoss.PlayVoice(StarsAboveAudio.WarriorOfLight_WarriorOfLightDeathQuote, NPC.Center);
 
 				NPC.ai[0] = (float)ActionState.Dying; //Flag boss as "dying"
 				NPC.damage = 0; //Disable contact damage
@@ -245,6 +247,9 @@ namespace StarsAbove.NPCs.WarriorOfLight
 
                 return;
             }
+			Music = ModContent.GetInstance<StarsAboveConfigClient>().LegacyWarriorOfLight
+				? MusicLoader.GetMusicSlot(Mod, "Sounds/Music/Boss/WarriorOfLight/FleetingMoment")
+				: MusicLoader.GetMusicSlot(Mod, "Sounds/Music/Boss/Starfarers/LegendsYetUnspun");
             switch (AI_State)
             {
                 case (float)ActionState.Spawning:
@@ -851,7 +856,7 @@ namespace StarsAbove.NPCs.WarriorOfLight
 					Dust.NewDust(NPC.Center, 0, 0, DustID.FireworkFountain_Yellow, 0f + Main.rand.Next(-45, 45), 0f + Main.rand.Next(-45, 45), 150, default(Color), 1.5f);
 				}
 
-				SoundEngine.PlaySound(StarsAboveAudio.WarriorOfLight_WarriorOfLightDefeated, NPC.Center);
+				WarriorOfLightBoss.PlayVoice(StarsAboveAudio.WarriorOfLight_WarriorOfLightDefeated, NPC.Center);
 				float dustAmount = 40f;
 				Vector2 adjustedCenter = new Vector2(NPC.Center.X, NPC.Center.Y);
 

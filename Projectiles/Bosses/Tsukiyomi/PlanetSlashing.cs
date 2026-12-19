@@ -1,5 +1,6 @@
 using Microsoft.Xna.Framework;
 using Terraria;
+using Terraria.ID;
 using Terraria.ModLoader;
 using static Terraria.ModLoader.ModContent;
 
@@ -65,11 +66,14 @@ namespace StarsAbove.Projectiles.Bosses.Tsukiyomi
                 Projectile.frameCounter = 0;
                 if (Projectile.frame < 9)
                 {
-                    for (int i = 0; i < 3; i++)
+                    if (Main.netMode != NetmodeID.MultiplayerClient)
                     {
-                        // Random upward vector.
-                        Vector2 vel = new Vector2(Projectile.Center.X + Main.rand.Next(-24, 24), Projectile.Center.Y + Main.rand.Next(-24, 24));
-                        Projectile.NewProjectile(Projectile.GetSource_FromThis(), vel, Vector2.Zero, ProjectileType<TsukiyomiSlash>(), 0, Projectile.knockBack, Projectile.owner, 0, 1);
+                        for (int i = 0; i < 3; i++)
+                        {
+                            // Random upward vector.
+                            Vector2 vel = new Vector2(Projectile.Center.X + Main.rand.Next(-24, 24), Projectile.Center.Y + Main.rand.Next(-24, 24));
+                            Projectile.NewProjectile(Projectile.GetSource_FromThis(), vel, Vector2.Zero, ProjectileType<TsukiyomiSlash>(), 0, Projectile.knockBack, Projectile.owner, 0, 1);
+                        }
                     }
                     //Main.PlaySound(SoundLoader.customSoundType, (int)projectile.Center.X, (int)projectile.Center.Y, mod.GetSoundSlot(Terraria.ModLoader.SoundType.Custom, "Sounds/Custom/electroSmack"));
                     Projectile.frame++;

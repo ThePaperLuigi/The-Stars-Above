@@ -32,20 +32,13 @@ namespace StarsAbove.Projectiles.Bosses.GoddessOfMemory
                 return;
             }
 
-            if (Projectile.ai[2] <= 0f || Main.netMode == NetmodeID.MultiplayerClient)
+            if (Main.netMode == NetmodeID.MultiplayerClient)
             {
                 return;
             }
 
-            int bossIndex = (int)Projectile.ai[2] - 1;
-            if (bossIndex < 0 || bossIndex >= Main.maxNPCs)
-            {
-                Projectile.Kill();
-                return;
-            }
-
-            NPC boss = Main.npc[bossIndex];
-            if (!boss.active || boss.ModNPC is not GoddessOfMemoryBoss || boss.ai[0] == (float)ActionState.Dying)
+            int bossIndex = NPC.FindFirstNPC(ModContent.NPCType<GoddessOfMemoryBoss>());
+            if (bossIndex < 0 || bossIndex >= Main.maxNPCs || Main.npc[bossIndex].ai[0] == (float)ActionState.Dying)
             {
                 Projectile.Kill();
             }
@@ -86,9 +79,9 @@ namespace StarsAbove.Projectiles.Bosses.GoddessOfMemory
 
         public override bool PreDraw(ref Color lightColor)
         {
-            Texture2D texture = TextureAssets.Projectile[Type].Value;
-            float age = Projectile.localAI[0];
-            float progress = Utils.Remap(age, 0f, 72f, 0f, 1f);
+            Texture2D texture = TextureAssets.Projectile[Projectile.type].Value;
+            float time = Projectile.localAI[0];
+            float progress = Utils.Remap(time, 0f, 72f, 0f, 1f);
             if (progress >= 1f)
             {
                 return false;
@@ -124,9 +117,9 @@ namespace StarsAbove.Projectiles.Bosses.GoddessOfMemory
                 color = Color.Lerp(smokeColor, Color.Transparent, Utils.GetLerpValue(0.85f, 1f, progress, true));
             }
 
-            float step = age > 50f ? 0.175f : 0.2f;
-            float opacity = Utils.Remap(age, 60f, 72f, 1f, 0f);
-            float trailLength = Math.Min(age, 20f);
+            float step = time > 50f ? 0.175f : 0.2f;
+            float opacity = Utils.Remap(time, 60f, 72f, 1f, 0f);
+            float trailLength = Math.Min(time, 20f);
             float scale = Utils.Remap(progress, 0.2f, 0.5f, 0.25f, 1f);
             Rectangle frame = texture.Frame(1, 7, 0, 3);
             Vector2 origin = frame.Size() / 2f;

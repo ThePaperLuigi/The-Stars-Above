@@ -46,7 +46,7 @@ namespace StarsAbove.Projectiles.Magic.RadGun
             else
             {
                 Collision.HitTiles(Projectile.position + Projectile.velocity, Projectile.velocity, Projectile.width, Projectile.height);
-                SoundEngine.PlaySound(SoundID.Item10, Projectile.position);
+                SoundEngine.PlaySound(SoundID.Item10 with { Volume = SoundID.Item10.Volume * 0.3f }, Projectile.position);
                 if (Projectile.velocity.X != oldVelocity.X)
                 {
                     Projectile.velocity.X = -oldVelocity.X;
@@ -83,7 +83,7 @@ namespace StarsAbove.Projectiles.Magic.RadGun
         {
             // This code and the similar code above in OnTileCollide spawn dust from the tiles collided with. SoundID.Item10 is the bounce sound you hear.
             Collision.HitTiles(Projectile.position + Projectile.velocity, Projectile.velocity, Projectile.width, Projectile.height);
-            SoundEngine.PlaySound(SoundID.Item10, Projectile.position);
+            SoundEngine.PlaySound(SoundID.Item10 with { Volume = SoundID.Item10.Volume * 0.3f }, Projectile.position);
         }
     }
 }

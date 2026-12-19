@@ -11,6 +11,7 @@ using Terraria.Localization;
 using StarsAbove.Systems.Items;
 using Terraria.ModLoader;
 using StarsAbove.Items.Memories;
+using StarsAbove.Items.Memories.SecondStellarMemories;
 using StarsAbove.Items.Memories.TarotCard;
 using System.Collections.Generic;
 using System;
@@ -294,9 +295,37 @@ namespace StarsAbove.UI.Cosmoturgy
                 if (_weaponSlot.Item.type == ModContent.ItemType<LegendaryShield>())
                 {
                     var shieldMemories = _weaponSlot.Item.GetGlobalItem<ItemMemorySystem>();
-                    bool absorbedMemory = AbsorbMemory(_affixSlot1.Item, shieldMemories);
-                    absorbedMemory |= AbsorbMemory(_affixSlot2.Item, shieldMemories);
-                    absorbedMemory |= AbsorbMemory(_affixSlot3.Item, shieldMemories);
+                    bool absorbedMemory = false;
+                    if (!_affixSlot1.Item.IsAir)
+                    {
+                        int memory = GetMemoryID(_affixSlot1.Item);
+                        if (memory != 0 && _affixSlot1.Item.GetGlobalItem<ItemMemorySystem>().isMemory)
+                        {
+                            shieldMemories.legendaryShieldMemories.Add(memory);
+                            _affixSlot1.Item.TurnToAir();
+                            absorbedMemory = true;
+                        }
+                    }
+                    if (!_affixSlot2.Item.IsAir)
+                    {
+                        int memory = GetMemoryID(_affixSlot2.Item);
+                        if (memory != 0 && _affixSlot2.Item.GetGlobalItem<ItemMemorySystem>().isMemory)
+                        {
+                            shieldMemories.legendaryShieldMemories.Add(memory);
+                            _affixSlot2.Item.TurnToAir();
+                            absorbedMemory = true;
+                        }
+                    }
+                    if (!_affixSlot3.Item.IsAir)
+                    {
+                        int memory = GetMemoryID(_affixSlot3.Item);
+                        if (memory != 0 && _affixSlot3.Item.GetGlobalItem<ItemMemorySystem>().isMemory)
+                        {
+                            shieldMemories.legendaryShieldMemories.Add(memory);
+                            _affixSlot3.Item.TurnToAir();
+                            absorbedMemory = true;
+                        }
+                    }
                     if (!absorbedMemory)
                     {
                         return;
@@ -338,23 +367,6 @@ namespace StarsAbove.UI.Cosmoturgy
                 
 			}
 		}
-        private bool AbsorbMemory(Item item, ItemMemorySystem shieldMemories)
-        {
-            if (item.IsAir)
-            {
-                return false;
-            }
-
-            int memory = GetMemoryID(item);
-            if (memory == 0 || !item.GetGlobalItem<ItemMemorySystem>().isMemory)
-            {
-                return false;
-            }
-
-            shieldMemories.legendaryShieldMemories.Add(memory);
-            item.TurnToAir();
-            return true;
-        }
 
 		private Dictionary<int, int> memoryIDs = new Dictionary<int, int>
 		{
@@ -401,6 +413,17 @@ namespace StarsAbove.UI.Cosmoturgy
             {ItemType<StrangeScrap>(), 41 },
             {ItemType<Aeonseal>(), 42 },
             {ItemType<GarridineGadget>(), 43 },
+            {ItemType<ScipionesPoint>(), 44 },
+            {ItemType<FirstAndFinalSpark>(), 45 },
+            {ItemType<RogueLastResort>(), 46 },
+            {ItemType<MoonblossomAstrolabe>(), 47 },
+            {ItemType<TimestruckHeart>(), 48 },
+            {ItemType<VoxelliteTemplate>(), 49 },
+            {ItemType<EtherealJudgement>(), 50 },
+            {ItemType<SeveredRedThread>(), 51 },
+            {ItemType<XenoniteFigurine>(), 52 },
+            {ItemType<NomaiRelic>(), 53 },
+            {ItemType<TriluneSilver>(), 54 },
 
             {ItemType<TarotCard>(), 100 },
 

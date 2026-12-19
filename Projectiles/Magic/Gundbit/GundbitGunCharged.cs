@@ -76,7 +76,8 @@ namespace StarsAbove.Projectiles.Magic.Gundbit
                     Main.dust[dustIndex].noGravity = true;
                 }
                 int index = Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center.X, Projectile.Center.Y, 0, 0, ProjectileType<GundbitLaser>(), Projectile.damage, 0f, projOwner.whoAmI);
-                projOwner.GetModPlayer<StarsAbovePlayer>().screenShakeTimerGlobal = -80;
+                StarsAbovePlayer modPlayer = projOwner.GetModPlayer<StarsAbovePlayer>();
+                modPlayer.screenShakeTimerGlobal = Math.Max(modPlayer.screenShakeTimerGlobal, -80);
                 SoundEngine.PlaySound(StarsAboveAudio.SFX_GundamLaser, Projectile.Center);
 
             }

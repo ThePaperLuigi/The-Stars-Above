@@ -47,7 +47,7 @@ namespace StarsAbove.Items.Weapons.Other
 			}
 			else
 			{
-				Item.damage = 277;
+				Item.damage = 410;
 
 			}
 			
@@ -98,7 +98,7 @@ namespace StarsAbove.Items.Weapons.Other
 					player.velocity = new Vector2(player.velocity.X, player.velocity.Y - 10);
 					player.AddBuff(BuffType<Invincibility>(), 120);
 					player.AddBuff(BuffID.Featherfall, 120);
-					player.AddBuff(BuffType<KarnaCooldown>(), 60 * 60);
+					player.AddBuff(BuffType<KarnaCooldown>(), 60 * 30);
 					player.AddBuff(BuffType<KarnaLaserBuff>(), 120);
 					player.GetModPlayer<WeaponPlayer>().karnaTarget = Main.MouseWorld;
 					SoundEngine.PlaySound(StarsAboveAudio.SFX_summoning, player.Center);

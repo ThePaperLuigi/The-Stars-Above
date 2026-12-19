@@ -1,8 +1,6 @@
 using Microsoft.Xna.Framework;
 using System;
-using System.IO;
 using Terraria;
-using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -13,16 +11,15 @@ namespace StarsAbove.Projectiles.Bosses.GoddessOfMemory
         public const int SpawnInterval = 6;
         public const int ActivationDelay = 30;
         public const int DisappearDelay = 12;
-        private const int TrailingFadeDelay = 30;
         internal const float ExplosionRadius = 120f;
 
-        private float initialRotation;
-        private bool connectionDrawn;
         private bool warningShown;
         private float DetonationDelay => Projectile.ai[1];
         private bool IsLastStar => Projectile.ai[2] == 1f;
-        private float DisappearTime => (IsLastStar ? DetonationDelay : SpawnInterval + TrailingFadeDelay) + DisappearDelay;
-        public Vector2? PreviousStarPosition;
+        private float DisappearTime => (IsLastStar ? DetonationDelay : SpawnInterval + 30) + DisappearDelay;
+
+        protected virtual float DetonationRadius => ExplosionRadius;
+        protected virtual float ExplosionRingSpeed => 5f;
 
         public override void SetDefaults()
         {
@@ -36,35 +33,6 @@ namespace StarsAbove.Projectiles.Bosses.GoddessOfMemory
             Projectile.tileCollide = false;
             Projectile.ignoreWater = true;
             Projectile.timeLeft = 2;
-            Projectile.netImportant = true;
-        }
-
-        public override void OnSpawn(IEntitySource source)
-        {
-            if (Main.netMode != NetmodeID.MultiplayerClient)
-            {
-                initialRotation = Main.rand.NextFloat(-MathHelper.Pi, MathHelper.Pi);
-            }
-
-            UpdateSpawnAnimation();
-        }
-
-        public override void SendExtraAI(BinaryWriter writer)
-        {
-            writer.Write(initialRotation);
-            writer.Write(PreviousStarPosition.HasValue);
-            if (PreviousStarPosition.HasValue)
-            {
-                writer.Write(PreviousStarPosition.Value.X);
-                writer.Write(PreviousStarPosition.Value.Y);
-            }
-        }
-
-        public override void ReceiveExtraAI(BinaryReader reader)
-        {
-            initialRotation = reader.ReadSingle();
-            PreviousStarPosition = reader.ReadBoolean() ? new Vector2(reader.ReadSingle(), reader.ReadSingle()) : null;
-            UpdateSpawnAnimation();
         }
 
         public override bool ShouldUpdatePosition()
@@ -85,20 +53,28 @@ namespace StarsAbove.Projectiles.Bosses.GoddessOfMemory
             }
 
             Vector2 closestPoint = targetHitbox.ClosestPointInRect(Projectile.Center);
-            return Vector2.DistanceSquared(Projectile.Center, closestPoint) <= ExplosionRadius * ExplosionRadius;
+            return Vector2.DistanceSquared(Projectile.Center, closestPoint) <= DetonationRadius * DetonationRadius;
         }
 
         public override void AI()
         {
             Projectile.timeLeft = 2;
             Projectile.ai[0]++;
-            UpdateSpawnAnimation();
+            if (Projectile.localAI[0] == 0f)
+            {
+                Projectile.localAI[0] = Main.rand.NextFloat(-MathHelper.Pi, MathHelper.Pi);
+            }
+
+            float progress = MathHelper.Clamp(Projectile.ai[0] / ActivationDelay, 0f, 1f);
+            float easedProgress = 1f - (1f - progress) * (1f - progress);
+            Projectile.scale = MathHelper.Lerp(1.4f, 1f, easedProgress);
+            Projectile.rotation = MathHelper.Lerp(Projectile.localAI[0], 0f, easedProgress);
 
             if (!Main.dedServ)
             {
-                if (!connectionDrawn && PreviousStarPosition.HasValue)
+                if (Projectile.velocity != Vector2.Zero)
                 {
-                    Vector2 previousPosition = PreviousStarPosition.Value;
+                    Vector2 previousPosition = Projectile.Center + Projectile.velocity;
                     int dustCount = Math.Max(1, (int)Math.Ceiling(Vector2.Distance(previousPosition, Projectile.Center) / 4f));
                     for (int i = 0; i <= dustCount; i++)
                     {
@@ -107,8 +83,6 @@ namespace StarsAbove.Projectiles.Bosses.GoddessOfMemory
                         dust.noGravity = true;
                         dust.noLight = false;
                     }
-
-                    connectionDrawn = true;
                 }
 
                 if (IsLastStar && Projectile.ai[0] < DetonationDelay && (!warningShown || (Projectile.ai[0] - 1f) % 10f == 0f))
@@ -116,7 +90,7 @@ namespace StarsAbove.Projectiles.Bosses.GoddessOfMemory
                     for (int i = 0; i < 96; i++)
                     {
                         Vector2 direction = (MathHelper.TwoPi * i / 96f).ToRotationVector2();
-                        Dust dust = Dust.NewDustPerfect(Projectile.Center + direction * ExplosionRadius, DustID.GemRuby, Vector2.Zero, 0, Color.White, 0.7f);
+                        Dust dust = Dust.NewDustPerfect(Projectile.Center + direction * DetonationRadius, DustID.GemRuby, Vector2.Zero, 0, Color.White, 0.7f);
                         dust.noGravity = true;
                         dust.noLight = false;
                     }
@@ -125,23 +99,19 @@ namespace StarsAbove.Projectiles.Bosses.GoddessOfMemory
                 }
             }
 
+            Projectile.velocity = Vector2.Zero;
             if (IsLastStar && Projectile.ai[0] == DetonationDelay && !Main.dedServ)
             {
+                float ringSpeed = ExplosionRingSpeed;
                 for (int i = 0; i < 48; i++)
                 {
                     Vector2 direction = (MathHelper.TwoPi * i / 48f).ToRotationVector2();
-                    Dust dust = Dust.NewDustPerfect(Projectile.Center + direction * ExplosionRadius, DustID.GemDiamond, direction * 5f, 0, Color.White, 1.5f);
+                    Dust dust = Dust.NewDustPerfect(Projectile.Center + direction * DetonationRadius, DustID.GemDiamond, direction * ringSpeed, 0, Color.White, 1.5f);
                     dust.noGravity = true;
                     dust.noLight = false;
                 }
 
-                for (int i = 0; i < 60; i++)
-                {
-                    Vector2 velocity = Main.rand.NextVector2CircularEdge(1f, 1f) * Main.rand.NextFloat(3f, 9f);
-                    Dust dust = Dust.NewDustPerfect(Projectile.Center, DustID.GemDiamond, velocity, 0, Color.White, 2f);
-                    dust.noGravity = true;
-                    dust.noLight = false;
-                }
+                SpawnExplosionEffects();
             }
 
             if (Projectile.ai[0] >= DisappearTime)
@@ -150,12 +120,15 @@ namespace StarsAbove.Projectiles.Bosses.GoddessOfMemory
             }
         }
 
-        private void UpdateSpawnAnimation()
+        protected virtual void SpawnExplosionEffects()
         {
-            float progress = MathHelper.Clamp(Projectile.ai[0] / ActivationDelay, 0f, 1f);
-            float easedProgress = 1f - (1f - progress) * (1f - progress);
-            Projectile.scale = MathHelper.Lerp(1.4f, 1f, easedProgress);
-            Projectile.rotation = MathHelper.Lerp(initialRotation, 0f, easedProgress);
+            for (int i = 0; i < 60; i++)
+            {
+                Vector2 velocity = Main.rand.NextVector2CircularEdge(1f, 1f) * Main.rand.NextFloat(3f, 9f);
+                Dust dust = Dust.NewDustPerfect(Projectile.Center, DustID.GemDiamond, velocity, 0, Color.White, 2f);
+                dust.noGravity = true;
+                dust.noLight = false;
+            }
         }
 
         public override Color? GetAlpha(Color lightColor)

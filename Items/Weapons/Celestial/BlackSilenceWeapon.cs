@@ -46,12 +46,12 @@ namespace StarsAbove.Items.Weapons.Celestial
 
         public override void SetDefaults()
         {
-            Item.damage = 100;           //The damage of your weapon
+            Item.damage = 375;           //The damage of your weapon
             Item.DamageType = ModContent.GetInstance<Systems.CelestialDamageClass>();          //Is your weapon a melee weapon?
             Item.width = 40;            //Weapon's texture's width
             Item.height = 40;           //Weapon's texture's height
-            Item.useTime = 25;          //The time span of using the weapon. Remember in terraria, 60 frames is a second.
-            Item.useAnimation = 25;         //The time span of the using animation of the weapon, suggest set it the same as useTime.
+            Item.useTime = 20;          //The time span of using the weapon. Remember in terraria, 60 frames is a second.
+            Item.useAnimation = 20;         //The time span of the using animation of the weapon, suggest set it the same as useTime.
             Item.useStyle = ItemUseStyleID.HiddenAnimation;          //The use style of weapon, 1 for swinging, 2 for drinking, 3 act like shortsword, 4 for use like life crystal, 5 for use staffs or guns
             Item.knockBack = 6;         //The force of knockback of the weapon. Maximum is 20
             Item.rare = ItemRarityID.Yellow;              //The rarity of the weapon, from -1 to 13
@@ -242,14 +242,14 @@ namespace StarsAbove.Items.Weapons.Celestial
 
                         if (currentAttack == 0)
                         {
-                            Projectile.NewProjectile(player.GetSource_ItemUse(player.HeldItem), player.Center.X, player.Center.Y, 0, 0, ProjectileType<DurandalSlash2>(), damage, knockback, player.whoAmI, 0f);
+                            Projectile.NewProjectile(player.GetSource_ItemUse(player.HeldItem), player.Center.X, player.Center.Y, 0, 0, ProjectileType<DurandalSlash2>(), damage, knockback, player.whoAmI, 0, 1, player.direction);
                             //Projectile.NewProjectile(player.GetSource_ItemUse(player.HeldItem), player.Center.X, player.Center.Y, 0, 0, ProjectileType<KazVFX2>(), 0, knockback, player.whoAmI, 0f);
                             SoundEngine.PlaySound(StarsAboveAudio.SFX_YunlaiSwing0, Main.LocalPlayer.Center);
                             currentAttack = 1; return false;
                         }
                         else
                         {
-                            Projectile.NewProjectile(player.GetSource_ItemUse(player.HeldItem), player.Center.X, player.Center.Y, 0, 0, ProjectileType<DurandalSlash1>(), damage, knockback, player.whoAmI, 0f);
+                            Projectile.NewProjectile(player.GetSource_ItemUse(player.HeldItem), player.Center.X, player.Center.Y, 0, 0, ProjectileType<DurandalSlash1>(), damage, knockback, player.whoAmI, 0, 0, player.direction);
                             //Projectile.NewProjectile(player.GetSource_ItemUse(player.HeldItem), player.Center.X, player.Center.Y, 0, 0, ProjectileType<KazVFX1>(), 0, knockback, player.whoAmI, 0f);
                             SoundEngine.PlaySound(StarsAboveAudio.SFX_YunlaiSwing1, Main.LocalPlayer.Center);
                             currentAttack = 0; return false;
@@ -261,14 +261,14 @@ namespace StarsAbove.Items.Weapons.Celestial
 
                         if (currentAttack == 0)
                         {
-                            Projectile.NewProjectile(player.GetSource_ItemUse(player.HeldItem), player.Center.X, player.Center.Y, 0, 0, ProjectileType<DurandalSlash1>(), damage, knockback, player.whoAmI, 0f);
+                            Projectile.NewProjectile(player.GetSource_ItemUse(player.HeldItem), player.Center.X, player.Center.Y, 0, 0, ProjectileType<DurandalSlash1>(), damage, knockback, player.whoAmI, 0, 1, player.direction);
                             //Projectile.NewProjectile(player.GetSource_ItemUse(player.HeldItem), player.Center.X, player.Center.Y, 0, 0, ProjectileType<KazVFX1>(), 0, knockback, player.whoAmI, 0f);
                             SoundEngine.PlaySound(StarsAboveAudio.SFX_YunlaiSwing0, Main.LocalPlayer.Center);
                             currentAttack = 1; return false;
                         }
                         else
                         {
-                            Projectile.NewProjectile(player.GetSource_ItemUse(player.HeldItem), player.Center.X, player.Center.Y, 0, 0, ProjectileType<DurandalSlash2>(), damage, knockback, player.whoAmI, 0f);
+                            Projectile.NewProjectile(player.GetSource_ItemUse(player.HeldItem), player.Center.X, player.Center.Y, 0, 0, ProjectileType<DurandalSlash2>(), damage, knockback, player.whoAmI, 0, 0, player.direction);
                             //Projectile.NewProjectile(player.GetSource_ItemUse(player.HeldItem), player.Center.X, player.Center.Y, 0, 0, ProjectileType<KazVFX2>(), 0, knockback, player.whoAmI, 0f);
 
                             SoundEngine.PlaySound(StarsAboveAudio.SFX_YunlaiSwing1, Main.LocalPlayer.Center);
@@ -353,17 +353,20 @@ namespace StarsAbove.Items.Weapons.Celestial
 
 
                         SoundEngine.PlaySound(StarsAboveAudio.SFX_BlackSilenceSwing, Main.LocalPlayer.Center);
-
-                        if (player.HasBuff(BuffType<ComboCooldown>()))
+                        if(!player.HasBuff(BuffType<FuriosoBuff>()))
                         {
-                            player.AddBuff(BuffType<BlackSilenceAttackCooldown>(), 120);
+                            if (player.HasBuff(BuffType<ComboCooldown>()))
+                            {
+                                player.AddBuff(BuffType<BlackSilenceAttackCooldown>(), 120);
 
+                            }
+                            else
+                            {
+                                player.AddBuff(BuffType<BlackSilenceAttackCooldown>(), 30);
+                                player.AddBuff(BuffType<ComboCooldown>(), 240);
+                            }
                         }
-                        else
-                        {
-                            player.AddBuff(BuffType<BlackSilenceAttackCooldown>(), 30);
-                            player.AddBuff(BuffType<ComboCooldown>(), 240);
-                        }
+                        
                         
                     }
 
@@ -463,7 +466,7 @@ namespace StarsAbove.Items.Weapons.Celestial
                 {//Gun
                     if (currentAttack == 0)
                     {
-                        Projectile.NewProjectile(player.GetSource_ItemUse(player.HeldItem), player.Center.X, player.Center.Y, 0, 0, ProjectileType<AtelierLogicGun1>(), 0, knockback, player.whoAmI, 0f);
+                        Projectile.NewProjectile(player.GetSource_ItemUse(player.HeldItem), player.Center.X, player.Center.Y, 0, 0, ProjectileType<AtelierLogicGun1>(), 0, knockback, player.whoAmI, 0f, velocity.X, velocity.Y);
 
                         SoundEngine.PlaySound(StarsAboveAudio.SFX_BlackSilencePistol, Main.LocalPlayer.Center);
                         Projectile.NewProjectile(source, position, velocity * 2, ProjectileType<BlackSilenceBullet>(), damage, knockback, player.whoAmI);
@@ -472,7 +475,7 @@ namespace StarsAbove.Items.Weapons.Celestial
                     }
                     if (currentAttack == 1)
                     {
-                        Projectile.NewProjectile(player.GetSource_ItemUse(player.HeldItem), player.Center.X, player.Center.Y, 0, 0, ProjectileType<AtelierLogicGun2>(), 0, knockback, player.whoAmI, 0f);
+                        Projectile.NewProjectile(player.GetSource_ItemUse(player.HeldItem), player.Center.X, player.Center.Y, 0, 0, ProjectileType<AtelierLogicGun2>(), 0, knockback, player.whoAmI, 0f, velocity.X, velocity.Y);
 
                         SoundEngine.PlaySound(StarsAboveAudio.SFX_BlackSilencePistol, Main.LocalPlayer.Center);
                         Projectile.NewProjectile(source, position, velocity * 2, ProjectileType<BlackSilenceBullet>(), damage, knockback, player.whoAmI);
@@ -487,36 +490,9 @@ namespace StarsAbove.Items.Weapons.Celestial
                         {
                             position += muzzleOffset;
                         }
-                        Projectile.NewProjectile(player.GetSource_ItemUse(player.HeldItem), player.Center.X, player.Center.Y, 0, 0, ProjectileType<AtelierLogicGun3>(), 0, knockback, player.whoAmI, 0f);
+                        Projectile.NewProjectile(player.GetSource_ItemUse(player.HeldItem), player.Center.X, player.Center.Y, 0, 0, ProjectileType<AtelierLogicGun3>(), 0, knockback, player.whoAmI, 0f, velocity.X, velocity.Y);
                         SoundEngine.PlaySound(StarsAboveAudio.SFX_BlackSilenceRifle, Main.LocalPlayer.Center);
 
-                        for (int d = 0; d < 17; d++)//Visual effects
-                        {
-                            Vector2 perturbedSpeed = new Vector2(velocity.X, velocity.Y).RotatedByRandom(MathHelper.ToRadians(8));
-                            float scale = 2f - (Main.rand.NextFloat() * 1f);
-                            perturbedSpeed = perturbedSpeed * scale;
-                            int dustIndex = Dust.NewDust(position, 0, 0, DustID.Obsidian, perturbedSpeed.X, perturbedSpeed.Y, 150, default(Color), 1f);
-                            Main.dust[dustIndex].noGravity = true;
-
-                        }
-                        for (int d = 0; d < 17; d++)//Visual effects
-                        {
-                            Vector2 perturbedSpeed = new Vector2(velocity.X, velocity.Y).RotatedByRandom(MathHelper.ToRadians(8));
-                            float scale = 2f - (Main.rand.NextFloat() * 7f);
-                            perturbedSpeed = -perturbedSpeed * scale;
-                            int dustIndex = Dust.NewDust(position, 0, 0, DustID.SilverFlame, perturbedSpeed.X, perturbedSpeed.Y, 150, default(Color), 1f);
-                            Main.dust[dustIndex].noGravity = true;
-
-                        }
-                        for (int d = 0; d < 27; d++)//Visual effects
-                        {
-                            Vector2 perturbedSpeed = new Vector2(velocity.X, velocity.Y).RotatedByRandom(MathHelper.ToRadians(25));
-                            float scale = 1f - (Main.rand.NextFloat() * .6f);
-                            perturbedSpeed = (perturbedSpeed * scale);
-                            int dustIndex = Dust.NewDust(position, 0, 0, DustID.Smoke, perturbedSpeed.X, perturbedSpeed.Y, 150, default(Color), 1f);
-                            Main.dust[dustIndex].noGravity = true;
-
-                        }
                         Projectile.NewProjectile(source, position, velocity * 2, ProjectileType<BlackSilenceBullet>(), (int)(damage * 1.4), knockback, player.whoAmI);
 
                         currentAttack = 0; return false;

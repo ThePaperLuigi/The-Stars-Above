@@ -58,7 +58,13 @@ namespace StarsAbove.Projectiles.Melee.BurningDesire
             if (firstSpawn)
             {
                 Projectile.scale = 0.7f;
-                Projectile.ai[1] = MathHelper.ToDegrees((float)Math.Atan2(Main.MouseWorld.Y - player.Center.Y, Main.MouseWorld.X - player.Center.X) - 30);
+                float aimAngle = (float)Math.Atan2(Main.MouseWorld.Y - player.Center.Y, Main.MouseWorld.X - player.Center.X);
+                Projectile.ai[1] = MathHelper.ToDegrees(aimAngle - 30);
+                if (Main.myPlayer == Projectile.owner)
+                {
+                    Projectile.NewProjectile(Projectile.GetSource_FromThis(), player.MountedCenter, aimAngle.ToRotationVector2(),
+                        ModContent.ProjectileType<BurningDesireSlashEffect>(), 0, 0f, Projectile.owner, 1, Math.Max(1f, player.itemTimeMax * 0.9f), 1f);
+                }
                 firstSpawn = false;
             }
             if (player.dead && !player.active)

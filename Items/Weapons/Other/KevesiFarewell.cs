@@ -79,7 +79,7 @@ namespace StarsAbove.Items.Weapons.Other
         public override bool? UseItem(Player player)
         {
 			player.AddBuff(BuffType<OffSeersJourney>(), 7200);
-			player.AddBuff(BuffType<FarewellCooldown>(), 28800);
+			player.AddBuff(BuffType<FarewellCooldown>(), 14400);
 
 			return base.UseItem(player);
         }

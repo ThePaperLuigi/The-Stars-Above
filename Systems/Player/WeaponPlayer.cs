@@ -488,6 +488,9 @@ namespace StarsAbove.Systems
         public bool SoulReaverHeld;
         public int SoulReaverSouls;
 
+        public const int BereavementStacksMax = 10;
+        public int BereavementStacks;
+
         //Stygian Nymph
         public int duality = 100;
 
@@ -643,6 +646,9 @@ namespace StarsAbove.Systems
         public bool SanaPet;
         public bool MumeiPet;
         public bool GrahaPet;
+        public bool TetoPet;
+        public bool FloweryPet;
+        public bool RiceShowerPet;
 
         public bool FireflyPet;
         public bool NeuroPet;
@@ -735,11 +741,12 @@ namespace StarsAbove.Systems
 
             if (target.HasBuff(BuffType<InfernalBleed>()))
             {
-                if (target.life - Math.Min(-(target.life - target.lifeMax) * 0.02, 250) > 1)
+                int bleedDamage = (int)Math.Min(-(target.life - target.lifeMax) * 0.02, 250);
+                if (target.life - bleedDamage > 1)
                 {
-                    target.life -= (int)Math.Min(-(target.life - target.lifeMax) * 0.02, 250);
+                    target.life -= bleedDamage;
                     Rectangle textPos = new Rectangle((int)target.position.X, (int)target.position.Y - 20, target.width, target.height);
-                    CombatText.NewText(textPos, new Color(234, 0, 0, 100), $"{(int)Math.Min(-(target.life - target.lifeMax) * 0.02, 250)}", false, false);
+                    CombatText.NewText(textPos, new Color(234, 0, 0, 100), $"{bleedDamage}", false, false);
                 }
 
                 Player.AddBuff(BuffID.Rage, 480);
@@ -876,12 +883,18 @@ namespace StarsAbove.Systems
             }
             if (proj.type == ProjectileType<SteelTempestSwing>())
             {
-                soulUnboundDamage += damageDone;
+                if (soulUnboundActive)
+                {
+                    soulUnboundDamage += damageDone;
+                }
             }
             if (proj.type == ProjectileType<SteelTempestSwing3>())
             {
                 target.AddBuff(BuffType<MortalWounds>(), 600);
-                soulUnboundDamage += damageDone;
+                if (soulUnboundActive)
+                {
+                    soulUnboundDamage += damageDone;
+                }
             }
             if (proj.type == ProjectileType<HornSlash>())
             {
@@ -938,7 +951,10 @@ namespace StarsAbove.Systems
 
 
                 }
-                soulUnboundDamage += damageDone;
+                if (soulUnboundActive)
+                {
+                    soulUnboundDamage += damageDone;
+                }
             }
             if (proj.type == ProjectileType<RexLapisMeteor2>())
             {
@@ -1716,14 +1732,16 @@ namespace StarsAbove.Systems
                 radiance = 0;
 
             }
-            if (proj.type == ProjectileType<TemporalTimepiece2>() || proj.type == ProjectileType<TemporalTimepiece3>())
+            if (proj.type == ProjectileType<TemporalTimepiece>() || proj.type == ProjectileType<TemporalTimepiece2>() || proj.type == ProjectileType<TemporalTimepiece3>())
             {
                 if (powderGauge >= 80)
                 {
-                    modifiers.FlatBonusDamage += 60;
+                    modifiers.FlatBonusDamage += 10;
                 }
-                powderGauge += 5;
-
+                if (proj.type != ProjectileType<TemporalTimepiece>())
+                {
+                    powderGauge += 5;
+                }
             }
             if (proj.type == ProjectileType<SteelTempestSwing>())
             {
@@ -2393,7 +2411,7 @@ namespace StarsAbove.Systems
                 if (target.HasBuff(BuffID.Frostburn))
                 {
                     Player.statMana += 90;
-                    modifiers.SourceDamage.Flat += 200;
+                    modifiers.SourceDamage.Flat += 20;
                     int index = target.FindBuffIndex(BuffID.Frostburn);
                     if (index > -1)
                     {
@@ -2599,27 +2617,6 @@ namespace StarsAbove.Systems
             }
             base.PostUpdateRunSpeeds();
         }
-        public override void ModifyScreenPosition()
-        {
-            var player = Player.GetModPlayer<StarsAbovePlayer>();
-
-            if (judgementCutTimer < 0 && judgementCutTimer > -100)
-            {
-                Main.screenPosition += new Vector2(Main.rand.Next(-player.screenShakeVelocity / 100, player.screenShakeVelocity / 100), Main.rand.Next(-player.screenShakeVelocity / 100, player.screenShakeVelocity / 100));
-                if (player.screenShakeVelocity >= 100)
-                {
-                    player.screenShakeVelocity -= 10;
-
-                }
-            }
-            else
-            {
-                player.screenShakeVelocity = 1000;
-
-            }
-
-            base.ModifyScreenPosition();
-        }
         public override void PreUpdateBuffs()
         {
             var player = Player.GetModPlayer<StarsAbovePlayer>();
@@ -2781,7 +2778,7 @@ namespace StarsAbove.Systems
                 {
                     if (Player.buffTime[i] == 1)
                     {
-                        Player.AddBuff(BuffType<LimitBreakCooldown>(), 3600);
+                        Player.AddBuff(BuffType<LimitBreakCooldown>(), 1800);
 
 
                     }
@@ -2791,7 +2788,7 @@ namespace StarsAbove.Systems
                 {
                     if (Player.buffTime[i] == 1)
                     {
-                        Player.AddBuff(BuffType<CallOfTheStarsCooldown>(), 60 * 180);
+                        Player.AddBuff(BuffType<CallOfTheStarsCooldown>(), 60 * 90);
 
 
                     }
@@ -2819,7 +2816,7 @@ namespace StarsAbove.Systems
                 {
                     if (Player.buffTime[i] == 1)
                     {
-                        Player.AddBuff(BuffType<ManiacalJusticeCooldown>(), 60 * 30);
+                        Player.AddBuff(BuffType<ManiacalJusticeCooldown>(), 60 * 15);
 
 
                     }
@@ -2829,7 +2826,7 @@ namespace StarsAbove.Systems
                 {
                     if (Player.buffTime[i] == 1)
                     {
-                        Player.AddBuff(BuffType<CosmicConceptionCooldown>(), 7200);
+                        Player.AddBuff(BuffType<CosmicConceptionCooldown>(), 3600);
 
 
                     }
@@ -3064,12 +3061,15 @@ namespace StarsAbove.Systems
                     if (Player.buffTime[i] == 1)
                     {
                         //Spawn the attacking projectile here.
-                        Vector2 placement2 = new Vector2(Player.Center.X, Player.Center.Y);
-                        Projectile.NewProjectile(Player.GetSource_FromThis(), placement2.X, placement2.Y, 0, 0, ProjectileType<radiateChaos>(), 0, 0f, 0);
-                        Projectile.NewProjectile(Player.GetSource_FromThis(), placement2.X, placement2.Y, 0, 0, ProjectileType<UnforgottenBurst>(), soulUnboundDamage / 3, 0f, 0);
-                        Player.AddBuff(BuffType<SoulUnboundCooldown>(), 1320);
-                        Player.Teleport(soulUnboundLocation, 1, 0);
-                        NetMessage.SendData(MessageID.TeleportEntity, -1, -1, null, 0, Player.whoAmI, soulUnboundLocation.X, soulUnboundLocation.Y, 1, 0, 0);
+                        if (Player.whoAmI == Main.myPlayer)
+                        {
+                            Vector2 placement2 = new Vector2(Player.Center.X, Player.Center.Y);
+                            Projectile.NewProjectile(Player.GetSource_FromThis(), placement2.X, placement2.Y, 0, 0, ProjectileType<radiateChaos>(), 0, 0f, Player.whoAmI);
+                            Projectile.NewProjectile(Player.GetSource_FromThis(), placement2.X, placement2.Y, 0, 0, ProjectileType<UnforgottenBurst>(), soulUnboundDamage / 3, 0f, Player.whoAmI);
+                            Player.AddBuff(BuffType<SoulUnboundCooldown>(), 660);
+                            Player.Teleport(soulUnboundLocation, 1, 0);
+                            NetMessage.SendData(MessageID.TeleportEntity, -1, -1, null, 0, Player.whoAmI, soulUnboundLocation.X, soulUnboundLocation.Y, 1, 0, 0);
+                        }
                         soulUnboundActive = false;
                         soulUnboundDamage = 0;
                     }
@@ -3079,7 +3079,7 @@ namespace StarsAbove.Systems
                 {
                     if (Player.buffTime[i] == 1)
                     {
-                        Player.AddBuff(BuffType<SeabornCooldown>(), 1800);//7
+                        Player.AddBuff(BuffType<SeabornCooldown>(), 900);//7
 
                     }
                 }
@@ -3107,7 +3107,7 @@ namespace StarsAbove.Systems
                 {
                     if (Player.buffTime[i] == 1)
                     {
-                        Player.AddBuff(BuffType<ArtificeSirenCooldown>(), 3600);//3600 is 1 min
+                        Player.AddBuff(BuffType<ArtificeSirenCooldown>(), 1800);//3600 is 1 min
                     }
                 }
             for (int i = 0; i < Player.CountBuffs(); i++)
@@ -3173,7 +3173,7 @@ namespace StarsAbove.Systems
                 {
                     if (Player.buffTime[i] == 1)
                     {
-                        Player.AddBuff(BuffType<TakodachiLaserBuffCooldown>(), 3600);//3600 is 1 minute
+                        Player.AddBuff(BuffType<TakodachiLaserBuffCooldown>(), 1800);//3600 is 1 minute
                     }
                 }
 
@@ -3201,7 +3201,7 @@ namespace StarsAbove.Systems
                 {
                     if (Player.buffTime[i] == 1)
                     {
-                        Player.AddBuff(BuffType<BerserkerModeCooldown>(), 1800);
+                        Player.AddBuff(BuffType<BerserkerModeCooldown>(), 900);
 
                     }
                 }
@@ -3243,7 +3243,7 @@ namespace StarsAbove.Systems
                     {
                         Dust.NewDust(Player.position, Player.width, Player.height, 45, 0f + Main.rand.Next(-5, 5), 0f + Main.rand.Next(-5, 5), 150, default, 1.5f);
                     }
-                    Player.AddBuff(BuffType<StellarPerformanceCooldown>(), 3600);
+                    Player.AddBuff(BuffType<StellarPerformanceCooldown>(), 1800);
 
                     stellarPerformanceEnding = true;
                     stellarPerformancePostPrep = false;
@@ -3396,7 +3396,7 @@ namespace StarsAbove.Systems
                 {
                     stellarPerformanceSoundInstance?.Stop();
                     SoundEngine.PlaySound(StarsAboveAudio.SFX_SuistrumeFail, Player.Center);
-                    Player.AddBuff(BuffType<StellarPerformanceCooldown>(), 7200);
+                    Player.AddBuff(BuffType<StellarPerformanceCooldown>(), 3600);
 
                     stellarPerformanceActive = false;
                     stellarPerformanceEnding = true;
@@ -3414,6 +3414,10 @@ namespace StarsAbove.Systems
             if (judgementCutTimer == 0)
             {
                 judgementCut = true;
+                if (Player.whoAmI == Main.myPlayer)
+                {
+                    Player.GetModPlayer<StarsAbovePlayer>().screenShakeTimerGlobal = 0f;
+                }
             }
             else
             {
@@ -3747,7 +3751,7 @@ namespace StarsAbove.Systems
                 {
                     Player.DelBuff(index);
                 }
-                Player.AddBuff(BuffType<CallOfTheStarsCooldown>(), 60 * 180);
+                Player.AddBuff(BuffType<CallOfTheStarsCooldown>(), 60 * 90);
                 return true;
             }
             if (Player.HasBuff(BuffType<GuntriggerParry>()))
@@ -3900,6 +3904,30 @@ namespace StarsAbove.Systems
 
         public override bool PreKill(double damage, int hitDirection, bool pvp, ref bool playSound, ref bool genGore, ref PlayerDeathReason damageSource)
         {
+            var starsAbovePlayer = Player.GetModPlayer<StarsAbovePlayer>();
+            bool wildHunt = Player.HasBuff(BuffType<WildHunt>());
+            bool activateWildHunt = !wildHunt && Player.whoAmI == Main.myPlayer && starsAbovePlayer.chosenStellarNova == 11 && starsAbovePlayer.chosenStarfarer == 2 && !Player.HasBuff(BuffType<LivingDead>()) && !Player.HasBuff(BuffType<LamentMournDespairCooldown>());
+            if (wildHunt || activateWildHunt)
+            {
+                playSound = false;
+                genGore = false;
+                Player.statLife = Math.Max(Player.statLife, 1);
+                if (Main.netMode == NetmodeID.MultiplayerClient && Player.whoAmI == Main.myPlayer)
+                {
+                    NetMessage.SendData(MessageID.PlayerLifeMana, number: Player.whoAmI);
+                }
+
+                if (activateWildHunt)
+                {
+                    Player.AddBuff(BuffType<WildHunt>(), 5 * 60);
+                    Player.AddBuff(BuffType<LamentMournDespairCooldown>(), 4 * 60 * 60);
+                    starsAbovePlayer.novaDrain = 0f;
+                    starsAbovePlayer.novaGauge = starsAbovePlayer.trueNovaGaugeMax;
+                }
+
+                return false;
+            }
+
             //Replace later
             if (SubworldSystem.Current != null)
             {
@@ -4034,6 +4062,7 @@ namespace StarsAbove.Systems
 
         public override void OnRespawn()
         {
+            BereavementStacks = 0;
             if (luciferium)
             {
                 Player.AddBuff(BuffID.PotionSickness, 3600);
@@ -4145,6 +4174,9 @@ namespace StarsAbove.Systems
             SanaPet = false;
             MumeiPet = false;
             GrahaPet = false;
+            TetoPet = false;
+            FloweryPet = false;
+            RiceShowerPet = false;
             AigisPet = false;
             NeuroPet = false;
             FireflyPet = false;
@@ -4452,6 +4484,19 @@ namespace StarsAbove.Systems
                 }
             }
         }
+
+        public void AddBereavement(int stacks)
+        {
+            BereavementStacks += stacks;
+            if (BereavementStacks > BereavementStacksMax)
+            {
+                BereavementStacks = BereavementStacksMax;
+            }
+            var player = Player.GetModPlayer<StarsAbovePlayer>();
+            player.inCombat = Math.Max(player.inCombat, StarsAbovePlayer.inCombatMax);
+            Player.AddBuff(BuffType<Bereavement>(), 2);
+        }
+
         public override void PreUpdate()
         {
             var player = Player.GetModPlayer<StarsAbovePlayer>();
@@ -4470,7 +4515,12 @@ namespace StarsAbove.Systems
                     LVStacks = 0;
                 }
                 SoulReaverSouls = 0;
+                BereavementStacks = 0;
                 //nanomachinaGauge = 0;
+            }
+            if (BereavementStacks > 0)
+            {
+                Player.AddBuff(BuffType<Bereavement>(), 2);
             }
 
             //Weapon PreUpdates
@@ -4539,7 +4589,7 @@ namespace StarsAbove.Systems
                 {
                     paradiseLostActive = false;
                     Player.GetModPlayer<BossPlayer>().WhiteAlpha = 1f;
-                    Player.AddBuff(BuffType<Vulnerable>(), 60 * 60);
+                    Player.AddBuff(BuffType<Vulnerable>(), 60 * 30);
                     for (int i = 0; i < Main.maxNPCs; i++)
                     {
                         NPC npc = Main.npc[i];
@@ -4574,7 +4624,7 @@ namespace StarsAbove.Systems
                     }
                     paradiseLostActive = false;
                     Player.GetModPlayer<BossPlayer>().WhiteAlpha = 1f;
-                    Player.AddBuff(BuffType<Vulnerable>(), 60 * 60);
+                    Player.AddBuff(BuffType<Vulnerable>(), 60 * 30);
                 }
             }
 
@@ -4807,7 +4857,7 @@ namespace StarsAbove.Systems
                     CombatText.NewText(textPos, new Color(255, 255, 125, 240), "The Timeframe vanishes...", false, false);
                     powderGaugeIndicatorOn = false;
                     kroniicTeleport = false;
-                    Player.AddBuff(BuffType<KroniicPrincipalityCooldown>(), 3600);//7200 is 2 minutes
+                    Player.AddBuff(BuffType<KroniicPrincipalityCooldown>(), 1800);//7200 is 2 minutes
                 }
 
             }

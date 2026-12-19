@@ -15,6 +15,7 @@ namespace StarsAbove.NPCs.Dioskouroi
 			// DisplayName.SetDefault(" ");
 			
 			NPCID.Sets.MPAllowedEnemies[NPC.type] = true;
+			NPCID.Sets.DoesntDespawnToInactivityAndCountsNPCSlots[NPC.type] = true;
 			NPCID.Sets.NPCBestiaryDrawModifiers bestiaryData = new NPCID.Sets.NPCBestiaryDrawModifiers(0)
 			{
 				Hide = true // Hides this NPC from the bestiary
@@ -36,6 +37,8 @@ namespace StarsAbove.NPCs.Dioskouroi
 			NPC.aiStyle = -1;
 			NPC.noGravity = true;
 			NPC.dontTakeDamage = true;
+			NPC.immortal = true;
+			NPC.HideStrikeDamage = true;
 		}
 
 		private int portalFrame

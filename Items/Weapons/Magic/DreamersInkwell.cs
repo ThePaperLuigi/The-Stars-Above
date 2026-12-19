@@ -22,7 +22,7 @@ namespace StarsAbove.Items.Weapons.Magic
 
         public override void SetDefaults()
         {
-            Item.damage = 110;
+            Item.damage = 39;
             Item.DamageType = ModContent.GetInstance<Systems.MysticDamageClass>();
             Item.width = 40;
             Item.height = 40;

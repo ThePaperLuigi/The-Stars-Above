@@ -33,7 +33,7 @@ namespace StarsAbove.Items.Weapons.Ranged
 
 		public override void SetDefaults()
 		{
-			Item.damage = 18;
+			Item.damage = 23;
 			Item.DamageType = DamageClass.Ranged;
 			Item.width = 64;
 			Item.height = 32;
@@ -75,6 +75,7 @@ namespace StarsAbove.Items.Weapons.Ranged
 		}
 		public override void HoldItem(Player player)
 		{
+			Item.noUseGraphic = player.whoAmI == Main.myPlayer ? !player.channel : player.ownedProjectileCounts[ProjectileType<NeoDealmakerGun>()] > 0;
 			if (Main.myPlayer == player.whoAmI)
 			{
 				float launchSpeed = 10f + (int)Math.Round(player.GetModPlayer<WeaponPlayer>().bowCharge / 30);
@@ -143,6 +144,7 @@ namespace StarsAbove.Items.Weapons.Ranged
 
 					if (player.GetModPlayer<WeaponPlayer>().bowCharge >= 100)
 					{
+						Projectile.NewProjectile(player.GetSource_ItemUse(player.HeldItem), player.MountedCenter.X, player.MountedCenter.Y, 0, 0, ProjectileType<NeoDealmakerGun>(), 0, 0, player.whoAmI, 0f, arrowVelocity.X, arrowVelocity.Y);
 						SoundEngine.PlaySound(StarsAboveAudio.SFX_DealmakerCharged, player.Center);
 						Projectile.NewProjectile(player.GetSource_ItemUse(player.HeldItem), player.MountedCenter.X, player.MountedCenter.Y, arrowVelocity.X, arrowVelocity.Y, ProjectileType<BigShot>(), player.GetWeaponDamage(Item) * 2, 5, player.whoAmI, 0f);
 						player.GetModPlayer<WeaponPlayer>().bowChargeActive = false;
@@ -155,6 +157,7 @@ namespace StarsAbove.Items.Weapons.Ranged
 						if (player.GetModPlayer<WeaponPlayer>().bowCharge > 0)
 						{//
 
+							Projectile.NewProjectile(player.GetSource_ItemUse(player.HeldItem), player.MountedCenter.X, player.MountedCenter.Y, 0, 0, ProjectileType<NeoDealmakerGun>(), 0, 0, player.whoAmI, 0f, arrowVelocity.X, arrowVelocity.Y);
 							SoundEngine.PlaySound(StarsAboveAudio.SFX_DealmakerShoot, player.Center);
 
 							player.GetModPlayer<WeaponPlayer>().bowChargeActive = false;

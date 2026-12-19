@@ -39,7 +39,7 @@ namespace StarsAbove.Subworlds.ThirdRegion
             int tileAdjustmentX = 300 + 259;
 
 
-            StructureHelper.Generator.GenerateStructure("Structures/Celestia/Celestia", new Terraria.DataStructures.Point16(Main.maxTilesX / 2 - tileAdjustmentX, Main.maxTilesY / 2 - tileAdjustment), StarsAbove.Instance);
+            StructureHelper.API.Generator.GenerateStructure("Structures/Celestia/Celestia", new Terraria.DataStructures.Point16(Main.maxTilesX / 2 - tileAdjustmentX, Main.maxTilesY / 2 - tileAdjustment), StarsAbove.Instance);
 
             for (int i = 0; i < Main.maxTilesX; i++)
             {

@@ -36,7 +36,7 @@ namespace StarsAbove.Items.Weapons.Summon
 
         public override void SetDefaults()
         {
-            Item.damage = 37;
+            Item.damage = 24;
             Item.DamageType = DamageClass.Summon;
             Item.mana = 60;
             Item.width = 21;
@@ -171,9 +171,13 @@ namespace StarsAbove.Items.Weapons.Summon
                 ParticleOrchestrator.RequestParticleSpawn(clientOnly: false, ParticleOrchestraType.Excalibur,
                        new ParticleOrchestraSettings { PositionInWorld = Main.MouseWorld },
                        player.whoAmI);
-                player.SpawnMinionOnCursor(source, player.whoAmI, ProjectileType<Bulbasugar>(), damage, knockback);
-                player.SpawnMinionOnCursor(source, player.whoAmI, ProjectileType<Charsugar>(), damage, knockback);
-                player.SpawnMinionOnCursor(source, player.whoAmI, ProjectileType<Sugartle>(), damage, knockback);
+                StarsAboveGlobalItem.ApplyWeaponDamage(Item, player, out int originalDamage, out DamageClass damageType);
+                int index = player.SpawnMinionOnCursor(source, player.whoAmI, ProjectileType<Bulbasugar>(), originalDamage, knockback);
+                Main.projectile[index].DamageType = damageType;
+                int index1 = player.SpawnMinionOnCursor(source, player.whoAmI, ProjectileType<Charsugar>(), originalDamage, knockback);
+                Main.projectile[index1].DamageType = damageType;
+                int index2 = player.SpawnMinionOnCursor(source, player.whoAmI, ProjectileType<Sugartle>(), originalDamage, knockback);
+                Main.projectile[index2].DamageType = damageType;
             }
            
 

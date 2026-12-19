@@ -20,9 +20,9 @@ namespace StarsAbove.Projectiles.Summon.HollowheartAlbion
             Projectile.width = 220;               //The width of projectile hitbox
             Projectile.height = 220;              //The height of projectile hitbox
             Projectile.aiStyle = 1;             //The ai style of the projectile, please reference the source code of Terraria
-            Projectile.friendly = true;         //Can the projectile deal damage to enemies?
+            Projectile.friendly = false;         //Can the projectile deal damage to enemies?
             Projectile.hostile = false;         //Can the projectile deal damage to the player?
-            Projectile.minion = true;
+            Projectile.netImportant = true;
             Projectile.penetrate = -1;           //How many monsters the projectile can penetrate. (OnTileCollide below also decrements penetrate for bounces as well)
             Projectile.timeLeft = 10;          //The live time for the projectile (60 = 1 second, so 600 is 10 seconds)
             Projectile.alpha = 0;             //The transparency of the projectile, 255 for completely transparent. (aiStyle 1 quickly fades the projectile in) Make sure to delete this if you aren't using an aiStyle that fades in. You'll wonder why your projectile is invisible.
@@ -31,6 +31,10 @@ namespace StarsAbove.Projectiles.Summon.HollowheartAlbion
             Projectile.tileCollide = false;          //Can the projectile collide with tiles?
             Projectile.extraUpdates = 0;            //Set to above 0 if you want the projectile to update multiple time in a frame
 
+        }
+        public override bool? CanDamage()
+        {
+            return false;
         }
         float rotationSpeed = 0f;
         public override void AI()
@@ -41,8 +45,6 @@ namespace StarsAbove.Projectiles.Summon.HollowheartAlbion
             {
                 Projectile.Kill();
             }
-            player.GetModPlayer<WeaponPlayer>().arondightPosition = Projectile.Center;
-            Projectile.rotation = (Main.MouseWorld - Projectile.Center).ToRotation();
             if (Projectile.velocity.Y > 16f)
             {
                 Projectile.velocity.Y = 16f;
@@ -59,6 +61,8 @@ namespace StarsAbove.Projectiles.Summon.HollowheartAlbion
             /and height divided by two so the center of the projectile is at the right place.     */
             Projectile.position.X = player.Center.X - (int)(Math.Cos(rad) * dist) - Projectile.width / 2;
             Projectile.position.Y = player.Center.Y - (int)(Math.Sin(rad) * dist) - Projectile.height / 2;
+            player.GetModPlayer<WeaponPlayer>().arondightPosition = Projectile.Center;
+            Projectile.rotation = (Main.MouseWorld - Projectile.Center).ToRotation();
 
             //Increase the counter/angle in degrees by 1 point, you can change the rate here too, but the orbit may look choppy depending on the value
             Projectile.ai[1] += 0.9f;

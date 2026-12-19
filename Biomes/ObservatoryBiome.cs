@@ -18,7 +18,9 @@ namespace StarsAbove.Biomes
 		public override CaptureBiome.TileColorStyle TileColorStyle => CaptureBiome.TileColorStyle.Normal;
 
 		// Select Music
-		public override int Music => MusicLoader.GetMusicSlot(Mod, "Sounds/Music/ElpisDay");
+		public override int Music => SubworldSystem.IsActive<Observatory>()
+			? MusicLoader.GetMusicSlot(Mod, "Sounds/Music/Biomes/SecondStellarMainMenuTheme")
+			: MusicLoader.GetMusicSlot(Mod, "Sounds/Music/ElpisDay");
 
 		// Populate the Bestiary Filter
 		public override string BestiaryIcon => base.BestiaryIcon;

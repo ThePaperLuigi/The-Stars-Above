@@ -1,10 +1,8 @@
 using Microsoft.Xna.Framework;
 using StarsAbove.NPCs.GoddessOfMemory;
 using StarsAbove.Utilities;
-using System.IO;
 using Terraria;
 using Terraria.Audio;
-using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 using static StarsAbove.NPCs.AttackLibrary.AttackLibrary;
@@ -13,21 +11,14 @@ namespace StarsAbove.Projectiles.Bosses.GoddessOfMemory
 {
     public class BossHammerOfRecognition : ModProjectile
     {
-        public const int CastDuration = 24;
         public const int TravelDuration = 60;
-        private const float HitRadius = 50f;
 
         private readonly bool[] hitPlayers = new bool[Main.maxPlayers];
         private Vector2 launchPosition;
         private Vector2 previousCenter;
         private int spinDirection = 1;
-        private bool throwSoundPlayed;
 
-        public int BossIndex => (int)Projectile.ai[0];
         private Vector2 TargetPosition => new Vector2(Projectile.ai[1], Projectile.ai[2]);
-        private float Age => Projectile.localAI[0];
-
-        public override string Texture => "StarsAbove/Projectiles/Bosses/GoddessOfMemory/HammerOfRecognition";
 
         public override void SetDefaults()
         {
@@ -40,36 +31,6 @@ namespace StarsAbove.Projectiles.Bosses.GoddessOfMemory
             Projectile.tileCollide = false;
             Projectile.ignoreWater = true;
             Projectile.timeLeft = 2;
-            Projectile.netImportant = true;
-        }
-
-        public override void OnSpawn(IEntitySource source)
-        {
-            launchPosition = Projectile.Center;
-            previousCenter = Projectile.Center;
-            if (Main.netMode != NetmodeID.MultiplayerClient)
-            {
-                spinDirection = Main.rand.NextBool() ? 1 : -1;
-            }
-
-            UpdateRotation();
-        }
-
-        public override void SendExtraAI(BinaryWriter writer)
-        {
-            writer.Write(Age);
-            writer.Write(launchPosition.X);
-            writer.Write(launchPosition.Y);
-            writer.Write(spinDirection);
-        }
-
-        public override void ReceiveExtraAI(BinaryReader reader)
-        {
-            Projectile.localAI[0] = reader.ReadSingle();
-            launchPosition = new Vector2(reader.ReadSingle(), reader.ReadSingle());
-            spinDirection = reader.ReadInt32();
-            previousCenter = Projectile.Center;
-            UpdateRotation();
         }
 
         public override bool ShouldUpdatePosition()
@@ -77,15 +38,15 @@ namespace StarsAbove.Projectiles.Bosses.GoddessOfMemory
             return false;
         }
 
-        private bool IsBossActive()
+        private static NPC GetActiveBoss()
         {
-            return BossIndex >= 0 && BossIndex < Main.maxNPCs && Main.npc[BossIndex].active &&
-                Main.npc[BossIndex].ModNPC is GoddessOfMemoryBoss && Main.npc[BossIndex].ai[0] != (float)ActionState.Dying;
+            int bossIndex = NPC.FindFirstNPC(ModContent.NPCType<GoddessOfMemoryBoss>());
+            return bossIndex >= 0 && bossIndex < Main.maxNPCs && Main.npc[bossIndex].ai[0] != (float)ActionState.Dying ? Main.npc[bossIndex] : null;
         }
 
         public override bool? CanDamage()
         {
-            return Age > 0f && Age <= TravelDuration && IsBossActive();
+            return Projectile.ai[0] > 0f && Projectile.ai[0] <= TravelDuration && GetActiveBoss() != null;
         }
 
         public override bool CanHitPlayer(Player target)
@@ -107,58 +68,59 @@ namespace StarsAbove.Projectiles.Bosses.GoddessOfMemory
 
             float collisionPoint = 0f;
             return Collision.CheckAABBvLineCollision(targetHitbox.TopLeft(), targetHitbox.Size(), previousCenter, Projectile.Center,
-                HitRadius * 2f, ref collisionPoint);
+                100f, ref collisionPoint);
         }
 
         public override void AI()
         {
-            if (!IsBossActive())
+            NPC boss = GetActiveBoss();
+            if (boss == null)
             {
                 Projectile.Kill();
                 return;
             }
 
             Projectile.timeLeft = 2;
-            Projectile.localAI[0]++;
-            if (Age > TravelDuration)
+            float time = ++Projectile.ai[0];
+            if (time > TravelDuration)
             {
                 Projectile.Kill();
                 return;
             }
 
-            if (!Main.dedServ && !throwSoundPlayed)
+            if (time == 1f)
             {
-                SoundEngine.PlaySound(SoundID.Item1 with { MaxInstances = 0 }, launchPosition);
-                throwSoundPlayed = true;
+                launchPosition = Projectile.Center;
+                if (!Main.dedServ)
+                {
+                    spinDirection = Main.rand.NextBool() ? 1 : -1;
+                    SoundEngine.PlaySound(SoundID.Item1 with { MaxInstances = 0 }, launchPosition);
+                }
             }
 
             previousCenter = Projectile.Center;
             float halfDuration = TravelDuration * 0.5f;
-            if (Age <= halfDuration)
+            if (time <= halfDuration)
             {
-                float progress = Age / halfDuration;
+                float progress = time / halfDuration;
                 Projectile.Center = Vector2.Lerp(launchPosition, TargetPosition, EaseHelper.OutQuad(progress));
             }
             else
             {
-                float progress = (Age - halfDuration) / halfDuration;
-                Projectile.Center = Vector2.Lerp(TargetPosition, Main.npc[BossIndex].Center, EaseHelper.InQuad(progress));
+                float progress = (time - halfDuration) / halfDuration;
+                Projectile.Center = Vector2.Lerp(TargetPosition, boss.Center, EaseHelper.InQuad(progress));
             }
 
             Projectile.velocity = Vector2.Zero;
-            UpdateRotation();
-            Lighting.AddLight(Projectile.Center, Vector3.One);
-        }
-
-        private void UpdateRotation()
-        {
             Projectile.rotation = (TargetPosition - launchPosition).ToRotation() - MathHelper.PiOver4 + MathHelper.Pi +
-                spinDirection * Age * MathHelper.PiOver4;
+                spinDirection * time * MathHelper.PiOver4;
+            Lighting.AddLight(Projectile.Center, Vector3.One);
         }
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
-            if (target.whoAmI != Main.myPlayer || info.Damage <= 0 || hitPlayers[target.whoAmI] || !IsBossActive())
+            NPC boss = GetActiveBoss();
+            if (info.Damage <= 0 || hitPlayers[target.whoAmI] || boss == null)
             {
                 return;
             }
@@ -166,16 +128,20 @@ namespace StarsAbove.Projectiles.Bosses.GoddessOfMemory
             hitPlayers[target.whoAmI] = true;
             if (Main.netMode == NetmodeID.MultiplayerClient)
             {
+                if (boss.life < boss.lifeMax && !boss.dontTakeDamage)
+                {
+                    SoundEngine.PlaySound(SoundID.Item29 with { MaxInstances = 0 }, boss.Center);
+                }
                 ModPacket packet = Mod.GetPacket();
                 packet.Write((byte)1);
-                packet.Write((short)BossIndex);
+                packet.Write((short)boss.whoAmI);
                 packet.Write(Projectile.identity);
                 packet.Write(info.Damage);
                 packet.Send();
                 return;
             }
 
-            ((GoddessOfMemoryBoss)Main.npc[BossIndex].ModNPC).HealFromHammerOfRecognition(Projectile.identity, target.whoAmI, info.Damage);
+            ((GoddessOfMemoryBoss)boss.ModNPC).HealFromHammerOfRecognition(Projectile.identity, target.whoAmI, info.Damage);
         }
 
         public override Color? GetAlpha(Color lightColor)

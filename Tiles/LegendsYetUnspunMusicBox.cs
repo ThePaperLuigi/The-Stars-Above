@@ -8,6 +8,7 @@ using Terraria.Localization;
 
 namespace StarsAbove.Tiles
 {
+    [LegacyName("FleetingMomentMusicBox")]
     internal class LegendsYetUnspunMusicBox : ModTile
 	{
 		public override void SetStaticDefaults()

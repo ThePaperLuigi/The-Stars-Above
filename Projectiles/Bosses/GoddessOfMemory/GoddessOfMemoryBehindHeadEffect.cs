@@ -13,7 +13,6 @@ namespace StarsAbove.Projectiles.Bosses.GoddessOfMemory
     public class GoddessOfMemoryBehindHeadEffect : ModProjectile
     {
         private const float HeadOffsetX = 5f;
-        private const float HeadOffsetY = -48f;
         private const float RotationSpeed = 0.01f;
 
         public override void SetDefaults()
@@ -27,7 +26,6 @@ namespace StarsAbove.Projectiles.Bosses.GoddessOfMemory
             Projectile.tileCollide = false;
             Projectile.ignoreWater = true;
             Projectile.hide = true;
-            Projectile.netImportant = true;
             Projectile.timeLeft = 2;
         }
 
@@ -78,7 +76,7 @@ namespace StarsAbove.Projectiles.Bosses.GoddessOfMemory
                 return false;
             }
 
-            Texture2D texture = TextureAssets.Projectile[Type].Value;
+            Texture2D texture = TextureAssets.Projectile[Projectile.type].Value;
             Vector2 position = GetEffectCenter(boss) - Main.screenPosition;
             Main.EntitySpriteDraw(texture, position, null, Color.White * boss.Opacity, Projectile.rotation, texture.Size() * 0.5f, boss.scale, SpriteEffects.None, 0f);
             return false;
@@ -86,20 +84,14 @@ namespace StarsAbove.Projectiles.Bosses.GoddessOfMemory
 
         private NPC GetBoss()
         {
-            int bossIndex = (int)Projectile.ai[0];
-            if (bossIndex < 0 || bossIndex >= Main.maxNPCs)
-            {
-                return null;
-            }
-
-            NPC boss = Main.npc[bossIndex];
-            return boss.active && boss.ModNPC is GoddessOfMemoryBoss ? boss : null;
+            int bossIndex = NPC.FindFirstNPC(ModContent.NPCType<GoddessOfMemoryBoss>());
+            return bossIndex >= 0 && bossIndex < Main.maxNPCs ? Main.npc[bossIndex] : null;
         }
 
         private static Vector2 GetEffectCenter(NPC boss)
         {
             float offsetX = boss.direction == -1 ? HeadOffsetX : -HeadOffsetX;
-            return boss.Center + new Vector2(offsetX, HeadOffsetY * boss.scale);
+            return boss.Center + new Vector2(offsetX, -48f * boss.scale);
         }
     }
 }

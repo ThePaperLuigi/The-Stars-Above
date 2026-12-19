@@ -23,7 +23,9 @@ namespace StarsAbove.Systems
         private int timeLeft = 5 * 60;
 
         // The texture we'll use for our icon display.
-        private Asset<Texture2D> iconTexture = ModContent.Request<Texture2D>($"StarsAbove/Items/Consumables/SpatialDiskStatic");
+        private Asset<Texture2D> iconTexture = Main.LocalPlayer.GetModPlayer<StarsAbovePlayer>().goddessOfMemoryPostBattleDialogue == 2
+            ? ModContent.Request<Texture2D>("StarsAbove/Items/Consumables/GoldenRecordStatic")
+            : ModContent.Request<Texture2D>("StarsAbove/Items/Consumables/SpatialDiskStatic");
 
         // The Scale and Opacity properties are used to control the scale and opacity of the UI popup,
         // and are directly taken from the vanilla achievement popup UI. This is done for consistency.
@@ -162,7 +164,9 @@ namespace StarsAbove.Systems
 
         // The texture we'll use for our icon display.
         // Let's keep it simple and use use the ExampleItem's sprite.
-        private Asset<Texture2D> iconTexture = ModContent.Request<Texture2D>($"StarsAbove/Items/Consumables/SpatialDiskStatic");
+        private Asset<Texture2D> iconTexture = Main.LocalPlayer.GetModPlayer<StarsAbovePlayer>().goddessOfMemoryPostBattleDialogue == 2
+            ? ModContent.Request<Texture2D>("StarsAbove/Items/Consumables/GoldenRecordStatic")
+            : ModContent.Request<Texture2D>("StarsAbove/Items/Consumables/SpatialDiskStatic");
 
         // The Scale and Opacity properties are used to control the scale and opacity of the UI popup,
         // and are directly taken from the vanilla achievement popup UI. This is done for consistency.
@@ -295,7 +299,9 @@ namespace StarsAbove.Systems
 
         // The texture we'll use for our icon display.
         // Let's keep it simple and use use the ExampleItem's sprite.
-        private Asset<Texture2D> iconTexture = ModContent.Request<Texture2D>($"StarsAbove/Items/Consumables/SpatialDiskStatic");
+        private Asset<Texture2D> iconTexture = Main.LocalPlayer.GetModPlayer<StarsAbovePlayer>().goddessOfMemoryPostBattleDialogue == 2
+            ? ModContent.Request<Texture2D>("StarsAbove/Items/Consumables/GoldenRecordStatic")
+            : ModContent.Request<Texture2D>("StarsAbove/Items/Consumables/SpatialDiskStatic");
 
         // The Scale and Opacity properties are used to control the scale and opacity of the UI popup,
         // and are directly taken from the vanilla achievement popup UI. This is done for consistency.
@@ -428,7 +434,9 @@ namespace StarsAbove.Systems
 
         // The texture we'll use for our icon display.
         // Let's keep it simple and use use the ExampleItem's sprite.
-        private Asset<Texture2D> iconTexture = ModContent.Request<Texture2D>($"StarsAbove/Items/Consumables/SpatialDiskStatic");
+        private Asset<Texture2D> iconTexture = Main.LocalPlayer.GetModPlayer<StarsAbovePlayer>().goddessOfMemoryPostBattleDialogue == 2
+            ? ModContent.Request<Texture2D>("StarsAbove/Items/Consumables/GoldenRecordStatic")
+            : ModContent.Request<Texture2D>("StarsAbove/Items/Consumables/SpatialDiskStatic");
 
         // The Scale and Opacity properties are used to control the scale and opacity of the UI popup,
         // and are directly taken from the vanilla achievement popup UI. This is done for consistency.

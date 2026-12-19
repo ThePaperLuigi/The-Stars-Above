@@ -36,6 +36,7 @@ namespace StarsAbove.Projectiles.Summon.Apalistik
         }
         public override void AI()
         {
+            Projectile.damage = Projectile.originalDamage;
             Projectile.alpha += 3;
             //projectile.scale -= 0.03f;
 

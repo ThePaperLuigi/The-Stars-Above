@@ -14,7 +14,6 @@ Use the promo code "starsabove" to get 25% off your first month- and help suppor
 The Stars Above is a Terraria expansion mod that adds a wide variety of content and a new important game mechanic:
 the Starfarer system. The Stars Above guarantees a unique experience for any playthrough with new bosses, new areas to explore, and a focus on buildcrafting and player diversity.
 
-
 A brief overview of the mod's features:
 [list]
     [*]Full Multiplayer support
@@ -129,7 +128,5 @@ French translation team: Maksou and Ariaclipse
 Turkish translation team: Mehmet EROĞLU, Hayrunisa YILDIZ, Berkay ÖZYURT, Hilal EMEK, Betül GÖNEN.
 Thank you, translators!
 
-[h2]I'm working on a game based on this mod- thank you everyone for your support over the years![/h2] 
-Wishlist Second Stellar today! https://store.steampowered.com/app/3176850
-
-[H1]I'm active in the Discord, so please visit there if you want to ask questions or report bugs![/h1]
+[h2]The journey continues in Second Stellar, a co-op action roguelike now available on Steam![/h2] 
+https://store.steampowered.com/app/3176850

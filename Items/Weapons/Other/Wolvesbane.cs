@@ -30,7 +30,7 @@ namespace StarsAbove.Items.Weapons.Other
 		}
 
 		public override void SetDefaults() {
-			Item.damage = 17;
+			Item.damage = 19;
 			Item.DamageType = DamageClass.Ranged;
 			Item.width = 58;
 			Item.height = 36;

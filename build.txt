@@ -1,6 +1,6 @@
-displayName = [c/EC1B9D:The Stars Above]
+displayName = The Stars Above
 author = PaperLuigi
-version = 2.1.8.4
+version = 2.2.0.0
 modReferences = SubworldLibrary
 dllReferences = StructureHelper
 sortAfter = StructureHelper

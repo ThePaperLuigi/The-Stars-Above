@@ -18,6 +18,7 @@ namespace StarsAbove.NPCs.Starfarers
 			// DisplayName.SetDefault(" ");
 			
 			NPCID.Sets.MPAllowedEnemies[NPC.type] = true;
+			NPCID.Sets.DoesntDespawnToInactivityAndCountsNPCSlots[NPC.type] = true;
 			NPCID.Sets.NPCBestiaryDrawModifiers bestiaryData = new NPCID.Sets.NPCBestiaryDrawModifiers()
 			{
 				Hide = true // Hides this NPC from the bestiary
@@ -39,6 +40,8 @@ namespace StarsAbove.NPCs.Starfarers
 			NPC.aiStyle = -1;
 			NPC.noGravity = true;
 			NPC.dontTakeDamage = true;
+			NPC.immortal = true;
+			NPC.HideStrikeDamage = true;
 		}
 
 		private int portalFrame
@@ -52,7 +55,6 @@ namespace StarsAbove.NPCs.Starfarers
 			NPC.dontCountMe = true;
 			NPC.dontTakeDamage = true;
 			NPC.timeLeft = 10;
-			NPC.life = 999;
 			if (!NPC.AnyNPCs(ModContent.NPCType<StarfarerBoss>()))
 			{
 

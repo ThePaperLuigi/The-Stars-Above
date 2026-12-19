@@ -36,7 +36,7 @@ namespace StarsAbove.Items.Weapons.Summon
 
 		public override void SetDefaults()
 		{
-			Item.damage = 40;
+			Item.damage = 114;
 			Item.DamageType = DamageClass.Summon;
 			Item.mana = 150;
 			Item.width = 21;
@@ -56,7 +56,7 @@ namespace StarsAbove.Items.Weapons.Summon
 
         public override void HoldItem(Player player)
         {
-			Item.damage = (int)(40 + player.statLifeMax2 / 20 + player.statManaMax2 / 20 + (Math.Max(Math.Max(Math.Max(player.GetCritChance(DamageClass.Melee), player.GetCritChance(DamageClass.Magic)), player.GetCritChance(DamageClass.Ranged)), player.GetCritChance(DamageClass.Throwing))));
+			Item.damage = (int)(114 + player.statLifeMax2 / 20 + player.statManaMax2 / 20 + (Math.Max(Math.Max(Math.Max(player.GetCritChance(DamageClass.Melee), player.GetCritChance(DamageClass.Magic)), player.GetCritChance(DamageClass.Ranged)), player.GetCritChance(DamageClass.Throwing))));
             base.HoldItem(player);
         }
         public override bool CanUseItem(Player player)
@@ -87,7 +87,9 @@ namespace StarsAbove.Items.Weapons.Summon
 
 			player.AddBuff(Item.buffType, 2);
 			position = Main.MouseWorld;
-			player.SpawnMinionOnCursor(source, player.whoAmI, type, damage, knockback);
+			StarsAboveGlobalItem.ApplyWeaponDamage(Item, player, out int originalDamage, out DamageClass damageType);
+			int index = player.SpawnMinionOnCursor(source, player.whoAmI, type, originalDamage, knockback);
+			Main.projectile[index].DamageType = damageType;
 
 			return false;
 

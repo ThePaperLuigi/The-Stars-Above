@@ -35,7 +35,6 @@ namespace StarsAbove.Projectiles.Bosses
 			Projectile.tileCollide = false;          //Can the projectile collide with tiles?
 			Projectile.extraUpdates = 0;            //Set to above 0 if you want the projectile to update multiple time in a frame
 			Projectile.hide = false;
-			Projectile.netImportant = true;
 			
 		}
 

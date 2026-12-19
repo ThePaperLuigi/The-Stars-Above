@@ -76,7 +76,7 @@ namespace StarsAbove.UI.BlackSilenceGauge
             Choice1Text.Height.Set(0, 0f);
             Choice1Text.Top.Set(95, 0f);
             Choice1Text.Left.Set(0, 0f);
-            Choice1Text.HAlign = 0f;
+            Choice1Text.HAlign = 0.5f;
             Choice1Text.VAlign = 0.50f;
 
             Choice2Text = new UIText("", 1.5f); // text to show stat
@@ -92,7 +92,7 @@ namespace StarsAbove.UI.BlackSilenceGauge
             Choice3Text.Height.Set(0, 0f);
             Choice3Text.Top.Set(95, 0f);
             Choice3Text.Left.Set(0, 0f);
-            Choice3Text.HAlign = 1f;
+            Choice3Text.HAlign = 0.5f;
             Choice3Text.VAlign = 0.50f;
 
             gradientA = new Color(278, 227, 223); // 
@@ -105,9 +105,9 @@ namespace StarsAbove.UI.BlackSilenceGauge
             area.Append(Choice2);
             area.Append(Choice3);
 
-            area.Append(Choice1Text);
-            area.Append(Choice2Text);
-            area.Append(Choice3Text);
+            Choice1.Append(Choice1Text);
+            Choice2.Append(Choice2Text);
+            Choice3.Append(Choice3Text);
         }
 
         public override void Draw(SpriteBatch spriteBatch)

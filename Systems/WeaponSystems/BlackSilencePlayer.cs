@@ -55,7 +55,7 @@ namespace StarsAbove.Systems.WeaponSystems
             }
             if (weaponSwapPrep)
             {
-                Player.AddBuff(BuffType<BlackSilenceChoiceCooldown>(), 300);
+                Player.AddBuff(BuffType<BlackSilenceChoiceCooldown>(), 120);
 
                 weaponSwapPrep = false;
             }

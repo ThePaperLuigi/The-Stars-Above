@@ -25,6 +25,7 @@ namespace StarsAbove.Projectiles.Summon.Chronoclock
             AIType = 0;
             Projectile.width = 64;
             Projectile.height = 64;
+            Projectile.DamageType = DamageClass.Summon;
             Projectile.minion = true;
             Projectile.minionSlots = 1f;
             Projectile.timeLeft = 240;

@@ -16,13 +16,11 @@ using Terraria.ModLoader.Utilities;
 using static Terraria.ModLoader.ModContent;
 
 using static StarsAbove.NPCs.AttackLibrary.AttackLibrary;
-using StarsAbove.Buffs.Boss;
 using Terraria.GameContent;
 using Microsoft.Xna.Framework.Graphics;
 using StarsAbove.Buffs;
 using StarsAbove.Utilities;
 using Terraria.Graphics.Shaders;
-using StarsAbove.Projectiles.Bosses.Tsukiyomi;
 using SubworldLibrary;
 using StarsAbove.NPCs.WarriorOfLight;
 using StarsAbove.Items.Loot;
@@ -44,25 +42,6 @@ namespace StarsAbove.NPCs.Arbitration
 
 		public int AttackTimer = 120;
 
-		private enum Frame
-		{
-			Empty,
-			Idle1,
-			Idle2,
-			Idle3,
-			Idle4,
-			Idle5,
-
-			Cast1,
-			Cast2,
-			Cast3,
-			Cast4,
-			Cast5,
-
-			Defeat
-
-		}
-
 		// These are reference properties. One, for example, lets us write AI_State as if it's NPC.ai[0], essentially giving the index zero our own name.
 		// Here they help to keep our AI code clear of clutter. Without them, every instance of "AI_State" in the AI code below would be "npc.ai[0]", which is quite hard to read.
 		// This is all to just make beautiful, manageable, and clean code.
@@ -77,7 +56,7 @@ namespace StarsAbove.NPCs.Arbitration
 		public override void SetStaticDefaults()
 		{
 			
-			Main.npcFrameCount[NPC.type] = 11; // make sure to set this for your modnpcs.
+			Main.npcFrameCount[NPC.type] = 8; // make sure to set this for your modnpcs.
 
 			NPCID.Sets.MPAllowedEnemies[NPC.type] = true;
 			// By default enemies gain health and attack if hardmode is reached. this NPC should not be affected by that
@@ -120,7 +99,7 @@ namespace StarsAbove.NPCs.Arbitration
 			//NPC.HitSound = SoundID.NPCHit54;
 			//NPC.DeathSound = SoundID.NPCDeath52;
 
-			Music = MusicLoader.GetMusicSlot(Mod, "Sounds/Music/Boss/Arbitration/SecondWarning");
+			Music = MusicLoader.GetMusicSlot(Mod, "Sounds/Music/Boss/BeastOfNoNationAlt");
 
 			SpawnModBiomes = new int[1] { ModContent.GetInstance<Biomes.SeaOfStarsBiome>().Type };
 			NPC.netAlways = true;
@@ -302,117 +281,10 @@ namespace StarsAbove.NPCs.Arbitration
             }
         }
 
-        // Here in FindFrame, we want to set the animation frame our npc will use depending on what it is doing.
-        // We set npc.frame.Y to x * frameHeight where x is the xth frame in our spritesheet, counting from 0. For convenience, we have defined a enum above.
-        public override void FindFrame(int frameHeight)
+		public override void FindFrame(int frameHeight)
 		{
-			// This makes the sprite flip horizontally in conjunction with the npc.direction.
-			//NPC.spriteDirection = NPC.direction;
-			if(NPC.HasBuff(BuffType<TsukiyomiTeleportBuff>()))
-            {
-				NPC.frame.Y = (int)Frame.Empty * frameHeight;
-				return;
-			}
-
-			//If a projectile that replaces the boss sprite appears, hide the boss sprite.
-			for (int i = 0; i < Main.maxProjectiles; i++)
-			{
-				Projectile other = Main.projectile[i];
-
-				if (other.active && (other.type == ModContent.ProjectileType<TsukiBloodshedSheathe>()
-					|| other.type == ModContent.ProjectileType<TsukiBuryTheLight>()
-					|| other.type == ModContent.ProjectileType<TsukiTakonomicon>()
-					|| other.type == ModContent.ProjectileType<TsukiShadowlessCerulean>()
-					|| other.type == ModContent.ProjectileType<TsukiDeathInFourActs>()
-					|| other.type == ModContent.ProjectileType<TsukiDeathInFourActs2>()
-					|| other.type == ModContent.ProjectileType<TsukiLuminaryWand>()
-					|| other.type == ModContent.ProjectileType<TsukiKeyOfTheKingsLaw>()
-					&& other.alpha < 1))
-					
-				{
-					if(other.alpha > 1)
-                    {
-						if (NPC.frame.Y == (int)Frame.Empty)
-						{
-							
-							NPC.frame.Y = (int)Frame.Idle1 * frameHeight;
-						}
-					}
-					else
-                    {
-						NPC.frame.Y = (int)Frame.Empty * frameHeight;
-					}
-					
-					//NPC.alpha = 250;
-					return;
-				}
-			}
-			
-			//NPC.alpha = 0;
-			//NPC.alpha -= 100;//The sprite should appear again after being replaced.
-			// For the most part, our animation matches up with our states.
-			switch (AI_State)
-			{
-				case (float)ActionState.Idle:
-					NPC.frameCounter++;
-					
-						if (NPC.frameCounter < 10)
-						{
-							NPC.frame.Y = (int)Frame.Idle1 * frameHeight;
-						}
-						else if (NPC.frameCounter < 20)
-						{
-							NPC.frame.Y = (int)Frame.Idle2 * frameHeight;
-						}
-						else if (NPC.frameCounter < 30)
-						{
-							NPC.frame.Y = (int)Frame.Idle3 * frameHeight;
-						}
-						else if (NPC.frameCounter < 40)
-						{
-							NPC.frame.Y = (int)Frame.Idle4 * frameHeight;
-						}
-						else if (NPC.frameCounter < 50)
-						{
-							NPC.frame.Y = (int)Frame.Idle5 * frameHeight;
-						}
-						else
-						{
-							NPC.frameCounter = 0;
-						}
-					
-					
-				break;
-				case (float)ActionState.Casting:
-					NPC.frameCounter++;
-
-					if (NPC.frameCounter < 10)
-					{
-						NPC.frame.Y = (int)Frame.Cast1 * frameHeight;
-					}
-					else if (NPC.frameCounter < 20)
-					{
-						NPC.frame.Y = (int)Frame.Cast2 * frameHeight;
-					}
-					else if (NPC.frameCounter < 30)
-					{
-						NPC.frame.Y = (int)Frame.Cast3 * frameHeight;
-					}
-					else if (NPC.frameCounter < 40)
-					{
-						NPC.frame.Y = (int)Frame.Cast4 * frameHeight;
-					}
-					else if (NPC.frameCounter < 50)
-					{
-						NPC.frame.Y = (int)Frame.Cast5 * frameHeight;
-					}
-					else
-					{
-						NPC.frameCounter = 0;
-					}
-
-					break;
-			}
+			NPC.frame.Y = (int)(NPC.frameCounter / 10) * frameHeight;
+			NPC.frameCounter = (NPC.frameCounter + 1) % (Main.npcFrameCount[NPC.type] * 10);
 		}
 
 		public override bool? CanFallThroughPlatforms()
@@ -491,8 +363,7 @@ namespace StarsAbove.NPCs.Arbitration
 
 			if(SubworldSystem.AnyActive())
 			{
-                Vector2 initialMoveTo = new Vector2(14601, 5054);
-                NPC.position = initialMoveTo;
+                NPC.Center = ArbitrationArenaSystem.GetBossSpawnCenter();
             }
             
             //SoundEngine.PlaySound(StarsAboveAudio.Tsukiyomi_Journey, NPC.Center);
@@ -528,27 +399,22 @@ namespace StarsAbove.NPCs.Arbitration
 			modPlayer.CastTime = (int)NPC.localAI[3];
 			modPlayer.CastTimeMax = (int)NPC.ai[3];
 
-			if(NPC.frame.Y != (int)Frame.Empty)
-            {
-				
-
-				for (int i = 0; i < 3; i++)
-				{
-					// Charging dust
-					Vector2 vector = new Vector2(
-						Main.rand.Next(-2048, 2048) * (0.003f * 200) - 10,
-						Main.rand.Next(-2048, 2048) * (0.003f * 200) - 10);
-					Dust d = Main.dust[Dust.NewDust(
-						NPC.Center + vector, 1, 1,
-						DustID.LifeDrain, 0, 0, 255,
-						new Color(1f, 1f, 1f), 1.5f)];
-					d.velocity = -vector / 16;
-					d.velocity -= NPC.velocity / 8;
-					d.noLight = true;
-					d.noGravity = true;
-				}
+			for (int i = 0; i < 3; i++)
+			{
+				// Charging dust
+				Vector2 vector = new Vector2(
+					Main.rand.Next(-2048, 2048) * (0.003f * 200) - 10,
+					Main.rand.Next(-2048, 2048) * (0.003f * 200) - 10);
+				Dust d = Main.dust[Dust.NewDust(
+					NPC.Center + vector, 1, 1,
+					DustID.LifeDrain, 0, 0, 255,
+					new Color(1f, 1f, 1f), 1.5f)];
+				d.velocity = -vector / 16;
+				d.velocity -= NPC.velocity / 8;
+				d.noLight = true;
+				d.noGravity = true;
 			}
-			
+
 			//Casting Dust
 
 		}

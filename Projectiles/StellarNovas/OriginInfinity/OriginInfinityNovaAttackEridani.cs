@@ -46,6 +46,7 @@ namespace StarsAbove.Projectiles.StellarNovas.OriginInfinity
         }
 		bool targetWasHit = false;
         Vector2 targetPosition = Vector2.Zero;
+
         public override void ModifyDamageHitbox(ref Rectangle hitbox)
         {
 
@@ -67,7 +68,7 @@ namespace StarsAbove.Projectiles.StellarNovas.OriginInfinity
             var player = Main.player[Projectile.owner].GetModPlayer<StarsAbovePlayer>();
 
             Projectile.friendly = false;
-            Projectile.ai[1] = 3;
+            Projectile.localAI[1] = 3;
             target.AddBuff(BuffType<NovaChainAttackAsphodene>(), (int)((player.novaEffectDuration + player.novaEffectDurationMod) * 60));
 
             for (int d = 0; d < 20; d++)//Visual effects
@@ -168,8 +169,8 @@ namespace StarsAbove.Projectiles.StellarNovas.OriginInfinity
                 TryDamageInvincibleNPC();
             }
             Projectile.alpha -= 20;
-            Projectile.ai[1]--;
-            if (Projectile.frame == 0 && Projectile.ai[0] > 10)
+            Projectile.localAI[1]--;
+            if (Projectile.frame == 0 && Projectile.localAI[0] > 10)
             {
                 for (int i = 0; i < 2; i++)
                 {
@@ -231,10 +232,10 @@ namespace StarsAbove.Projectiles.StellarNovas.OriginInfinity
                 }
 
             }
-            if (Projectile.ai[1] > 0)
+            if (Projectile.localAI[1] > 0)
             {
                 Projectile.velocity *= 0.3f;
-                if (Projectile.ai[1] == 1)
+                if (Projectile.localAI[1] == 1)
                 {
                     if (Main.myPlayer == player.whoAmI)
                     {
@@ -303,10 +304,10 @@ namespace StarsAbove.Projectiles.StellarNovas.OriginInfinity
             }
             else
             {
-                Projectile.ai[0]++;
+                Projectile.localAI[0]++;
             }
 			
-            if (Projectile.ai[0] > 60)
+            if (Projectile.localAI[0] > 60)
             {
                 if (Projectile.frame == 0)
                 {
@@ -388,12 +389,12 @@ namespace StarsAbove.Projectiles.StellarNovas.OriginInfinity
                 Projectile.velocity *= 0.89f;
 
             }
-            if (Projectile.ai[0] > 40)
+            if (Projectile.localAI[0] > 40)
             {
                 //Projectile.velocity *= 0.8f;
 
             }
-            if (Projectile.ai[0] > 125)
+            if (Projectile.localAI[0] > 125)
             {
                 Projectile.Kill();
                 Projectile.alpha += 80;
@@ -412,24 +413,22 @@ namespace StarsAbove.Projectiles.StellarNovas.OriginInfinity
                 if (npc.active && npc.Distance(Projectile.Center) < 150 && npc.dontTakeDamage)
                 {
                     int damage = 0;
-                    int uniqueCrit = Main.rand.Next(100);
-                    if (uniqueCrit <= player.novaCritChance + player.novaCritChanceMod)
+                    if (Main.netMode != NetmodeID.MultiplayerClient)
                     {
-                        damage = (int)(player.novaCritDamage * (1 + player.novaCritDamageMod / 100));
-                        npc.life -= damage;
-                        if(npc.life <= 0)
+                        bool crit = Main.rand.Next(100) <= Projectile.ai[2];
+                        damage = crit ? (int)Projectile.ai[1] : (int)Projectile.ai[0];
+                        npc.life = Math.Max(1, npc.life - damage);
+                        Color textColor = new Color(255, 58, 58, 255);
+                        if (Main.netMode == NetmodeID.Server)
                         {
-                            npc.life = 1;
+                            npc.netUpdate = true;
+                            NetMessage.SendData(MessageID.CombatTextInt, number: unchecked((int)textColor.PackedValue), number2: npc.Center.X,
+                                number3: npc.Top.Y - 20f, number4: damage);
                         }
- 
-                    }
-                    else
-                    {
-                        damage = (int)(player.novaDamage * (1 + player.novaDamageMod / 100));
-                        npc.life -= damage;
-                        if (npc.life <= 0)
+                        else
                         {
-                            npc.life = 1;
+                            Rectangle textPos = new Rectangle((int)npc.position.X, (int)npc.position.Y - 20, npc.width, npc.height);
+                            CombatText.NewText(textPos, textColor, $"{damage}", false, false);
                         }
                     }
                     npc.AddBuff(BuffType<NovaChainAttackEridani>(), (int)((player.novaEffectDuration + player.novaEffectDurationMod) * 60));
@@ -437,8 +436,6 @@ namespace StarsAbove.Projectiles.StellarNovas.OriginInfinity
                     targetWasHit = true;
                     targetPosition = npc.Center;
                     Projectile.friendly = false;
-                    Rectangle textPos = new Rectangle((int)npc.position.X, (int)npc.position.Y - 20, npc.width, npc.height);
-                    CombatText.NewText(textPos, new Color(255, 58, 58, 255), $"{damage}", false, false);
                 }
             }
 

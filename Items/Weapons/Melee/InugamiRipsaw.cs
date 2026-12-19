@@ -5,9 +5,7 @@ using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 using static Terraria.ModLoader.ModContent;
-using Terraria.Audio;
 using Terraria.GameContent.Creative;
-using StarsAbove.Systems;
 
 namespace StarsAbove.Items.Weapons.Melee
 {
@@ -24,7 +22,7 @@ namespace StarsAbove.Items.Weapons.Melee
 		}
 
 		public override void SetDefaults() {
-			Item.damage = 40;
+			Item.damage = 24;
 			Item.DamageType = DamageClass.Melee;
 			Item.width = 68;
 			Item.height = 26;
@@ -66,7 +64,6 @@ namespace StarsAbove.Items.Weapons.Melee
 					
 					
 
-					SoundEngine.PlaySound(StarsAboveAudio.SFX_InugamiCharge, player.Center);//
 					player.AddBuff(BuffType<Buffs.Melee.InugamiRipsaw.BerserkerMode>(), 300);
 					for (int d = 0; d < 25; d++)
 					{

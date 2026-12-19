@@ -39,7 +39,7 @@ namespace StarsAbove.Items.Weapons.Melee
 
 		public override void SetDefaults()
 		{
-			Item.damage = 22;           //The damage of your weapon
+			Item.damage = 46;           //The damage of your weapon
 			Item.DamageType = DamageClass.Melee;          //Is your weapon a melee weapon?
 			Item.width = 68;            //Weapon's texture's width
 			Item.height = 68;           //Weapon's texture's height
@@ -69,7 +69,7 @@ namespace StarsAbove.Items.Weapons.Melee
 			{
 				if (!player.HasBuff(BuffType<AshenAmbitionCooldown>()))
 				{
-					player.AddBuff(BuffType<AshenAmbitionCooldown>(), 3600);
+					player.AddBuff(BuffType<AshenAmbitionCooldown>(), 1800);
 					if (!player.HasBuff(BuffType<CallOfTheVoid1>()) && !player.HasBuff(BuffType<CallOfTheVoid2>()) && !player.HasBuff(BuffType<CallOfTheVoid3>()) && !player.HasBuff(BuffType<CallOfTheVoid4>()))
 					{
 						SoundEngine.PlaySound(StarsAboveAudio.SFX_AshenExecute, player.Center);

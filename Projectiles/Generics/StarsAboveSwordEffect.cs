@@ -65,6 +65,7 @@ namespace StarsAbove.Projectiles.Generics
 
 		public float scaleMulti = 0.6f; // Excalibur, Terra Blade, and The Horseman's Blade is 0.6f; True Excalibur is 1f; default is 0.2f 
 		public float scaleAdder = 1f; // Excalibur, Terra Blade, and The Horseman's Blade is 1f; True Excalibur is 1.2f; default is 1f 
+
 		public override void AI()
 		{
 			// In our item, we spawn the projectile with the direction, max time, and scale
@@ -81,7 +82,7 @@ namespace StarsAbove.Projectiles.Generics
 
 			if (Projectile.localAI[0] == 0f)
 			{
-				startingRotation = MathHelper.ToDegrees((float)Math.Atan2(Main.MouseWorld.Y -  player.Center.Y, Main.MouseWorld.X - player.Center.X));
+				startingRotation = MathHelper.ToDegrees(Projectile.velocity.ToRotation());
 
 			}
 			Projectile.localAI[0]++; // Current time that the projectile has been alive.

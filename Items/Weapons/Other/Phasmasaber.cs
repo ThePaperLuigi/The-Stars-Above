@@ -35,7 +35,7 @@ namespace StarsAbove.Items.Weapons.Other
 		}
 
 		public override void SetDefaults() {
-			Item.damage = 60;
+			Item.damage = 13;
 			Item.DamageType = DamageClass.Ranged;
 			Item.width = 58;
 			Item.height = 36;
@@ -140,7 +140,7 @@ namespace StarsAbove.Items.Weapons.Other
 
                     }
                     player.AddBuff(BuffType<SpectralIllusionBuff>(), 60 * 12);
-                    player.AddBuff(BuffType<SpectralIllusionCooldown>(), 60 * 60);
+                    player.AddBuff(BuffType<SpectralIllusionCooldown>(), 60 * 30);
 
                 }
             }

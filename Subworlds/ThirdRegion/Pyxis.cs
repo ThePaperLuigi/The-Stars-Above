@@ -33,7 +33,7 @@ namespace StarsAbove.Subworlds.ThirdRegion
             int tileAdjustment = 80;
 
 
-            StructureHelper.Generator.GenerateStructure("Structures/GarridineHome", new Terraria.DataStructures.Point16(Main.maxTilesX / 2 - 2, Main.maxTilesY / 2 - tileAdjustment), StarsAbove.Instance);
+            StructureHelper.API.Generator.GenerateStructure("Structures/GarridineHome", new Terraria.DataStructures.Point16(Main.maxTilesX / 2 - 2, Main.maxTilesY / 2 - tileAdjustment), StarsAbove.Instance);
 
             for (int i = 0; i < Main.maxTilesX; i++)
             {

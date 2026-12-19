@@ -72,6 +72,11 @@ namespace StarsAbove.Projectiles.Bosses.Tsukiyomi
                 if (++Projectile.frame >= 11 && Projectile.timeLeft < 50)
                 {
                     SoundEngine.PlaySound(StarsAboveAudio.SFX_HolyStab, Projectile.Center);
+                    if (Main.netMode == NetmodeID.MultiplayerClient)
+                    {
+                        Projectile.Kill();
+                        return;
+                    }
 
                     Vector2 vector8 = new Vector2(Projectile.position.X + Projectile.width / 2, Projectile.position.Y + Projectile.height / 2);
                     Vector2 vel = new Vector2(-1, -1);

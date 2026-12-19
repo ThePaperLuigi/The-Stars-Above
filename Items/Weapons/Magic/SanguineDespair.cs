@@ -102,7 +102,7 @@ namespace StarsAbove.Items.Weapons.Magic
 		{
 			if (player.altFunctionUse == 2)
 			{
-				player.AddBuff(BuffType<SurgingVampirismCooldown>(), 1800);
+				player.AddBuff(BuffType<SurgingVampirismCooldown>(), 900);
 
 				float missingHealth = player.statLifeMax2 - player.statLife;
 				float healthPercentage = missingHealth / player.statLifeMax2;

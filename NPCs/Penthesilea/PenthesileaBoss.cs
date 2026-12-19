@@ -4,6 +4,7 @@ using StarsAbove.NPCs.OffworldNPCs;
 using StarsAbove.Projectiles.Bosses.Nalhaun;
 using StarsAbove.Projectiles.Bosses.Vagrant;
 using System;
+using System.IO;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -41,12 +42,11 @@ namespace StarsAbove.NPCs.Penthesilea
 
 	public class PenthesileaBoss : ModNPC
     {
-        public static bool disableBossVoiceLines = true;
-
-        public static readonly int arenaWidth = (int)(1.2f * 1320);
-        public static readonly int arenaHeight = (int)(1.2f * 800);
-
         public int AttackTimer = 120;
+        internal Vector2 DashDestination;
+        private bool wasCasting;
+        internal bool ShowCastStart => Main.netMode == NetmodeID.SinglePlayer && AI_State == (float)ActionState.Idle ||
+            Main.netMode == NetmodeID.MultiplayerClient && AI_State == (float)ActionState.Casting && !wasCasting;
 
 		private enum Frame
 		{
@@ -120,13 +120,13 @@ namespace StarsAbove.NPCs.Penthesilea
 			NPC.aiStyle = -1;
 			NPC.lavaImmune = true;
 			NPC.noGravity = true;
-			NPC.noTileCollide = false;
+			NPC.noTileCollide = true;
 			NPC.value = 0f;
 
 			//NPC.HitSound = SoundID.NPCHit54;
 			//NPC.DeathSound = SoundID.NPCDeath52;
 
-			Music = MusicLoader.GetMusicSlot(Mod, "Sounds/Music/Boss/Penthesilea/MageOfViolet");
+			Music = MusicLoader.GetMusicSlot(Mod, "Sounds/Music/Boss/WitchOfInkLoop");
 
 			SpawnModBiomes = new int[1] { ModContent.GetInstance<Biomes.SeaOfStarsBiome>().Type };
 			NPC.netAlways = true;
@@ -163,6 +163,7 @@ namespace StarsAbove.NPCs.Penthesilea
 			if (NPC.ai[0] != (float)ActionState.Dying) //If the boss is defeated, but the death animation hasn't played yet, play the death animation.
 			{
 				NPC.ai[0] = (float)ActionState.Dying; //Flag boss as "dying"
+				NPC.velocity = Vector2.Zero;
 				NPC.damage = 0; //Disable contact damage
 				NPC.life = NPC.lifeMax; //HP set to max
 				NPC.dontTakeDamage = true; //Invulnerable
@@ -171,6 +172,19 @@ namespace StarsAbove.NPCs.Penthesilea
 			}
 			return true;
 		}
+
+        public override void SendExtraAI(BinaryWriter writer)
+        {
+            writer.Write(AI_CastTimer);
+            writer.Write(DashDestination.X);
+            writer.Write(DashDestination.Y);
+        }
+
+        public override void ReceiveExtraAI(BinaryReader reader)
+        {
+            AI_CastTimer = reader.ReadSingle();
+            DashDestination = new Vector2(reader.ReadSingle(), reader.ReadSingle());
+        }
 
 		public override void AI()
         {
@@ -190,9 +204,13 @@ namespace StarsAbove.NPCs.Penthesilea
 
             NPC.velocity *= 0.98f; //So the dashes don't propel the boss away
 
-            Player P = Main.player[NPC.target];//THIS IS THE BOSS'S MAIN TARGET
             FindTargetPlayer();
             IfAllPlayersAreDead();
+            if (!NPC.active)
+            {
+                return;
+            }
+            Player P = Main.player[NPC.target];//THIS IS THE BOSS'S MAIN TARGET
 			BossVisuals();
             if (NPC.ai[0] == (float)ActionState.Dying)
             {
@@ -223,45 +241,53 @@ namespace StarsAbove.NPCs.Penthesilea
             {
                 List<RotationAction> bossRotation = new List<RotationAction>
                 {
-                    LinearMystics,        
+                    LinearMystics,
                     SpilledViolet,
                     SkyViolet,
                     ElegantBrushwork,
+                    PenthesileaDash,
                     ChromaticCascade,
                     ArcipluvianArcanaChromaticCascade,
-					InkOver,
+                    InkOver,
+                    PenthesileaDashToArenaCenter,
                     SplatteredSundering,
-					PenthesileaRightSide,
+                    PenthesileaDash,
+                    ChromaticCascade,
                     LinearMystics,
                     SpilledViolet,
                     EfflouresentBrushwork,
-					SkyViolet,
-					ElegantBrushwork,
-					InkOver,
-					SplatteredSundering,
-					LinearMystics,
-					ArcipluvianArcanaLinearMystics,
-					SpilledViolet,
-					TeleportLeftOrRight,
-                    PenthesileaRightSide,
+                    SkyViolet,
+                    ElegantBrushwork,
+                    InkOver,
+                    PenthesileaDashToArenaCenter,
+                    SplatteredSundering,
+                    LinearMystics,
+                    ArcipluvianArcanaLinearMystics,
+                    SpilledViolet,
+                    TeleportLeftOrRight,
+                    PenthesileaDash,
                     ChromaticCascade,
                     InkOver,
                     TeleportLeftOrRight,
+                    PenthesileaDashToArenaCenter,
                     SplatteredSundering,
                     SkyViolet,
-					LinearMystics,
-					InkOver,
-                    EfflouresentBrushwork,
-					ArcipluvianArcanaEfflouresentBrushwork,//If you're doing this, you have to have some easy mechanics after
-					SplatteredSundering,
-					LinearMystics,
-					ChromaticCascade,
-					SpilledViolet,
-                    PenthesileaRightSide,
+                    LinearMystics,
+                    PenthesileaDash,
+                    ChromaticCascade,
                     InkOver,
-					TeleportLeftOrRight,
-					SplatteredSundering,
-
+                    EfflouresentBrushwork,
+                    ArcipluvianArcanaEfflouresentBrushwork,//If you're doing this, you have to have some easy mechanics after
+                    PenthesileaDashToArenaCenter,
+                    SplatteredSundering,
+                    LinearMystics,
+                    PenthesileaDash,
+                    ChromaticCascade,
+                    SpilledViolet,
+                    InkOver,
+                    TeleportLeftOrRight,
+                    PenthesileaDashToArenaCenter,
+                    SplatteredSundering,
                  };
                 if (AI_RotationNumber >= 0 && AI_RotationNumber < bossRotation.Count)
                 {
@@ -274,7 +300,8 @@ namespace StarsAbove.NPCs.Penthesilea
                 }
 
             }
-			
+
+            wasCasting = AI_State == (float)ActionState.Casting;
 		}
 		private void BossVisuals()
         {
@@ -282,7 +309,7 @@ namespace StarsAbove.NPCs.Penthesilea
 		}
 		private void FindTargetPlayer()
         {
-            if (NPC.target < 0 || NPC.target == 255 || Main.player[NPC.target].dead || !Main.player[NPC.target].active)
+            if (!NPC.HasValidTarget)
             {
                 NPC.TargetClosest(true);
             }
@@ -290,7 +317,7 @@ namespace StarsAbove.NPCs.Penthesilea
 
         private void IfAllPlayersAreDead()
         {
-            if (Main.player[NPC.target].dead)
+            if (!NPC.HasValidTarget)
             {
                 //Leave if all players are dead.
                 Vector2 vector8 = new Vector2(NPC.Center.X, NPC.Center.Y);
@@ -538,7 +565,7 @@ namespace StarsAbove.NPCs.Penthesilea
 			{
                 Vector2 initialMoveTo = new Vector2(Main.player[NPC.target].Center.X - 80, Main.player[NPC.target].Center.Y - 250);
                 NPC.position = initialMoveTo;
-                if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.Penthesilea_HelloLittlePaintbrush, NPC.Center);
+                //SoundEngine.PlaySound(StarsAboveAudio.Penthesilea_HelloLittlePaintbrush, NPC.Center);
                 NPC.netUpdate = true;
                 //SoundEngine.PlaySound(StarsAboveAudio.Nalhaun_NalhaunIntroQuote, NPC.Center);
                 for (int d = 0; d < 130; d++)
@@ -562,6 +589,20 @@ namespace StarsAbove.NPCs.Penthesilea
 
 
 			AI_CastTimer++;
+            if (Main.netMode != NetmodeID.MultiplayerClient && !NPC.AnyNPCs(NPCType<PenthesileaArenaNPC>()))
+            {
+                int index = NPC.NewNPC(NPC.GetSource_FromAI(), (int)NPC.Center.X, (int)NPC.Center.Y, ModContent.NPCType<PenthesileaArenaNPC>());
+                if (index < 0 || index >= Main.maxNPCs)
+                {
+                    return;
+                }
+
+                Main.npc[index].Center = NPC.Center;
+                if (Main.netMode == NetmodeID.Server)
+                {
+                    NetMessage.SendData(MessageID.SyncNPC, number: index);
+                }
+            }
 
 			if(AI_CastTimer > 60*5)
 			{
@@ -640,43 +681,6 @@ namespace StarsAbove.NPCs.Penthesilea
 
            
             return base.PreDraw(spriteBatch, screenPos, drawColor);
-        }
-        public override void PostDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
-        {
-            Microsoft.Xna.Framework.Color color1 = Lighting.GetColor((int)((double)NPC.position.X + (double)NPC.width * 0.5) / 16, (int)(((double)NPC.position.Y + (double)NPC.height * 0.5) / 16.0));
-            Vector2 drawOrigin = new Vector2(NPC.width * 0.5f, NPC.height * 0.5f);
-            int r1 = (int)color1.R;
-            //drawOrigin.Y += 34f;
-            //drawOrigin.Y += 8f;
-            --drawOrigin.X;
-            Vector2 position1 = NPC.Bottom - Main.screenPosition;
-            Texture2D texture2D2 = (Texture2D)Request<Texture2D>("StarsAbove/Effects/WarriorOfLightWallsEffect");
-            float num11 = (float)((double)Main.GlobalTimeWrappedHourly % 4.0 / 4.0);
-            if (Main.LocalPlayer.HasBuff(BuffType<AthanoricCurse>()))
-            {
-                num11 = (float)((double)Main.GlobalTimeWrappedHourly % 0.5 / 0.5);
-            }
-            float num12 = num11;
-            if ((double)num12 > 0.5)
-                num12 = 1f - num11;
-            if ((double)num12 < 0.0)
-                num12 = 0.0f;
-            float num13 = (float)(((double)num11 + 0.5) % 1.0);
-            float num14 = num13;
-            if ((double)num14 > 0.5)
-                num14 = 1f - num13;
-            if ((double)num14 < 0.0)
-                num14 = 0.0f;
-            Microsoft.Xna.Framework.Rectangle r2 = texture2D2.Frame(1, 1, 0, 0);
-            drawOrigin = r2.Size() / 2f;
-            Vector2 position3 = position1 + new Vector2(0.0f, -46f);
-            Microsoft.Xna.Framework.Color color3 = new Color(Main.DiscoB,220,150, 100);
-            Main.spriteBatch.Draw(texture2D2, position3, new Microsoft.Xna.Framework.Rectangle?(r2), color3, NPC.rotation, drawOrigin, 1f, SpriteEffects.None ^ SpriteEffects.FlipHorizontally, 0.0f);
-            float num15 = 1f + num11 * 0.15f;
-            Main.spriteBatch.Draw(texture2D2, position3, new Microsoft.Xna.Framework.Rectangle?(r2), color3 * num12, NPC.rotation, drawOrigin, 1f * num15, SpriteEffects.None ^ SpriteEffects.FlipHorizontally, 0.0f);
-            float num16 = 1f + num13 * 0.15f;
-            Main.spriteBatch.Draw(texture2D2, position3, new Microsoft.Xna.Framework.Rectangle?(r2), color3 * num14, NPC.rotation, drawOrigin, 1f * num16, SpriteEffects.None ^ SpriteEffects.FlipHorizontally, 0.0f);
-
         }
         public override void ModifyHitByProjectile(Projectile projectile, ref NPC.HitModifiers modifiers)
         {

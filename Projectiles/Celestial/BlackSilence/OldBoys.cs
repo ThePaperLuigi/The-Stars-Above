@@ -33,7 +33,7 @@ namespace StarsAbove.Projectiles.Celestial.BlackSilence
         }
 
         float rotationSpeed = 3.7f;
-        float throwSpeed = 10f;
+        float throwSpeed = 12.4f;
         // In here the AI uses this example, to make the code more organized and readable
         // Also showcased in ExampleJavelinProjectile.cs
         public float movementFactor // Change this value to alter how fast the spear moves
@@ -74,7 +74,7 @@ namespace StarsAbove.Projectiles.Celestial.BlackSilence
 
                 }
                 movementFactor += throwSpeed;
-                throwSpeed -= 0.6f;
+                throwSpeed -= 0.9375f;
                 if (movementFactor < 0)
                 {
                     movementFactor = 0;

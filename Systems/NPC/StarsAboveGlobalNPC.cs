@@ -22,6 +22,7 @@ using StarsAbove.Buffs.Boss;
 using StarsAbove.NPCs.Vagrant;
 using Microsoft.CodeAnalysis;
 using StarsAbove.Items.Memories;
+using StarsAbove.Items.Memories.SecondStellarMemories;
 using StarsAbove.Projectiles.Summon.StarphoenixFunnel;
 using Terraria.GameContent.Drawing;
 using Terraria.Audio;
@@ -1174,6 +1175,10 @@ namespace StarsAbove.Systems
 
         public override void ModifyNPCLoot(NPC npc, NPCLoot npcLoot)
         {
+            if (npc.type == NPCID.KingSlime)
+            {
+                npcLoot.Add(ItemDropRule.Common(ItemType<ScipionesPoint>(), 2));
+            }
             if (npc.type == NPCID.QueenSlimeBoss)
             {
                 npcLoot.Add(ItemDropRule.Common(ItemType<YoumuHilt>(), 4));
@@ -1182,6 +1187,16 @@ namespace StarsAbove.Systems
             if (npc.type == NPCID.Spazmatism || npc.type == NPCID.Retinazer || npc.type == NPCID.TheDestroyer || npc.type == NPCID.SkeletronPrime)
             {
                 //npcLoot.Add(ItemDropRule.Common(ItemType<MechanicalPrism>(), 4));
+            }
+            if (npc.type == NPCID.Spazmatism || npc.type == NPCID.Retinazer)
+            {
+                LeadingConditionRule leadingConditionRule = new LeadingConditionRule(new Conditions.MissingTwin());
+                leadingConditionRule.OnSuccess(ItemDropRule.Common(ItemType<VoxelliteTemplate>(), 2));
+                npcLoot.Add(leadingConditionRule);
+            }
+            if (npc.type == NPCID.TheDestroyer)
+            {
+                npcLoot.Add(ItemDropRule.Common(ItemType<MoonblossomAstrolabe>(), 2));
             }
             if (npc.type == NPCID.EyeofCthulhu)
             {
@@ -1218,6 +1233,10 @@ namespace StarsAbove.Systems
                 npcLoot.Add(ItemDropRule.Common(ItemType<ChronalDeccelerator>(), 10));
 
             }
+            if (npc.type == NPCID.MartianSaucerCore)
+            {
+                npcLoot.Add(ItemDropRule.Common(ItemType<XenoniteFigurine>(), 2));
+            }
             if (npc.type == NPCID.Pumpking)
             {
                 npcLoot.Add(ItemDropRule.Common(ItemType<GuppyHead>(), 10));
@@ -1231,6 +1250,7 @@ namespace StarsAbove.Systems
             if (npc.type == NPCID.Golem)
             {
                 //npcLoot.Add(ItemDropRule.Common(ItemType<LihzahrdPrism>(), 4));
+                npcLoot.Add(ItemDropRule.Common(ItemType<NomaiRelic>(), 2));
             }
             if (npc.type == NPCID.SkeletronPrime)
             {
@@ -1239,9 +1259,11 @@ namespace StarsAbove.Systems
             if (npc.type == NPCID.HallowBoss)
             {
                 //npcLoot.Add(ItemDropRule.Common(ItemType<EmpressPrism>(), 4));
+                npcLoot.Add(ItemDropRule.Common(ItemType<SeveredRedThread>(), 2));
             }
             if (npc.type == NPCID.DukeFishron)
             {
+                npcLoot.Add(ItemDropRule.Common(ItemType<TimestruckHeart>(), 2));
             }
             if (npc.type == NPCID.CultistBoss)
             {

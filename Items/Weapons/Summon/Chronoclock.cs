@@ -5,6 +5,7 @@ using StarsAbove.Items.Essences;
 using StarsAbove.Items.Prisms;
 using StarsAbove.Projectiles.Summon.Chronoclock;
 using Terraria;
+using StarsAbove.Systems;
 using Terraria.DataStructures;
 using Terraria.GameContent.Creative;
 using Terraria.ID;
@@ -124,7 +125,9 @@ namespace StarsAbove.Items.Weapons.Summon
             position = Main.MouseWorld;
 
 
-            player.SpawnMinionOnCursor(source, player.whoAmI, type, damage, knockback);
+            StarsAboveGlobalItem.ApplyWeaponDamage(Item, player, out int originalDamage, out DamageClass damageType);
+            int index = player.SpawnMinionOnCursor(source, player.whoAmI, type, originalDamage, knockback);
+            Main.projectile[index].DamageType = damageType;
             return false;
 
         }

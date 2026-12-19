@@ -49,16 +49,18 @@ namespace StarsAbove.Projectiles.Summon.Kifrosse
             modPlayer.KifrossePosition = Projectile.Center;
             if (player.ownedProjectileCounts[ProjectileType<BlizzardFoxfire1>()] < 1)
             {
-                int index = Projectile.NewProjectile(Projectile.GetSource_FromThis(), player.position.X, player.position.Y, 0, 0, ProjectileType<BlizzardFoxfire1>(), Projectile.damage, 4, player.whoAmI, 0f);
+                int index = Projectile.NewProjectile(Projectile.GetSource_FromThis(), player.position.X, player.position.Y, 0, 0, ProjectileType<BlizzardFoxfire1>(), Projectile.originalDamage, 4, player.whoAmI, 0f);
 
-                Main.projectile[index].originalDamage = Projectile.damage;
+                Main.projectile[index].originalDamage = Projectile.originalDamage;
+                Main.projectile[index].DamageType = Projectile.DamageType;
 
             }
             if (player.ownedProjectileCounts[ProjectileType<BlizzardFoxfire2>()] < 1)
             {
-                int index = Projectile.NewProjectile(Projectile.GetSource_FromThis(), player.position.X, player.position.Y, 0, 0, ProjectileType<BlizzardFoxfire2>(), Projectile.damage, 4, player.whoAmI, 0f);
+                int index = Projectile.NewProjectile(Projectile.GetSource_FromThis(), player.position.X, player.position.Y, 0, 0, ProjectileType<BlizzardFoxfire2>(), Projectile.originalDamage, 4, player.whoAmI, 0f);
 
-                Main.projectile[index].originalDamage = Projectile.damage;
+                Main.projectile[index].originalDamage = Projectile.originalDamage;
+                Main.projectile[index].DamageType = Projectile.DamageType;
 
             }
             if (Projectile.velocity.Y >= 0.3 || Projectile.velocity.X >= 0.3 || Projectile.velocity.Y <= -0.3 || Projectile.velocity.X <= -0.3)

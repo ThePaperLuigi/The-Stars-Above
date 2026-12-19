@@ -12,6 +12,7 @@ using StarsAbove.Buffs.Melee.PenthesileaMuse;
 using StarsAbove.Buffs.Melee.Umbra;
 using StarsAbove.Buffs.Memories;
 using StarsAbove.Buffs.Other.Farewells;
+using StarsAbove.Buffs.Pets;
 using StarsAbove.Buffs.StarfarerAttire;
 using StarsAbove.Buffs.StellarArray;
 using StarsAbove.Buffs.StellarNovas;
@@ -24,6 +25,7 @@ using StarsAbove.Dialogue;
 using StarsAbove.Items.Armor.StarfarerArmor;
 using StarsAbove.Items.Consumables;
 using StarsAbove.Items.Materials;
+using StarsAbove.Items.Memories.SecondStellarMemories;
 using StarsAbove.Items.Prisms;
 using StarsAbove.Items.Weapons.Celestial;
 using StarsAbove.Items.Weapons.Summon;
@@ -35,11 +37,13 @@ using StarsAbove.NPCs.Starfarers;
 using StarsAbove.NPCs.Thespian;
 using StarsAbove.NPCs.Tsukiyomi;
 using StarsAbove.NPCs.WarriorOfLight;
+using StarsAbove.Projectiles.Extra;
 using StarsAbove.Projectiles.StellarArray;
 using StarsAbove.Projectiles.StellarNovas;
 using StarsAbove.Projectiles.StellarNovas.FireflyTypeIV;
 using StarsAbove.Projectiles.StellarNovas.GuardiansLight;
 using StarsAbove.Projectiles.StellarNovas.OriginInfinity;
+using StarsAbove.Projectiles.StellarNovas.LamentMournDespair;
 using StarsAbove.Projectiles.StellarNovas.ThirteenthArcana;
 using StarsAbove.Subworlds;
 using StarsAbove.Subworlds.ThirdRegion;
@@ -87,11 +91,13 @@ namespace StarsAbove
         public static float globalVoiceDelayMax = 4 * 60; //Minimum 5 seconds between voiced dialogue.
 
         public static bool BossEnemySpawnModDisabled = false;
+        public static bool StarstruckMode = true;
+        public static bool UseLegacyStellarArrayEnergy;
 
         public bool seenIntroCutscene = false;
         public int IntroDialogueTimer;
 
-        public int screenShakeTimerGlobal = -1000;
+        public float screenShakeTimerGlobal = -1000f;
 
         public int GlobalRotation;
 
@@ -226,6 +232,7 @@ namespace StarsAbove
         //End of boss variables
 
         //Spatial Disk (New prompts, avoids chat bloat)
+        public bool hasReceivedSpatialDisk;
         public bool NewDiskDialogue;//Turns to true whenever the Spatial Disk resonantes originally.
         //Will be set to false when either the specific dialogue is read, or the array/nova menu is accessed.
 
@@ -392,9 +399,10 @@ namespace StarsAbove
         public int nalhaunDialogue = 0;
         public int penthDialogue = 0;
         public int arbiterDialogue = 0;
-        public int tsukiyomiDialogue = 0;
+        public int tsukiyomiPostBattleDialogue = 0;
         public int thespianDialogue = 0;
         public int starfarerPostBattleDialogue = 0;
+        public int goddessOfMemoryPostBattleDialogue = 0;
 
         public int vagrantBossItemDialogue = 0;
         public int dioskouroiBossItemDialogue = 0;
@@ -450,6 +458,8 @@ namespace StarsAbove
         public int garridineIntroDialogue;
         public int andyerIntroDialogue;
         public int andyerQuestProgress;
+        public int andyerHallowDialogue;
+        public int andyerStellaglyphQuestProgress;
 
         public int MnemonicDialogue1;
         public int MnemonicDialogue2;
@@ -572,10 +582,7 @@ namespace StarsAbove
         public bool stellarArray = false;
 
         public int stellarGauge = 0; //This is the Stellar Gauge's charge (filled with passives)
-        public int stellarGaugeMax = 5;
-
-
-        public int stellarGaugeUpgraded;//0 not 1 yes. Calamity only.
+        public int stellarGaugeMax;
 
         //Stellar Array Passives (0 Not unlocked | 1 Inactive | 2 Active)
         //How to add more Stellar Array Passives: 
@@ -632,6 +639,76 @@ namespace StarsAbove
         public int beyondtheboundary = 0;//
         public int unbridledradiance = 0;
 
+        public int apathy = 1;
+        public int cursedMind = 1;
+        public int achillesHeel = 1;
+        public int miredFighter = 1;
+        public int cowardice = 1;
+        public int aMomentsLife = 1;
+        public int overconsumption = 1;
+        public int daredevil = 1;
+        public int stamina = 1;
+        public int superimposition = 1;
+        public int herosBane = 1;
+        public int crumblingConstitution = 1;
+
+        public int CurseCost
+        {
+            get
+            {
+                int cost = 0;
+                if (apathy == 2)
+                {
+                    cost += 1;
+                }
+                if (cursedMind == 2)
+                {
+                    cost += 1;
+                }
+                if (achillesHeel == 2)
+                {
+                    cost += 1;
+                }
+                if (miredFighter == 2)
+                {
+                    cost += 1;
+                }
+                if (cowardice == 2)
+                {
+                    cost += 1;
+                }
+                if (aMomentsLife == 2)
+                {
+                    cost += 1;
+                }
+                if (overconsumption == 2)
+                {
+                    cost += 2;
+                }
+                if (daredevil == 2)
+                {
+                    cost += 2;
+                }
+                if (stamina == 2)
+                {
+                    cost += 2;
+                }
+                if (superimposition == 2)
+                {
+                    cost += 2;
+                }
+                if (herosBane == 2)
+                {
+                    cost += 3;
+                }
+                if (crumblingConstitution == 2)
+                {
+                    cost += 3;
+                }
+                return cost;
+            }
+        }
+
         //Aspected Weapon Modification
         public int MeleeAspect;//Overwrites all Aspected Weapons' damage types. This is permanent until relogging.
         public int MagicAspect;
@@ -661,6 +738,8 @@ namespace StarsAbove
         int beyondInfinityTimer;
         float beyondInfinityDamageMod;
         float lavenderRefrainMaxManaReduction;
+        int staminaMaxStatLoss;
+        internal readonly Queue<Vector2> superimpositionPositions = new Queue<Vector2>();
 
         public int armsthriftWeaponIDOld = 0;
         public DamageClass armsthriftWeaponTypeOld;
@@ -772,6 +851,7 @@ namespace StarsAbove
         public int fireflytypeiv;
         public int origininfinity;
         public int thirteentharcana;
+        public int lamentmourndespair;
 
         public int goldenGunShots;
         public bool squallReady;
@@ -1068,6 +1148,7 @@ namespace StarsAbove
         {
             tag["Hardlight"] = hardlight;
             tag["chosenStarfarer"] = chosenStarfarer;
+            tag["hasReceivedSpatialDisk"] = hasReceivedSpatialDisk;
 
             tag["starfarerOutfit"] = starfarerOutfit;
             tag["starfarerOutfitVanity"] = starfarerOutfitVanity;
@@ -1112,11 +1193,23 @@ namespace StarsAbove
             tag["beyondtheboundary"] = beyondtheboundary;
             tag["unbridledradiance"] = unbridledradiance;
 
+            tag["apathy"] = apathy;
+            tag["cursedMind"] = cursedMind;
+            tag["achillesHeel"] = achillesHeel;
+            tag["miredFighter"] = miredFighter;
+            tag["cowardice"] = cowardice;
+            tag["aMomentsLife"] = aMomentsLife;
+            tag["overconsumption"] = overconsumption;
+            tag["daredevil"] = daredevil;
+            tag["stamina"] = stamina;
+            tag["superimposition"] = superimposition;
+            tag["herosBane"] = herosBane;
+            tag["crumblingConstitution"] = crumblingConstitution;
+
             tag["aspectlocked"] = AspectLocked;
 
             tag["stellarGauge"] = stellarGauge;
             tag["stellarGaugeMax"] = stellarGaugeMax;
-            tag["stellarGaugeUpgraded"] = stellarGaugeUpgraded;
 
 
             tag["starfarerIntro"] = starfarerIntro;
@@ -1147,9 +1240,10 @@ namespace StarsAbove
             tag["nalhaunDialogue"] = nalhaunDialogue;
             tag["penthDialogue"] = penthDialogue;
             tag["arbiterDialogue"] = arbiterDialogue;
-            tag["tsukiyomiDialogue"] = tsukiyomiDialogue;
+            tag["tsukiyomiPostBattleDialogue"] = tsukiyomiPostBattleDialogue;
             tag["thespianDialogue"] = thespianDialogue;
             tag["starfarerPostBattleDialogue"] = starfarerPostBattleDialogue;
+            tag["goddessOfMemoryPostBattleDialogue"] = goddessOfMemoryPostBattleDialogue;
 
             tag["vagrantitem"] = vagrantBossItemDialogue;
             tag["dioskouroiitem"] = dioskouroiBossItemDialogue;
@@ -1198,6 +1292,8 @@ namespace StarsAbove
             tag["garridineIntroDialogue"] = garridineIntroDialogue;
             tag["andyerIntroDialogue"] = andyerIntroDialogue;
             tag["andyerQuestProgress"] = andyerQuestProgress;
+            tag["andyerHallowDialogue"] = andyerHallowDialogue;
+            tag["andyerStellaglyphQuestProgress"] = andyerStellaglyphQuestProgress;
 
             tag["MnemonicDialogue1"] = MnemonicDialogue1;
             tag["MnemonicDialogue2"] = MnemonicDialogue2;
@@ -1321,6 +1417,7 @@ namespace StarsAbove
             tag["fireflytypeiv"] = fireflytypeiv;
             tag["origininfinity"] = origininfinity;
             tag["thirteentharcana"] = thirteentharcana;
+            tag["lamentmourndespair"] = lamentmourndespair;
 
 
             tag["chosenStellarNova"] = chosenStellarNova;
@@ -1364,6 +1461,7 @@ namespace StarsAbove
             tag["seenBrimstoneElemental"] = seenBrimstoneElemental;
             tag["seenCalamitas"] = seenCalamitas;
             tag["seenLeviathan"] = seenLeviathan;
+            tag["seenSiren"] = seenSiren;
             tag["seenAnahita"] = seenAnahita;
             tag["seenAstrumAureus"] = seenAstrumAureus;
             tag["seenPlaguebringer"] = seenPlaguebringer;
@@ -1518,6 +1616,14 @@ namespace StarsAbove
             cyberpunkHairstyleUnlocked = tag.GetBool("cyberpunkHairstyleUnlocked");
 
             chosenStarfarer = tag.GetInt("chosenStarfarer");
+            hasReceivedSpatialDisk = tag.GetBool("hasReceivedSpatialDisk");
+            if (!tag.ContainsKey("hasReceivedSpatialDisk"))
+            {
+                int diskType = ItemType<SpatialDisk>();
+                hasReceivedSpatialDisk = chosenStarfarer != 0 || Player.HasItem(diskType) ||
+                    Player.HasItem(diskType, Player.bank.item) || Player.HasItem(diskType, Player.bank2.item) ||
+                    Player.HasItem(diskType, Player.bank3.item) || Player.HasItem(diskType, Player.bank4.item);
+            }
 
             starfarerOutfit = tag.GetInt("starfarerOutfit");
             starfarerOutfitVanity = tag.GetInt("starfarerOutfitVanity");
@@ -1548,9 +1654,10 @@ namespace StarsAbove
             nalhaunDialogue = tag.GetInt("nalhaunDialogue");
             penthDialogue = tag.GetInt("penthDialogue");
             arbiterDialogue = tag.GetInt("arbiterDialogue");
-            tsukiyomiDialogue = tag.GetInt("tsukiyomiDialogue");
+            tsukiyomiPostBattleDialogue = tag.GetInt("tsukiyomiPostBattleDialogue");
             thespianDialogue = tag.GetInt("thespianDialogue");
             starfarerPostBattleDialogue = tag.GetInt("starfarerPostBattleDialogue");
+            goddessOfMemoryPostBattleDialogue = tag.GetInt("goddessOfMemoryPostBattleDialogue");
 
             vagrantBossItemDialogue = tag.GetInt("vagrantitem");
             dioskouroiBossItemDialogue = tag.GetInt("dioskouroiitem");
@@ -1599,6 +1706,8 @@ namespace StarsAbove
             garridineIntroDialogue = tag.GetInt("garridineIntroDialogue");
             andyerIntroDialogue = tag.GetInt("andyerIntroDialogue");
             andyerQuestProgress = tag.GetInt("andyerQuestProgress");
+            andyerHallowDialogue = tag.GetInt("andyerHallowDialogue");
+            andyerStellaglyphQuestProgress = tag.GetInt("andyerStellaglyphQuestProgress");
 
             MnemonicDialogue1 = tag.GetInt("MnemonicDialogue1");
             MnemonicDialogue2 = tag.GetInt("MnemonicDialogue2");
@@ -1749,13 +1858,25 @@ namespace StarsAbove
             beyondtheboundary = tag.GetInt("beyondtheboundary");
             unbridledradiance = tag.GetInt("unbridledradiance");
 
+            apathy = tag.GetInt("apathy");
+            cursedMind = tag.GetInt("cursedMind");
+            achillesHeel = tag.GetInt("achillesHeel");
+            miredFighter = tag.GetInt("miredFighter");
+            cowardice = tag.GetInt("cowardice");
+            aMomentsLife = tag.GetInt("aMomentsLife");
+            overconsumption = tag.GetInt("overconsumption");
+            daredevil = tag.GetInt("daredevil");
+            stamina = tag.GetInt("stamina");
+            superimposition = tag.GetInt("superimposition");
+            herosBane = tag.GetInt("herosBane");
+            crumblingConstitution = tag.GetInt("crumblingConstitution");
+
             AspectLocked = tag.GetInt("aspectlocked");
 
             unbridledRadianceStack = tag.GetInt("unbridledRadianceStack");
 
             stellarGauge = tag.GetInt("stellarGauge");
-            stellarGaugeMax = tag.GetInt("stellarGaugeMax");
-            stellarGaugeUpgraded = tag.GetInt("stellarGaugeUpgraded");
+            stellarGaugeMax = UseLegacyStellarArrayEnergy ? 5 : Math.Min(5, CurseCost);
 
 
             novaGaugeUnlocked = tag.GetBool("novaGaugeUnlocked");
@@ -1770,6 +1891,7 @@ namespace StarsAbove
             fireflytypeiv = tag.GetInt("fireflytypeiv");
             origininfinity = tag.GetInt("origininfinity");
             thirteentharcana = tag.GetInt("thirteentharcana");
+            lamentmourndespair = tag.GetInt("lamentmourndespair");
 
             seenEyeOfCthulhu = tag.GetBool("seenEyeOfCthulhu");
             seenKingSlime = tag.GetBool("seenKingSlime");
@@ -1801,7 +1923,7 @@ namespace StarsAbove
             seenDesertScourge = tag.GetBool("seenDesertScourge");
             seenCrabulon = tag.GetBool("seenCrabulon");
             seenPerforators = tag.GetBool("seenPerforators");
-            seenHiveMind = tag.GetBool("seeHiveMind");
+            seenHiveMind = tag.GetBool("seenHiveMind");
             seenSlimeGod = tag.GetBool("seenSlimeGod");
 
             seenCryogen = tag.GetBool("seenCryogen");
@@ -1809,6 +1931,7 @@ namespace StarsAbove
             seenBrimstoneElemental = tag.GetBool("seenBrimstoneElemental");
             seenCalamitas = tag.GetBool("seenCalamitas");
             seenLeviathan = tag.GetBool("seenLeviathan");
+            seenSiren = tag.GetBool("seenSiren");
             seenAnahita = tag.GetBool("seenAnahita");
             seenAstrumAureus = tag.GetBool("seenAstrumAureus");
             seenPlaguebringer = tag.GetBool("seenPlaguebringer");
@@ -1855,7 +1978,7 @@ namespace StarsAbove
             seenTrojanSquirrel = tag.GetBool("seenTrojanSquirrel");
             seenDeviantt = tag.GetBool("seenDeviantt");
             seenEridanus = tag.GetBool("seenEridanus");
-            seenAbominationn = tag.GetBool("seenAbomination");
+            seenAbominationn = tag.GetBool("seenAbominationn");
             seenMutant = tag.GetBool("seenMutant");
             seenCursedCoffin = tag.GetBool("seenCursedCoffin");
             seenBanishedBaron = tag.GetBool("seenBanishedBaron");
@@ -1947,6 +2070,7 @@ namespace StarsAbove
         bool onEnterWorldInfoDisplayed = false;
         public override void OnEnterWorld()
         {
+            superimpositionPositions.Clear();
             if (SubworldSystem.noReturn == true)
             {
                 // SubworldSystem.noReturn = false; //Fix missing save and quit bug? As of 8/9/23 this is still relevant (just found that out the fun way)
@@ -2231,17 +2355,6 @@ namespace StarsAbove
             }
 
         }
-        public override IEnumerable<Item> AddStartingItems(bool mediumCoreDeath)
-        {
-
-
-            return new[] {
-                new Item(ItemType<SpatialDisk>()),
-                //new Item(ModContent.ItemType<Bifrost>()),
-            };
-        }
-
-
         public override void OnHitAnything(float x, float y, Entity victim)
         {
 
@@ -2480,17 +2593,9 @@ namespace StarsAbove
 
             if (proj.type == ProjectileType<Prototokia2>())
             {
-                if (target.HasBuff(BuffType<VoidAtrophy1>()))
+                if (target.HasBuff(BuffType<VoidAtrophy1>()) && chosenStarfarer != 1)
                 {
-                    if (chosenStarfarer == 1)
-                    {
-                        target.AddBuff(BuffType<VoidAtrophy2>(), (int)((novaEffectDuration + novaEffectDurationMod) * 60));
-                    }
-                    else
-                    {
-                        Player.AddBuff(BuffType<VoidStrength>(), 300);
-                    }
-
+                    Player.AddBuff(BuffType<VoidStrength>(), 300);
                 }
                 prototokiaOnHit(target);
                 OnEnemyHitWithNova(target, 1, ref damageDone, ref hit.Crit);
@@ -2650,6 +2755,40 @@ namespace StarsAbove
 
         public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers)
         {
+            float damageMultiplier = 1f;
+            if (StarstruckMode && chosenStellarNova != 0 && target.boss && target.ModNPC?.Mod != Mod)
+            {
+                damageMultiplier *= 0.85f;
+            }
+            if (miredFighter == 2 && !Array.Exists(target.buffType, type => type > 0 && Main.debuff[type]))
+            {
+                damageMultiplier *= 0.7f;
+            }
+            if (cowardice == 2 && target.boss && target.Distance(Player.Center) >= 500f)
+            {
+                damageMultiplier *= 0.1f;
+            }
+            if (daredevil == 2 && !Player.HasBuff(BuffType<Daredevil>()))
+            {
+                damageMultiplier *= 0.7f;
+            }
+
+            float nonCritDamageMultiplier = damageMultiplier;
+            if (apathy == 2)
+            {
+                nonCritDamageMultiplier *= 0.8f;
+            }
+            if (damageMultiplier != 1f || nonCritDamageMultiplier != 1f)
+            {
+                modifiers.ModifyHitInfo += (ref NPC.HitInfo hit) =>
+                {
+                    float multiplier = hit.Crit ? damageMultiplier : nonCritDamageMultiplier;
+                    if (hit.Damage > 0 && multiplier != 1f)
+                    {
+                        hit.Damage = Math.Max(1, (int)(hit.Damage * multiplier));
+                    }
+                };
+            }
             if (arborealEchoes == 2)
             {
                 if (target.life == target.lifeMax && target.CanBeChasedBy() && !target.boss)
@@ -2784,6 +2923,13 @@ namespace StarsAbove
 
         public override void ModifyHitNPCWithProj(Projectile proj, NPC target, ref NPC.HitModifiers modifiers)/* tModPorter If you don't need the Projectile, consider using ModifyHitNPC instead */
         {
+            var memories = Player.GetModPlayer<ItemMemorySystemPlayer>();
+            if (memories.SeveredRedThread && Player.statLifeMax2 >= 50 &&
+                proj.type != ProjectileType<kiwamiryukenstun>() && proj.type != ProjectileType<StarfarerFollowUp>() &&
+                !proj.GetGlobalProjectile<StarsAboveGlobalProjectile>().edinGenesisQuasar)
+            {
+                memories.severedRedThreadHit = true;
+            }
             if (proj.type == ProjectileType<OriginInfinityNovaAttackAsphodene>() || proj.type == ProjectileType<OriginInfinityNovaAttackEridani>())
             {
                 modifiers.SourceDamage *= 0f;//Reset damage as we're using unique damage calculation.
@@ -3151,8 +3297,11 @@ namespace StarsAbove
                     ModifyHitEnemyWithNovaNoCrit(target, ref modifiers);
                     ModifyHitEnemyWithNova(target, ref modifiers);
                 }
-
-
+                if (target.HasBuff(BuffType<VoidAtrophy1>()))
+                {
+                    modifiers.FinalDamage *= 1.3f;
+                    modifiers.FinalDamage.Flat *= 1.3f;
+                }
             }
             if (proj.type == ProjectileType<Prototokia3>())
             {
@@ -3287,6 +3436,27 @@ namespace StarsAbove
                 modifiers.FinalDamage *= 0.2f;
                 modifiers.FinalDamage.Flat *= 0.2f;
             }
+            if (proj.type == ProjectileType<LamentLightning>())
+            {
+                modifiers.SourceDamage *= 0f;//Reset damage as we're using unique damage calculation.
+
+                int uniqueCrit = Main.rand.Next(100);
+                if (uniqueCrit <= novaCritChance + novaCritChanceMod)
+                {
+                    modifiers.SetCrit();
+                    modifiers.FinalDamage *= 0.5f;//Halve the final damage to get rid of crit damage calculation.
+                    modifiers.FinalDamage.Flat += (float)(novaCritDamage * (1 + novaCritDamageMod / 100)) * 0.1f;
+                    ModifyHitEnemyWithNova(target, ref modifiers);
+                    ModifyHitEnemyWithNovaCrit(target, ref modifiers);
+                }
+                else
+                {
+                    modifiers.DisableCrit();
+                    modifiers.FinalDamage.Flat += (float)(novaDamage * (1 + novaDamageMod / 100)) * 0.1f;
+                    ModifyHitEnemyWithNovaNoCrit(target, ref modifiers);
+                    ModifyHitEnemyWithNova(target, ref modifiers);
+                }
+            }
             if (proj.type == ProjectileType<FireflySlash>() || proj.type == ProjectileType<FireflySlashFollowUp>() || proj.type == ProjectileType<FireflyKick>() || proj.type == ProjectileType<FireflySkill>() || proj.type == ProjectileType<FireflyKickExplosion>())
             {
                 modifiers.SourceDamage *= 0f;//Reset damage as we're using unique damage calculation.
@@ -3376,7 +3546,7 @@ namespace StarsAbove
                     }
 
                     Rectangle textPos = new Rectangle((int)target.position.X, (int)target.position.Y - 20, target.width, target.height);
-                    CombatText.NewText(textPos, new Color(255, 12, 12, 110), $"{Math.Round((float)(novaCritDamage * (1 + novaCritDamageMod/100)))}", true, false);
+                    modifiers.ModifyHitInfo += (ref NPC.HitInfo hit) => CombatText.NewText(textPos, new Color(255, 12, 12, 110), hit.Damage, true, false);
                     modifiers.HideCombatText();
                     return;
                 }
@@ -3424,7 +3594,7 @@ namespace StarsAbove
                     ModifyHitEnemyWithNova(target, ref modifiers);
                     ModifyHitEnemyWithNovaCrit(target, ref modifiers);
                     Rectangle textPos = new Rectangle((int)target.position.X, (int)target.position.Y - 10 - Main.rand.Next(0, 20), target.width, target.height);
-                    CombatText.NewText(textPos, new Color(155, 12, 12, 110), $"{Math.Round((float)(novaDamage * (1 + novaDamageMod/100)))}", false, false);
+                    modifiers.ModifyHitInfo += (ref NPC.HitInfo hit) => CombatText.NewText(textPos, new Color(155, 12, 12, 110), hit.Damage, false, false);
                     modifiers.HideCombatText();
                 }
                 else
@@ -3488,7 +3658,7 @@ namespace StarsAbove
                     ModifyHitEnemyWithNova(target, ref modifiers);
                     ModifyHitEnemyWithNovaCrit(target, ref modifiers);
                     Rectangle textPos = new Rectangle((int)target.position.X, (int)target.position.Y - 10 - Main.rand.Next(0, 20), target.width, target.height);
-                    CombatText.NewText(textPos, new Color(155, 12, 12, 110), $"{Math.Round((float)(novaDamage * (1 + novaDamageMod / 100)))}", false, false);
+                    modifiers.ModifyHitInfo += (ref NPC.HitInfo hit) => CombatText.NewText(textPos, new Color(155, 12, 12, 110), hit.Damage, false, false);
                     modifiers.HideCombatText();
                 }
                 else
@@ -3585,7 +3755,7 @@ namespace StarsAbove
                 }
 
                 Rectangle textPos = new Rectangle((int)target.position.X, (int)target.position.Y - 20, target.width, target.height);
-                CombatText.NewText(textPos, new Color(255, 12, 12, 110), $"{Math.Round((float)(novaCritDamage * (1 + novaCritDamageMod / 100)))}", true, false);
+                modifiers.ModifyHitInfo += (ref NPC.HitInfo hit) => CombatText.NewText(textPos, new Color(255, 12, 12, 110), hit.Damage, true, false);
                 modifiers.HideCombatText();
                 return;
 
@@ -3632,6 +3802,10 @@ namespace StarsAbove
                 }
 
                 target.AddBuff(BuffType<AstarteDriverEnemyCooldown>(), 60);
+            }
+            if (memories.severedRedThreadHit)
+            {
+                modifiers.FinalDamage *= 1.5f;
             }
         }
 
@@ -3781,6 +3955,40 @@ namespace StarsAbove
             
 
             base.UpdateEquips();
+        }
+
+        public override void PostUpdateMiscEffects()
+        {
+            if (stamina == 2 && inCombat > 0)
+            {
+                Player.statLifeMax2 = Math.Max(10, Player.statLifeMax2 - staminaMaxStatLoss);
+                Player.statManaMax2 = Math.Max(0, Player.statManaMax2 - staminaMaxStatLoss);
+            }
+            else
+            {
+                staminaMaxStatLoss = 0;
+            }
+            if (overconsumption == 2)
+            {
+                float defenseReduction = 0f;
+                if (Player.HasBuff(BuffID.PotionSickness))
+                {
+                    defenseReduction += 0.35f;
+                }
+                if (Player.HasBuff(BuffID.ManaSickness))
+                {
+                    defenseReduction += 0.35f;
+                }
+                Player.statDefense *= 1f - defenseReduction;
+            }
+        }
+
+        public override void NaturalLifeRegen(ref float regen)
+        {
+            if (aMomentsLife == 2 && inCombat > 0)
+            {
+                regen = 0f;
+            }
         }
 
         public override void ModifyLuck(ref float luck)
@@ -4037,10 +4245,11 @@ namespace StarsAbove
 
                 SetupVNDialogue();
 
+                dialogueScrollNumber = Math.Min(dialogueScrollNumber, dialogue.Length);
                 animatedDialogue = dialogue.Substring(0, dialogueScrollNumber);//Dialogue increment magic
 
                 //Boss kill prompts
-                stellarGaugeMax = 5;
+                stellarGaugeMax = UseLegacyStellarArrayEnergy ? 5 : Math.Min(5, CurseCost);
                 SetupStarfarerOutfit();
                 StellarDiskDialogue();
                 StellarNovaSetup();
@@ -4582,13 +4791,6 @@ namespace StarsAbove
                 if ((bool)calamityMod.Call("GetBossDowned", "devourerofgods"))
                 {
                     baseNovaDamageAdd = 11000;
-
-                    stellarGaugeMax++;
-                    if (stellarGaugeUpgraded != 1)
-                    {
-                        if (Main.netMode != NetmodeID.Server && Main.myPlayer == Player.whoAmI) { Main.NewText(Language.GetTextValue("The Stellar Array reaches new heights!"), 255, 0, 115); }
-                        stellarGaugeUpgraded = 1;
-                    }
                 }
                 if ((bool)calamityMod.Call("GetBossDowned", "yharon"))
                 {
@@ -4643,6 +4845,23 @@ namespace StarsAbove
                 {
                     //VN dialogue so untouched.
                     starfarerPostBattleDialogue = 1;
+                    newDiskNotification = true;
+                }
+                if (DownedBossSystem.downedTsuki && tsukiyomiPostBattleDialogue == 0)
+                {
+                    //VN dialogue so untouched.
+                    tsukiyomiPostBattleDialogue = 1;
+                    newDiskNotification = true;
+                }
+                if (DownedBossSystem.downedGoddessOfMemory && goddessOfMemoryPostBattleDialogue == 0)
+                {
+                    //VN dialogue so untouched.
+                    goddessOfMemoryPostBattleDialogue = 1;
+                    newDiskNotification = true;
+                }
+                if (andyerQuestProgress >= 4 && andyerHallowDialogue == 0 && (Player.ZoneHallow || seenHallowBiome || GoldWeaponDialogue > 0))
+                {
+                    andyerHallowDialogue = 1;
                     newDiskNotification = true;
                 }
                 if (observatoryIntroDialogue == 0 && astrolabeIntroDialogue == 2 && SubworldSystem.IsActive<Observatory>())
@@ -4761,17 +4980,6 @@ namespace StarsAbove
                           false, out newArrayNotification, //If there is an array ability unlocked from this dialogue
                           false, out newNovaNotification);//If there is a new Nova unlocked from this dialogue
                 }
-                if (DownedBossSystem.downedTsuki)
-                {
-                    SetupActiveDialogue(ref newDiskNotification,
-                          73, //The ID of the dialogue.
-                          ref tsukiyomiDialogue, //The flag of the dialogue.
-                          false, out newArrayNotification, //If there is an array ability unlocked from this dialogue
-                          true, out newNovaNotification);//If there is a new Nova unlocked from this dialogue
-                }
-
-
-
 
                 if (NPC.downedMechBoss2)//The Destroyer
                 {
@@ -5081,56 +5289,56 @@ namespace StarsAbove
                             false, out newArrayNotification,
                             false, out newNovaNotification);
                     }
-                    if (ModLoader.TryGetMod("FargowiltasSouls", out Mod fargosSoulsMod))
+                }
+
+                if (ModLoader.TryGetMod("FargowiltasSouls", out Mod fargosSoulsMod))
+                {
+                    if (Player.HasItemInAnyInventory(fargosSoulsMod.Find<ModItem>("EternitySoul").Type))
                     {
-                        if (Player.HasItemInAnyInventory(fargosSoulsMod.Find<ModItem>("EternitySoul").Type))
-                        {
-                            SetupActiveDialogue(ref newDiskNotification,
-                                 224, //The ID of the dialogue.
-                                 ref soulofeternityDialogue, //The flag of the dialogue.
-                                 false, out newArrayNotification,
-                                 false, out newNovaNotification);
-                        }
-                        if ((bool)fargosSoulsMod.Call("DownedDeviantt"))
-                        {
-                            SetupActiveDialogue(ref newDiskNotification,
-                                220, //The ID of the dialogue.
-                                ref devianttDialogue, //The flag of the dialogue.
-                                false, out newArrayNotification,
-                                false, out newNovaNotification);
-                        }
-
-                        if ((bool)fargosSoulsMod.Call("DownedAbominationn"))
-                        {
-                            SetupActiveDialogue(ref newDiskNotification,
-                                221, //The ID of the dialogue.
-                                ref abominationnDialogue, //The flag of the dialogue.
-                                false, out newArrayNotification,
-                                false, out newNovaNotification);
-                        }
-
-                        if ((bool)fargosSoulsMod.Call("DownedMutant"))
-                        {
-                            SetupActiveDialogue(ref newDiskNotification,
-                                222, //The ID of the dialogue.
-                                ref mutantDialogue, //The flag of the dialogue.
-                                false, out newArrayNotification,
-                                false, out newNovaNotification);
-                        }
+                        SetupActiveDialogue(ref newDiskNotification,
+                            224, //The ID of the dialogue.
+                            ref soulofeternityDialogue, //The flag of the dialogue.
+                            false, out newArrayNotification,
+                            false, out newNovaNotification);
                     }
-                    
-                    if (ModLoader.TryGetMod("ThoriumMod", out Mod thoriumMod))
+                    if ((bool)fargosSoulsMod.Call("DownedDeviantt"))
                     {
-                        if (Player.HasItemInAnyInventory(thoriumMod.Find<ModItem>("Mjolnir").Type))
-                        {
-                            SetupActiveDialogue(ref newDiskNotification,
+                        SetupActiveDialogue(ref newDiskNotification,
+                            220, //The ID of the dialogue.
+                            ref devianttDialogue, //The flag of the dialogue.
+                            false, out newArrayNotification,
+                            false, out newNovaNotification);
+                    }
+
+                    if ((bool)fargosSoulsMod.Call("DownedAbominationn"))
+                    {
+                        SetupActiveDialogue(ref newDiskNotification,
+                            221, //The ID of the dialogue.
+                            ref abominationnDialogue, //The flag of the dialogue.
+                            false, out newArrayNotification,
+                            false, out newNovaNotification);
+                    }
+
+                    if ((bool)fargosSoulsMod.Call("DownedMutant"))
+                    {
+                        SetupActiveDialogue(ref newDiskNotification,
+                            222, //The ID of the dialogue.
+                            ref mutantDialogue, //The flag of the dialogue.
+                            false, out newArrayNotification,
+                            false, out newNovaNotification);
+                    }
+                }
+
+                if (ModLoader.TryGetMod("ThoriumMod", out Mod thoriumMod))
+                {
+                    if (Player.HasItemInAnyInventory(thoriumMod.Find<ModItem>("Mjolnir").Type))
+                    {
+                        SetupActiveDialogue(ref newDiskNotification,
                             223, //The ID of the dialogue.
                             ref mjolnirDialogue, //The flag of the dialogue.
                             false, out newArrayNotification,
                             false, out newNovaNotification);
-                        }
                     }
-
                 }
 
                 //Weapon dialogues
@@ -5143,6 +5351,10 @@ namespace StarsAbove
                               false, out newNovaNotification);//If there is a new Nova unlocked from this dialogue
 
 
+                }
+                if (andyerStellaglyphQuestProgress == 1 && Player.GetModPlayer<CelestialCartographyPlayer>().nearStellaglyph && Player.GetModPlayer<CelestialCartographyPlayer>().stellaglyphTier >= 3)
+                {
+                    andyerStellaglyphQuestProgress = 2;
                 }
                 if (SkeletonWeaponDialogue == 2 )
                 {
@@ -5382,7 +5594,7 @@ namespace StarsAbove
                               false, out newNovaNotification);//If there is a new Nova unlocked from this dialogue
                    
                 }
-                if (tsukiyomiDialogue == 2)
+                if (tsukiyomiPostBattleDialogue == 2)
                 {
                     SetupActiveDialogue(ref newDiskNotification,
                               130, //The ID of the dialogue.
@@ -6042,6 +6254,15 @@ namespace StarsAbove
                         prototokia = 1;
                     }
                 }
+                if (Main.hardMode)
+                {
+                    if (lamentmourndespair == 0)
+                    {
+                        NewStellarNova = true;
+                        newNovaNotification = true;
+                        lamentmourndespair = 1;
+                    }
+                }
                 if (NPC.downedBoss2)
                 {
                     if (unlimitedbladeworks == 0)
@@ -6121,27 +6342,13 @@ namespace StarsAbove
 
                     }
                 }
-                if (tsukiyomiDialogue >= 1)
+                if (DownedBossSystem.downedGoddessOfMemory)
                 {
-                    if(calamityMod != null)
+                    if (edingenesisquasar == 0 && (calamityMod == null || (bool)calamityMod.Call("GetBossDowned", "calamitas")))
                     {
-                        if((bool)calamityMod.Call("GetBossDowned", "calamitas"))
-                        {
-                            if (edingenesisquasar == 0)
-                            {
-                                edingenesisquasar = 1;
-                            }
-                        }
-                        
+                        newNovaNotification = true;
+                        edingenesisquasar = 1;
                     }
-                    else
-                    {
-                        if (edingenesisquasar == 0)
-                        {
-                            edingenesisquasar = 1;
-                        }
-                    }
-                    
                 }
                 if (DownedBossSystem.downedPenth)
                 {
@@ -6430,6 +6637,30 @@ namespace StarsAbove
 
                 if (sceneProgression > sceneLength)
                 {
+                    if ((sceneID == 49 || sceneID == 50) && tsukiyomiPostBattleDialogue == 1 && Player.whoAmI == Main.myPlayer)
+                    {
+                        Player.QuickSpawnItem(Player.GetSource_GiftOrReward(), ItemType<OneTrueMemory>());
+                        tsukiyomiPostBattleDialogue = 2;
+                    }
+                    if ((sceneID == 39 || sceneID == 40) && goddessOfMemoryPostBattleDialogue == 1 && Player.whoAmI == Main.myPlayer)
+                    {
+                        Player.QuickSpawnItem(Player.GetSource_GiftOrReward(), ItemType<SpatialMemoriam>());
+                        goddessOfMemoryPostBattleDialogue = 2;
+                    }
+                    if ((sceneID == 41 || sceneID == 42) && andyerHallowDialogue == 1)
+                    {
+                        andyerHallowDialogue = 2;
+                    }
+                    if ((sceneID == 43 || sceneID == 44) && andyerHallowDialogue == 2 && andyerStellaglyphQuestProgress == 0)
+                    {
+                        Player.QuickSpawnItem(Player.GetSource_GiftOrReward(), ItemType<RogueLastResort>());
+                        andyerStellaglyphQuestProgress = 1;
+                    }
+                    if ((sceneID == 46 || sceneID == 47) && andyerStellaglyphQuestProgress == 2)
+                    {
+                        Player.QuickSpawnItem(Player.GetSource_GiftOrReward(), ItemType<SeveredRedThread>());
+                        andyerStellaglyphQuestProgress = 3;
+                    }
                     VNDialogueActive = false;
                     VNDialogueChoiceActive = false;
                     sceneID = -1;
@@ -6843,7 +7074,7 @@ namespace StarsAbove
             {
                 abilityName = "";
                 abilitySubName = LangHelper.GetTextValue("StellarNova.StellarNovaInfo.NoNova");
-                abilityDescription = "";
+                abilityDescription = StarstruckMode ? LangHelper.GetTextValue("StellarNova.StellarNovaInfo.NoNovaStarstruck") : "";
                 starfarerBonus = "";
                 baseStats = "";
                 modStats = "";
@@ -6903,13 +7134,14 @@ namespace StarsAbove
 
                 }
 
+                float energyCost = Math.Max(20, novaGaugeMax - novaChargeMod);
                 if (chosenStellarNova != 4)
                 {
                     baseStats = "" +
                     $"{novaDamage} " + LangHelper.GetTextValue("StellarNova.StellarNovaInfo.BaseDamage") +
                     $"\n{novaGaugeMax} " + LangHelper.GetTextValue("StellarNova.StellarNovaInfo.BaseEnergyCost");
 
-                    string novaGaugeValue = $"{novaGaugeMax - novaChargeMod} " + LangHelper.GetTextValue("StellarNova.StellarNovaInfo.EnergyCost");
+                    string novaGaugeValue = $"{energyCost} " + LangHelper.GetTextValue("StellarNova.StellarNovaInfo.EnergyCost");
                     if(novaGaugeMax - novaChargeMod < 20)
                     {
                         novaGaugeValue = $"20 " + LangHelper.GetTextValue("StellarNova.StellarNovaInfo.EnergyCostMin");
@@ -6926,7 +7158,7 @@ namespace StarsAbove
                     baseStats = "" +
                     $"{novaDamage} " + LangHelper.GetTextValue("StellarNova.StellarNovaInfo.BaseHealStrength") +
                     $"\n{novaGaugeMax} " + LangHelper.GetTextValue("StellarNova.StellarNovaInfo.BaseEnergyCost");
-                    string novaGaugeValue = $"{novaGaugeMax - novaChargeMod} " + LangHelper.GetTextValue("StellarNova.StellarNovaInfo.EnergyCost");
+                    string novaGaugeValue = $"{energyCost} " + LangHelper.GetTextValue("StellarNova.StellarNovaInfo.EnergyCost");
                     if (novaGaugeMax - novaChargeMod < 20)
                     {
                         novaGaugeValue = $"20 " + LangHelper.GetTextValue("StellarNova.StellarNovaInfo.EnergyCostMin");
@@ -7694,6 +7926,36 @@ namespace StarsAbove
         }
         public override void PostUpdate()
         {
+            if (Player.whoAmI == Main.myPlayer && !Player.dead && !Main.dayTime && Main.time >= Main.nightLength - 1800 &&
+                !hasReceivedSpatialDisk && Player.ownedProjectileCounts[ProjectileType<FallingDiskStar>()] < 1)
+            {
+                float offset = Main.rand.NextBool() ? -150f : 150f;
+                if (Player.Left.X + offset < Main.leftWorld + 656f || Player.Right.X + offset > Main.rightWorld - 672f)
+                {
+                    offset = -offset;
+                }
+
+                Vector2 position = Player.Center - new Vector2(0f, 600f);
+                Vector2 velocity = new Vector2(offset / FallingDiskStar.FallDuration, 19.5f);
+                Projectile.NewProjectile(Player.GetSource_FromThis(), position, velocity,
+                    ProjectileType<FallingDiskStar>(), 0, 0f, Player.whoAmI);
+            }
+            if (!Main.dedServ && !Player.dead && !Player.ghost && (Player.whoAmI != Main.myPlayer || (superimposition == 2 && inCombat > 0)))
+            {
+                if (superimpositionPositions.Count > 180)
+                {
+                    superimpositionPositions.Dequeue();
+                }
+                superimpositionPositions.Enqueue(Player.Center);
+                if (Player.whoAmI == Main.myPlayer && superimpositionPositions.Count > 180 && Player.ownedProjectileCounts[ProjectileType<SuperimpositionWisp>()] < 1)
+                {
+                    Projectile.NewProjectile(Player.GetSource_FromThis(), superimpositionPositions.Peek(), Vector2.Zero, ProjectileType<SuperimpositionWisp>(), 1, 0f, Player.whoAmI);
+                }
+            }
+            else
+            {
+                superimpositionPositions.Clear();
+            }
             if(catharsis == 2)
             {
                 if (Player.statLife < oldHP)
@@ -7851,7 +8113,7 @@ namespace StarsAbove
             astarteDriverCooldown--;
             ryukenTimer--;
 
-            trueNovaGaugeMax = Math.Max(20 , novaGaugeMax - novaChargeMod);
+            trueNovaGaugeMax = Math.Max(20, novaGaugeMax - novaChargeMod);
 
             onEnterWorldInfoTimer--;
             if(onEnterWorldInfoTimer <= 0 && !onEnterWorldInfoDisplayed)
@@ -7859,6 +8121,7 @@ namespace StarsAbove
                 onEnterWorldInfoDisplayed = true;
                 if (Main.netMode == NetmodeID.MultiplayerClient)
                 {
+                    /*
                     //Wrath of the Gods
                     if (ModLoader.TryGetMod("NoxusBoss", out Mod wrathOfTheGods))
                     {
@@ -7873,7 +8136,6 @@ namespace StarsAbove
                         }
 
                     }
-                    /*
                     if (ModLoader.TryGetMod("SLUMP", out Mod compatibilityMod))
                     {
                         //[Stars Above] Stars Above detects the Subworld Library Unofficial Mod Patch is installed. Remember to enable Subworld transit in Mod Settings to use Subworlds in multiplayer.
@@ -9205,6 +9467,10 @@ namespace StarsAbove
                 {
                     return;
                 }
+                if (chosenStellarNova == 11 && (Player.ownedProjectileCounts[ProjectileType<LamentCoffin>()] > 0 || Player.GetModPlayer<LamentCutscenePlayer>().IsHoldingFinish))
+                {
+                    return;
+                }
                 if (chosenStellarNova == 10 && StarsAbove.novaKey.JustPressed && !stellarArray && !starfarerDialogue && Player.HasBuff(BuffType<FateDivined>()))
                 {
                     if (Player.whoAmI == Main.myPlayer)
@@ -9323,6 +9589,10 @@ namespace StarsAbove
                         {
                             novaGauge = 0;
                             SoundEngine.PlaySound(StarsAboveAudio.SFX_LimitBreakActive);
+                            if (Player.HasBuff(BuffType<FloweryPetBuff>()))
+                            {
+                                SoundEngine.PlaySound(StarsAboveAudio.SFX_FloweryPet);
+                            }
                             for (int d = 0; d < 105; d++)
                             {
                                 Dust.NewDust(Player.Center, 0, 0, 269, 0f + Main.rand.Next(-65, 65), 0f + Main.rand.Next(-65, 65), 150, default, 1.5f);
@@ -9421,9 +9691,9 @@ namespace StarsAbove
                         novaGauge = 0;
                     }
 
-                    if (chosenStellarNova != 8 && chosenStellarNova != 10)
+                    if (chosenStellarNova != 8 && chosenStellarNova != 10 && chosenStellarNova != 11)
                     StellarNovaCutIn();
-                    if (chosenStellarNova != 10)
+                    if (chosenStellarNova != 10 && chosenStellarNova != 11)
                     StellarNovaVoice();
                     if(lucidDreamerLevel >= 1)
                     {
@@ -9434,6 +9704,10 @@ namespace StarsAbove
 
                     if (Player.whoAmI == Main.myPlayer)
                     {
+                        if (chosenStellarNova != 3 && Player.HasBuff(BuffType<FloweryPetBuff>()))
+                        {
+                            SoundEngine.PlaySound(StarsAboveAudio.SFX_FloweryPet);
+                        }
                         //Activate the Stellar Novas here.
                         if (chosenStellarNova == 1)//Prototokia Aster
                         {
@@ -9757,7 +10031,8 @@ namespace StarsAbove
                             Vector2 velocity = direction * launchSpeed;
                             Vector2 adjustedVelocity = velocity * 0.04f;
 
-                            int index = Projectile.NewProjectile(Player.GetSource_FromThis(), position.X, position.Y, velocity.X, velocity.Y - 40, type, novaDamage, 0f, Player.whoAmI);
+                            Projectile.NewProjectile(Player.GetSource_FromThis(), position.X, position.Y, velocity.X, velocity.Y - 40, type, novaDamage, 0f, Player.whoAmI,
+                                (int)(novaDamage * (1 + novaDamageMod / 100)), (int)(novaCritDamage * (1 + novaCritDamageMod / 100)), novaCritChance + novaCritChanceMod);
 
                         }
                         else if (chosenStellarNova == 10)
@@ -9766,6 +10041,20 @@ namespace StarsAbove
                             Player.AddBuff(BuffType<TheThirteenthArcana>(), (int)((novaEffectDuration + novaEffectDurationMod) * 60));
                             Player.AddBuff(BuffType<FateDivined>(), 1800);
                             Projectile.NewProjectile(Player.GetSource_FromThis(), Player.Center, Vector2.Zero, ProjectileType<ThirteenthArcanaEvoker>(), 0, 0, Player.whoAmI);
+                        }
+                        else if (chosenStellarNova == 11)
+                        {
+                            SoundEngine.PlaySound(StarsAboveAudio.SFX_LimitBreakActive);
+                            Vector2 direction = (Main.MouseWorld - Player.Center).SafeNormalize(new Vector2(Player.direction, 0f));
+                            for (int i = 0; i < 40; i++)
+                            {
+                                Vector2 velocity = direction.RotatedByRandom(MathHelper.ToRadians(25f)) * Main.rand.NextFloat(4f, 18f);
+                                Dust dust = Dust.NewDustPerfect(Player.Center, DustID.LifeDrain, velocity, 100, default, Main.rand.NextFloat(1f, 2f));
+                                dust.noGravity = true;
+                            }
+                            Projectile.NewProjectile(Player.GetSource_FromThis(), Player.Center, direction * LamentCoffin.TravelSpeed, ProjectileType<LamentCoffin>(), novaDamage, 0f, Player.whoAmI,
+                                (int)((novaEffectDuration + novaEffectDurationMod) * 60));
+                            onActivateStellarNova();
                         }
                     }
 
@@ -10110,7 +10399,7 @@ namespace StarsAbove
             }
             else
             {
-                if (Main.rand.NextBool(5) && chosenStellarNova != 7 && chosenStellarNova != 9)//1 in 5 chance to play a Nova specific line. (No unique quotes for Guardian's Light)
+                if (Main.rand.NextBool(5) && chosenStellarNova != 7 && chosenStellarNova != 9 && chosenStellarNova != 11)//1 in 5 chance to play a Nova specific line. (No unique quotes for Guardian's Light)
                 {
                     novaDialogue = LangHelper.Wrap(LangHelper.GetTextValue($"StellarNova.StellarNovaDialogue.StellarNovaQuotes." + $"{chosenStarfarer}" + ".Special" + $"{chosenStellarNova}"), 20);
 
@@ -10163,7 +10452,11 @@ namespace StarsAbove
                     for (int i = 0; i < 10; i++)
                     {
                         int type = Main.rand.Next(new int[] { ProjectileID.NebulaBlaze2, ProjectileID.NebulaBlaze2, ProjectileID.NebulaBlaze2, ProjectileID.NebulaBlaze1, ProjectileID.NebulaBlaze1, ProjectileID.NebulaBlaze1, ProjectileID.NebulaBlaze1, ProjectileID.NebulaBlaze1, ProjectileID.Starfury, ProjectileID.Starfury, ProjectileID.Starfury, ProjectileID.Starfury, ProjectileID.Starfury, ProjectileID.Starfury, ProjectileID.Starfury, ProjectileID.Starfury, ProjectileID.Starfury, ProjectileID.Starfury, ProjectileID.Starfury, ProjectileID.Starfury, ProjectileID.StarWrath, ProjectileID.StarWrath, ProjectileID.StarWrath, ProjectileID.StarWrath, ProjectileID.StarWrath, ProjectileID.Starfury, ProjectileID.Starfury, ProjectileID.VenomBullet, ProjectileID.VenomBullet, ProjectileID.VenomBullet, ProjectileID.VenomBullet, ProjectileID.VenomBullet, ProjectileID.VenomBullet, ProjectileID.VenomBullet, ProjectileID.VenomBullet, ProjectileID.Meteor1, ProjectileID.Meteor2, ProjectileID.Meteor3, ProjectileID.Meteor1, ProjectileID.Meteor2, ProjectileID.Meteor3, ProjectileID.Meteor1, ProjectileID.Meteor2, ProjectileID.Meteor3, ProjectileID.Meteor1, ProjectileID.Meteor2, ProjectileID.Meteor3, });
-                        Projectile.NewProjectile(Player.GetSource_FromThis(), Player.Center.X, Player.Center.Y, mousePosition.X, mousePosition.Y, type, novaDamage / 10, 3, Player.whoAmI, 0f);
+                        int index = Projectile.NewProjectile(Player.GetSource_FromThis(), Player.Center.X, Player.Center.Y, mousePosition.X, mousePosition.Y, type, novaDamage / 10, 3, Player.whoAmI, 0f);
+                        if (index >= 0 && index < Main.maxProjectiles)
+                        {
+                            Main.projectile[index].GetGlobalProjectile<StarsAboveGlobalProjectile>().edinGenesisQuasar = true;
+                        }
 
                     }
 
@@ -10174,7 +10467,11 @@ namespace StarsAbove
                         Vector2 perturbedSpeed = mousePosition.RotatedByRandom(MathHelper.ToRadians(40));
                         int type = Main.rand.Next(new int[] { ProjectileID.NebulaBlaze2, ProjectileID.NebulaBlaze2, ProjectileID.NebulaBlaze2, ProjectileID.NebulaBlaze1, ProjectileID.NebulaBlaze1, ProjectileID.NebulaBlaze1, ProjectileID.NebulaBlaze1, ProjectileID.NebulaBlaze1, ProjectileID.Starfury, ProjectileID.Starfury, ProjectileID.Starfury, ProjectileID.Starfury, ProjectileID.Starfury, ProjectileID.Starfury, ProjectileID.Starfury, ProjectileID.Starfury, ProjectileID.Starfury, ProjectileID.Starfury, ProjectileID.Starfury, ProjectileID.Starfury, ProjectileID.StarWrath, ProjectileID.StarWrath, ProjectileID.StarWrath, ProjectileID.StarWrath, ProjectileID.StarWrath, ProjectileID.Starfury, ProjectileID.Starfury, ProjectileID.VenomBullet, ProjectileID.VenomBullet, ProjectileID.VenomBullet, ProjectileID.VenomBullet, ProjectileID.VenomBullet, ProjectileID.VenomBullet, ProjectileID.VenomBullet, ProjectileID.VenomBullet, ProjectileID.Meteor1, ProjectileID.Meteor2, ProjectileID.Meteor3, ProjectileID.Meteor1, ProjectileID.Meteor2, ProjectileID.Meteor3, ProjectileID.Meteor1, ProjectileID.Meteor2, ProjectileID.Meteor3, ProjectileID.Meteor1, ProjectileID.Meteor2, ProjectileID.Meteor3, });
 
-                        Projectile.NewProjectile(Player.GetSource_FromThis(), Player.Center.X, Player.Center.Y, perturbedSpeed.X, perturbedSpeed.Y, type, novaDamage / 10, 3, Player.whoAmI);
+                        int index = Projectile.NewProjectile(Player.GetSource_FromThis(), Player.Center.X, Player.Center.Y, perturbedSpeed.X, perturbedSpeed.Y, type, novaDamage / 10, 3, Player.whoAmI);
+                        if (index >= 0 && index < Main.maxProjectiles)
+                        {
+                            Main.projectile[index].GetGlobalProjectile<StarsAboveGlobalProjectile>().edinGenesisQuasar = true;
+                        }
                     }
                     Vector2 shotKnockback = Vector2.Normalize(mousePosition) * 15f * -1f;
                     Player.velocity = shotKnockback;
@@ -10876,6 +11173,35 @@ namespace StarsAbove
         }
         public override void PostUpdateBuffs()
         {
+            if (Player.whoAmI == Main.myPlayer && daredevil == 2)
+            {
+                float closestDistance = 9999999;
+                for (int i = 0; i < Main.maxProjectiles; i++)
+                {
+                    Projectile projectile = Main.projectile[i];
+                    if (projectile.active && projectile.hostile && projectile.Distance(Player.Center) < closestDistance && projectile.damage > 0)
+                    {
+                        closestDistance = projectile.Distance(Player.Center);
+                    }
+                }
+                float closestnpcDistance = 9999999;
+                for (int i = 0; i < Main.maxNPCs; i++)
+                {
+                    NPC npc = Main.npc[i];
+                    if (npc.active && npc.Distance(Player.Center) < closestnpcDistance && npc.CanBeChasedBy() && npc.damage > 0)
+                    {
+                        closestnpcDistance = npc.Distance(Player.Center);
+                    }
+                }
+                if (closestDistance < 176f || closestnpcDistance < 176f)
+                {
+                    Player.AddBuff(BuffType<Daredevil>(), 900);
+                }
+            }
+            else if (Player.whoAmI == Main.myPlayer && Player.HasBuff(BuffType<Daredevil>()))
+            {
+                Player.ClearBuff(BuffType<Daredevil>());
+            }
             if(stayTheCourse == 2)
             {
                 Player.GetCritChance(DamageClass.Generic) += (100 * stayTheCourseStacks);
@@ -10898,9 +11224,14 @@ namespace StarsAbove
         }
         public override bool CanUseItem(Item item)
         {
-            if(VNDialogueActive)
+            if (VNDialogueActive || Player.HasBuff(BuffType<Conversationalist>()))
             {
                 return false;
+            }
+            if (Player.whoAmI == Main.myPlayer && item.damage > 0 && cursedMind == 2 && Player.statManaMax2 > 0)
+            {
+                int manaCost = (int)Math.Ceiling(Player.statManaMax2 / 50f);
+                return Player.CheckMana(item, Player.GetManaCost(item) + manaCost);
             }
             return base.CanUseItem(item);
         }
@@ -10976,11 +11307,17 @@ namespace StarsAbove
             {
                 healValue = (int)(healValue * 1.3);
             }
+            if (herosBane == 2 && item.consumable)
+            {
+                healValue = (int)(healValue * 0.2f);
+            }
             
             base.GetHealLife(item, quickHeal, ref healValue);
         }
         public override void Kill(double damage, int hitDirection, bool pvp, PlayerDeathReason damageSource)
         {
+            staminaMaxStatLoss = 0;
+            superimpositionPositions.Clear();
             if (inevitableEnd == 2)
             {
                 for (int i = 0; i < Main.maxNPCs; i++)
@@ -11028,8 +11365,15 @@ namespace StarsAbove
                     }
 
                 }
-                inCombat = 1200;
+                if (info.DamageSource.SourceProjectileType != ProjectileType<SuperimpositionWisp>())
+                {
+                    inCombat = 1200;
+                }
                 timeAfterGettingHit = 0;
+            }
+            if (stamina == 2)
+            {
+                staminaMaxStatLoss += 10;
             }
             if (starfarerOutfit == 4) // Aegis of Hope's Legacy
             {
@@ -11060,7 +11404,10 @@ namespace StarsAbove
             }
             if (lavenderRefrain == 2)
             {
-                inCombat = 1200;
+                if (info.DamageSource.SourceProjectileType != ProjectileType<SuperimpositionWisp>())
+                {
+                    inCombat = 1200;
+                }
                 timeAfterGettingHit = 0;
 
                 if (Player.statMana > 0)
@@ -11151,6 +11498,21 @@ namespace StarsAbove
                 }
             }
         }
+        public override void PostHurt(Player.HurtInfo info)
+        {
+            if (crumblingConstitution == 2)
+            {
+                if (info.CooldownCounter == ImmunityCooldownID.General)
+                {
+                    Player.immuneTime = (int)(Player.immuneTime * 0.35f);
+                }
+                else if (info.CooldownCounter >= 0 && info.CooldownCounter < Player.hurtCooldowns.Length)
+                {
+                    Player.hurtCooldowns[info.CooldownCounter] = (int)(Player.hurtCooldowns[info.CooldownCounter] * 0.35f);
+                }
+            }
+        }
+
         public override bool ConsumableDodge(Player.HurtInfo info)
         {
             if(lavenderRefrain == 2)
@@ -11161,7 +11523,10 @@ namespace StarsAbove
                     Player.immune = true;
                     Player.immuneTime = 60;
 
-                    inCombat = 1200;
+                    if (info.DamageSource.SourceProjectileType != ProjectileType<SuperimpositionWisp>())
+                    {
+                        inCombat = 1200;
+                    }
                     timeAfterGettingHit = 0;
 
                     Rectangle textPos = new Rectangle((int)Player.position.X, (int)Player.position.Y - 20, Player.width, Player.height);
@@ -11204,7 +11569,7 @@ namespace StarsAbove
                 {
                     Player.statLife = 50;
                     Player.AddBuff(BuffType<Invincibility>(), 120);
-                    Player.AddBuff(BuffType<TimelessPotentialCooldown>(), 7200);
+                    Player.AddBuff(BuffType<TimelessPotentialCooldown>(), 3600);
                     return true;
                 }
                 if (Main.rand.Next(0, 101) <= 10)
@@ -11306,7 +11671,7 @@ namespace StarsAbove
         public override void ModifyHurt(ref Player.HurtModifiers modifiers)/* tModPorter Override ImmuneTo, FreeDodge or ConsumableDodge instead to prevent taking damage */
         {
             int arcanaIndex = Player.FindBuffIndex(BuffType<TheThirteenthArcana>());
-            if (Player.whoAmI == Main.myPlayer && arcanaIndex >= 0)
+            if (Player.whoAmI == Main.myPlayer && arcanaIndex >= 0 && arcanaIndex < Player.buffTime.Length)
             {
                 Player.buffTime[arcanaIndex] -= 600;
                 if (Player.buffTime[arcanaIndex] <= 0)
@@ -11329,6 +11694,11 @@ namespace StarsAbove
                 Player.AddBuff(BuffType<SpatialStratagem>(), 120);
                 Player.AddBuff(BuffType<SpatialStratagemActive>(), 120);
                 modifiers.FinalDamage -= 0.5f;
+            }
+            if (achillesHeel == 2 && !modifiers.PvP && modifiers.DamageSource.TryGetCausingEntity(out Entity source)
+                && (source is NPC || source is Projectile { hostile: true, trap: false }) && Main.rand.NextBool(20))
+            {
+                modifiers.FinalDamage *= 1.3f;
             }
             if (Player.HasBuff(BuffType<SpatialStratagem>()))
             {
@@ -13650,7 +14020,7 @@ namespace StarsAbove
                 }
             }
 
-            if (novaGauge == trueNovaGaugeMax && lucidDreamerLevel < 1)
+            if (trueNovaGaugeMax > 0 && novaGauge == trueNovaGaugeMax && lucidDreamerLevel < 1)
             {
                 if (novaReadyInfo)
                 {
@@ -13917,7 +14287,7 @@ namespace StarsAbove
                 }
             }
             
-            if (chosenStellarNova != 7 && chosenStellarNova != 9)
+            if (chosenStellarNova != 7 && chosenStellarNova != 9 && chosenStellarNova != 11)
             {
                 activateShockwaveEffect = true;
             }
@@ -13925,7 +14295,7 @@ namespace StarsAbove
             //Drain the Stellar Nova gauge.
             novaDrain = 1f;
 
-            if (chosenStellarNova != 9)
+            if (chosenStellarNova != 9 && chosenStellarNova != 11)
             {
                 Projectile.NewProjectile(Player.GetSource_FromThis(), new Vector2(Player.Center.X, Player.Center.Y - 500), Vector2.Zero, Mod.Find<ModProjectile>("SpaceBurstFX").Type, 0, 0, Player.whoAmI, 0, 1);
                 Projectile.NewProjectile(Player.GetSource_FromThis(), new Vector2(Player.Center.X, Player.Center.Y - 500), Vector2.Zero, Mod.Find<ModProjectile>("SpaceBurstFX2").Type, 0, 0, Player.whoAmI, 0, 1);
@@ -14043,6 +14413,7 @@ namespace StarsAbove
         }
         private void ModifyHitEnemyWithNova(NPC target, ref NPC.HitModifiers modifiers)
         {
+            Player.GetModPlayer<ItemMemorySystemPlayer>().severedRedThreadHit = false;
             if(target.HasBuff(BuffType<NovaChainAttackAsphodene>()) || target.HasBuff(BuffType<NovaChainAttackEridani>()))
             {
                 if(target.HasBuff(BuffType<NovaChainAttackAsphodene>()))

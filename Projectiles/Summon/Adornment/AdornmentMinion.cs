@@ -26,6 +26,7 @@ namespace StarsAbove.Projectiles.Summon.Adornment
             AIType = 0;
             Projectile.width = 30;
             Projectile.height = 30;
+            Projectile.DamageType = DamageClass.Summon;
             Projectile.minion = true;
             Projectile.minionSlots = 1f;
             Projectile.timeLeft = 240;

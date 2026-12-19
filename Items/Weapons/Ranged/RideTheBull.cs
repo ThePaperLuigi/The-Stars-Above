@@ -24,7 +24,7 @@ namespace StarsAbove.Items.Weapons.Ranged
 		}
 
 		public override void SetDefaults() {
-			Item.damage = 26;
+			Item.damage = 50;
 			Item.DamageType = DamageClass.Ranged;
 			Item.mana = 2;
 			Item.width = 40;

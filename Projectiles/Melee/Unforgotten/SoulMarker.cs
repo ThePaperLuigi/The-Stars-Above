@@ -26,9 +26,13 @@ namespace StarsAbove.Projectiles.Melee.Unforgotten
             Projectile.alpha = 255;
             Projectile.penetrate = -1;
             Projectile.hostile = false;
-            Projectile.friendly = true;
+            Projectile.friendly = false;
             Projectile.damage = 0;
 
+        }
+        public override bool? CanDamage()
+        {
+            return false;
         }
         float rotationSpeed = 1.5f;
         float throwSpeed = 10f;
@@ -57,7 +61,7 @@ namespace StarsAbove.Projectiles.Melee.Unforgotten
             Projectile.alpha -= 10;
 
 
-            if (projOwner.GetModPlayer<WeaponPlayer>().soulUnboundActive == false)
+            if (Projectile.owner == Main.myPlayer && projOwner.GetModPlayer<WeaponPlayer>().soulUnboundActive == false)
             {
 
                 Projectile.Kill();

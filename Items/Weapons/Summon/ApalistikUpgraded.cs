@@ -55,32 +55,20 @@ namespace StarsAbove.Items.Weapons.Summon
 
         public override void ModifyWeaponDamage(Player player, ref StatModifier damage)
         {
-            bool slimeKing = NPC.downedSlimeKing;
-            bool eye = NPC.downedBoss1;
-            bool evilboss = NPC.downedBoss2;
-            bool queenBee = NPC.downedQueenBee;
-            bool skeletron = NPC.downedBoss3;
-            bool hardmode = Main.hardMode;
             bool anyMech = NPC.downedMechBossAny;
             bool allMechs = NPC.downedMechBoss3 && NPC.downedMechBoss2 && NPC.downedMechBoss1;
             bool plantera = NPC.downedPlantBoss;
             bool golem = NPC.downedGolemBoss;
-            bool cultist = NPC.downedAncientCultist;
+            bool stardust = NPC.downedTowerStardust;
             bool moonLord = NPC.downedMoonlord;
 
             float damageMult = 1f +
-                (slimeKing ? 0.1f : 0f) +
-                (eye ? 0.12f : 0f) +
-                (evilboss ? 0.14f : 0f) +
-                (queenBee ? 0.36f : 0f) +
-                (skeletron ? 0.58f : 0f) +
-                (hardmode ? 1.2f : 0f) +
-                (anyMech ? 1.23f : 0f) +
-                (allMechs ? 1.3f : 0f) +
-                (plantera ? 1.5f : 0f) +
-                (golem ? 1.8f : 0f) +
-                (cultist ? 2f : 0f) +
-                (moonLord ? 2.5f : 0f);
+                (anyMech ? 0.4f : 0f) +
+                (allMechs ? 0.2f : 0f) +
+                (plantera ? 2.1f : 0f) +
+                (golem ? 2.3f : 0f) +
+                (stardust ? 3.3f : 0f) +
+                (moonLord ? 1f : 0f);
 
             damage *= damageMult;
         }

@@ -31,7 +31,7 @@ namespace StarsAbove.Items.Weapons.Melee
 
 		public override void SetDefaults()
 		{
-			Item.damage = 66;           //The damage of your weapon
+			Item.damage = 22;           //The damage of your weapon
 			Item.DamageType = DamageClass.Melee;          //Is your weapon a melee weapon?
 			Item.width = 78;            //Weapon's texture's width
 			Item.height = 68;           //Weapon's texture's height
@@ -144,6 +144,10 @@ namespace StarsAbove.Items.Weapons.Melee
 		
 		public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
 		{
+			if (Main.myPlayer == player.whoAmI)
+			{
+				Projectile.NewProjectile(source, player.MountedCenter, new Vector2(player.direction, 0f), ProjectileType<Projectiles.Melee.MementoMuse.MementoMuseSlashEffect>(), 0, 0, player.whoAmI, player.direction, player.itemAnimationMax, player.GetAdjustedItemScale(Item));
+			}
 			if (player.GetModPlayer<WeaponPlayer>().RhythmTiming > 40 && player.GetModPlayer<WeaponPlayer>().RhythmTiming < 60)
 			{
 				

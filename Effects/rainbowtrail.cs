@@ -89,9 +89,11 @@ namespace StarsAbove.Effects
 	public struct RedTrail
 	{
 		private static VertexStrip _vertexStrip = new VertexStrip();
+		private float opacity;
 
-		public void Draw(Projectile proj)
+		public void Draw(Projectile proj, float opacity = 1f)
 		{
+			this.opacity = opacity;
 			MiscShaderData miscShaderData = GameShaders.Misc["RainbowRod"];
 			miscShaderData.UseSaturation(-2.8f);
 			miscShaderData.UseOpacity(4f);
@@ -107,7 +109,7 @@ namespace StarsAbove.Effects
 			//Color result = Color.Lerp(Color.Black, value, Utils.GetLerpValue(-0.2f, 0.5f, progressOnStrip, clamped: true)) * (1f - Utils.GetLerpValue(0f, 0.98f, progressOnStrip));
 			Color result = Color.Red;
 			result.A = 0;
-			return result;
+			return result * opacity;
 		}
 
 		private float StripWidth(float progressOnStrip)

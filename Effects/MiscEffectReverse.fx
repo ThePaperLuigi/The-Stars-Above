@@ -52,13 +52,19 @@ float4 PixelShaderFunction(float2 coords : TEXCOORD0) : COLOR0
 	float backgroundScale = max(uViewportSize.x / uImageSize1.x, uViewportSize.y / uImageSize1.y);
 	float2 backgroundUV = (coords - 0.5) * uViewportSize / (uImageSize1 * backgroundScale) + 0.5 + frac(uScrollSpeed * uTime);
 	float4 backgroundColor = tex2D(uImage1, backgroundUV);
-	float4 color = lerp(sceneColor, backgroundColor, (1.0 - maskAlpha) * uOpacity);
+	return lerp(sceneColor, backgroundColor, (1.0 - maskAlpha) * uOpacity);
+}
+
+float4 BorderPixelShaderFunction(float2 coords : TEXCOORD0) : COLOR0
+{
+	float3 screenPosition = float3(coords * uViewportSize, 1.0);
+	float2 maskCoords = float2(dot(screenPosition, uMaskTransformX), dot(screenPosition, uMaskTransformY));
 	float2 borderOffset = (maskCoords - 0.5) * uImageSize2 * uMaskFrame.zw / uImageSize3 * uBorderDirection;
 	float phase = frac(uTime * 0.5);
 	float secondPhase = frac(phase + 0.5);
 	float borderOpacity = uOpacity * uMaskEnabled;
 
-	color = DrawBorder(color, borderOffset, 1.041, borderOpacity);
+	float4 color = DrawBorder(float4(0, 0, 0, 0), borderOffset, 1.041, borderOpacity);
 	color = DrawBorder(color, borderOffset, 1.041, borderOpacity);
 	color = DrawBorder(color, borderOffset, 1.0 + phase * 0.35, min(phase, 1.0 - phase) * borderOpacity);
 	color = DrawBorder(color, borderOffset, 1.0 + secondPhase * 0.35, min(secondPhase, 1.0 - secondPhase) * borderOpacity);
@@ -71,5 +77,10 @@ technique Technique1
 	pass ReversePass
 	{
 		PixelShader = compile ps_3_0 PixelShaderFunction();
+	}
+
+	pass BorderPass
+	{
+		PixelShader = compile ps_3_0 BorderPixelShaderFunction();
 	}
 }

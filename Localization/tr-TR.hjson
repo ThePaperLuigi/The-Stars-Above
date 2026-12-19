@@ -2609,27 +2609,11 @@
           {
             Asphodene:
             {
-              1: Bitti... Tsukiyomi kayboldu. Hâlâ çok fazla ipucumuz eksik. Kendinde gibi görünmüyor, peki onu bunu yapmaya iten şey ne?
-              2: Umarım bir gün, aradığımız soruların cevabını buluruz... Bu yolculuğun henüz bitmediğini hissediyorum.
-              3: Savaşın geride bıraktığı bazı kalıntıları topladım. Muhtemelen bir silah yapmak için Öz yerine kullanılabilir.
-              4:
-              {
-                $parentVal: Bu zaferle... Daha fazla kötülük olabilir, ama şunu unutma: Hiçbir şey aşılmaz değildir. Bu kadar yol aldık.
-                E: Mutlu
-              }
               Name: Tsukiyomi Diyaloğu
               Description: Anahtar eşya verir
             }
             Eridani:
             {
-              1: Nihayet başardık. Tsukiyomi'nin yenilgisi onaylandı. O gitti, ama umarım onunla yaşadığımız sıkıntılar da sona ermiştir.
-              2: Beni düşündüren şey, onun motivasyonları... Korkunç şeyler yaptı... Ama bu kötülük müydü, yoksa daha büyük bir amacı mı vardı? Umarım cevabını buluruz.
-              3: Biraz kalıntı enerjisi özümsedim ve bunu Uzamsal Hatırat'a dönüştürdüm. Onu bir Öz gibi kullanabilirsin.
-              4:
-              {
-                $parentVal: Hâlâ yapılacak işler var, ama moralini bozma; bu kadar yol aldıysak artık bizi hiçbir şey durduramaz.
-                E: Mutlu
-              }
               Name: Tsukiyomi Diyaloğu
               Description: Anahtar eşya verir
             }
@@ -6214,6 +6198,7 @@
         LockedChest: Sandık, gizemli bir güç tarafından kapalı tutuluyor...
         UnlockedHairstyle: Yeni bir saç stilinin kilidi açıldı!
         CreditsHover: "[Mod jeneriğini görüntüle!]"
+        SecondStellar: Şimdi, Second Stellar'ı Steam'de istek listenize koyun!
         Wiki: "[Resmi wiki sitesine bak!]"
         Discord: "[Güncel bilgi ve değişiklikler için modun Discord'una katıl!]"
         Credits:
@@ -6224,6 +6209,11 @@
           [c/FFF6CD:Sunset, Stardust: PaperLuigi]
           [c/FFF6CD:Legends Yet Unspun: ShadyCicada]
           [c/FFF6CD:Chart the Cosmos / Even Stars Must Fall: EchoLane]
+          [c/FFF6CD:Even Stars Must Fall - Archetype Apocalypse Arr.: EchoLane (Arr. Anton Kiptily)]
+          [c/FFF6CD:Starfarers: Steve Aiken]
+          [c/FFF6CD:Beasts of No Nation: Mat]
+          [c/FFF6CD:Beasts of No Nation (Alt.) / Beasts of No Nation Side B: Yuda Prasetia N]
+          [c/FFF6CD:The Witch of Ink: Fred C]
           [c/FFF6CD:Analog Veri: Yuda Prasetia N]
           [c/F19559: Ses Sanatçıları -]
           [c/FFF6CD:Asphodene ve Eridani: Kiera Rhodes]
@@ -6726,7 +6716,7 @@
             '''
             Düşmanlara onları hedef alan lazerler ile saldırmaları için [c/B875F0:Hiçlik Ahtapotları] çağırır
             Çağrılan her [c/B875F0:Hiçlik Ahtapotu], tüm minyonların ve çağırma silahlarının hasarını %1 artırır
-            Sağ tıklama ile 3 saniyeliğine imlece doğru [c/E752B3:Doğaüstü Patlama] ateşle ve önündeki düşmanları bir çizgi boyunca erit (1 dakika bekleme süresi)
+            Sağ tıklama ile 3 saniyeliğine imlece doğru [c/E752B3:Doğaüstü Patlama] ateşle ve önündeki düşmanları bir çizgi boyunca erit (30 saniye bekleme süresi)
             En az bir [c/B875F0:Hiçlik Ahtapotu] çağrıldığı zaman [c/5652E7:Sonsuzluk Göstergesi] ortaya çıkacaktır
             [c/B875F0:Hiçlik Ahtapotları] veya [c/E752B3:Doğaüstü Patlama] hasar verdiğinde [c/5652E7:Sonsuzluk Göstergesi] artar ve bu silah tutulmadığında bile artamaya devam eder
             [c/5652E7:Sonsuzluk Göstergesi] tamamen dolduğunda bu silah tutulduğu zaman [c/AC49F5:Antik Olan'ın Çağrısı] etkinleşir
@@ -6767,7 +6757,7 @@
             Sağ tıklayarak kendine 8 saniyeliğine [c/00FFC1:Denizdoğan Hiddeti] ver
             [c/00FFC1:Denizdoğan Hiddeti] etkisi altındayken, bu silahla yapılan saldırılar yayılan baloncuklar ateşler
             Ayrıca minyonlar iki katı hasar verir
-            Kullanıldıktan sonra, [c/00FFC1:Denizdoğan Hiddeti] 30 saniyelik bekleme süresine sahiptir.
+            Kullanıldıktan sonra, [c/00FFC1:Denizdoğan Hiddeti] 15 saniyelik bekleme süresine sahiptir.
             Hasar, dünyadaki ilerlemeye bağlı olarak büyük ölçüde artar
             '''
           DisplayName: Denizdoğan Apalistik
@@ -6794,7 +6784,7 @@
             '''
             [c/F592BF:Bu silah Nitelikli Hasar Türü dezavantajından etkilenmez]
             Bu silahı tutmak [c/6EF367:Yıldızlı Teçhizat]'ı kuşanmanı sağlayarak savunmayı 30 arttırır
-            Sağ tıklama ile 15 saniyeliğine [c/70D38B:Tuzak Sireni]'ni imlecine çağır(1 dakika bekleme süresi)
+            Sağ tıklama ile 15 saniyeliğine [c/70D38B:Tuzak Sireni]'ni imlecine çağır(30 saniye bekleme süresi)
             [c/70D38B:Tuzak Sireni], bu silah tutulmadığında bile yakındaki düşmanları hipergüçlü ışık demetleri ile yok eder
             Mevcut [c/F592BF:Nitelikli Hasar Türü] silahın saldırılarını etkiler
             [c/FFAB4D:Yakın Dövüş]: Silah çok daha hızlı sallanır ve kritik saldırı hasarına savunma değeride eklenir
@@ -7023,7 +7013,7 @@
           Tooltip:
             '''
             Saldırılar, düşmanları delip geçer ve geri itmez
-            Sağ tıklama ile ortadan kaybolarak [c/926AD9:Külden İnfaz]'ı etkinleştir ve imlecinin konumunu kaydet (1 dakika bekleme süresi)
+            Sağ tıklama ile ortadan kaybolarak [c/926AD9:Külden İnfaz]'ı etkinleştir ve imlecinin konumunu kaydet (30 saniye bekleme süresi)
             Kısa bir gecikmeden sonra imlecine ışınlan ve etrafındakilere hasar vererek bu silahın temel hasarının 5 katının altındaki düşmanları anında infaz et
             İnfaz eşiğinin altında olan düşmanlar parlayacaktır
             Düşmanları bu şekilde yenmek, [c/926AD9:Külden İnfaz]'ın bekleme süresini anında yeniler (minimum 2 saniye) ve bir [c/812ABA:Hiçliğin Çağrısı] yükü verir
@@ -7321,7 +7311,6 @@
             İlk Yıldızgezer tarafından mağlup edilen dünyaların birleşik anıları.
             [c/7FC1EF:Ebedi Kavşak]'a gitmek için kullanılabilir
             [c/F1AF42:İlk Yıldızgezen Tsukiyomi]'yi çağırmak için [c/7FC1EF:Ebedi Kavşak]'ın merkezinde tekrar kullan.
-            [c/7FC1EF:Çoklu Oyuncu modunda Tsukiyomi'yi çağırır]
             Kullanılarak tükenilmez
             '...'
 
@@ -7566,7 +7555,7 @@
             Bu silahı tutmak onu etkinleştirir ve [c/EAC0ED:Katalize Edilmiş Kılıç] etkisini kazandırır. Bu eylem hareket hızını %10 artırır
             Bu silahla yapılan saldırılar, düşmanlara karşı temel hasarın %80'ini veren saplanma saldırıları gönderir ve %10 olasılıkla [c/F581FE:Parıldayan Prizma] fırlatılır. Bu saldırı temel hasarın %50'sini verir
             [c/F581FE:Parıldayan Prizma], 3 düşmanı delebilir ve %50 Can'ın altındaki düşmanlara %30 ek hasar verir
-            Sağ tıklama ile 20 saniye boyunca imleci üzerinde [c/7B48CA:Göz Kamaştıran Prizma] oluşur (1 dakika bekleme süresi) 
+            Sağ tıklama ile 20 saniye boyunca imleci üzerinde [c/7B48CA:Göz Kamaştıran Prizma] oluşur (30 saniye bekleme süresi)
             [c/7B48CA:Göz Kamaştıran Prizma] çok uzağa giderse parçalanır
             [c/7B48CA:Göz Kamaştıran Prizma] mevcutken %10 saldırı hızı, 10 savunma ve %10 hareket hızı artışı kazan
             Hasar alındığında %80'i [c/7B48CA:Göz Kamaştıran Prizma]'ya yönlendirilir (Maksimum 250 Can'a kadar)
@@ -7641,7 +7630,7 @@
             Düşmanları menzilli bir patlama ile delen [c/FCF08F:Göz Kamaştırıcı Saldırı]'yı kullanmak için bir [c/FCF08F:Sarı Küre] bul
             Birden fazla küreyle sağ tıkladığında küreleri elde edilme sıralarına göre kullanırsın
             3 küreyi hızlı bir şekilde art arda kullandıktan sonra sağ tıklama ile [c/F04040:Kılıç İradesi]'ne gir
-            [c/F04040:Kılıç İradesi] sürekli olarak mana tüketir ve sonlandırıldığında 60 saniye bekleme süresi vardır
+            [c/F04040:Kılıç İradesi] sürekli olarak mana tüketir ve sonlandırıldığında 30 saniye bekleme süresi vardır
             [c/F04040:Kılıç İradesi] sırasında daha hızlı saldır ve saldırdığın zaman mermi ateşle
             [c/F04040:Kılıç İradesi] Mana 0'a indiğinde sona erer ve bu süre boyunca Mana yenilenemez
             [c/F04040:Kılıç İradesi] ne kadar süre kullanılırsa o kadar Mana gerekecektir.
@@ -8652,7 +8641,7 @@
             Saldırılar sürekli hasar verir ve isabet halinde Dayanıklılık verir
             Düşmanları yenerek 5 Can kazan
             100 Can'ın altındayken düşmanları yenmek, 15 Can iyileştirir
-            Sağ tıklama ile 5 saniyeliğine [c/b03fed:Vahşi Savaşçı Modu]'nu etkinleştir. Bu eylem, verilen hasarı artırır fakat zamanla kendine de hasar verirsin (20 saniyelik bekleme süresi)
+            Sağ tıklama ile 5 saniyeliğine [c/b03fed:Vahşi Savaşçı Modu]'nu etkinleştir. Bu eylem, verilen hasarı artırır fakat zamanla kendine de hasar verirsin (15 saniyelik bekleme süresi)
             'Başıboş parmakları avlar'
             '''
           DisplayName: İnugami Bıkçısı
@@ -8747,7 +8736,7 @@
             Ayrıca koruma alanındaki müttefikler de [c/88CEFF:Amaterasu'nun Lütfu]'nu kazanır
             AŞAĞI tuşuna iki kez basarak [c/0464A7:Amaterasu'nun Kışı]'nı kullanma kabiliyeti kazan
             [c/0464A7:Amaterasu'nun Kışı] tüm [c/12DAE4:Kar Fırtınası Tilki Alev]'lerinin aşırı hızlı saldırmasına sebep olur
-            [c/0464A7:Amaterasu'nun Kışı] 4 saniye sürer ve 40 saniyelik bekleme süresi vardır
+            [c/0464A7:Amaterasu'nun Kışı] 4 saniye sürer ve 20 saniyelik bekleme süresi vardır
             '''
           DisplayName: Kifrosse
         }
@@ -8776,7 +8765,7 @@
             3 saniye sonra [c/EFCE38:Dünyevi Gösterge], [c/6764F9:Zaman Dilimi]'nin hazır olduğunu göstermek için parlar
             [c/6764F9:Zaman Dilimi] hazırken sağ tıklama ile eski konumuna geri dön
             Bu, [c/6764F9:Zaman Dilimi]'ni hazırladığın andaki Can ve Mana değerlerine dönmeni sağlar
-            [c/6764F9:Zaman Dilimi] 6 saniye sürer ve 1 dakikalık bekleme süresi vardır
+            [c/6764F9:Zaman Dilimi] 6 saniye sürer ve 30 saniyelik bekleme süresi vardır
             'Zamanı... geldi'
             '''
           DisplayName: Kroniic Üstünlük
@@ -8786,7 +8775,7 @@
           Tooltip:
             '''
             Bu silahı kuşanmak 20 saniyeliğine '[c/FF2B2B:Alev Çekirdeği]' güçlendirmesini verir
-            Bu güçlendirme uygulandıktan sonra 2 dakikalık bir bekleme süresi vardır
+            Bu güçlendirme uygulandıktan sonra 1 dakikalık bir bekleme süresi vardır
             [c/FF2B2B:Alev Çekirdeği] etkisi altındayken, saldırılar isabet halinde büyük bir patlamaya sebep olur ve düşmanları 3 saniyeliğine yakar
             Silah, [c/FF2B2B:Alev Çekirdeği] etkin değilken elde tutulduğunda, bırakana kadar yanarsın
             Sağ tıklama ile etrafına ateşler saçan ve 2 saniyeliğine Dokunulmazlık sağlayan [c/AD2500:Kızıl Patlama]'yı serbest bırak
@@ -8803,7 +8792,7 @@
           Tooltip:
             '''
             İki katı hasar vuran ve eğer yeterli mana mevcutsa 50 mana harcayarak düşmanları yakan bir ışık kılıcı ateşler
-            Sağ tıklama ile içindeki potansiyeli serbest bırak ve 20 saniyeliğine [c/F1AF42:Limit Kırma]'nın eşsiz gücünü kazan (1 dakika bekleme süresi)
+            Sağ tıklama ile içindeki potansiyeli serbest bırak ve 20 saniyeliğine [c/F1AF42:Limit Kırma]'nın eşsiz gücünü kazan (30 saniye bekleme süresi)
             [c/F1AF42:Limit Kırma] etkisi altındayken can, mana ölçeği dolana kadar manaya dönüştürülür
             Ek olarak tüm hasarlar %10 oranında artırılmış ve tüm sihir hasarları ek %10 artırma almıştır
             'Seni aşacağım!'
@@ -9089,7 +9078,7 @@
             [c/33AAE6:Safir İnfazı], verilen hasarın %10'unu Can ve Mana'ya dönüştürür (Her tıkta maks. 5)
             Bu silahla yapılan kritik saldırılar 3 saniyeliğine [c/AD0000:İmha Etme] verir
             [c/AD0000:İmha Etme] %30 hasar artışı ve %10 artırılmış kritik vuruş olasılığı verir
-            [c/AD0000:İmha Etme] kullanırken sağ tıklama ile [c/B98080:Son Demler]'i sal (2 dakika bekleme süresi)
+            [c/AD0000:İmha Etme] kullanırken sağ tıklama ile [c/B98080:Son Demler]'i sal (1 dakika bekleme süresi)
             [c/B98080:Son Demler]'e yakalanan düşmanlar, saldırı sonlanana kadar güçlü hasar alırlar
             Ek olarak [c/B98080:Son Demler], her vuruşta 1 saniye Sersemletme uygular
             'Ben... Canavarım...'
@@ -9264,6 +9253,10 @@
         {
           Tooltip: Kaotik kedi figürü çağırır
           DisplayName: Kaotik Kedi
+        }
+        Pearto:
+        {
+          Tooltip: Elektronik Vokalist çağırır
         }
         PetalsOfKur:
         {
@@ -10078,7 +10071,7 @@
             [c/c2f4ff:Performans Göstergesi] zamanla tükenir
             [c/40b9ff:Yıldız Performansı] süresince hareket etmek [c/c2f4ff:Performans Göstergesi]'ni artırır
             [c/c2f4ff:Performans Göstergesi] alınan hasara göre daha da azalabilir(alınan hasara göre maksimum göstergenin %30'u kaybedilebilir)
-            Eğer [c/c2f4ff:Performans Göstergesi] 0'a ulaşırsa [c/40b9ff:Yıldız Performansı] biter ve 2 dakika bekleme süresi başlar
+            Eğer [c/c2f4ff:Performans Göstergesi] 0'a ulaşırsa [c/40b9ff:Yıldız Performansı] biter ve 1 dakika bekleme süresi başlar
             Eğer [c/40b9ff:Yıldız Performansı]'nın tamamı gerçekleştirilirse bütün Can ve Mana Yenilenir buna ek olarak [c/40b9ff:Yıldız Performansı]'nın bekleme süresi yarıya düşer
             'Ne söylediğini bilmiyorum ama her zamanki gibi tatlısın'
             '''
@@ -10148,7 +10141,7 @@
             [c/14E6FF:Uzamsal Gezegen]'ler isabet ettikten 2 saniye sonra yeniden oluşurlar
             Bir düşmana [c/145BFF:Evrensel Manipülasyon] mevcutken güçlendirilmemiş bir saldırı isabet ettirmek, 12 saniyeliğine bu güçlendirmenin [c/14FFB1:Uzaysal Kakofoni]'ye dönüşmesine sebep olur.
             [c/14FFB1:Uzaysal Kakofoni] mevcutken güçlendirilmiş bir saldırı yapmak, [c/14FFB1:Uzaysal Kakofoni]'yi harcayarak, [c/FF14A6:Maktul Gezegen]'in üç kat hasar vurmasına ve daha fazla yıldız çağırmasına sebep olur
-            Sağ tıka basarak gezegenleri kendine çekerek [c/EBDD8D:Üstün Koruma] (2 dakika bekleme süresi) güçlendirmesini veren [c/FF9F14:Kozmik Tasarım]'ı kullan.
+            Sağ tıka basarak gezegenleri kendine çekerek [c/EBDD8D:Üstün Koruma] (1 dakika bekleme süresi) güçlendirmesini veren [c/FF9F14:Kozmik Tasarım]'ı kullan.
             Ayrıca, gezegenleri kendine çekerken arada kalan düşmanlara hasar verirsin.
             [c/EBDD8D:Üstün Koruma], muazzam bir can yenilenmesi ve Dokunulmazlık sağlar
             7 saniye sonra [c/FF9F14:Kozmik Tasarım] sonuçlanır ve kozmik enerji olarak patlar
@@ -10180,7 +10173,7 @@
             [c/8E60D1:Özgür Ruh] seni ileri fırlatır ve 8 saniye boyunca hareket hızını artırır
             [c/8E60D1:Özgür Ruh] süresi boyunca bu silahla yapılan hasarın 1/3'ü kadar hasar [c/8E60D1:Özgür Ruh] bittiğinde yakında bulunan bütün düşmanlara verilir
             [c/8E60D1:Özgür Ruh] bittiğinde [c/8E60D1:Özgür Ruh]'a başladığın yere geri dönmek zorunda kalırsın ve saldırların etkisiz hale gelir
-            [c/8E60D1:Özgür Ruh]'un 22 saniye bekleme süresi vardır
+            [c/8E60D1:Özgür Ruh]'un 11 saniye bekleme süresi vardır
             'Biri kesmek, diğeri mühürlemek için.'
             '''
           DisplayName: Unutulmayan
@@ -10340,7 +10333,7 @@
           Tooltip:
             '''
             Bu enstrümanı çalmak sana 2 dakikalığına [c/69B5FC:Yas Tutanın Amacı] güçlendirmesini verir
-            [c/69B5FC:Yas Tutanın Amacı] düşmanların ortaya çıkma süresini kısaltmakla birlikte hem Şans'ı hem de Maksimum Şans'ı artırır (8 dakika bekleme süresi) 
+            [c/69B5FC:Yas Tutanın Amacı] düşmanların ortaya çıkma süresini kısaltmakla birlikte hem Şans'ı hem de Maksimum Şans'ı artırır (4 dakika bekleme süresi)
             Elveda Melodisi envanterindeyken ve [c/69B5FC:Yas Tutanın Amacı] etkinken bir düşmanı yendiğinde 10 saniyeliğine [c/FC6969:Elveda Alevleri] güçlendirmesini kazan
             [c/FC6969:Elveda Alevleri] ek olarak Şans'ı artırır
             Eğer Semavi Niteliğinde bir güç ile birlikte kullanılıyorsa (Çok oyunculu oyunda takas ile) [c/69B5FC:Yas Tutanın Amacı]'nın Şans artırışının tesirini artırır
@@ -10692,7 +10685,7 @@
           Tooltip:
             '''
             Bu enstrümanı çalmak sana 2 dakikalığına [c/69B5FC:Yas Tutanın Yolculuğu] güçlendirmesini verir
-            [c/69B5FC:Yas Tutanın Yolculuğu] düşmanların ortaya çıkma süresini kısaltmakla birlikte hem Şans'ı hem de Maksimum Şans'ı artırır (8 dakika bekleme süresi) 
+            [c/69B5FC:Yas Tutanın Yolculuğu] düşmanların ortaya çıkma süresini kısaltmakla birlikte hem Şans'ı hem de Maksimum Şans'ı artırır (4 dakika bekleme süresi)
             Veda Melodisi envanterindeyken ve [c/69B5FC:Yas Tutanın Yolculuğu] etkinken bir düşmanı yendiğinde 10 saniyeliğine [c/FC6969:Elveda Alevleri] güçlendirmesini kazan
             [c/FC6969:Elveda Alevleri] ek olarak Şans'ı artırır
             Eğer Karanlık Niteliğinde bir güç ile birlikte kullanılıyorsa (Çok oyunculu oyunda takas ile) [c/69B5FC:Yas Tutanın Amacı]'nın Şans artırışının tesirini artırır
@@ -10775,7 +10768,7 @@
             100. [c/FC578E:SV]'de bütün bonuslar kaldırılır ancak Silah Özelliği Tuşu'na basarak 15 saniyeliğine [c/C91515:ÖZEL SALDIRI] etkinleştirilir ve bütün [c/FC578E:SV]'ler harcanır
             [c/C91515:ÖZEL SALDIRI] süresince yapılan saldırıların hızı ve verilen hasar ikiye katlanır. Ayrıca kritik vuruşlar garantidir fakat alınan hasar üçe katlanır
             Aynı zamanda sonsuz uçuş süresi ve her saldırıdan kaçınmak için %25 olasılık kazan
-            [c/C91515:ÖZEL SALDIRI] bittikten sonra bu silah 30 saniye boyunca kullanılamaz
+            [c/C91515:ÖZEL SALDIRI] bittikten sonra bu silah 15 saniye boyunca kullanılamaz
             '''
           DisplayName: Katliam Adaleti
         }
@@ -10790,7 +10783,7 @@
             [c/D53B3B:Duygusal Çalkantı] tamamen dolduğunda otomatik olarak [c/AE0000:E.G.O. 'nun Gerçek Yüzü] güçlendirmesi etkin hale gelir ve 2 saniyeliğine Dokunulmazlık verir
             [c/AE0000:E.G.O. 'nun Gerçek Yüzü] %30 hasar artışı, %40 saldırı hızı artışı ve %90 hareket hızı artışı verir ancak savunmayı 30 düşürür
             Eğer [c/AE0000:E.G.O. 'nun Gerçek Yüzü] etkinse özel [c/FF0046:Büyük Ayrılık] saldırısı gerçekleştirilebilir
-            [c/FF0046:Büyük Ayrılık:Dikey]'i saldırısını kullanmak için sağ tıklama ve [c/FF0046:Büyük Ayrılık:Yatay]'ı kullanmak için Silah Özelliği Tuşuna tıkla (İki saldırı birlikte 1 dakika bekleme süresini paylaşırlar)
+            [c/FF0046:Büyük Ayrılık:Dikey]'i saldırısını kullanmak için sağ tıklama ve [c/FF0046:Büyük Ayrılık:Yatay]'ı kullanmak için Silah Özelliği Tuşuna tıkla (İki saldırı birlikte 30 saniye bekleme süresini paylaşırlar)
             [c/FF0046:Büyük Ayrılık:Dikey] 1 saniyeliğine Dokunulmazlık verir ve kısa bir bekleme süresi sonrasında %800 hasar veren yakın menzilli kritik vuruş yapımını garantiler
             [c/FF0046:Büyük Ayrılık:Yatay] kısa bir beklemeden sonra ekrandaki bütün düşmanlara %300 hasar verir
             İki [c/FF0046:Büyük Ayrılık] saldırısı da boss olmayan ve Can'ı %30'un altında olan düşmanları anında öldürür bu şekilde [c/D53B3B:Duygusal Çalkantı]'yı tamamen doldurular
@@ -11122,7 +11115,7 @@
             Kısa bir bekleme sonrasında [c/BB3B27:Barut Fıçısı] etkinleştirilir ve bu silahla ona saldırmak patlamasına sebep olur
             Bu patlama %400 hasar vermekle birlikte 8 saniyeliğine Çeviklik de verir
             Ayrıca yakınında bulunan [c/BB3B27:Barut Fıçısı]'da patlayarak doğrudan patlayarak vereceği hasardan %50 daha fazla hasar verir
-            Silah Özelliği Tuşuna basarak 12 saniyeliğine 3 [c/E18121:Top Ateşi Yağmuru] yükü kazan (1 dakika bekleme süresi)
+            Silah Özelliği Tuşuna basarak 12 saniyeliğine 3 [c/E18121:Top Ateşi Yağmuru] yükü kazan (30 saniye bekleme süresi)
             Silah Özelliği Tuşuna [c/E18121:Top Ateşi Yağmuru] yükleri ile tıklamak bu yükleri tüketir ve imlecine doğru patlayıcı topların yağmasına sebep olur
             Ayrıca kullanıldıktan sonra 12 saniyeliğine Çeviklik kazan
             [c/E18121:Top Ateşi Yağmuru]'nun sonunda normalden daha büyük, %300 hasar veren ve düşmanları 2 saniyeliğine sersemleten bir top düşer 
@@ -11136,7 +11129,7 @@
             '''
             Bu silahla yapılan her saldırı 10 Can harcar ve imlecini takip ederek üçe kadar delme saldırısı yapar
             Bu silahı tutmak, eksik her Can için hasarı %0.5 artıran [c/EA6B69:Vahşi Çaresizlik] güçlendirmesini verir.
-            Sağ tıklama ile [c/DA0300:Vampirliğin Çalkantısı]'nı serbest bırak. Düşmana isabet ettiğinde büyük bir patlama ile hasar verir(30 saniye bekleme süresi)
+            Sağ tıklama ile [c/DA0300:Vampirliğin Çalkantısı]'nı serbest bırak. Düşmana isabet ettiğinde büyük bir patlama ile hasar verir(15 saniye bekleme süresi)
             [c/DA0300:Vampirliğin Çalkantısı] eksik Can kadar bonus hasar verir (En fazla %400)
             [c/DA0300:Vampirliğin Çalkantısı] ilk isabet alan düşmanın aldığı hasarın %30'u kadar Can'ı iyileştirir
             Ayrıca [c/DA0300:Vampirliğin Çalkantısı]'nın patlaması ile verilen hasarın %5'i kadar Can iyileşir ve 8 saniyeliğine Ölümcül Yara zayıflatmasını vererek zamanla hasar verir
@@ -11168,7 +11161,7 @@
           Tooltip:
             '''
             [c/F592BF:Bu silah Nitelikli Hasar Türü dezavantajından etkilenmez]
-            Sağ tıklama ile [c/FFC500:Vasavi Şakti]'yi kullan ve havaya fırla. 2 saniyeliğine Yavaş Düşüş ve Dokunulmazlık kazan (1 dakika bekleme süresi)
+            Sağ tıklama ile [c/FFC500:Vasavi Şakti]'yi kullan ve havaya fırla. 2 saniyeliğine Yavaş Düşüş ve Dokunulmazlık kazan (30 saniye bekleme süresi)
             [c/FFC500:Vasavi Şakti] 2 saniyeliğine imlecine doğru güçlü bir enerji ışını yollar
             [c/FFC500:Vasavi Şakti] devasa bir patlama ile biter ve %200 kritik hasar vermesi garantilidir ayrıca 8 saniyeliğine Azalan günler zayıflatmasını uygular
             Mevcut [c/F592BF:Nitelikli Hasar Türü] silahın saldırılarını etkiler ([c/F592BF:Nitelikli Hasar Türü] olmadan bu silah kullanılamaz)
@@ -11208,7 +11201,7 @@
             Silahın sallanması ile hasar verilmesi 4 saniyeliğine [c/AF32CF:Nihayetsiz Potansiyel] güçlendirmesini verir
             [c/AF32CF:Nihayetsiz Potansiyel] kritik olmayan vuruşların kritik vuruş olma olasılığını %30'a çıkarır ve süresi boyunca saldırılardan kaçınma olasılığını %10'a çıkarır
             Eğer [c/AF32CF:Nihayetsiz Potansiyel] etkinken ölümcül bir hasar alarak ölürsen bu güçlendirme sonlanır ve 50 Can ile yeniden canlanırsın ayrıca 2 saniyeliğine Dokunulmazlık kazan
-            Eğer [c/AF32CF:Nihayetsiz Potansiyel] seni yeniden canlandırmak için kullanılırsa [c/AF32CF:Nihayetsiz Potansiyel]'i tekrar edinmeden önce 2 dakika bekleme süresi olur
+            Eğer [c/AF32CF:Nihayetsiz Potansiyel] seni yeniden canlandırmak için kullanılırsa [c/AF32CF:Nihayetsiz Potansiyel]'i tekrar edinmeden önce 1 dakika bekleme süresi olur
             [c/A75BD9:Nihayetsiz Kılıçlar] düşmana hasar verdiğinde [c/4A91FF:Nihayetsizliğin Göstergesi]'ni %2 doldurur([c/4A91FF:Nihayetsizliğin Göstergesi] %50'nin altındayken yarısı kadar doldurur)
             [c/A75BD9:Nihayetsiz Kılıçlar] hasar azalması olmadan düşmana deleme saldırısı uygular bu saldırının sayısı 3'e kadar çıkabilir
             Sağ tıklama ile [c/4A91FF:Nihayetsizliğin Göstergesi]'nin yarısını tüketerek [c/4A91FF:Nihayetsizliğin Göstergesi]'ni doldurmayan güçlendirilmiş bir [c/A75BD9:Nihayetsiz Kılıçlar] ortaya çıkar
@@ -11295,7 +11288,7 @@
             Silah Özelliği Tuşuna basarak ileri doğru kısa mesafe ilerlemeni sağlayan bir yo-yo fırlat(Yo-yo iki saniye sonra geri döner)
             Yo-yo durduktan sonra Silah Özelliği Tuşuna basmak seni yo-yo'nun konumuna doğru fırlatır ve yo-yo geri gelir
             Ayrıca 3 saniyeliğine [c/B9F1FA:Harekete Geç] güçlendirmesini verir. Bu silahla yapılacak bir sonraki saldırı %200 hasar verir ve güçlendirmeyi sonlandırır
-            Sağ tıklama ile [c/E08738:Ölümcül Ayı]'yı hazırla ve 8 saniyeliğine [c/E03838:Ben ve Ölüm Makinem] güçlendirmesini kazan(30 saniye bekleme süresi)
+            Sağ tıklama ile [c/E08738:Ölümcül Ayı]'yı hazırla ve 8 saniyeliğine [c/E03838:Ben ve Ölüm Makinem] güçlendirmesini kazan(15 saniye bekleme süresi)
             Bu süre boyunca bu silahla yapılan saldırılardan sonra [c/E08738:Ölümcül Ayı]'nın artçı saldırı yapar (1 saniye gecikmeli)
             [c/E08738:Ölümcül Ayı]'nın artçı saldırıları ayrıca 2 saniyeliğine [c/B9F1FA:Harekete Geç] güçlendirmesini verir
             '''
@@ -11574,7 +11567,7 @@
             Silah Özelliği Tuşuna tıklayarak [c/B6E3F5:Parça Değneği]'ni geri çağır ve 3 saniyeliğine savunma kalkanı oluştur(20 saniye bekleme süresi)
             Bu süre boyunca kalkan imleci takip eder ve isabet eden bütün atışları yok eder
             Ayrıca kalkan etkinken [c/3899E1:Hava Savunma Dizilimi]'nin etkisi %50 artar
-            Sağ tıklama ile bütün [c/B6E3F5:Parça Değneği]'ni geri çağır ve kısa bir beklemeden sonra silahı dönüştürür(30 saniye bekleme süresi)
+            Sağ tıklama ile bütün [c/B6E3F5:Parça Değneği]'ni geri çağır ve kısa bir beklemeden sonra silahı dönüştürür(15 saniye bekleme süresi)
             Silah dönüştükten sonra çarpışmaları görmezden gelen oldukça güçlü ve birden çok kez vuruş yapan bir ışın saldırısı yapar
             Aynı anda [c/B6E3F5:Parça Değneği]'ni kullanan yalnızca bir etki etkinleştirilebilir
             '''
@@ -12013,7 +12006,7 @@
             [c/D81919:Başkaldırı]'nın belirli noktalarında [c/EC2B65:Kızıl Zırh]'ın parçalarını ortaya çıkar ve her zırh için 5 savunma kazan
             [c/D81919:Başkaldırı] tamamen dolduğunda ve bütün [c/EC2B65:Kızıl Zırh] kuşanıldığında savunma artar ve [c/8D0404:Clarent Arthur'un Kanı]'na erişilebilinir
             Ayrıca 3. bir kombo saldırısı kazan bu saldırı ile düşmanlar artık kırmızı yıldırıma kapılır (3. kombo saldırısı yıldırımı güçlendirir)
-            Sağ tıklama ile[c/8D0404:Clarent Arthur'un Kanı]'na kullanarak bekleme süresi sonrasında imlecine doğru güçlü bir saldırı yaparak %200 hasar ver (1 dakika bekleme süresi)
+            Sağ tıklama ile[c/8D0404:Clarent Arthur'un Kanı]'na kullanarak bekleme süresi sonrasında imlecine doğru güçlü bir saldırı yaparak %200 hasar ver (30 saniye bekleme süresi)
             Ayrıca, bu saldırı bosslara karşı garanti kritik vuruş yapar
             '''
         }
@@ -12240,20 +12233,45 @@
             '''
           TooltipAttached: Silah Kalıntı Tuşuna basarak 6 saniyeliğine Dokunulmazlık kazan ancak artık bu silahı Dokunulmazlığa sahipken kullanamazsın (2 dakika bekleme süresi)
         }
+        BeastsOfNoNationMusicBox:
+        {
+          DisplayName: Beasts of No Nation Müzik Kutusu
+          Tooltip: "Beasts of No Nation: Mat"
+        }
+        BeastsOfNoNationAltMusicBox:
+        {
+          DisplayName: Beasts of No Nation (Alt.) Müzik Kutusu
+          Tooltip: "Beasts of No Nation (Alt.): Yuda Prasetia N"
+        }
+        BeastsOfNoNationSideBMusicBox:
+        {
+          DisplayName: Beasts of No Nation Side B Müzik Kutusu
+          Tooltip: "Beasts of No Nation Side B: Yuda Prasetia N"
+        }
+        TheWitchOfInkMusicBox:
+        {
+          DisplayName: Müzik Kutusu (Penthesilea)
+          Tooltip: "The Witch of Ink: Fred C"
+        }
+        StarfarersMusicBox:
+        {
+          DisplayName: Müzik Kutusu (Hiperborea Gözlemevi)
+          Tooltip: "Starfarers: Steve Aiken"
+        }
         ChartTheCosmosMusicBox:
         {
           DisplayName: Evrenin Haritası Müzik Kutusu
-          Tooltip: ""
+          Tooltip: EchoLane
         }
         EvenStarsMustFallMusicBox:
         {
           DisplayName: Yıldızlar Bile Düşer Müzik Kutusu
-          Tooltip: ""
+          Tooltip: EchoLane
         }
         LegendsYetUnspunMusicBox:
         {
           DisplayName: Söylenmemiş Efsanelerin Müzik Kutusu
-          Tooltip: ""
+          Tooltip: ShadyCicada
         }
         TsukiyomiBossRelicItem:
         {
@@ -12293,7 +12311,7 @@
           Tooltip:
             '''
             [c/F592BF:Bu silah Nitelikli Hasar Türü dezavantajından etkilenmez]
-            Bu silahı kullanmak imlecin konumunu işaretler (1 dakika bekleme süresi)
+            Bu silahı kullanmak imlecin konumunu işaretler (30 saniye bekleme süresi)
             Bekleme süresi bulunuyorken savunma ve saldırı %5 azalır
             3 saniye sonra işaretlenen konum yörünge treni tarafından yok edilir ve çapraz ateşte kalan bütün düşmanlara kritik hasar vermesi garantidir
             Saldırı etrafı görmezden gelir ve temas ettiği atışları yok eder
@@ -12643,7 +12661,7 @@
             [c/FFD23B:Kayıp Cennet] süresi boyunca sağ tıklayarak yakında bulunan bütün düşmanlara %200 garanti kritik hasar veren [c/EA1212:Ortaya Çıkış]'ı kullan
             [c/EA1212:Ortaya Çıkış] var olan [c/EC9797:Havari] sayısına göre bonus hasar verir(Hasar bonusu en fazla 12 [c/EC9797:Havari] için verilir)
             [c/FFD23B:Kayıp Cennet] durumu boyunca Silah Özelliği Tuşuna basmak ya da silahı değiştirmek [c/FFD23B:Kayıp Cennet] durmunu sonlandırır
-            Ayrıca [c/FFD23B:Kayıp Cennet] durumunun bitmesi ile 60 saniyeliğine Savunmasız zayıflatmasına maruz kalınır ve savunma yarıya düşer([c/FFD23B:Kayıp Cennet] Savunmasız zayıflatması devam ederken etkinleştirilemez)
+            Ayrıca [c/FFD23B:Kayıp Cennet] durumunun bitmesi ile 30 saniyeliğine Savunmasız zayıflatmasına maruz kalınır ve savunma yarıya düşer([c/FFD23B:Kayıp Cennet] Savunmasız zayıflatması devam ederken etkinleştirilemez)
             'Şimdi, kalkın hizmetkârlarım– Kalkın ve bana hizmet edin!'
             '''
         }
@@ -12806,7 +12824,7 @@
             [c/F592BF:Bu silah Menzilli veya Yakın Dövüş hasarına niteliklendirildiğinde, Nitelikli Hasar Türü dezavantajından etkilenmez]
             Mevcut [c/F592BF:Nitelikli Hasar Türü] bu silahın saldırılarını etkiler (Menzilli ya da Yakın Dövüş Niteliğinde değilse eğer kullanılamaz)
             Bu silah ile yapılan kritik vuruşlar 3 saniyeliğine Gölge Alev zayıflatmasını verir
-            Sağ tıklama 12 saniyeliğine ile mevcut [c/F592BF:Nitelikli Hasar Türüne] özel etkileri olan [c/AAD7EE:Hayali İllüzyon]'u etkinleştir (60 saniye bekleme süresi)
+            Sağ tıklama 12 saniyeliğine ile mevcut [c/F592BF:Nitelikli Hasar Türüne] özel etkileri olan [c/AAD7EE:Hayali İllüzyon]'u etkinleştir (30 saniye bekleme süresi)
             [c/AAD7EE:Hayali İllüzyon] süresince bu silahın hasar türü Çionik'e dönüşür ve hem Menzilli hem de Yakın Dövüş bonuslarını alarak %120 verimlilikte kullanabilir
             Ayrıca Gölge Alev zayıflatması bulunan düşmanlara saldırmak bu zayıflatmayı [c/AAD7EE:Hayali İllüzyon]'un geri kalan süresini kendisine alan [c/6A6EFF:Ruhun Alevi]'ne dönüşür
             [c/FFAB4D:Yakın Dövüş]: Bu silah yönlendirilebilir. Yörüngede dönerek yakında bulunan düşmanlara %300 hasar veren kısa menzilli saldırılar yapar (Menzil imlec ile ayarlanabilir)
@@ -12830,7 +12848,7 @@
             Her 5 vuruştan sonraki saldırı düşmana doğru düşen bir yıldız çağırarak bonus hasar verir
             Çatışma sırasında [c/FCD4FF:Takdis] güçlendirmesini kazan(Eğer hasar alınırsa bu güçlendirme 10 saniyeliğine kaybedilir) 
             [c/FCD4FF:Takdis] güçlendirmesi etkinken Uzamsal mermilerin kritik vuruş olması garantilenir
-            Sağ tıklama ile [c/FF65BB:Yıldızların Çağrısı] 8 saniyeliğine etkinleştirilir (3 dakika bekleme süresi)
+            Sağ tıklama ile [c/FF65BB:Yıldızların Çağrısı] 8 saniyeliğine etkinleştirilir (90 saniye bekleme süresi)
             Bu süre boyunca saldırı hızı %20 ve kritik vuruş hasarı %30 artar. Aynı zamanda saldırılar %20 Zırh Delme kazanır
             Ayrıca alınan bir sonraki hasar etkisiz hale getirilir (Bu etkinin etkinleştirilmesi ile Güçlendirme kaybedilir)
             Uzamsal mermi ile yapılan kritik vuruşlar isabet ettiğinde [c/FF65BB:Yıldızların Çağrısı] bekleme süresini 1 saniye azaltır
@@ -13279,12 +13297,14 @@
         BladeArtDragon.DisplayName: Kan Kılıcı
         BloodArtPrep.DisplayName: Kan Kılıcı
         BloodSlash1.DisplayName: Kan Kesiği 1
+        BloodBladeSlashEffect.DisplayName: Kan Kılıcı
         BloodSlash2.DisplayName: Kan Kılıcı
         BoilingBurstExplosion.DisplayName: Yanan Arzu
         BoilingBurstPrep1.DisplayName: Yanan Arzu
         BoilingBurstPrep2.DisplayName: Yanan Arzu
         BurningDesireHeld.DisplayName: Yanan Arzu
         BurningDesireSlash1.DisplayName: Yanan Arzu
+        BurningDesireSlashEffect.DisplayName: Yanan Arzu
         BurningDesireSlash2.DisplayName: Yanan Arzu
         BurningDesireStab.DisplayName: Yanan Arzu
         BloodstainedCrescent.DisplayName: Kanlı Hilal
@@ -13422,6 +13442,7 @@
         Melusine.DisplayName: Boş Yürekli Albion
         MelusineBeam.DisplayName: Boş Yürekli Albion
         MementoMuseProjectile.DisplayName: İlhâm Hatırası
+        MementoMuseSlashEffect.DisplayName: İlhâm Hatırası
         mementoSwing.DisplayName: İlhâm Hatırası
         MercySlash.DisplayName: Merhamet
         MercySlash2.DisplayName: Merhamet
@@ -13459,6 +13480,7 @@
         NalhaunSwing.DisplayName: Nalhaun Vuruş
         NalhaunSwing2.DisplayName: Nalhaun Vuruş 2
         BigShot.DisplayName: Neo Anlaşmacı
+        NeoDealmakerGun.DisplayName: Neo Anlaşmacı
         SmallShot.DisplayName: Neo Anlaşmacı
         NotRadRound.DisplayName: Havalı Silah
         Gateway.DisplayName: Geçit
@@ -13536,6 +13558,7 @@
         radiateDamage.DisplayName: Yayılım
         radiateOrder.DisplayName: Yayılım
         RadRound.DisplayName: Havalı Silah
+        RadGunHeld.DisplayName: Havalı Silah
         RedMageFocus.DisplayName: Kırmızı Büyücünün Odağı
         RedMageRapier.DisplayName: Kırmızı Büyücünün Kılıcı
         RedMageRapierFast.DisplayName: Kırmızı Büyücünün Kılıcı
@@ -13581,6 +13604,7 @@
         SakuraSlashCooling1.DisplayName: Sakura'nın İntikamı
         SakuraSlashCooling2.DisplayName: Sakura'nın İntikamı
         SakuraSlashEarth1.DisplayName: Sakura'nın İntikamı
+        SakuraVengeanceSlashEffect.DisplayName: Sakura'nın İntikamı
         SakuraSlashEarth2.DisplayName: Sakura'nın İntikamı
         SakuraSlashHeaven1.DisplayName: Sakura'nın İntikamı
         SakuraSlashHeaven2.DisplayName: Sakura'nın İntikamı
@@ -13683,6 +13707,7 @@
         Titanomachy2.DisplayName: Titan Savaşı
         TitanomachyDamage.DisplayName: Titan Savaşı
         TruesilverSlash.DisplayName: Hakiki Gümüş Kesiği
+        KarlanTruesilverSlashEffect.DisplayName: Karlan'ın Hakiki Gümüşü
         AsphodeneBurstC.DisplayName: Asphodene
         BulletWormhole.DisplayName: Solucan Deliği
         BulletWormhole2.DisplayName: Solucan Deliği
@@ -13730,6 +13755,7 @@
         SpectralArsenalProjectile3.DisplayName: Kırmızı Zalim
         VermillionBlades.DisplayName: Kırmızı Zalim
         VermillionSlash1.DisplayName: Kırmızı Zalim
+        VermillionDaemonSlashEffect.DisplayName: Kırmızı Zalim
         VermillionSlash2.DisplayName: Kırmızı Zalim
         VermillionSlash3.DisplayName: Kırmızı Zalim
         WarpStrike.DisplayName: Kırmızı Zalim
@@ -13748,12 +13774,14 @@
         WarriorVFX.DisplayName: Işığın Savaşçısı Aura
         WarriorVFX2.DisplayName: Işığın Savaşçısı Aura
         WhisperRound.DisplayName: Fısıldayan Mermi
+        VoiceOfTheFallenGun.DisplayName: Düşenlerin Sesi
         YellowSplatter.DisplayName: Sarı Leke
         YellowSplatterDamage.DisplayName: Sarı Leke Hasarı
         YoumuCleave.DisplayName: Konpaku Katana
         YoumuRound.DisplayName: Konpaku Katana
         YoumuSpin.DisplayName: Konpaku Katana
         YoumuSpirit.DisplayName: Youmu Ruhu
+        YoumuSword.DisplayName: Konpaku Katana
         yunlaiSwing.DisplayName: Yıldırım Hançeri
         AdornmentMinion.DisplayName: Kaos Tanrısı'nın Şapkası
         ChaosMagic.DisplayName: Kaos Tanrısı'nın Şapkası
@@ -13982,6 +14010,7 @@
         SwordstormFinish.DisplayName: Yanan Arzu
         EnhancedUmbraSwordShoot.DisplayName: Kara
         UmbraSlash1.DisplayName: Kara
+        UmbraSlashEffect.DisplayName: Kara
         UmbraSlash2.DisplayName: Kara
         UmbraSlashSlow.DisplayName: Kara
         UmbraSwordShoot.DisplayName: Kara
@@ -15260,6 +15289,11 @@
         {
           DisplayName: Ham Elmas
           Description: Balta hakkında soru sorma
+        }
+        TetoPetBuff:
+        {
+          DisplayName: Elektronik Vokalist
+          Description: Elektronik Vokalist seni takip ediyor
         }
         PhymPetBuff:
         {

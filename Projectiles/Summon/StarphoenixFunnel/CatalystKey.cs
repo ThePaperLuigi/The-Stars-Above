@@ -82,6 +82,7 @@ namespace StarsAbove.Projectiles.Summon.StarphoenixFunnel
 
             
             // Only determines the damage type
+            Projectile.DamageType = DamageClass.Summon;
             Projectile.minion = true;
             // Amount of slots this minion occupies from the total minion slots available to the player (more on that later)
             Projectile.minionSlots = 1f;

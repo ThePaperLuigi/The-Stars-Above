@@ -129,7 +129,7 @@ namespace StarsAbove.NPCs.Nalhaun
 
 			NPC.value = Item.buyPrice(0, 20, 75, 45);
 
-			Music = MusicLoader.GetMusicSlot(Mod, "Sounds/Music/TheMightOfTheHellblade");
+			Music = MusicLoader.GetMusicSlot(Mod, "Sounds/Music/Boss/BeastOfNoNationAlt");
 			SpawnModBiomes = new int[1] { ModContent.GetInstance<Biomes.SeaOfStarsBiome>().Type };
 			NPC.netAlways = true;
 		}
@@ -722,7 +722,7 @@ namespace StarsAbove.NPCs.Nalhaun
 				{
 					Dust.NewDust(NPC.Center, 0, 0, DustID.FireworkFountain_Red, 0f + Main.rand.Next(-65, 65), 0f + Main.rand.Next(-65, 65), 150, default(Color), 1.5f);
 				}
-				SoundEngine.PlaySound(StarsAboveAudio.Nalhaun_NalhaunDeathQuote, NPC.Center);
+				//SoundEngine.PlaySound(StarsAboveAudio.Nalhaun_NalhaunDeathQuote, NPC.Center);
 
 				DownedBossSystem.downedNalhaun = true;
 				if (Main.netMode == NetmodeID.Server)

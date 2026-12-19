@@ -53,7 +53,7 @@ namespace StarsAbove.Items.Weapons.Celestial
             }
             else
             {
-                Item.damage = 444;
+                Item.damage = 550;
 
             }
             

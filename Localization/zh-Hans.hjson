@@ -1,6 +1,9 @@
 Mods: {
 	StarsAbove: {
-		Subworlds.Observatory.DisplayName: 极北天文台
+		Subworlds: {
+			Observatory.DisplayName: 极北天文台
+			// GoddessOfMemorySubworld.DisplayName: Goddess of Memory
+		}
 
 		DeathReason: {
 			SanguineDespair: 抽干了他自己的生命。
@@ -12,9 +15,6 @@ Mods: {
 		}
 
 		Boss.WarriorOfLight: 光之战士 降临！
-		// WOTGCheck: Stars Above: You're using Wrath of the Gods in Multiplayer- note that this is known to cause issues and will crash, especially when combined with The Stars Above.
-		// SLUMPDetected: Stars Above: Subworld Library Unofficial Mod Patch detected. Check Subworld transit in Stars Above's Server-side settings to use Subworlds in multiplayer. Note this mod may not fix all issues.
-		// SLUMPNotDetected: Stars Above: It's recommended you install the Subworld Library Unoffical Mod Patch which can fix multiplayer Subworlds. If this isn't enabled, please disable Subworld transit in Mod Settings.
 
 		CombatText: {
 			StellarNovaReady: 天体新星充能完毕！
@@ -87,7 +87,12 @@ Mods: {
 
 			Dioskouroi.Clash: 狄俄斯库洛伊互相碰撞，平衡了二者的生命力！
 			Tsukiyomi.FinalPhase: 在你面前的星海旅者解放了她真正的力量，增强了他的攻击能力，但这也让她的防守破绽百出！
-			// GoddessOfMemory.ArenaChange: A lost world is given form...
+
+			GoddessOfMemory: {
+				// ArenaChange: A lost world is given form...
+				// Recollection: The Goddess of Memory draws upon a recollection of your journey...
+			}
+
 			EasterEgg: 你花了不到10秒的时间击败了这个Boss！这也许是一个全新的记录！或者也有可能是你太强大了？
 
 			KissOfDeath: {
@@ -331,6 +336,13 @@ Mods: {
 				Reset: 重置你的选择。
 			}
 
+			// ArrayPenalty: Gain Stellar Array Energy by choosing curses; more dangerous curses grant more Energy. Max 5 Energy.
+			/* ArrayPenaltyOvercap:
+				'''
+				Gain Stellar Array Energy by choosing curses; more dangerous curses grant more Energy. Max 5 Energy.
+				[c/F06746:Curses are currently providing Energy beyond the limit!]
+				''' */
+
 			AspectedDamageType: {
 				Description: 如果武器的种类被更改，那么武器在激活时造成的伤害减少10%。（种类更换为近战时减少15%）
 				LockHover: 星相武器的伤害类型即使是重新加载世界也会被保存。
@@ -549,12 +561,94 @@ Mods: {
 					Unlock: "[c/9D9D9D:已锁定：] 击败专家模式下的月球领主"
 				}
 			}
+
+			Banes: {
+				Apathy: {
+					// Name: "[c/FF9999:Tier 1] [c/FFB3B3:'Apathy']"
+					// Description: Non-critical strikes deal 20% less damage.
+				}
+
+				CursedMind: {
+					// Name: "[c/FF9999:Tier 1] [c/FFB3B3:'Cursed Mind']"
+					// Description: All attacks consume 2% of your Max Mana.
+				}
+
+				AchillesHeel: {
+					// Name: "[c/FF9999:Tier 1] [c/FFB3B3:'Achilles' Heel']"
+					// Description: Enemies have a 5% chance to critically strike you for 30% more damage.
+				}
+
+				MiredFighter: {
+					// Name: "[c/FF9999:Tier 1] [c/FFB3B3:'Mired Fighter']"
+					// Description: Deal 30% less damage to enemies without any debuffs.
+				}
+
+				Cowardice: {
+					// Name: "[c/FF9999:Tier 1] [c/FFB3B3:'Cowardice']"
+					// Description: Damage against off-screen bosses is drastically reduced.
+				}
+
+				AMomentsLife: {
+					// Name: "[c/FF9999:Tier 1] [c/FFB3B3:'A Moment's Life']"
+					// Description: Natural health regeneration is disabled while in combat.
+				}
+
+				Stamina: {
+					// Name: "[c/EE6868:Tier 2] [c/FF8585:'Stamina']"
+					// Description: Taking damage reduces Max HP and Mana by 10 until out of combat (Minimum 10 Max HP.)
+				}
+
+				Superimposition: {
+					// Name: "[c/EE6868:Tier 2] [c/FF8585:'Superimposition']"
+					// Description: In combat, a hostile wisp follows your movement with a 3 second delay. Touching it deals 20% Max HP damage.
+				}
+
+				Overconsumption: {
+					// Name: "[c/EE6868:Tier 2] [c/FF8585:'Overconsumption']"
+					// Description: Potion Sickness and Mana Sickness also reduce defense by 35% each.
+				}
+
+				Daredevil: {
+					// Name: "[c/EE6868:Tier 2] [c/FF8585:'Daredevil']"
+					// Description: Outgoing damage is reduced by 30%. When in close proximity to enemies or hostile projectiles, gain the buff Daredevil for 15 seconds, removing this penalty.
+				}
+
+				HeroBane: {
+					// Name: "[c/D44848:Tier 3] [c/EB5252:'Hero's Bane']"
+					// Description: Health restored from consumables is reduced by 80%.
+				}
+
+				CrumblingConstitution: {
+					// Name: "[c/D44848:Tier 3] [c/EB5252:'Crumbling Constitution']"
+					// Description: Invincibility time after taking damage is reduced by 65%.
+				}
+			}
 		}
 
 		Archive: {
 			DefaultIdleDialogue: {
 				Name: 默认空置对话
 				Description: 如果你看到过正常的空置对话，就会看到这句话。
+			}
+
+			TsukiyomiPostBattle: {
+				// Asphodene: Beginning and End (Asphodene)
+				// Eridani: Beginning and End (Eridani)
+			}
+
+			GoddessOfMemoryPostBattle: {
+				// Asphodene: "{$Mods.StarsAbove.NPCs.GoddessOfMemoryBoss.DisplayName} Post-Battle (Asphodene)"
+				// Eridani: "{$Mods.StarsAbove.NPCs.GoddessOfMemoryBoss.DisplayName} Post-Battle (Eridani)"
+			}
+
+			AndyerInvestigation: {
+				// Asphodene: The Neon Veil's Stranger ({0}) (Asphodene)
+				// Eridani: The Neon Veil's Stranger ({0}) (Eridani)
+				// IntroDescription: Meeting Andyer and Garridine in the Neon Veil.
+				// ConfluxDescription: Andyer wants you to investigate the Confluxes of the Neon Veil.
+				// PrismDescription: Andyer bids you wait while he investigates your find.
+				// NeonVeilDescription: Andyer uncovers the Neon Veil's first secret.
+				// StellaglyphDescription: Andyer links the mysterious Stellaglyph locations together.
 			}
 
 			UnlockConditions: {
@@ -589,6 +683,11 @@ Mods: {
 				EmpressOfLight: 击败光之女皇
 				Pumpking: 击败南瓜王
 				Deerclops: 击败巨鹿
+
+				GoddessOfMemory: {
+					// Asphodene: Defeat the {$Mods.StarsAbove.NPCs.GoddessOfMemoryBoss.DisplayName}. (Asphodene)
+					// Eridani: Defeat the {$Mods.StarsAbove.NPCs.GoddessOfMemoryBoss.DisplayName}. (Eridani)
+				}
 			}
 		}
 
@@ -2507,27 +2606,11 @@ Mods: {
 					Asphodene: {
 						Name: Tsukiyomi Dialogue
 						Description: Grants a key item
-						1: 它…结束了。月读消失了。我们仍然缺少很多线索。她似乎没有被彻底击败，那么是什么导致了她的行为？
-						2: 希望有朝一日，我们能找到我们一直探寻的真相……我有预感旅程尚未结束。
-						3: 我收集了一些战斗中的余留物。它可能会被用作精华的替代品，用于制造武器。
-
-						4: {
-							$parentVal: 随着这场胜利……银河系被拯救了。未来可能会有更多邪恶出现，但要知道，没有什么是无法战胜的。我们已经走到了这一步。
-							E: Happy
-						}
 					}
 
 					Eridani: {
 						Name: Tsukiyomi Dialogue
 						Description: Grants a key item
-						1: 我们终于做到了。月读的失败已被证实。她走了，但希望我们与她的纠缠已经结束了。
-						2: 我感到不安的是她的动机……她做了可怕的事情……但是出于恶意，还是有更深的目的……？我希望我们能找到答案。
-						3: 我已经已经吸收了残余的能量，并把它变成了空间悼念体。你可以当精华一样使用它。
-
-						4: {
-							$parentVal: 前途漫漫，仍需振作；而我们已经走到这一步，现在没有什么能阻止我们了。
-							E: Happy
-						}
 					}
 				}
 
@@ -5369,6 +5452,189 @@ Mods: {
 						}
 					}
 
+					39: {
+						Dialogue: {
+							// 0: We've... finally done it. Now, there's nothing left binding the Ardor to this world except for you... and nothing binding us, either.
+							// 1: Like Perseus said, you tie us to this world now. When you leave, we'll go too. Feel free to take your time if you'd like. If you still need me, I'm in no rush...
+							// 2: Especially with the Ardor being our problem now. I guess it was always our problem, huh?
+							// 3: Don't be sad when we do part ways, though... I said this wasn't a goodbye. We still have some other things to take care of first, right {0}? And...
+							// 4: You've proven yourself to be a bit of a miracle maker. Even if we've gone our separate ways, we'll meet again. I truly believe that.
+							// 5: And during that time, I expect you to be the one helping me out, eh?
+							// 6: Suddenly, you see a bright flash of light, but it is gone in an instant.
+							// 7: In your hands is the Spatial Disk, radiant as always, but it now glimmers...
+							// 8: ...in a hue of brilliant gold.
+						}
+					}
+
+					40: {
+						Dialogue: {
+							// 0: At the end of it all, we've finally accomplished what we were sent here to do. With your departure, the Ardor will leave this world forever... as well as us.
+							// 1: A farewell? Right... that usually precludes a parting- hasn't truly set in yet. I can't say I can find the right words, but here goes.
+							// 2: It's been an honor working with you.
+							// 3: I mean it. Perhaps our alliance was always going to happen, or it was through chance, but either way, you have exceeded all expectations, providence be shirked.
+							// 4: I can't help but hope that our actions led to things becoming better, if only briefly. There will always be more heroes to pick up the slack, though, so I won't lose sleep over it.
+							// 5: Even knowing that we'll go our separate ways, it's safe to assume that, in some fashion, we'll end up meeting again.
+							// 6: It's simple logic, really- an infinite universe begets infinite possibilities, don't you agree?
+							// 7: Until then, don't fret about me. I'm quite adept at getting out of binds... and my sister can be reliable if she tries. We'll find a way to deal with the Ardor.
+							// 8: Hah, I've said all this, but... I'm sure there may be a few loose ends you'd like to tie up... Let's get to work, {0}.
+							// 9: Suddenly, you see a bright flash of light, but it is gone in an instant.
+							// 10: In your hands is the Spatial Disk, radiant as always, but it now glimmers...
+							// 11: ...in a hue of brilliant gold.
+						}
+					}
+
+					// 41.Dialogue.0: I think I sensed a burst of energy where Andyer is... perhaps that's his message? You should check it out when you can.
+
+					42: {
+						Dialogue: {
+							// 0: I can't fully place it, but Andyer must have sent us a message.
+							// 1: I felt a surge of energy from that building in the Neon Veil... we should investigate.
+						}
+					}
+
+					43: {
+						Dialogue: {
+							// 0: You've arrived. I can't say that I sent for you, but it's quite convenient that you are here, as I was about to.
+							// 1: Right. I kind of thought that would be the case, considering that energy blast. So... what happened?
+							// 2: Yes... it concerns that Prism you brought. I confess it was a lot more inscrutable than I thought-
+							// 3: I had to get a bit hands-on to get the information I was looking for. That blast was probably me shattering it.
+							// 4: I had a gamut of tests ready, but it seems my theory was proven right on impact.
+							// 5: The whole of the Neon Veil is mnemetic energy... that is to say, comprised of the energy of memories.
+							// 6: I believe the time to hide things from each other is long past.
+							// 7: It's safe to assume you aren't of this world, yes? You can surmise it is the same with I... and yet...
+							// 8: My mind tells me I was hunting for a way to solve the issue of the Ardor.
+							// 9: While my conscious mind sees no issue with my present circumstance, I can not fathom how I ended up in the Neon Veil...
+							// 10: and I do not remember the Neon Veil being sequestered underground.
+							// 11: Hey... I'm also going through something like that. This has got to be a lead of sorts.
+							// 12: I see. I ratified my theory with Garridine prior, and with your confirmation it must be an ailment that afflicts us,
+							// 13: but not the people who live on this earth naturally.
+							// 14: Although, I am unsure how to proceed with this avenue of thought...
+							// 15: I think I have an idea to find out some more information.
+							// 16: Do tell. I have a feeling that the Ardor is a symptom, not the culprit of our predicament.
+							// 17: If we can construct a strong enough Stellaglyph, we could probably give you all the information you'd need about the surrounding galaxy.
+							// 18: In that case, I will await your return with bated breath.
+							// 19: I actually have a trinket here for your trouble, as well. I hope it comes in handy... I know not where it came from.
+						}
+					}
+
+					44: {
+						Dialogue: {
+							// 0: You've arrived. I can't say that I sent for you, but it's quite convenient that you are here, as I was about to.
+							// 1: You must have sensed that energy dispersion.
+							// 2: Am I right to assume it was because of your experiments with that Prism we brought?
+							// 3: Yes. I confess it was a lot more inscrutable than I thought-
+							// 4: I had to get a bit hands-on to get the information I was looking for. That blast was probably me shattering it.
+							// 5: I had a gamut of tests ready, but it seems my theory was proven right on impact.
+							// 6: The whole of the Neon Veil is mnemetic energy... that is to say, comprised of the energy of memories.
+							// 7: I believe the time to hide things from each other is long past.
+							// 8: It's safe to assume you aren't of this world, yes? You can surmise it is the same with I... and yet...
+							// 9: My mind tells me I was hunting for a way to solve the issue of the Ardor.
+							// 10: While my conscious mind sees no issue with my present circumstance, I can not fathom how I ended up in the Neon Veil...
+							// 11: and I do not remember the Neon Veil being sequestered underground.
+							// 12: I, too, am afflicted by a sort of distortion of memory. This must be related.
+							// 13: I see. I ratified my theory with Garridine prior, and with your confirmation it must be an ailment that afflicts us,
+							// 14: but not the people who live on this earth naturally.
+							// 15: Although, I am unsure how to proceed with this avenue of thought...
+							// 16: There may be a way to verify your ideas, if you are curious.
+							// 17: Do tell. I have a feeling that the Ardor is a symptom, not the culprit of our predicament.
+							// 18: If we can construct a Stellaglyph powerful enough to access the entirety of our celestial surroundings...
+							// 19: We should be able to get all the information you'd need about the nearby celestial bodies.
+							// 20: In that case, I will await your return with bated breath.
+							// 21: I actually have a trinket here for your trouble, as well. I hope it comes in handy... I know not where it came from.
+						}
+					}
+
+					// 45.Dialogue.0: Please let me know at once when you construct that planned Stellaglyph. Strangely, I feel a bit lightheaded...
+
+					46: {
+						Dialogue: {
+							// 0: Thank you again for your hard work. It seems you have your priorities in order.
+							// 1: The locations the Stellaglyph can access are seemingly random... except, they all bear the same unique signature: mnemoria.
+							// 2: While the Ardor doesn't seem to discriminate, it is clear that it's influence is far stronger on these locations.
+							// 3: I have a theory that... anything with a signature of mnemoria were not originally from this galaxy.
+							// 4: The placement and behavior of these locations are anything but natural.
+							// 5: I don't see anything wrong with that claim... explains a lot, actually.
+							// 6: Hm. I thought there would be a substantial amount of pushback or revulsion.
+							// 7: Either way... it stands to reason these galaxies were bridged for some reason... but to what end?
+							// 8: I can see you're about to answer, but you can save it.
+							// 9: Unfortunately, it seems whatever affliction plagues our memories is worsening for me.
+							// 10: I can but trust you'll be able to find a solution. To our memories, to the Ardor, and to this strange superimposition.
+							// 11: Before I slip backwards, I hope this can be of use to you. That will be all.
+						}
+					}
+
+					47: {
+						Dialogue: {
+							// 0: Thank you again for your hard work. It seems you have your priorities in order.
+							// 1: The locations the Stellaglyph can access are seemingly random... except, they all bear the same unique signature: mnemoria.
+							// 2: While the Ardor doesn't seem to discriminate, it is clear that it's influence is far stronger on these locations.
+							// 3: I have a theory that... anything with a signature of mnemoria were not originally from this galaxy.
+							// 4: The placement and behavior of these locations are anything but natural.
+							// 5: I dared not speak it out loud, but I was believing this to be true as well.
+							// 6: Hm. I thought there would be a substantial amount of pushback or revulsion.
+							// 7: Either way... it stands to reason these galaxies were bridged for some reason... but to what end?
+							// 8: I can see you're about to answer, but you can save it.
+							// 9: Unfortunately, it seems whatever affliction plagues our memories is worsening for me.
+							// 10: I can but trust you'll be able to find a solution. To our memories, to the Ardor, and to this strange superimposition.
+							// 11: Before I slip backwards, I hope this can be of use to you. That will be all.
+						}
+					}
+
+					48: {
+						Dialogue: {
+							// 0: Thank you again for your hard work. It seems you have your priorities in order.
+							// 1: ...I can tell we've had this conversation before, hmm?
+							// 2: Worry not for my wellbeing.
+							// 3: I trust you are conducting your heroics to the best of your abilities, or doing your best, whatever you feel sounds better.
+						}
+					}
+
+					49: {
+						Dialogue: {
+							// 0: After everything, we've finally won. The First Starfarer has been defeated... and yet...
+							// 1: The Ardor remains here, as well as so many questions... This can't be right! It was tied to her existence, wasn't it? Perhaps we were wrong...?
+							// 2: No... I get it now. It's not like she has the ability to stop what she started.
+							// 3: She's the Starfarer of Memory. It only makes sense that her actions would outlive her power.
+							// 4: There has to be something we can do... we can't let this moment slip by.
+							// 5: You're listening, aren't you, Perseus? You must have known from the start.
+							// 6: ...You must have already surmised that I, too, have had my memories scattered and corrupted. I truly did believe that the Warrior was the original culprit, and thus did I also stake our victory on the defeat of Tsukiyomi.
+							// 7: While Tsukiyomi's fall did not resolve us of our crisis, it did open the way forward, even if not apparent. To separate our two galaxies again, we must sever her memory itself.
+							// 8: How are we supposed to do that? After everything, we're still at a standstill...
+							// 9: A Starfarer's powers come from Mnemoria, or the energy of memories. We must conjure her memory, in the selfsame manner as an Aspected Weapon.
+							// 10: I no longer recall the reason why my Disk is shattered, but I can surmise it was this task I tried and failed... but now, with the power of your Starbearer, you boast far greater strength than what I can muster now.
+							// 11: This memory will resist. It will be of her the moment before she merges our galaxy with this one, in her desperation to rid her galaxy of the Ardor.
+							// 12: Even if it is but a memory, it will be more tangible and as dangerous as fighting her physical form in this world. As the First Starfarer of the first generation, her domain is, itself, "memory."
+							// 13: While our strength comes from Mnemoria, her domain is where we derive our powers itself... undiluted and pure.
+							// 14: And once this duty is complete... we can not simply tear the memory asunder. It will be entrusted to you, Starbearer, as the liaison between our worlds.
+							// 15: When once you leave this world, our paths will diverge. The scars on the land will remain, but our galaxy itself will be severed. The Ardor will return to where it belongs... with us.
+							// 16: We have no choice. It's... it is our duty to see this to the end.
+							// 17: We need to return and prepare. After that... well, dwelling on it is sure to be bad luck.
+						}
+					}
+
+					50: {
+						Dialogue: {
+							// 0: The First Starfarer has been brought low by your strength.
+							// 1: While this should be cause for celebration... the Ardor did not vanish like we thought it would... why?
+							// 2: Wait... I think it's becoming clearer... There's only one possibility.
+							// 3: Even devoid of her strength and influence, there's only one conclusion to be had.
+							// 4: As the Starfarer of Memory... well, it is in the very nature of memory to last.
+							// 5: Perseus, you must be listening. Was all of this in your "calculations?"
+							// 6: ...You must have already surmised that I, too, have had my memories scattered and corrupted. I truly did believe that the Warrior was the original culprit, and thus did I also stake our victory on the defeat of Tsukiyomi.
+							// 7: While Tsukiyomi's fall did not resolve us of our crisis, it did open the way forward, even if not apparent. To separate our two galaxies again, we must sever her memory itself.
+							// 8: With everything we've accomplished thus far, I see no reason why we would fail, but where to start?
+							// 9: A Starfarer's powers come from Mnemoria, or the energy of memories. We must conjure her memory, in the selfsame manner as an Aspected Weapon.
+							// 10: I no longer recall the reason why my Disk is shattered, but I can surmise it was this task I tried and failed... but now, with the power of your Starbearer, you boast far greater strength than what I can muster now.
+							// 11: This memory will resist. It will be of her the moment before she merges our galaxy with this one, in her desperation to rid her galaxy of the Ardor.
+							// 12: Even if it is but a memory, it will be more tangible and as dangerous as fighting her physical form in this world. As the First Starfarer of the first generation, her domain is, itself, "memory."
+							// 13: While our strength comes from Mnemoria, her domain is where we derive our powers itself... undiluted and pure.
+							// 14: And once this duty is complete... we can not simply tear the memory asunder. It will be entrusted to you, Starbearer, as the liaison between our worlds.
+							// 15: When once you leave this world, our paths will diverge. The scars on the land will remain, but our galaxy itself will be severed. The Ardor will return to where it belongs... with us.
+							// 16: ...We will not shirk this duty. It's up to us to do this.
+							// 17: We must return home and prepare. The fate of all we fought for will be in the balance soon enough.
+						}
+					}
+
 					100: {
 						Dialogue: {
 							0: 如果你有兴趣解决亚铎的话，最好先弄清楚它的情况。来上一堂历史课怎么样，嗯哼？
@@ -6159,6 +6425,18 @@ Mods: {
 						// Eridani: We can't use this yet.
 					}
 				}
+
+				LamentMournDespair: {
+					Unlocked: {
+						// Asphodene: This Nova executes weak foes to grant powerful lasting buffs for long fights.
+						// Eridani: With this Stellar Nova, you can execute foes to gain powerful lasting buffs for longer fights.
+					}
+
+					Locked: {
+						// Asphodene: We don't have access to this yet.
+						// Eridani: We can't use this yet.
+					}
+				}
 			}
 
 			StellarNovaInfo: {
@@ -6250,6 +6528,14 @@ Mods: {
 					// UmbralBonus: On Crit cast, deal 5% Max HP damage to nearby bosses. Execute bosses below 5% Max HP.
 				}
 
+				LamentMournDespair: {
+					// AbilityName: Lament, Mourn, and Despair
+					// AbilitySubName: "[c/D650FF:The Wild Hunt's Tempest of Anguish]"
+					// AbilityDescription: Kindle wrath and despair to bring ruin to your foes. Upon cast, launch a coffin; if this coffin strikes a non-boss foe, drag and execute while Invincible, gaining 2 stacks of Bereavement (Persists until out of combat.) Bereavement grants 4% increased damage, 2 defense, and 10 Max HP per stack (Max 10.) If the coffin strikes a boss, rain lightning and grant all allies Wild Hunt based on Effect Duration while gaining a stack of Bereavement. Wild Hunt prevents HP from dropping below 1.
+					// AstralBonus: Upon execute, heal 20% Max HP. When striking a boss with the coffin, gain Invincibility for 5 seconds.
+					// UmbralBonus: When taking lethal damage, gain Wild Hunt for 5 seconds and fully charge the Stellar Nova gauge. 4 minute cooldown.
+				}
+
 				BaseDamage: 基础伤害
 				BaseEnergyCost: 基础能量消耗
 				Damage: 伤害
@@ -6263,6 +6549,7 @@ Mods: {
 				CritHealStrength: 暴击治疗强度
 				EffectDuration: 效果持续时间
 				NoNova: 未选择天体新星
+				// NoNovaStarstruck: Equipping a Stellar Nova reduces damage against non-Stars Above bosses by 15%.
 			}
 
 			StellarPrisms: {
@@ -6427,6 +6714,7 @@ Mods: {
 			Wiki: "[查看官方英文维基]"
 			Discord: "[加入本模组的Discord频道获取更多更新和日志信息！]"
 			// Patreon: "[Support the mod's development and other projects! Note all mod content will always be free!]"
+			// SecondStellar: "[The journey continues in Second Stellar, a 4 player co-op action roguelite! Check it out on Steam!]"
 			Credits:
 				'''
 				Credits
@@ -6435,6 +6723,11 @@ Mods: {
 				[c/FFF6CD:日落，星尘Sunset, Stardust：PaperLuigi]
 				[c/FFF6CD:未展开的传奇Legends Yet Unspun：ShadyCicada]
 				[c/FFF6CD:绘出寰宇/星尘也会坠落Chart the Cosmos / Even Stars Must Fall：EchoLane]
+				[c/FFF6CD:Even Stars Must Fall - Archetype Apocalypse Arr.: EchoLane (Arr. Anton Kiptily)]
+				[c/FFF6CD:Starfarers: Steve Aiken]
+				[c/FFF6CD:Beasts of No Nation: Mat]
+				[c/FFF6CD:Beasts of No Nation (Alt.) / Beasts of No Nation Side B: Yuda Prasetia N]
+				[c/FFF6CD:The Witch of Ink: Fred C]
 				[c/F19559:- 特别感谢 -]
 				[c/DADADA:所有的Patreon支持者！]
 				[c/DADADA:外部音乐：Studio EIM, Kairiki Bear, Masayoshi Soken, REVO, Daiki Ishikawa, Nobuo Uematsu, Michael Salvatori]
@@ -6513,6 +6806,7 @@ Mods: {
 			Yojimbo.DisplayName: 佑今波
 			DioskouroiWallsNPC.DisplayName: 狄俄斯库洛伊墙 N P C
 			NalhaunPhase2WallsNPC.DisplayName: 纳尔赫恩2阶段墙 N P C
+			// PenthesileaArenaNPC.DisplayName: ""
 			VagrantWalls.DisplayName: 流浪者墙
 			VagrantWallsHorizontal.DisplayName: 流浪者墙水平
 			VagrantWallsVertical.DisplayName: 流浪者墙垂直
@@ -6623,7 +6917,18 @@ Mods: {
 			// Veilcaper.DisplayName: Veilcaper
 			// Veilsniper.DisplayName: Veilsniper
 			// Veilspear.DisplayName: Veilspear
-			// GoddessOfMemoryBoss.DisplayName: Goddess of Memory
+
+			GoddessOfMemoryBoss: {
+				// DisplayName: Goddess of Memory
+
+				BossChecklistIntegration: {
+					// EntryName: Goddess of Memory
+					// SpawnInfo: One True Memory
+					// DespawnMessage: ""
+				}
+			}
+
+			// BossDummy.DisplayName: Boss Dummy
 		}
 
 		BossAttacks: {
@@ -6772,6 +7077,11 @@ Mods: {
 			// ArenaChangeIntermission: A World Remembered
 			// ArenaChangePhase: A World Remembered
 			// Constellation: Constellation
+			// ChaoticConstellation: Chaotic Constellation
+			// AuthorityOfMemories1: Authority Of Memories I
+			// AuthorityOfMemories2: Authority Of Memories II
+			// AuthorityOfMemories3: Authority of Memories III
+			// FirstAndFinalStarfarer: First and Final Starfarer
 			// ChasingConstellation: Chasing Constellation
 			// StarryConstellation: Starry Constellation
 			// TheStarsAbove: The Stars Above
@@ -6785,10 +7095,16 @@ Mods: {
 			// LyreOfNature: Lyre of Nature
 			// ScytheOfCausality: Scythe of Causality
 			// TomeOfEnergy: Home of Energy
+			// TomeOfStorms: Tome of Storms
 			// PistolsOfGravity: Pistols of Gravity
 			// TerminusAxiom: Terminus Axiom
+			// StarRainCenter: Stars Unto Rain
+			// HungeringVoid: Hungering Void
+			// EndlessLament: Endless Lament
+			// CurseOfTheArdor: Curse of the Ardor
 			// SelenicAssault: Selenic Assault
 			// RailgunOfSound: Railgun of Sound
+			// RailgunOfSymphonics: Railgun of Symphonics
 		}
 
 		Tiles: {
@@ -6896,7 +7212,7 @@ Mods: {
 					'''
 					召唤[c/B875F0:虚空章鱼]用追踪激光攻击敌人
 					每召唤一个[c/B875F0:虚空章鱼]，所有[c/B875F0:虚空章鱼]的伤害都会提升1%
-					点击右键发射3秒[c/E752B3:怪异爆裂]，熔化你面前的敌人（1分钟冷却）
+					点击右键发射3秒[c/E752B3:怪异爆裂]，熔化你面前的敌人（30秒冷却）
 					召唤了至少1只[c/B875F0:虚空章鱼]后，会出现[c/5652E7:深渊计量槽]
 					当[c/B875F0:虚空章鱼]或者[c/E752B3:怪异爆裂]造成伤害后，即其没有手持该武器，[c/5652E7:深渊计量槽]也会充能
 					当[c/5652E7:深渊计量槽]完全充能后，手持该武器时会激活[c/AC49F5:古神召唤]
@@ -6909,7 +7225,7 @@ Mods: {
 				/* ShortTooltip:
 					'''
 					Summons void octopi; each active summon slightly increases summon damage
-					Right click to fire a beam towards your cursor (1 minute cooldown)
+					Right click to fire a beam towards your cursor (30 second cooldown)
 					When summons or beam deals damage, charge gauge; at max charge, strike nearby foes with tentacles
 					Damage scales with world progression
 					'We are happy. We are here. We are hype. We are...'
@@ -6951,14 +7267,14 @@ Mods: {
 					点击右键让自己浸入[c/00FFC1:源洋之怒]状态，持续8秒
 					处于[c/00FFC1:源洋之怒]状态下，使用该武器会发射扇形气泡弹幕
 					此外，你的召唤物将会造成双倍伤害
-					[c/00FFC1:源洋之怒]有30秒冷却时间
+					[c/00FFC1:源洋之怒]有15秒冷却时间
 					该武器的伤害会随着世界进度的推进而大幅增加
 					'''
 				/* ShortTooltip:
 					'''
 					Attacks inflict a debuff that causes minion damage to be empowered
 					Minions inflict a debuff that causes this weapon's hit to be empowered and spew damaging bubbles
-					Right click to empower the weapon for 8 seconds, causing attacks to fire bubbles and empowering minions (30 second cooldown)
+					Right click to empower the weapon for 8 seconds, causing attacks to fire bubbles and empowering minions (15 second cooldown)
 					Damage scales with world progression
 					''' */
 				DisplayName: 源洋·埃帕利斯克
@@ -6992,7 +7308,7 @@ Mods: {
 					'''
 					[c/F592BF:该武器不受星相武器切换伤害类型的伤害惩罚]
 					手持该武器为你装备[c/6EF367:耀明械装]，增加30防御
-					点击右键在光标处召唤[c/70D38B:塞壬]持续15秒（2分钟冷却）
+					点击右键在光标处召唤[c/70D38B:塞壬]持续15秒（30秒冷却）
 					[c/70D38B:塞壬]会释放星尘爆发，使用高能光束抹除周围的敌人，且期间无需手持该武器
 					当前你所选的[c/F592BF:星相伤害类型]会影响该武器的攻击效果
 					[c/FFAB4D:近战]：武器挥舞速度加快，你的防御会增加其暴击伤害
@@ -7005,7 +7321,7 @@ Mods: {
 					'''
 					[c/F592BF:This weapon is unaffected by Aspected Damage Type penalty]
 					Gain 30 defense
-					Right click to summon an artifice siren at your cursor for 15 seconds (1 minute cooldown)
+					Right click to summon an artifice siren at your cursor for 15 seconds (30 second cooldown)
 					The current [c/F592BF:Aspected Damage Type] influences the weapon's attacks
 					'For the future!'
 					''' */
@@ -7016,7 +7332,7 @@ Mods: {
 				Tooltip:
 					'''
 					攻击会穿透敌人，且不能造成击退
-					点击右键使你消失，在你的光标位置发动[c/926AD9:灰烬行刑]（1分钟冷却）
+					点击右键使你消失，在你的光标位置发动[c/926AD9:灰烬行刑]（30秒冷却）
 					在短暂的延迟后，传送至你的光标位置，并对周围的敌人造成伤害，且立刻处决周围生命值低于该武器基础伤害5倍的敌人
 					生命低于处决阈值的敌人会发光来提示你
 					以[c/926AD9:灰烬行刑]击败敌人会立刻大幅减少灰烬行刑的冷却时间（最低剩余2秒），并使你叠加1层[c/812ABA:虚空呼唤]
@@ -7177,7 +7493,7 @@ Mods: {
 					手持该武器呼唤出剑刃，获得[c/EAC0ED:星媒之刃]增益，提升10%移动速度
 					使用该武器进行攻击时，有10%的概率发射一枚[c/F581FE:微光棱晶]，造成50%的基础伤害
 					[c/F581FE:微光棱晶]能穿透最多3个敌人，对生命值低于50%的敌人额外造成30%的伤害
-					点击右键在光标处召唤一枚[c/7B48CA:耀目棱晶]，持续20秒（1分钟冷却）
+					点击右键在光标处召唤一枚[c/7B48CA:耀目棱晶]，持续20秒（30秒冷却）
 					[c/7B48CA:耀目棱晶]若离你太远则会自动破碎
 					当[c/7B48CA:耀目棱晶]在场时，获得10点防御，提升10%的伤害和10%的移动速度
 					你受到伤害的80%会转移至[c/7B48CA:耀目棱晶]身上，[c/7B48CA:耀目棱晶]拥有250点生命值
@@ -7192,7 +7508,7 @@ Mods: {
 					'''
 					[c/8AC1F1:This weapon has a unique damage type; inherits bonuses from all damage classes]
 					Attacks have a chance to fire a crystal
-					Right click to conjure a prismic on your cursor, providing minor buffs and absorbing damage taken (1 minute cooldown)
+					Right click to conjure a prismic on your cursor, providing minor buffs and absorbing damage taken (30 second cooldown)
 					Press the Weapon Action key with the prismic present to shatter it, granting HP and increasing melee speed
 					''' */
 				DisplayName: 触媒之忆
@@ -7221,7 +7537,7 @@ Mods: {
 				/* ShortTooltip:
 					'''
 					[c/8AC1F1:This weapon has a unique damage type; inherits bonuses from all damage classes]
-					Right-click to choose from 3 random weapons from a pool of 9 different weapons, each with unique attack patterns (5 second cooldown)
+					Right-click to choose from 3 random weapons from a pool of 9 different weapons, each with unique attack patterns (2 second cooldown)
 					After choosing a weapon, gain a unique buff based on the chosen weapon that lasts for 12 seconds
 					Once all 9 weapons have been chosen once, press the Weapon Action Key to enter an empowered state, cycling through all weapons briefly
 					'It can't be helped. That's that, and this is this'
@@ -7279,7 +7595,7 @@ Mods: {
 					拾取[c/FCF08F:黄色信号球]以释放[c/FCF08F:赤渊-缭乱]，向前方长距离刺击，对路径上的敌人造成伤害
 					获得多个信号球时点击右键会按照你拾取的顺序依次释放相应技能
 					在快速连续使用3个不同的技能时，再次点击右键进入[c/F04040:剑意状态]
-					[c/F04040:剑意状态]期间持续流失魔力值，结束后有60秒的冷却时间
+					[c/F04040:剑意状态]期间持续流失魔力值，结束后有30秒的冷却时间
 					在[c/F04040:剑意状态]状态下，攻击速度增加，且攻击附带弹幕
 					[c/F04040:剑意状态]在魔力值为0时结束，期间禁用其他恢复魔力手段
 					你处于[c/F04040:剑意状态]下的时间越长，流失魔力值的速度就越快
@@ -7292,7 +7608,7 @@ Mods: {
 					'''
 					Skill orbs drop on hit
 					Right click after picking up a skill orb to unleash a unique ability (Orbs last for 20 seconds)
-					After using all 3 orb types in succession, right click to enter an empowered state (60 second cooldown on end)
+					After using all 3 orb types in succession, right click to enter an empowered state (30 second cooldown on end)
 					Empowered attacks are faster and fire sword waves, but Mana drains constantly and empowered state ends when Mana is drained
 					'This is the final journey'
 					''' */
@@ -7630,7 +7946,7 @@ Mods: {
 					攻击会造成持续伤害，且在命中时获得3秒耐力
 					击败敌人会为你回复5点生命值
 					在生命值低于100点时击败敌人会立刻为你回复15点生命值
-					点击右键进入持续5秒的[c/b03fed:狂暴模式]，增加造成的伤害，但是期间持续受到伤害（20秒冷却）
+					点击右键进入持续5秒的[c/b03fed:狂暴模式]，增加造成的伤害，但是期间持续受到伤害（15秒冷却）
 					“它会捕食迷路的手指”
 					'''
 				/* ShortTooltip:
@@ -7765,14 +8081,14 @@ Mods: {
 					庇护光环内的队友都会获得[c/88CEFF:天照大御命之恩]效果
 					双击DOWN获得[c/0464A7:天照大御命之冬]效果
 					[c/0464A7:天照大御命之冬]会使[c/12DAE4:霜雪狐火]的攻击速度大幅增加
-					[c/0464A7:天照大御命之冬]持续4秒，有40秒冷却
+					[c/0464A7:天照大御命之冬]持续4秒，有20秒冷却
 					'''
 				/* ShortTooltip:
 					'''
 					Uses up to 9 minion slots to summon a foxfrost mystic (Form shifts when moving)
 					Attakcs are empowered based on slots consumed
 					Summon grants protective aura to nearby players
-					At 9 minion slots, double tap DOWN to enter an empowered state (40 second cooldown)
+					At 9 minion slots, double tap DOWN to enter an empowered state (20 second cooldown)
 					''' */
 				DisplayName: 妖狐灵冬
 			}
@@ -7806,13 +8122,13 @@ Mods: {
 					3秒后，[c/EFCE38:时能槽]的指示灯亮起，代表[c/6764F9:时序构造]准备完成
 					此时点击右键释放[c/6764F9:时序构造]，在释放的瞬间你会返回你准备[c/6764F9:时序构造]时所在的位置
 					你的生命值与魔力值也将恢复至准备[c/6764F9:时序构造]时的数值
-					[c/6764F9:时序构造]在准备完成后6秒内会过期，且拥有1分钟的冷却时间
+					[c/6764F9:时序构造]在准备完成后6秒内会过期，且拥有30秒的冷却时间
 					“时机……已至”
 					'''
 				/* ShortTooltip:
 					'''
 					Timepieces attack nearby foes when held; charges gauge on hit
-					Right click to consume 50 Mana and gauge to mark a position and save current HP and Mana (1 minute cooldown)
+					Right click to consume 50 Mana and gauge to mark a position and save current HP and Mana (30 second cooldown)
 					After 3 seconds, right click again to return to the marked position with the HP and Mana saved
 					'The time.. has come'
 					''' */
@@ -7823,7 +8139,7 @@ Mods: {
 				Tooltip:
 					'''
 					切换至该武器会获得进入20秒的“[c/FF2B2B:烈焰核心]”状态
-					当你获得[c/FF2B2B:烈焰核心]后，会进入2分钟的冷却
+					当你获得[c/FF2B2B:烈焰核心]后，会进入1分钟的冷却
 					[c/FF2B2B:烈焰核心]状态下，该武器的攻击附带爆炸效果，并点燃命中的敌人3秒
 					若你未处在[c/FF2B2B:烈焰核心]状态下，你手持该武器会被持续灼烧直到收起该武器
 					点击右键释放[c/AD2500:轰霸斩]，在你周围释放强烈的爆炸，并给予你2秒无敌
@@ -7835,7 +8151,7 @@ Mods: {
 					'''
 				/* ShortTooltip:
 					'''
-					Holding this weapon grants a powerful buff for 20 seconds; once obtained, buff can not be re-acquired for 2 minutes
+					Holding this weapon grants a powerful buff for 20 seconds; once obtained, buff can not be re-acquired for 1 minute
 					Without this buff, the weapon deals self damage while held
 					Right click to spray powerful flames and gain Invincibility
 					'Fight to emancipate this world'
@@ -7847,7 +8163,7 @@ Mods: {
 				Tooltip:
 					'''
 					若你当前的魔力值大于50，则发射一道可造成双倍伤害的光之刃灼烧敌人
-					点击右键激发你的无限潜能，进入[c/F1AF42:突破极限]状态，持续20秒（1分钟冷却）
+					点击右键激发你的无限潜能，进入[c/F1AF42:突破极限]状态，持续20秒（30秒冷却）
 					[c/F1AF42:突破极限]状态下时，你的生命值会无限制地转换为魔力值直到魔力值充满
 					此外，你的所有伤害提升10%，魔法伤害额外提升100%
 					“我会超过你的！”
@@ -7855,7 +8171,7 @@ Mods: {
 				/* ShortTooltip:
 					'''
 					Attacks optionally consume 50 Mana to fire a blade of light
-					Right click to break limits for 20 seconds (1 minute cooldown)
+					Right click to break limits for 20 seconds (30 second cooldown)
 					While limits are broken, HP is converted to mana constantly and all damage is increased
 					'I shall transcend you!'
 					''' */
@@ -8031,7 +8347,7 @@ Mods: {
 					[c/33AAE6:南十字星]造成伤害时，为玩家回复数值等同于那次伤害10%（最高5点）的生命值和魔力值
 					此武器任意攻击的暴击令玩家进入持续3秒的[c/AD0000:湮灭状态]
 					[c/AD0000:湮灭状态]持续时，玩家伤害+30%，暴击率+10%
-					在[c/AD0000:湮灭状态]中，右键发动[c/B98080:终焉降临]（2分钟冷却）
+					在[c/AD0000:湮灭状态]中，右键发动[c/B98080:终焉降临]（1分钟冷却）
 					[c/B98080:终焉降临]持续杀伤其中的敌人，每次造成伤害时附加1秒的眩晕
 					“我是怪物……我……”
 					'''
@@ -8410,13 +8726,13 @@ Mods: {
 					[c/c2f4ff:演唱能量]会随着时间的推移而逐渐减少
 					在[c/40b9ff:星际演唱会]期间保持移动将会增加[c/c2f4ff:演唱能量]
 					[c/c2f4ff:演唱能量]会根据你受到的伤害而进一步消耗（每次受击最多损失30%的能量）
-					若[c/c2f4ff:演唱能量]归零，则[c/40b9ff:星际演唱会]会提前终止并进入2分钟的冷却
-					若[c/40b9ff:星际演唱会]完整演出，则你恢复所有的生命值和魔力值且[c/40b9ff:星际演唱会]进入1分钟的冷却
+					若[c/c2f4ff:演唱能量]归零，则[c/40b9ff:星际演唱会]会提前终止并进入1分钟的冷却
+					若[c/40b9ff:星际演唱会]完整演出，则你恢复所有的生命值和魔力值且[c/40b9ff:星际演唱会]进入30秒的冷却
 					“不管你唱的是什么，都很可爱捏”
 					'''
 				/* ShortTooltip:
 					'''
-					Expend mana and begin a performance, buffing self and allies (2 minute cooldown on end)
+					Expend mana and begin a performance, buffing self and allies (1 minute cooldown on end)
 					Performance gauge is lost over time and when taking damage, but regained when moving
 					Completing the performance restores all HP and MP and halves cooldown
 					'Whatever you're singing, it's cute as always'
@@ -8510,11 +8826,11 @@ Mods: {
 					[c/14E6FF:空间行星]碰撞后会在2秒后重生
 					在寰宇操纵期间用未蓄力攻击击中敌人后，增益会变为12秒的[c/145BFF:不谐天音]
 					在[c/145BFF:不谐天音]期间用蓄力攻击时，会清除[c/145BFF:不谐天音]并使死星造成三倍伤害且更多星星从天而降
-					右键激活[c/FF9F14:寰宇构思]并使行星向你汇聚，提供[c/EBDD8D:超叠加态]增益（2分钟冷却）
+					右键激活[c/FF9F14:寰宇构思]并使行星向你汇聚，提供[c/EBDD8D:超叠加态]增益（1分钟冷却）
 					此外，汇聚而来的天体会对进路径上的敌人造成伤害
 					[c/EBDD8D:超叠加态]会提供极大的生命再生与无敌
 					7秒后，[c/FF9F14:寰宇构思]会清除并爆发出寰宇能量
-					[c/FF9F14:寰宇构思]有两分钟的冷却
+					[c/FF9F14:寰宇构思]有1分钟的冷却
 					“你仍可砥砺前行”
 					'''
 				/* ShortTooltip:
@@ -8524,7 +8840,7 @@ Mods: {
 					Charged attacks conjure stars and planets to descend
 					Holding this weapon causes planets to orbit you, exploding on contact and granting a special buff
 					Uncharged attacks with the special buff becomes a new buff, empowering charged attacks
-					Right click to converge the cosmos, becoming Invincible, rapidly healing, and dealing damage to all nearby foes (2 minute cooldown)
+					Right click to converge the cosmos, becoming Invincible, rapidly healing, and dealing damage to all nearby foes (1 minute cooldown)
 					'And yet you can walk on'
 					''' */
 				DisplayName: 天外天垓
@@ -8544,7 +8860,7 @@ Mods: {
 					[c/8E60D1:破障之锋]会使你并向前冲刺并进入灵体状态8秒，期间你的移动速度将得到提升
 					[c/8E60D1:破障之锋]效果结束时，你附近所有敌人受到你在灵体状态下使用该武器造成的总伤害1/3的伤害
 					[c/8E60D1:破障之锋]效果结束时，你会强制回到本体所在位置并在短时间内不能攻击
-					[c/8E60D1:破障之锋]有22秒冷却时间
+					[c/8E60D1:破障之锋]有11秒冷却时间
 					“一剑诛恶，一剑镇魂”
 					'''
 				/* ShortTooltip:
@@ -8611,16 +8927,16 @@ Mods: {
 					手持该武器会出现[c/4C3BB6:美德量谱]
 					该武器命中敌人后，[c/49C7EC:星体通量]将会填充[c/4C3BB6:美德量谱]
 					造成暴击将会更快填充[c/4C3BB6:美德量谱]
-					当[c/4C3BB6:美德量谱]填充完成，点击右键在位面中撕开空洞，释放[c/495DEC:天体虚空]，持续8秒（45秒冷却）
+					当[c/4C3BB6:美德量谱]填充完成，点击右键在位面中撕开空洞，释放[c/495DEC:天体虚空]，持续8秒（20秒冷却）
 					[c/495DEC:天体虚空]将持续对周围敌人造成大量伤害，并将它们吸入中心
 					在此期间使用武器命中敌人后，[c/4C3BB6:本影通量]将会填充[c/4C3BB6:美德量谱]
 					若[c/4C3BB6:美德量谱]在[c/495DEC:天体虚空]持续期间被填充满，则[c/495DEC:天体虚空]在结束后会产生坍缩，造成500%的伤害
-					[c/495DEC:天体虚空]在重新生效前有45秒的冷却时间
+					[c/495DEC:天体虚空]在重新生效前有20秒的冷却时间
 					“穿透一切物质！”
 					'''
 				/* ShortTooltip:
 					'''
-					Attacks charge gauge; right click to consume gauge and tear spacetime (45 second cooldown)
+					Attacks charge gauge; right click to consume gauge and tear spacetime (20 second cooldown)
 					Tear will drag foes inwards and deal bonus damage; attacks during this time fill gauge alternatively
 					If gauge is full when the tear disappears, it explodes dramatically
 					'Pierce through all matter!'
@@ -8742,14 +9058,14 @@ Mods: {
 				Tooltip:
 					'''
 					演奏此乐器使自身获得持续2分钟的[c/FFE86A:远离预言之计]
-					[c/FFE86A:远离预言之计]会增加自身的运气和最大运气，同时增加敌人的生成率（8分钟冷却时间）
+					[c/FFE86A:远离预言之计]会增加自身的运气和最大运气，同时增加敌人的生成率（4分钟冷却时间）
 					在[c/FFE86A:远离预言之计]生效且物品栏内有阿格尼亚的永别时击败敌人会使你获得持续10秒的[c/FC6969:永别之炎]
 					[c/FC6969:永别之炎]额外增加你的运气
 					若在星体的力量下使用阿格尼亚的永别（多人模式下玩家交换），则会进一步增加[c/FFE86A:远离预言之计]提供运气的幅度
 					'''
 				/* ShortTooltip:
 					'''
-					Gain increased Luck and max Luck while increasing enemy spawn rates for 2 minutes (8 minute cooldown)
+					Gain increased Luck and max Luck while increasing enemy spawn rates for 2 minutes (4 minute cooldown)
 					When defeating foes with this effect active, gain more Luck
 					If used while wielding the strength of the Astral Aspect (through trading in Multiplayer), gain more Luck
 					''' */
@@ -8826,14 +9142,14 @@ Mods: {
 				Tooltip:
 					'''
 					演奏此乐器使自身获得持续2分钟的[c/69B5FC:远离预言之旅]
-					[c/69B5FC:远离预言之旅]会增加自身的运气和最大运气，同时增加敌人的生成率（8分钟冷却时间）
+					[c/69B5FC:远离预言之旅]会增加自身的运气和最大运气，同时增加敌人的生成率（4分钟冷却时间）
 					在[c/69B5FC:远离预言之旅]生效且物品栏内有克维希的永别时击败敌人会使你获得持续10秒的[c/FC6969:永别之炎]
 					[c/FC6969:永别之炎]额外增加你的运气
 					若在本影的力量下使用克维希的永别（多人模式下玩家交换），则会进一步增加[c/69B5FC:远离预言之旅]提供运气的幅度
 					'''
 				/* ShortTooltip:
 					'''
-					Gain increased Luck and max Luck while increasing enemy spawn rates for 2 minutes (8 minute cooldown)
+					Gain increased Luck and max Luck while increasing enemy spawn rates for 2 minutes (4 minute cooldown)
 					When defeating foes with this effect active, gain more Luck
 					If used while wielding the strength of the Umbral Aspect (through trading in Multiplayer), gain more Luck
 					''' */
@@ -8907,7 +9223,7 @@ Mods: {
 					在100[c/FC578E:L V]时，移除所有加成，但是按下武器技能键会释放[c/C91515:特殊攻击]，持续15秒，并清空[c/FC578E:L V]
 					在[c/C91515:特殊攻击]期间，攻击速度和伤害增加1倍，但是受到的伤害增加3倍
 					此外，获得无限的飞行时间和25%的闪避几率
-					一旦[c/C91515:特殊攻击]结束，该武器将在30秒内无法使用
+					一旦[c/C91515:特殊攻击]结束，该武器将在15秒内无法使用
 					'''
 				/* ShortTooltip:
 					'''
@@ -8915,7 +9231,7 @@ Mods: {
 					Right click to unleash a powerful slash while charging gauge
 					As gauge is charged, gain buffs; at max gauge, press the Weapon Action Key to unleash a powerful attack, consuming gauge
 					Additionally, gain potent buffs but damage taken is increased
-					Weapon is disabled for 30 seconds once effect concludes
+					Weapon is disabled for 15 seconds once effect concludes
 					''' */
 				DisplayName: 狂乱裁定
 			}
@@ -8930,7 +9246,7 @@ Mods: {
 					一旦你的[c/D53B3B:情感值]达到峰值，自动进入[c/AE0000:E.G.O.展现]状态，且获得2秒无敌
 					[c/AE0000:E.G.O.展现]会使你增加30%的伤害，40%的攻击速度，90%的移动速度，但是会减少30点防御
 					若处于[c/AE0000:E.G.O.展现]状态，可以执行特殊的[c/FF0046:E.G.O.攻击]
-					可以点击右键使用[c/FF0046:血雾弥漫]或者点击武器技能键使用[c/FF0046:尸横遍野]（两种攻击共享1分钟冷却）
+					可以点击右键使用[c/FF0046:血雾弥漫]或者点击武器技能键使用[c/FF0046:尸横遍野]（两种攻击共享30秒冷却）
 					[c/FF0046:血雾弥漫]使用后获得1秒无敌，并在短暂的延迟后对近距离目标造成800%的暴击伤害
 					[c/FF0046:尸横遍野]使用后会对屏幕中的所有敌人造成300%的必定暴击的伤害
 					两个[c/FF0046:E.G.O.攻击]的任何伤害都会直接击杀生命值低于30%的非Boss敌人，并在激活后立刻重新填满[c/D53B3B:情感值]
@@ -8945,7 +9261,7 @@ Mods: {
 					All critical strike damage is increased by 20%
 					Taking or dealing damage charges gauge; defeating foes charges gauge further
 					At max gauge, automatically manifest E.G.O., dramatically buffing stats but reducing defense
-					While manifesting E.G.O. right click to unleash a lethal slash on nearby foes; press the Weapon Action Key to strike in a wide area instead (1 minute cooldown)
+					While manifesting E.G.O. right click to unleash a lethal slash on nearby foes; press the Weapon Action Key to strike in a wide area instead (30 second cooldown)
 					Manifesting E.G.O. drains gauge and E.G.O. is lost when gauge is drained for 3 seconds (Drain increases over time)
 					'Let's start this for real- I'll crush you all...'
 					''' */
@@ -9009,7 +9325,7 @@ Mods: {
 					在短暂的延迟后，[c/BB3B27:火药桶]进入激活状态，此时使用该武器命中[c/BB3B27:火药桶]会让其发生爆炸
 					爆炸将会造成400%的伤害，且给予8秒敏捷效果
 					此外，处于[c/BB3B27:火药桶]爆炸范围内的其他[c/BB3B27:火药桶]也会发生爆炸，这次爆炸造成的伤害额外提升50%
-					按下武器技能键获得3层[c/E18121:加农炮幕]，持续12秒（1分钟冷却）
+					按下武器技能键获得3层[c/E18121:加农炮幕]，持续12秒（30秒冷却）
 					在拥有[c/E18121:加农炮幕]层数的情况下，按下武器技能键会在光标位置从天而降发射一轮加农炮弹幕
 					此外，在使用后，获得12秒的敏捷效果
 					在使用最后一层[c/E18121:加农炮幕]时，加农炮弹幕的中心还会额外发射一颗巨型炮弹，造成300%的伤害，且眩晕敌人2秒
@@ -9020,7 +9336,7 @@ Mods: {
 					Periodically cleans movement debuffs and increase enemy money drops
 					Attacks alternate between slashes and cannonballs, inflicting debuffs and providing buffs on hit
 					Right click to consume 50 Mana to place a powder keg that can be attacked, causing it and nearby kegs to explode (Up to 2)
-					Press the Weapon Action Key to gain 3 stacks of empowered attacks (1 minute cooldown)
+					Press the Weapon Action Key to gain 3 stacks of empowered attacks (30 second cooldown)
 					Pressing the Weapon Action Key with stacks consumes a stack to rain cannonballs
 					'Neither the flames nor the depths could claim me...'
 					''' */
@@ -9032,7 +9348,7 @@ Mods: {
 					'''
 					使用该武器还会额外消耗10点生命值，发射一枚可以跟随光标的子弹，且可以最多穿透3个敌人（消耗生命值可致死）
 					手持该武器会获得[c/EA6B69:阴郁绝望]效果，每失去一次生命值，伤害增加0.5%
-					点击右键释放[c/DA0300:吸血涌流]，发射一个不稳定的能量束，在命中敌人时产生巨大爆炸，造成大量伤害（30秒冷却）
+					点击右键释放[c/DA0300:吸血涌流]，发射一个不稳定的能量束，在命中敌人时产生巨大爆炸，造成大量伤害（15秒冷却）
 					[c/DA0300:吸血涌流]会根据已损失的生命值造成额外伤害（最多额外造成400%的伤害）
 					此外，[c/DA0300:吸血涌流]会为玩家恢复该技能对命中的第一个敌人造成的伤害的30%的生命值
 					[c/DA0300:吸血涌流]产生的爆炸若造成暴击则会额外为玩家恢复造成伤害的5%的生命值，并施加决死溃伤减益，使其不断流失生命，持续8秒
@@ -9078,7 +9394,7 @@ Mods: {
 				Tooltip:
 					'''
 					[c/F592BF:该武器不受星相武器切换伤害类型的伤害惩罚]
-					点击右键释放[c/FFC500:日轮啊，顺从死亡]，跳至空中，并获得羽落和无敌，持续2秒（1分钟冷却）
+					点击右键释放[c/FFC500:日轮啊，顺从死亡]，跳至空中，并获得羽落和无敌，持续2秒（30秒冷却）
 					[c/FFC500:日轮啊，顺从死亡]会朝你的光标引导一束强力光束，这个过程持续2秒
 					[c/FFC500:日轮啊，顺从死亡]会在光束结束后产生巨大的爆炸，造成200%的伤害且必定暴击，且会施加破晓减益，持续8秒
 					当前你所选的[c/F592BF:星相伤害类型]会影响这把武器的攻击方式（若你没有选择[c/F592BF:星相伤害类型]，无法使用该武器）
@@ -9135,7 +9451,7 @@ Mods: {
 					使用武器的剑刃命中敌人，会获得[c/AF32CF:永恒潜能]，持续4秒
 					[c/AF32CF:永恒潜能]会使未暴击的攻击有30%的几率变成暴击，且在激活时，有10%的概率闪避敌人攻击
 					此外，若你受到致命伤害即将死亡，[c/AF32CF:永恒潜能]会被消耗，将你复活并保留50点生命值，且获得2秒无敌
-					若[c/AF32CF:永恒潜能]将你复活，则复活后的2分钟之内无法再次获得[c/AF32CF:永恒潜能]
+					若[c/AF32CF:永恒潜能]将你复活，则复活后的1分钟之内无法再次获得[c/AF32CF:永恒潜能]
 					[c/A75BD9:永恒之刃]命中敌人会为你增加2%的[c/4A91FF:永恒计量]（当[c/4A91FF:永恒计量]大于50%时获取效率减半）
 					[c/A75BD9:永恒之刃]可以穿透最多3个敌人且没有伤害衰减
 					点击右键消耗50%的[c/4A91FF:永恒计量]来释放一个强化版的[c/A75BD9:永恒之刃]，这个[c/A75BD9:永恒之刃]不会填充[c/4A91FF:永恒计量]
@@ -9148,7 +9464,7 @@ Mods: {
 					Attacks unleash piercing blades that charge gauge
 					Right click to consume half gauge to unleash an empowered blade that causes follow up attacks on critical strike
 					Striking foes with the sword grants a buff that allows for non-critical strikes to become critical and some attacks to be dodged
-					Additionally, buff can be consumed to prevent lethal damage (2 minute cooldown if activated)
+					Additionally, buff can be consumed to prevent lethal damage (1 minute cooldown if activated)
 					''' */
 				DisplayName: 本影
 			}
@@ -9235,7 +9551,7 @@ Mods: {
 					按下武器技能键向前方抛出一个悠悠球（悠悠球将在2秒后返回）
 					在悠悠球停下后，再次按下武器技能键将使你朝悠悠球的方向冲刺，同时回收悠悠球
 					此外，获得3秒的[c/B9F1FA:快速启动]增益，使该武器的下一次攻击造成200%的伤害，并消耗该增益
-					点击右键准备[c/E08738:杀戮熊熊]，获得[c/E03838:我和我的杀戮机器]增益，持续8秒（30秒冷却）
+					点击右键准备[c/E08738:杀戮熊熊]，获得[c/E03838:我和我的杀戮机器]增益，持续8秒（15秒冷却）
 					在此期间，使用该武器命中敌人会让[c/E08738:杀戮熊熊]进行追加攻击，（1秒冷却）
 					[c/E08738:杀戮熊熊]的追加攻击将使你获得2秒的[c/B9F1FA:快速启动]效果
 					'''
@@ -9244,7 +9560,7 @@ Mods: {
 					4 summon tag damage
 					Grants Swiftness on hit
 					Press the Weapon Action Key to sling a yo-yo; pressing the key again launches you towards the yo-yo while empowering the next attack
-					Right click to summon a bear for 8 seconds (30 second cooldown)
+					Right click to summon a bear for 8 seconds (15 second cooldown)
 					During this time, the bear follows up attacks on hit
 					''' */
 			}
@@ -9315,7 +9631,7 @@ Mods: {
 					Gain defense based on current Mana; summons drones when held
 					Attacks fire piercing lasers and mark targets for follow-up attacks
 					Press the Weapon Action Key to transform drones into a shield, destroying hostile projectiles (20 second cooldown)
-					Right click to transform weapon with drones, then unleash a powerful beam (30 second cooldown)
+					Right click to transform weapon with drones, then unleash a powerful beam (15 second cooldown)
 					''' */
 			}
 
@@ -9381,7 +9697,7 @@ Mods: {
 					随着[c/D81919:叛逆]的叠加，身体会逐渐解放[c/EC2B65:猩红战甲]的部位，每个护甲部位为你提供5点防御力
 					一旦[c/D81919:叛逆]叠加至最大值，且解放全套[c/EC2B65:猩红战甲]，就会进一步增加防御，且可以使用[c/8D0404:对吾华丽父王的叛逆]
 					此外，现在武器攻击连段中会出现第三段攻击，这次攻击会释放多道猩红闪电攻击敌人
-					点击右键释放[c/8D0404:对吾华丽父王的叛逆]，在短暂延迟后对你光标处位置的敌人造成200%的伤害（1分钟冷却）
+					点击右键释放[c/8D0404:对吾华丽父王的叛逆]，在短暂延迟后对你光标处位置的敌人造成200%的伤害（30秒冷却）
 					此外，本次攻击对Boss必定造成暴击
 					'''
 				/* ShortTooltip:
@@ -9465,7 +9781,7 @@ Mods: {
 				Tooltip:
 					'''
 					[c/F592BF:该武器不受星相武器切换伤害类型的伤害惩罚]
-					使用该武器会标记光标位置（1分钟冷却）
+					使用该武器会标记光标位置（30秒冷却）
 					该武器冷却时，防御力和攻击力降低5%
 					3秒后，召唤轨道列车朝标记位置撞击，对沿途的目标造成足以致命的伤害
 					这次撞击无视物块且会摧毁沿途的弹幕
@@ -9476,7 +9792,7 @@ Mods: {
 				/* ShortTooltip:
 					'''
 					[c/F592BF:This weapon is unaffected by Aspected Damage Type penalty]
-					Mark a location (1 minute cooldown; while on cooldown, attack and defense are slightly reduced)
+					Mark a location (30 second cooldown; while on cooldown, attack and defense are slightly reduced)
 					After 3 seconds, a train will annihilate foes on the marked location, dealing partial bonus damage based on Stellar Nova damage
 					'Cookie powered'
 					''' */
@@ -9634,7 +9950,7 @@ Mods: {
 					在[c/FFD23B:失乐园]期间，点击右键释放[c/EA1212:降临]，对附近所有敌人造成200%的必定暴击的伤害
 					[c/EA1212:降临]会根据当前[c/EC9797:使徒]的数量造成额外的伤害（上限为12名[c/EC9797:使徒]）
 					在[c/FFD23B:失乐园]状态下，按下武器技能键或切换武器将会结束[c/FFD23B:失乐园]状态
-					此外，当[c/FFD23B:失乐园]结束时，你获得1分钟的易伤，防御力减半（易伤状态下，无法飞升为[c/FFD23B:失乐园]状态）
+					此外，当[c/FFD23B:失乐园]结束时，你获得30秒的易伤，防御力减半（易伤状态下，无法飞升为[c/FFD23B:失乐园]状态）
 					“我不是拣选了你们12个么。起来吧，我的仆从，迎接我的到来。”
 					'''
 				/* ShortTooltip:
@@ -9646,7 +9962,7 @@ Mods: {
 					All nearby foes deal less damage and baptised town NPCs are drastically empowered and moved to your position
 					Baptised players gain bonus damage but health regeneration is disabled
 					Right click while ascended to unleash a critical strike upon all nearby foes
-					Press the Weapon Action Key to end ascension; when ascension ends, defense is reduced for 60 seconds and ascension is blocked
+					Press the Weapon Action Key to end ascension; when ascension ends, defense is reduced for 30 seconds and ascension is blocked
 					'Now rise, my servants- Rise and serve me'
 					''' */
 			}
@@ -9788,7 +10104,7 @@ Mods: {
 					[c/F592BF:该武器在近战和远程伤害类型下不会受到伤害类型变换惩罚]
 					当前你所选的[c/F592BF:星相伤害类型]会影响这把武器的攻击方式（若你没有选择近战或远程[c/F592BF:星相伤害类型]，无法使用该武器）
 					该武器暴击命中会造成3秒暗影焰减益
-					点击右键激活[c/AAD7EE:幽影幻觉]，持续12秒，激活一个基于当前[c/F592BF:星相伤害类型]的独特效果（60秒冷却）
+					点击右键激活[c/AAD7EE:幽影幻觉]，持续12秒，激活一个基于当前[c/F592BF:星相伤害类型]的独特效果（30秒冷却）
 					在[c/AAD7EE:幽影幻觉]期间，该武器的伤害类型变更为“超然”，以120%的效率继承近战和远程的伤害加成
 					此外，攻击处于暗影焰状态下的敌人会使暗影焰进化为[c/6A6EFF:魂灵焰]，并继承[c/AAD7EE:幽影幻觉]的持续时间
 					[c/FFAB4D:近战]：攻击时武器可以持续引导、环绕自身并近距离攻击敌人，并造成300%的伤害（环绕轨道大小可以用光标调整）
@@ -9821,7 +10137,7 @@ Mods: {
 					每5次命中后，下一次攻击召唤一颗坠星攻击敌人，造成额外伤害
 					进入战斗后，获得[c/FCD4FF:祝福]状态（受到攻击后失去10秒增益）
 					在[c/FCD4FF:祝福]状态下，空间子弹必定暴击
-					点击右键释放[c/FF65BB:星之呼唤]，持续8秒（3分钟冷却）
+					点击右键释放[c/FF65BB:星之呼唤]，持续8秒（90秒冷却）
 					在此期间，攻击速度提高20%，暴击伤害提高30%，攻击无视目标20%的护甲
 					此外，抵消下一次受到的伤害（触发后该效果消失）
 					空间子弹产生暴击会使[c/FF65BB:星之呼唤]的冷却减少1秒
@@ -9830,7 +10146,7 @@ Mods: {
 					'''
 					Attacks deal bouns damage based on target Max HP; after every 5 hits, a falling star strikes
 					While in combat, guarantee critical strikes (Effect is lost for 10 seconds when taking damage)
-					Right click to enter an empowered state for 8 seconds (3 minute cooldown)
+					Right click to enter an empowered state for 8 seconds (90 second cooldown)
 					While empowered, attacks are buffed; on taking damage, negate damage but lose empowered state
 					Critical strikes with this weapon reduce empowered state cooldown
 					''' */
@@ -10364,7 +10680,6 @@ Mods: {
 					被第一位星海旅者击败的世界之记忆
 					可以在[c/EFB43E:极北之观星台]的星门使用，将你带至[c/7FC1EF:永恒汇流]
 					再次在[c/7FC1EF:永恒汇流]的中心使用，将会召唤[c/F1AF42:源初之星海旅者，月读]
-					[c/7FC1EF:或者，如果无法达到使用条件，也可以直接使用此物品召唤月读]
 					不消耗
 					“……”
 
@@ -10468,6 +10783,7 @@ Mods: {
 					[c/C74848:官方内置汉化由][c/912E37:灾厄维基汉化组][c/C74848:提供，感谢支持。]
 					'''
 				DisplayName: 空间光盘
+				// GoldenRecord: The Golden Record
 			}
 
 			SpatialMemoriam: {
@@ -11607,6 +11923,11 @@ Mods: {
 				DisplayName: 混沌猫猫
 			}
 
+			Pearto: {
+				Tooltip: 召唤一个电子歌手
+				// DisplayName: Pearto
+			}
+
 			PetalsOfKur: {
 				Tooltip: 召唤冥界女神
 				DisplayName: 冥界之花
@@ -11807,8 +12128,8 @@ Mods: {
 			}
 
 			SunsetStardustMusicBox: {
-				Tooltip: "'Sunset, Stardust' - 星海苍穹 OST"
 				DisplayName: 音乐盒（星海苍穹主界面）
+				Tooltip: "'Sunset, Stardust' - 星海苍穹 OST"
 			}
 
 			ToTheEdgeMusicBox: {
@@ -11839,12 +12160,12 @@ Mods: {
 			}
 
 			VoyageMusicBox: {
+				DisplayName: 音乐盒（星海）
 				Tooltip:
 					'''
 					'One Small Step' - 最终幻想14：晓月之终途 OST
 					作曲：Masayoshi Soken
 					'''
-				DisplayName: 音乐盒（星海）
 			}
 
 			AlchemicPrism: {
@@ -13627,19 +13948,74 @@ Mods: {
 				TooltipAttached: 按下武器追忆键进入6秒无敌，无敌期间内无法使用该武器（2分钟冷却）
 			}
 
+			BeastsOfNoNationMusicBox: {
+				DisplayName: Beasts of No Nation音乐盒
+				Tooltip: Beasts of No Nation：Mat
+			}
+
+			BeastsOfNoNationAltMusicBox: {
+				DisplayName: Beasts of No Nation (Alt.)音乐盒
+				Tooltip: Beasts of No Nation (Alt.)：Yuda Prasetia N
+			}
+
+			BeastsOfNoNationSideBMusicBox: {
+				DisplayName: Beasts of No Nation Side B音乐盒
+				Tooltip: Beasts of No Nation Side B：Yuda Prasetia N
+			}
+
+			TheWitchOfInkMusicBox: {
+				DisplayName: 音乐盒（彭忒希勒娅）
+				Tooltip: The Witch of Ink：Fred C
+			}
+
+			StarfarersMusicBox: {
+				DisplayName: 音乐盒（极北之观星台）
+				Tooltip: Starfarers：Steve Aiken
+			}
+
 			ChartTheCosmosMusicBox: {
 				DisplayName: Chart The Cosmos音乐盒
-				Tooltip: TSA原创音乐
+				Tooltip:
+					'''
+					TSA原创音乐
+					EchoLane
+					'''
 			}
 
 			EvenStarsMustFallMusicBox: {
 				DisplayName: Even Stars Must Fall音乐盒
-				Tooltip: TSA原创音乐
+				Tooltip:
+					'''
+					TSA原创音乐
+					EchoLane
+					'''
+			}
+
+			EvenStarsMustFallRemixMusicBox: {
+				// DisplayName: Even Stars Must Fall - Archetype Apocalypse Arr. Music Box
+				/* Tooltip:
+					'''
+					'Even Stars Must Fall - Archetype Apocalypse Arr.' - Stars Above OST
+					EchoLane (Arr. Anton Kiptily)
+					''' */
+			}
+
+			StarThatWontLookBackMusicBox: {
+				// DisplayName: Star That Won't Look Back Music Box
+				/* Tooltip:
+					'''
+					'Star That Won't Look Back' - Stars Above OST
+					Schianovus, feat Kasane Teto SV
+					''' */
 			}
 
 			LegendsYetUnspunMusicBox: {
 				DisplayName: Legends Yet Unspun音乐盒
-				Tooltip: TSA原创音乐
+				Tooltip:
+					'''
+					TSA原创音乐
+					ShadyCicada
+					'''
 			}
 
 			TsukiyomiBossRelicItem: {
@@ -13793,6 +14169,140 @@ Mods: {
 					对生命值为满的敌人造成的伤害增加30%，若本次攻击是暴击，则只造成50%的伤害
 					'''
 				TooltipAttached: 对生命值为满的敌人造成的伤害增加30%，若本次攻击是暴击，则只造成50%的伤害
+			}
+
+			ScipionesPoint: {
+				// DisplayName: Scipiones Point
+				/* Tooltip:
+					'''
+					[c/D294FF:Weapon Memory]
+					When Imprinted into a weapon, gain the following effects:
+					Slightly increase attack speed
+					''' */
+				// TooltipAttached: Slightly increase attack speed
+			}
+
+			FirstAndFinalSpark: {
+				// DisplayName: First and Final Spark
+				/* Tooltip:
+					'''
+					[c/D294FF:Weapon Memory]
+					When Imprinted into a weapon, gain the following effects:
+					All attacks inflict On Fire for 2 seconds
+					''' */
+				// TooltipAttached: All attacks inflict On Fire for 2 seconds
+			}
+
+			RogueLastResort: {
+				// DisplayName: Rogue's Last Resort
+				/* Tooltip:
+					'''
+					[c/D294FF:Weapon Memory]
+					When Imprinted into a weapon, gain the following effects:
+					Press the Weapon Memory Key to consume 20% Max HP
+					The next hit of damage heals 100% damage dealt (12 second cooldown)
+					''' */
+				/* TooltipAttached:
+					'''
+					Press the Weapon Memory Key to consume 20% Max HP
+					The next hit of damage heals 100% damage dealt (12 second cooldown)
+					''' */
+			}
+
+			MoonblossomAstrolabe: {
+				// DisplayName: Moonblossom Astrolabe
+				/* Tooltip:
+					'''
+					[c/D294FF:Weapon Memory]
+					When Imprinted into a weapon, gain the following effects:
+					On hit, a falling star strikes the foe. (6 second cooldown)
+					''' */
+				// TooltipAttached: On hit, a falling star strikes the foe. (6 second cooldown)
+			}
+
+			TimestruckHeart: {
+				// DisplayName: Timestruck Heart
+				/* Tooltip:
+					'''
+					[c/D294FF:Weapon Memory]
+					When Imprinted into a weapon, gain the following effects:
+					Press the Weapon Memory Key to gain Timestruck Focus for 5 seconds, causing the next hit to deal 50% damage again (8 second cooldown)
+					''' */
+				// TooltipAttached: Press the Weapon Memory Key to gain Timestruck Focus for 5 seconds, causing the next hit to deal 50% damage again (8 second cooldown)
+			}
+
+			VoxelliteTemplate: {
+				// DisplayName: Voxellite Template
+				/* Tooltip:
+					'''
+					[c/D294FF:Weapon Memory]
+					When Imprinted into a weapon, gain the following effects:
+					Increases your max number of minions by 1 but reduces outgoing damage by 15%
+					Minion slot is lost when weapon is not held
+					''' */
+				/* TooltipAttached:
+					'''
+					Increases your max number of minions by 1 but reduces outgoing damage by 15%
+					Minion slot is lost when weapon is not held
+					''' */
+			}
+
+			EtherealJudgement: {
+				// DisplayName: Ethereal Judgement
+				/* Tooltip:
+					'''
+					[c/D294FF:Weapon Memory]
+					When Imprinted into a weapon, gain the following effects:
+					Critical strikes inflict Ichor for 3 seconds
+					''' */
+				// TooltipAttached: Critical strikes inflict Ichor for 3 seconds
+			}
+
+			SeveredRedThread: {
+				// DisplayName: Severed Red Thread
+				/* Tooltip:
+					'''
+					[c/D294FF:Weapon Memory]
+					When Imprinted into a weapon, gain the following effects:
+					Increases damage by 50% but reduces Max HP by 1 per hit until death (Does not trigger below 50 Max HP)
+					'Erasing Me, Erasing You'
+					''' */
+				// TooltipAttached: Increases damage by 50% but reduces Max HP by 1 per hit until death (Does not trigger below 50 Max HP)
+			}
+
+			XenoniteFigurine: {
+				// DisplayName: Xenonite Figurine
+				/* Tooltip:
+					'''
+					[c/D294FF:Weapon Memory]
+					When Imprinted into a weapon, gain the following effects:
+					Critical strikes grant 1 Stellar Nova Energy if Stellar Nova is 80% charged
+					'Amaze Amaze Amaze'
+					''' */
+				// TooltipAttached: Critical strikes grant 1 Stellar Nova Energy if Stellar Nova is 80% charged
+			}
+
+			NomaiRelic: {
+				// DisplayName: Nomai Relic
+				/* Tooltip:
+					'''
+					[c/D294FF:Weapon Memory]
+					When Imprinted into a weapon, gain the following effects:
+					If HP is below 100, restore 1 HP on hit
+					'This song is new to me...'
+					''' */
+				// TooltipAttached: If HP is below 100, restore 1 HP on hit
+			}
+
+			TriluneSilver: {
+				// DisplayName: Trilune Silver
+				/* Tooltip:
+					'''
+					[c/D294FF:Weapon Memory]
+					When Imprinted into a weapon, gain the following effects:
+					Weapon mana cost is negated.
+					''' */
+				// TooltipAttached: Weapon mana cost is negated.
 			}
 
 			AsphodeneTrophyItem: {
@@ -14373,9 +14883,34 @@ Mods: {
 				// Tooltip: ""
 			}
 
-			GoddessOfMemorySubworldTestItem: {
-				// DisplayName: Goddess of Memory Subworld Test Item
-				// Tooltip: "[c/F1AF42:Debug item]"
+			OneTrueMemory: {
+				// DisplayName: One True Memory
+				// Tooltip: Is not consumed upon use
+			}
+
+			DummyBossSpawner: {
+				// DisplayName: Dummy Boss Spawner
+				// Tooltip: ""
+			}
+
+			DummyEnemySpawner: {
+				// DisplayName: Dummy Enemy Spawner
+				// Tooltip: ""
+			}
+
+			GoldenFlowerJar: {
+				// DisplayName: Golden Flower Jar
+				/* Tooltip:
+					'''
+					Summons a flower man
+					Plays unique sounds on cast of Stellar Nova
+					'Jarona!'
+					''' */
+			}
+
+			SheathedBlueDagger: {
+				// DisplayName: Sheathed Blue Dagger
+				// Tooltip: Summons a sable assassin
 			}
 		}
 
@@ -14452,12 +14987,14 @@ Mods: {
 			BladeArtDragon.DisplayName: The Blood Blade
 			BloodArtPrep.DisplayName: Blood Blade
 			BloodSlash1.DisplayName: BloodSlash1
+			BloodBladeSlashEffect.DisplayName: 血刃
 			BloodSlash2.DisplayName: The Blood Blade
 			BoilingBurstExplosion.DisplayName: 爆裂热忱
 			BoilingBurstPrep1.DisplayName: 爆裂热忱
 			BoilingBurstPrep2.DisplayName: 爆裂热忱
 			BurningDesireHeld.DisplayName: 爆裂热忱
 			BurningDesireSlash1.DisplayName: 爆裂热忱
+			BurningDesireSlashEffect.DisplayName: 爆裂热忱
 			BurningDesireSlash2.DisplayName: 爆裂热忱
 			BurningDesireStab.DisplayName: 爆裂热忱
 			BloodstainedCrescent.DisplayName: 血色新月
@@ -14595,6 +15132,7 @@ Mods: {
 			Melusine.DisplayName: Hollowheart Albion
 			MelusineBeam.DisplayName: Hollowheart Albion
 			MementoMuseProjectile.DisplayName: 勿忘缪斯
+			MementoMuseSlashEffect.DisplayName: 勿忘缪斯
 			mementoSwing.DisplayName: 勿忘缪斯
 			MercySlash.DisplayName: 解脱
 			MercySlash2.DisplayName: 解脱
@@ -14632,6 +15170,7 @@ Mods: {
 			NalhaunSwing.DisplayName: Nalhaun Swing
 			NalhaunSwing2.DisplayName: Nalhaun Swing2
 			BigShot.DisplayName: 成交神器·NEO
+			NeoDealmakerGun.DisplayName: 成交神器·NEO
 			SmallShot.DisplayName: 成交神器·NEO
 			NotRadRound.DisplayName: 拉德枪
 			Gateway.DisplayName: Gateway
@@ -14683,6 +15222,7 @@ Mods: {
 			PyraPet.DisplayName: 焰
 			SanaPet.DisplayName: Astrogirl
 			SuiseiPet.DisplayName: Suisei
+			// TetoPet.DisplayName: Teto
 			UmbreonPet.DisplayName: Umbreon
 			VitchPet.DisplayName: Fox Vixen
 			WarriorPet.DisplayName: Discount Warrior of Light
@@ -14709,6 +15249,7 @@ Mods: {
 			radiateDamage.DisplayName: Radiate
 			radiateOrder.DisplayName: Radiate
 			RadRound.DisplayName: 拉德枪
+			RadGunHeld.DisplayName: 拉德枪
 			RedMageFocus.DisplayName: Red Mage's Foci
 			RedMageRapier.DisplayName: Red Mage's Rapier
 			RedMageRapierFast.DisplayName: Red Mage's Rapier
@@ -14754,6 +15295,7 @@ Mods: {
 			SakuraSlashCooling1.DisplayName: Sakura's Vengeance
 			SakuraSlashCooling2.DisplayName: Sakura's Vengeance
 			SakuraSlashEarth1.DisplayName: Sakura's Vengeance
+			SakuraVengeanceSlashEffect.DisplayName: 樱之复仇
 			SakuraSlashEarth2.DisplayName: Sakura's Vengeance
 			SakuraSlashHeaven1.DisplayName: Sakura's Vengeance
 			SakuraSlashHeaven2.DisplayName: Sakura's Vengeance
@@ -14795,6 +15337,7 @@ Mods: {
 			YellowStarBit.DisplayName: Luminary Wand
 			StarfarerFollowUp.DisplayName: Aprismatism
 			Starshield.DisplayName: Starshield
+			// SuperimpositionWisp.DisplayName: Superimposition
 			SteelTempestSwing.DisplayName: Unforgotten
 			SteelTempestSwing2.DisplayName: Unforgotten
 			SteelTempestSwing3.DisplayName: Unforgotten
@@ -14862,6 +15405,7 @@ Mods: {
 			Titanomachy2.DisplayName: Titanomachy
 			TitanomachyDamage.DisplayName: Titanomachy
 			TruesilverSlash.DisplayName: 真银斩
+			KarlanTruesilverSlashEffect.DisplayName: 喀兰之真银
 			AsphodeneBurstC.DisplayName: Asphodene
 			BulletWormhole.DisplayName: 虫洞
 			BulletWormhole2.DisplayName: 虫洞
@@ -14909,6 +15453,7 @@ Mods: {
 			SpectralArsenalProjectile3.DisplayName: Vermillion Daemon
 			VermillionBlades.DisplayName: Vermillion Daemon
 			VermillionSlash1.DisplayName: Vermillion Daemon
+			VermillionDaemonSlashEffect.DisplayName: 朱红恶魔
 			VermillionSlash2.DisplayName: Vermillion Daemon
 			VermillionSlash3.DisplayName: Vermillion Daemon
 			WarpStrike.DisplayName: Vermillion Daemon
@@ -14927,12 +15472,14 @@ Mods: {
 			WarriorVFX.DisplayName: The Warrior of Light's Aura
 			WarriorVFX2.DisplayName: The Warrior of Light's Aura
 			WhisperRound.DisplayName: WhisperRound
+			VoiceOfTheFallenGun.DisplayName: 蠕虫低语
 			YellowSplatter.DisplayName: Yellow Splatter
 			YellowSplatterDamage.DisplayName: Yellow Splatter Damage
 			YoumuCleave.DisplayName: 白楼剑
 			YoumuRound.DisplayName: 白楼剑
 			YoumuSpin.DisplayName: 白楼剑
 			YoumuSpirit.DisplayName: 半灵
+			YoumuSword.DisplayName: 白楼剑
 			yunlaiSwing.DisplayName: 云来短剑
 			AdornmentMinion.DisplayName: Adornment of the Chaotic God
 			ChaosMagic.DisplayName: Adornment of the Chaotic God
@@ -15161,6 +15708,7 @@ Mods: {
 			SwordstormFinish.DisplayName: Burning Desire
 			EnhancedUmbraSwordShoot.DisplayName: Umbra
 			UmbraSlash1.DisplayName: Umbra
+			UmbraSlashEffect.DisplayName: 本影
 			UmbraSlash2.DisplayName: Umbra
 			UmbraSlashSlow.DisplayName: Umbra
 			UmbraSwordShoot.DisplayName: Umbra
@@ -15482,6 +16030,7 @@ Mods: {
 			// GoddessOfMemorySpin.DisplayName: Goddess Of Memory Spin
 			// GoddessOfMemorySpinfade.DisplayName: Goddess Of Memory Spinfade
 			// BossConstellationAttackStar.DisplayName: Boss Constellation Attack Star
+			// BossChaoticConstellationAttackStar.DisplayName: Boss Constellation Attack Star
 			// BossConstellationTrailing.DisplayName: Boss Constellation Trailing
 			// BossCandleOfPromise.DisplayName: Boss Candle Of Promise
 			// BossCandleOfPromiseFlame.DisplayName: Boss Candle Of Promise Flame
@@ -15497,6 +16046,53 @@ Mods: {
 			// ThirteenthArcanaEvoker.DisplayName: Thirteenth Arcana Evoker
 			// ThirteenthArcanaThanatos.DisplayName: Thirteenth Arcana Thanatos
 			// GoddessOfMemoryBehindHeadEffect.DisplayName: Goddess Of Memory Behind Head Effect
+			// GoddessOfMemoryShot.DisplayName: Goddess Of Memory Shot
+			// GoddessOfMemoryFleshWall.DisplayName: Wall of Flesh
+			// GoddessOfMemorySkeletronBoss.DisplayName: Skeletron
+			// GoddessOfMemoryEyeBoss.DisplayName: Eye of Cthulhu
+			// GoddessOfMemoryDuke.DisplayName: Duke Fishron
+			// GoddessOfMemoryDukeBubbles.DisplayName: Duke Fishron
+			// GoddessOfMemoryGolemHead.DisplayName: Golem
+			// GoddessOfMemoryGolemEmitter.DisplayName: Golem
+			// GoddessOfMemoryGolemLaser.DisplayName: Golem
+			// GoddessOfMemoryPlantera.DisplayName: Plantera
+			// FirstAndFinalStarfarerPlantera.DisplayName: Plantera
+			// FirstAndFinalStarfarerSkeletron.DisplayName: Skeletron
+			// GoddessOfMemoryPlanteraProjectile.DisplayName: Plantera
+			// GoddessOfMemoryFallingStar.DisplayName: Stars Unto Rain
+			// VoidPortal.DisplayName: Hungering Void
+			// VoidPortalOscillation.DisplayName: Endless Lament
+			// EndlessLamentStar.DisplayName: Endless Lament
+			// CurseOfTheArdorEmitter.DisplayName: Curse of the Ardor
+			// GoddessOfMemoryIceLaser.DisplayName: Curse of the Ardor
+			// LyreOfNature.DisplayName: Lyre Of Nature
+			// LyreOfNatureSummon.DisplayName: Lyre Of Nature Summon
+			// PistolOfGravity.DisplayName: Pistol Of Gravity
+			// RailgunOfSymphonics.DisplayName: Railgun Of Symphonics
+			// RailgunOfSymphonicsAxe.DisplayName: Railgun Of Symphonics Axe
+			// ScytheOfCausality.DisplayName: Scythe Of Causality
+			// ScytheOfCausalityBigButterfly.DisplayName: Scythe Of Causality
+			// ScytheOfCausalityBigButterflyArena3.DisplayName: Scythe Of Causality
+			// ScytheOfCausalityTrio.DisplayName: Scythe of Causality
+			// ScytheOfCausalityButterfly.DisplayName: Scythe Of Causality Butterfly
+			// ScytheOfCausalityButterflyBig.DisplayName: Scythe Of Causality Butterfly Big
+			// SpearOfNavigationThrown.DisplayName: Spear of Navigation
+			// SpearOfNavigationVolley.DisplayName: Spear of Navigation
+			// TerminusAxiomLaserCannon.DisplayName: Terminus Axiom
+			// TerminusAxiomBeamLaserCannon.DisplayName: Terminus Axiom
+			// TerminusAxiomLaser.DisplayName: Terminus Axiom
+			// TerminusAxiomSlash.DisplayName: Terminus Axiom
+			// TomeOfStorms.DisplayName: Tome Of Storms
+			// TomeOfStormsCircle.DisplayName: Tome Of Storms Circle
+			// TomeOfStormsLightning.DisplayName: Tome Of Storms Lightning
+			// LamentCoffin.DisplayName: Lament Coffin
+			// LamentDullahan.DisplayName: Lament Dullahan
+			// LamentLightning.DisplayName: Lament Lightning
+			// LamentLightningEmitter.DisplayName: Lament Lightning
+			// LamentSword.DisplayName: Lament Sword
+			// FallingDiskStar.DisplayName: Falling Disk Star
+			// FloweryPet.DisplayName: Flowery
+			// RiceShowerPet.DisplayName: Rice Shower
 		}
 
 		Buffs: {
@@ -15871,6 +16467,11 @@ Mods: {
 				Description: 一只深红色的小龙正在跟着你
 			}
 
+			Daredevil: {
+				// DisplayName: Daredevil
+				// Description: A graze with death has granted you strength
+			}
+
 			DashInvincibility: {
 				DisplayName: 冲刺无敌
 				Description: 你无敌了！
@@ -16149,6 +16750,11 @@ Mods: {
 			Invincibility: {
 				DisplayName: 无敌
 				Description: 你不受外来的伤害
+			}
+
+			InvincibilityNoFlash: {
+				// DisplayName: Invincibility
+				// Description: You can not take incoming damage
 			}
 
 			Invisibility: {
@@ -16464,6 +17070,11 @@ Mods: {
 			SuiseiPetBuff: {
 				DisplayName: 星之原石
 				Description: 不要问她跟斧头有关的事情
+			}
+
+			TetoPetBuff: {
+				DisplayName: 电子歌手
+				Description: 电子歌手正跟随着你
 			}
 
 			PhymPetBuff: {
@@ -18160,6 +18771,31 @@ Mods: {
 				Description: ""
 			}
 
+			RogueLastResortBuff: {
+				// DisplayName: Rogue's Last Resort
+				// Description: The next hit of damage heals 100% damage dealt.
+			}
+
+			RogueLastResortCooldown: {
+				// DisplayName: "{$Mods.StarsAbove.Items.RogueLastResort.DisplayName} Cooldown"
+				// Description: ""
+			}
+
+			MoonblossomAstrolabeCooldown: {
+				// DisplayName: "{$Mods.StarsAbove.Items.MoonblossomAstrolabe.DisplayName} Cooldown"
+				// Description: ""
+			}
+
+			TimestruckHeartCooldown: {
+				// DisplayName: "{$Mods.StarsAbove.Items.TimestruckHeart.DisplayName} Cooldown"
+				// Description: ""
+			}
+
+			TimestruckFocus: {
+				// DisplayName: Timestruck Focus
+				// Description: The next hit of damage deals 50% damage again.
+			}
+
 			ArbiterSpecialCooldown: {
 				DisplayName: 调律者特殊攻击冷却
 				Description: ""
@@ -18452,7 +19088,32 @@ Mods: {
 
 			TheThirteenthArcana: {
 				// DisplayName: The Thirteenth Arcana
-				// Description: Mods.StarsAbove.Buffs.TheThirteenthArcana.Description
+				// Description: Wielding death itself; damage taken lowers the cooldown of this buff instead
+			}
+
+			Bereavement: {
+				// DisplayName: Bereavement
+				// Description: Gain 4% increased damage, 2 defense, and 10 Max HP per stack (Max 10.)
+			}
+
+			WildHunt: {
+				// DisplayName: Wild Hunt
+				// Description: Prevents HP from dropping below 1 and grants 10% increased damage.
+			}
+
+			LamentMournDespairCooldown: {
+				// DisplayName: Lament, Mourn, and Despair
+				// Description: Ability is on cooldown
+			}
+
+			FloweryPetBuff: {
+				// DisplayName: Flower Man
+				// Description: Sorry about the guy!
+			}
+
+			RiceShowerPetBuff: {
+				// DisplayName: Sable Assassin
+				// Description: Provides bad luck?
 			}
 		}
 
@@ -18476,6 +19137,7 @@ Mods: {
 			AmethystHeadpiercer: 一个广泛分布的准军事组织的士兵，其被称为紫水晶。统一配备涡轮动力服和喷气背包，使它们即便在真空之中也可以轻松行动。
 			AmethystSwordsinner: 一个广泛分布的准军事组织的士兵，其被称为紫水晶。使用强力的光刃攻击，特别擅长反弹远程武器弹幕。
 			Tsukiyomi2: ？？？
+			// GoddessOfMemory: ???
 			ThespianBoss: 他是一位传说中的炼金术士，肉身早已死去，但是被一位可怕的混沌代理人复活。对于一个向他一样远去的人来说，你必须按照他的要求行事，否则你就会遇到并不合时宜的结局……
 			StarfarerBoss: 是的，就是我们。
 			LogicBombEnemy: 逻辑病毒的实际载荷，这束能量试图渗透并炸烂生物，希望把它们变成更多的逻辑病毒。然而，这只适用于其在器械生命体上发生的情况，对你而言，这只是一吨的热离子拍在你的脸上……好吧这可能更加糟糕。
@@ -18755,14 +19417,29 @@ Mods: {
 					// Tooltip: ""
 				}
 
-				DisableBossVoiceLines: {
-					// Label: Disable Boss Voice Lines
-					// Tooltip: Disables the legacy boss voice lines.
+				OriginalBossVoices: {
+					// Label: Original Boss Voices
+					// Tooltip: Enables certain bosses to play voice lines during their fight.
+				}
+
+				LegacyWarriorOfLight: {
+					// Label: Legacy Warrior of Light
+					// Tooltip: Enables the boss voice and music for The Warrior of Light and Everlasting Light, which is not original to the mod.
 				}
 			}
 
 			StarsAboveServersideConfig: {
 				DisplayName: 星海苍穹设置（服务端）
+
+				StarstruckMode: {
+					// Label: Starstruck Mode
+					// Tooltip: Equipping a Stellar Nova causes you to deal less damage to vanilla and modded bosses (excluding Stars Above bosses) for balancing.
+				}
+
+				UseLegacyStellarArrayEnergy: {
+					// Label: Use Legacy Stellar Array Energy
+					// Tooltip: The Stellar Array starts with 5 Energy instead of 0. Equipping curses do not raise the Energy cap.
+				}
 
 				DisableTypePenalty: {
 					Label: 禁用切换伤害类型的伤害惩罚
@@ -18811,7 +19488,7 @@ Mods: {
 
 				MultiplayerFallbackSubworlds: {
 					// Label: Multiplayer-Fallback Cosmic Voyages
-					// Tooltip: When enabled, attempting Cosmic Voyages will spawn loot items on a timer. When disabled, allows for players in Multiplayer to undertake Cosmic Voyages. Use at your own risk and/or with the unoffical patch.
+					// Tooltip: When enabled, attempting Cosmic Voyages will spawn loot items on a timer. When disabled, allows for players in Multiplayer to undertake Cosmic Voyages.
 				}
 			}
 

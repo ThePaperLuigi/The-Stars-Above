@@ -1,6 +1,7 @@
 using Microsoft.Xna.Framework;
 using StarsAbove.NPCs.GoddessOfMemory;
 using Terraria;
+using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 using static StarsAbove.NPCs.AttackLibrary.AttackLibrary;
@@ -12,8 +13,6 @@ namespace StarsAbove.Projectiles.Bosses.GoddessOfMemory
         private Vector2[] path;
         private int castTimer;
         private int starIndex;
-
-        public override string Texture => "StarsAbove/Projectiles/Bosses/GoddessOfMemory/BossConstellationAttackStar";
 
         public override void SetDefaults()
         {
@@ -27,7 +26,6 @@ namespace StarsAbove.Projectiles.Bosses.GoddessOfMemory
             Projectile.ignoreWater = true;
             Projectile.hide = true;
             Projectile.timeLeft = 2;
-            Projectile.netImportant = true;
         }
 
         public override bool ShouldUpdatePosition()
@@ -43,13 +41,23 @@ namespace StarsAbove.Projectiles.Bosses.GoddessOfMemory
         public override void AI()
         {
             Projectile.timeLeft = 2;
+            if (Projectile.localAI[0] != Projectile.ai[1])
+            {
+                if (Projectile.localAI[0] > 0f)
+                {
+                    SoundEngine.PlaySound(SoundID.DD2_PhantomPhoenixShot with { Variants = new[] { 0 } }, Projectile.Center);
+                }
+                Projectile.localAI[0] = Projectile.ai[1];
+                SoundEngine.PlaySound(SoundID.DD2_EtherianPortalSpawnEnemy, Projectile.Center);
+            }
+
             if (Main.netMode == NetmodeID.MultiplayerClient)
             {
                 return;
             }
 
             int targetIndex = (int)Projectile.ai[0];
-            int bossIndex = (int)Projectile.ai[2];
+            int bossIndex = NPC.FindFirstNPC(ModContent.NPCType<GoddessOfMemoryBoss>());
             if (targetIndex < 0 || targetIndex >= Main.maxPlayers || bossIndex < 0 || bossIndex >= Main.maxNPCs || Projectile.ai[1] <= 0f)
             {
                 Projectile.Kill();
@@ -58,7 +66,7 @@ namespace StarsAbove.Projectiles.Bosses.GoddessOfMemory
 
             Player target = Main.player[targetIndex];
             NPC boss = Main.npc[bossIndex];
-            if (!target.active || target.dead || !boss.active || boss.ModNPC is not GoddessOfMemoryBoss || boss.ai[0] == (float)ActionState.Dying)
+            if (!target.active || target.dead || boss.ai[0] == (float)ActionState.Dying)
             {
                 Projectile.Kill();
                 return;
@@ -68,13 +76,14 @@ namespace StarsAbove.Projectiles.Bosses.GoddessOfMemory
             {
                 path = CreateConstellationPath(Projectile.Center, target.Center, Main.rand.Next(5, 8), true);
                 path[0] = Projectile.Center;
-                PlayConstellationSound(Projectile.Center, false);
             }
 
             int duration = (path.Length - 1) * BossConstellationAttackStar.SpawnInterval + BossConstellationAttackStar.ActivationDelay;
-            if (starIndex < path.Length && castTimer >= starIndex * BossConstellationAttackStar.SpawnInterval)
+            if (starIndex >= 0 && starIndex < path.Length && castTimer >= starIndex * BossConstellationAttackStar.SpawnInterval)
             {
-                SpawnConstellationStar(Projectile.GetSource_FromAI(), path, starIndex, Projectile.damage, duration - castTimer);
+                bool isLastStar = starIndex == path.Length - 1;
+                Projectile.NewProjectile(Projectile.GetSource_FromThis(), path[starIndex], starIndex > 0 ? path[starIndex - 1] - path[starIndex] : Vector2.Zero,
+                    ModContent.ProjectileType<BossConstellationAttackStar>(), Projectile.damage, 0f, Main.myPlayer, 0f, duration - castTimer, isLastStar ? 1f : 0f);
                 starIndex++;
             }
 
@@ -84,8 +93,7 @@ namespace StarsAbove.Projectiles.Bosses.GoddessOfMemory
                 return;
             }
 
-            Vector2 explosionPosition = path[path.Length - 1];
-            PlayConstellationSound(explosionPosition, true);
+            Projectile.Center = path[path.Length - 1];
             Projectile.ai[1]--;
             if (Projectile.ai[1] <= 0f)
             {
@@ -93,11 +101,18 @@ namespace StarsAbove.Projectiles.Bosses.GoddessOfMemory
                 return;
             }
 
-            Projectile.Center = explosionPosition;
             path = null;
             castTimer = 0;
             starIndex = 0;
             Projectile.netUpdate = true;
+        }
+
+        public override void OnKill(int timeLeft)
+        {
+            if (Projectile.localAI[0] == 1f)
+            {
+                SoundEngine.PlaySound(SoundID.DD2_PhantomPhoenixShot with { Variants = new[] { 0 } }, Projectile.Center);
+            }
         }
 
         public override bool PreDraw(ref Color lightColor)

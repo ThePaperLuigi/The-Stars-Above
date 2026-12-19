@@ -36,7 +36,7 @@ namespace StarsAbove.Items.Weapons.Melee
 		public override void SetDefaults()
 		{
 			
-			Item.damage = 119;           //The damage of your weapon
+			Item.damage = 182;           //The damage of your weapon
 			Item.DamageType = DamageClass.Melee;         //Is your weapon a melee weapon?
 			Item.width = 108;            //Weapon's texture's width
 			Item.height = 108;           //Weapon's texture's height

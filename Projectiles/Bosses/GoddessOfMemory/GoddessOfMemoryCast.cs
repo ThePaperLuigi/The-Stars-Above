@@ -2,7 +2,6 @@ using Microsoft.Xna.Framework.Graphics;
 using StarsAbove.NPCs.GoddessOfMemory;
 using Terraria;
 using Terraria.ModLoader;
-using static StarsAbove.NPCs.AttackLibrary.AttackLibrary;
 
 namespace StarsAbove.Projectiles.Bosses.GoddessOfMemory
 {
@@ -34,7 +33,7 @@ namespace StarsAbove.Projectiles.Bosses.GoddessOfMemory
                 return Projectile.ai[1] >= Projectile.ai[0];
             }
 
-            return boss.ai[0] != (float)ActionState.Casting;
+            return boss.ModNPC is not GoddessOfMemoryBoss { IsPlayingCastAnimation: true };
         }
     }
 }

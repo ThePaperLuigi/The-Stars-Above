@@ -29,7 +29,6 @@ namespace StarsAbove.Projectiles.Bosses.GoddessOfMemory
             Projectile.friendly = false;
             Projectile.ignoreWater = true;
             Projectile.tileCollide = false;
-            Projectile.netImportant = true;
         }
 
         public override void OnSpawn(IEntitySource source)

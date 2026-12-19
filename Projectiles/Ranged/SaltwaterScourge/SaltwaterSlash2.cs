@@ -1,28 +1,34 @@
 
 using Microsoft.Xna.Framework;
-using System;
+using StarsAbove.Projectiles.Generics;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace StarsAbove.Projectiles.Ranged.SaltwaterScourge
 {
-    public class SaltwaterSlash2 : ModProjectile
+    public class SaltwaterSlash2 : StarsAboveSword
     {
+        public override bool UseRecoil => false;
+        public override bool DoSpin => false;
+        public override float BaseDistance => 48;
+        public override Color BackDarkColor => new Color(175, 122, 15);
+        public override Color MiddleMediumColor => new Color(255, 203, 48);
+        public override Color FrontLightColor => new Color(255, 248, 159);
+        public override bool CenterOnPlayer => true;
+        public override bool Rotate45Degrees => false;
+        public override float EffectScaleAdder => 0.85f;
+        protected override float SwingDuration => 18f;
         public override void SetStaticDefaults()
         {
             // DisplayName.SetDefault("Saltwater Scourge");     //The English name of the projectile
-            ProjectileID.Sets.TrailCacheLength[Projectile.type] = 5;    //The length of old position to be recorded
-            ProjectileID.Sets.TrailingMode[Projectile.type] = 0;        //The recording mode
-                                                                        //DrawOffsetX = 40;
-                                                                        //DrawOriginOffsetY = 81;
+            Main.projFrames[Projectile.type] = 1;
         }
 
         public override void SetDefaults()
         {
             Projectile.width = 170;               //The width of projectile hitbox
             Projectile.height = 170;              //The height of projectile hitbox
-            Projectile.aiStyle = 1;             //The ai style of the projectile, please reference the source code of Terraria
             Projectile.friendly = true;         //Can the projectile deal damage to enemies?
             Projectile.hostile = false;         //Can the projectile deal damage to the player?
             Projectile.DamageType = DamageClass.Ranged;
@@ -37,78 +43,9 @@ namespace StarsAbove.Projectiles.Ranged.SaltwaterScourge
             Projectile.usesLocalNPCImmunity = true;
             Projectile.localNPCHitCooldown = -1;
         }
-        int direction;//0 is right 1 is left
-        float rotationStrength = 0.1f;
-        bool firstSpawn = true;
-        double deg;
-        double rad;
-        public override void AI()
+        public override void PostAI()
         {
-
-            Player player = Main.player[Projectile.owner];
-            Player p = Main.player[Projectile.owner];
-            //player.itemTime = 10;
-            //player.itemAnimation = 10;
-            if (firstSpawn)
-            {
-                Projectile.ai[1] = MathHelper.ToDegrees((float)Math.Atan2(Main.MouseWorld.Y - player.Center.Y, Main.MouseWorld.X - player.Center.X) + 30);
-                //Projectile.ai[1] = 180;
-                firstSpawn = false;
-            }
-            //projectile.timeLeft = 10;
-
-            //if (player.dead && !player.active || player.GetModPlayer<StarsAbovePlayer>().kroniicHeld < 0)
-            if (player.dead && !player.active)
-            {
-                Projectile.Kill();
-            }
-            //projectile.spriteDirection = projectile.velocity.X > 0 ? 1 : -1;
-
-            if (Projectile.timeLeft > 12)
-            {
-                rotationStrength += 0.9f;
-                Projectile.scale += 0.03f;
-            }
-            else
-            {
-                Projectile.scale -= 0.03f;
-                rotationStrength -= 1.2f;
-                if (rotationStrength < -12f)
-                {
-                    rotationStrength = -12f;
-                }
-                Projectile.alpha += 12;
-            }
-
-            deg = Projectile.ai[1] -= 12f + rotationStrength; //The degrees, you can multiply projectile.ai[1] to make it orbit faster, may be choppy depending on the value
-
-
-            player.SetCompositeArmFront(true, Player.CompositeArmStretchAmount.Full, (player.Center - Projectile.Center).ToRotation() + MathHelper.PiOver2);
-
-            rad = deg * (Math.PI / 180); //Convert degrees to radians
-            double dist = 48; //Distance away from the player
-
-            /*Position the player based on where the player is, the Sin/Cos of the angle times the /
-            /distance for the desired distance away from the player minus the projectile's width   /
-            /and height divided by two so the center of the projectile is at the right place.     */
-            Projectile.position.X = player.Center.X - (int)(Math.Cos(rad) * dist) - Projectile.width / 2;
-            Projectile.position.Y = player.Center.Y - (int)(Math.Sin(rad) * dist) - Projectile.height / 2;
-
-
-
-            //Increase the counter/angle in degrees by 1 point, you can change the rate here too, but the orbit may look choppy depending on the value
-
-
-
-
-            //float rotationsPerSecond = rotationSpeed;
-            //rotationSpeed -= 1f;
-            //bool rotateClockwise = true;
-            //The rotation is set here
-            Projectile.rotation = (Main.player[Projectile.owner].Center - Projectile.Center).SafeNormalize(Vector2.Zero).ToRotation() + MathHelper.ToRadians(0f);
-            //projectile.rotation = projectile.velocity.ToRotation();
-
-
+            Projectile.rotation -= MathHelper.PiOver2;
         }
 
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)

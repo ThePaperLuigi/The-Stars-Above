@@ -4,6 +4,7 @@ using StarsAbove.NPCs.OffworldNPCs;
 using StarsAbove.Projectiles.Bosses.Nalhaun;
 using StarsAbove.Projectiles.Bosses.Vagrant;
 using System;
+using System.IO;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -36,9 +37,8 @@ namespace StarsAbove.NPCs.Tsukiyomi
 
 	public class TsukiyomiBoss : ModNPC
 	{
-        public static bool disableBossVoiceLines = true;
-
         public int AttackTimer = 100;
+		private bool checkedPostBattleReward;
 
 		private enum Frame
 		{
@@ -178,6 +178,16 @@ namespace StarsAbove.NPCs.Tsukiyomi
             }
             base.OnKill();
         }
+		public override void SendExtraAI(BinaryWriter writer)
+		{
+			writer.Write((byte)NPC.localAI[0]);
+		}
+
+		public override void ReceiveExtraAI(BinaryReader reader)
+		{
+			NPC.localAI[0] = reader.ReadByte();
+		}
+
         public override void AI()
         {
 			DrawOffsetY = 94;
@@ -952,7 +962,7 @@ namespace StarsAbove.NPCs.Tsukiyomi
 
         private void IfAllPlayersAreDead()
         {
-            if (Main.player[NPC.target].dead)
+            if (AI_State != (float)ActionState.Dying && Main.player[NPC.target].dead)
             {
                 //Leave if all players are dead.
                 Vector2 vector8 = new Vector2(NPC.Center.X, NPC.Center.Y);
@@ -1099,17 +1109,15 @@ namespace StarsAbove.NPCs.Tsukiyomi
 		}
 		private void DeathAnimation()
 		{
-			var modPlayer = Main.LocalPlayer.GetModPlayer<StarsAbovePlayer>();
 			Music = MusicLoader.GetMusicSlot(Mod, "Sounds/Music/silence");
 			NPC.dontTakeDamage = true;
 			
 			NPC.localAI[1] += 1f;
-            DownedBossSystem.RecordSubworldBossDefeat(DownedBossSystem.SubworldBoss.Tsukiyomi);
 
             if (NPC.localAI[1] == 10)
             {
 				NPC.AddBuff(BuffType<TsukiyomiTeleportBuff>(), 240);
-                if (!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.Tsukiyomi_Stronger, NPC.Center);
+                //SoundEngine.PlaySound(StarsAboveAudio.Tsukiyomi_Stronger, NPC.Center);
 
 				if (Main.netMode != NetmodeID.MultiplayerClient)
 				{
@@ -1123,18 +1131,46 @@ namespace StarsAbove.NPCs.Tsukiyomi
 
 				}
 			}
+			if (!Main.dedServ && !checkedPostBattleReward && Main.LocalPlayer.active && !Main.LocalPlayer.dead)
+			{
+				checkedPostBattleReward = true;
+				var modPlayer = Main.LocalPlayer.GetModPlayer<StarsAbovePlayer>();
+				if (modPlayer.tsukiyomiPostBattleDialogue == 2 && !Main.LocalPlayer.HasItemInAnyInventory(ItemType<Items.Consumables.OneTrueMemory>()))
+				{
+					Main.LocalPlayer.QuickSpawnItem(Main.LocalPlayer.GetSource_GiftOrReward(), ItemType<Items.Consumables.OneTrueMemory>());
+				}
+			}
+
 			if (NPC.localAI[1] >= 240f)
 			{
-				
-
-
-				
-
 				//SubworldSystem.Exit();
 
+				if (!Main.dedServ && Main.LocalPlayer.active && !Main.LocalPlayer.dead)
+				{
+					var modPlayer = Main.LocalPlayer.GetModPlayer<StarsAbovePlayer>();
+					if (modPlayer.tsukiyomiPostBattleDialogue != 2 && !modPlayer.VNDialogueActive && !modPlayer.starfarerDialogue)
+					{
+						if (modPlayer.chosenStarfarer == 1)
+						{
+							modPlayer.dialogueScrollTimer = 0;
+							modPlayer.dialogueScrollNumber = 0;
+							modPlayer.sceneProgression = 0;
+							modPlayer.sceneID = 49;
+							modPlayer.VNDialogueActive = true;
+							modPlayer.tsukiyomiPostBattleDialogue = 1;
+						}
+						if (modPlayer.chosenStarfarer == 2)
+						{
+							modPlayer.dialogueScrollTimer = 0;
+							modPlayer.dialogueScrollNumber = 0;
+							modPlayer.sceneProgression = 0;
+							modPlayer.sceneID = 50;
+							modPlayer.VNDialogueActive = true;
+							modPlayer.tsukiyomiPostBattleDialogue = 1;
+						}
+					}
+				}
 
-				
-				
 				NPC.life = 0;
 				NPC.HitEffect(0, 0);
 				NPC.checkDead(); // This will trigger ModNPC.CheckDead the second time, causing the real death.
@@ -1174,8 +1210,8 @@ namespace StarsAbove.NPCs.Tsukiyomi
 			// Finally add the leading rule
 			npcLoot.Add(ExpertRule);
 			npcLoot.Add(notExpertRule);*/
-			npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<Items.Materials.CelestialPrincessGenesisPrecursor>(), 4));
 			npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<StellarSpoils>(), 1, 5, 5));
+            npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<Items.Memories.SecondStellarMemories.TriluneSilver>(), 1));
             npcLoot.Add(ItemDropRule.MasterModeCommonDrop(ModContent.ItemType<Items.Placeable.BossLoot.TsukiyomiBossRelicItem>()));
             StellarSpoils.SetupBossStellarSpoils(npcLoot);
 		}
@@ -1198,7 +1234,7 @@ namespace StarsAbove.NPCs.Tsukiyomi
 				Vector2 initialMoveTo = new Vector2(Main.player[NPC.target].Center.X - 80, Main.player[NPC.target].Center.Y - 350);
 				NPC.position = initialMoveTo;
 			}
-            if (!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.Tsukiyomi_Journey, NPC.Center);
+            //SoundEngine.PlaySound(StarsAboveAudio.Tsukiyomi_Journey, NPC.Center);
 
 
 

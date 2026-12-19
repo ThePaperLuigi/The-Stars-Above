@@ -174,7 +174,7 @@ namespace StarsAbove.Items.Weapons.Ranged
 						if (player.GetModPlayer<WeaponPlayer>().bowCharge >= 100)
 						{
 							SoundEngine.PlaySound(SoundID.Item9, player.position);
-							Projectile.NewProjectile(player.GetSource_ItemUse(player.HeldItem),player.MountedCenter.X, player.MountedCenter.Y, arrowVelocity.X, arrowVelocity.Y, ProjectileType<FrostflakeArrow>(), 140, 4, player.whoAmI, 0f);
+							Projectile.NewProjectile(player.GetSource_ItemUse(player.HeldItem),player.MountedCenter.X, player.MountedCenter.Y, arrowVelocity.X, arrowVelocity.Y, ProjectileType<FrostflakeArrow>(), 122, 4, player.whoAmI, 0f);
 							player.GetModPlayer<WeaponPlayer>().bowChargeActive = false;
 							player.GetModPlayer<WeaponPlayer>().bowCharge = 0;
 							ammoConsumed = false;

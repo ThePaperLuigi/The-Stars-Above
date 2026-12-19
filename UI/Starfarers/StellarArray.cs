@@ -69,6 +69,19 @@ namespace StarsAbove.UI.Starfarers
         private UIImageButton inevitableEnd;
         private UIImageButton lavenderRefrain;
 
+        private UIImageButton apathy;
+        private UIImageButton cursedMind;
+        private UIImageButton achillesHeel;
+        private UIImageButton miredFighter;
+        private UIImageButton cowardice;
+        private UIImageButton aMomentsLife;
+        private UIImageButton overconsumption;
+        private UIImageButton daredevil;
+        private UIImageButton stamina;
+        private UIImageButton superimposition;
+        private UIImageButton herosBane;
+        private UIImageButton crumblingConstitution;
+
         private UIImageButton MeleeAspect;
 		private UIImageButton MagicAspect;
 		private UIImageButton RangedAspect;
@@ -99,7 +112,7 @@ namespace StarsAbove.UI.Starfarers
 			// UIElement is invisible and has no padding. You can use a UIPanel if you wish for a background.
 			area = new UIElement(); 
 			area.Left.Set(30, 0f); // Place the resource bar to the left of the hearts.
-			area.Top.Set(100, 0f); 
+			area.Top.Set(50, 0f);
 			area.Width.Set(700, 0f); 
 			area.Height.Set(400, 0f);
 			//area.OnMouseDown += new UIElement.MouseEvent(DragStart);
@@ -170,7 +183,7 @@ namespace StarsAbove.UI.Starfarers
 			MeleeAspect.OnLeftClick += MeleeAspectClick;
 			MeleeAspect.Width.Set(32, 0f);
 			MeleeAspect.Height.Set(44, 0f);
-			MeleeAspect.Left.Set(86, 0f);
+			MeleeAspect.Left.Set(517, 0f);
 			MeleeAspect.Top.Set(264, 0f);
 			MeleeAspect.OnMouseOver += MeleeAspectHover;
 			MeleeAspect.OnMouseOut += HoverOff;
@@ -179,8 +192,8 @@ namespace StarsAbove.UI.Starfarers
 			RogueAspect.OnLeftClick += RogueAspectClick;
 			RogueAspect.Width.Set(32, 0f);
 			RogueAspect.Height.Set(44, 0f);
-			RogueAspect.Left.Set(86, 0f);
-			RogueAspect.Top.Set(314, 0f);
+			RogueAspect.Left.Set(597, 0f);
+			RogueAspect.Top.Set(264, 0f);
 			RogueAspect.OnMouseOver += RogueAspectHover;
 			RogueAspect.OnMouseOut += HoverOff;
 
@@ -188,8 +201,8 @@ namespace StarsAbove.UI.Starfarers
 			BardAspect.OnLeftClick += BardAspectClick;
 			BardAspect.Width.Set(32, 0f);
 			BardAspect.Height.Set(44, 0f);
-			BardAspect.Left.Set(128, 0f);
-			BardAspect.Top.Set(314, 0f);
+			BardAspect.Left.Set(637, 0f);
+			BardAspect.Top.Set(264, 0f);
 			BardAspect.OnMouseOver += BardAspectHover;
 			BardAspect.OnMouseOut += HoverOff;
 
@@ -197,7 +210,7 @@ namespace StarsAbove.UI.Starfarers
 			HealerAspect.OnLeftClick += HealerAspectClick;
 			HealerAspect.Width.Set(32, 0f);
 			HealerAspect.Height.Set(44, 0f);
-			HealerAspect.Left.Set(212, 0f);
+			HealerAspect.Left.Set(637, 0f);
 			HealerAspect.Top.Set(314, 0f);
 			HealerAspect.OnMouseOver += HealerAspectHover;
 			HealerAspect.OnMouseOut += HoverOff;
@@ -206,7 +219,7 @@ namespace StarsAbove.UI.Starfarers
 			ThrowerAspect.OnLeftClick += ThrowerAspectClick;
 			ThrowerAspect.Width.Set(32, 0f);
 			ThrowerAspect.Height.Set(44, 0f);
-			ThrowerAspect.Left.Set(170, 0f);
+			ThrowerAspect.Left.Set(597, 0f);
 			ThrowerAspect.Top.Set(314, 0f);
 			ThrowerAspect.OnMouseOver += ThrowerAspectHover;
 			ThrowerAspect.OnMouseOut += HoverOff;
@@ -215,7 +228,7 @@ namespace StarsAbove.UI.Starfarers
 			MagicAspect.OnLeftClick += MagicAspectClick;
 			MagicAspect.Width.Set(32, 0f);
 			MagicAspect.Height.Set(44, 0f);
-			MagicAspect.Left.Set(128, 0f);
+			MagicAspect.Left.Set(557, 0f);
 			MagicAspect.Top.Set(264, 0f);
 			MagicAspect.OnMouseOver += MagicAspectHover;
 			MagicAspect.OnMouseOut += HoverOff;
@@ -224,8 +237,8 @@ namespace StarsAbove.UI.Starfarers
 			RangedAspect.OnLeftClick += RangedAspectClick;
 			RangedAspect.Width.Set(32, 0f);
 			RangedAspect.Height.Set(44, 0f);
-			RangedAspect.Left.Set(170, 0f);
-			RangedAspect.Top.Set(264, 0f);
+			RangedAspect.Left.Set(517, 0f);
+			RangedAspect.Top.Set(314, 0f);
 			RangedAspect.OnMouseOver += RangedAspectHover;
 			RangedAspect.OnMouseOut += HoverOff;
 
@@ -233,8 +246,8 @@ namespace StarsAbove.UI.Starfarers
 			SummonAspect.OnLeftClick += SummonAspectClick;
 			SummonAspect.Width.Set(32, 0f);
 			SummonAspect.Height.Set(44, 0f);
-			SummonAspect.Left.Set(212, 0f);
-			SummonAspect.Top.Set(264, 0f);
+			SummonAspect.Left.Set(557, 0f);
+			SummonAspect.Top.Set(314, 0f);
 			SummonAspect.OnMouseOver += SummonAspectHover;
 			SummonAspect.OnMouseOut += HoverOff;
 
@@ -242,8 +255,8 @@ namespace StarsAbove.UI.Starfarers
 			Lock.OnLeftClick += LockClick;
 			Lock.Width.Set(16, 0f);
 			Lock.Height.Set(22, 0f);
-			Lock.Left.Set(59, 0f);
-			Lock.Top.Set(284, 0f);
+			Lock.Left.Set(495, 0f);
+			Lock.Top.Set(299, 0f);
 			Lock.OnMouseOver += LockHover;
 			Lock.OnMouseOut += HoverOff;
 
@@ -536,6 +549,114 @@ namespace StarsAbove.UI.Starfarers
 			beyondtheboundary.OnMouseOver += beyondtheboundaryHover;
 			beyondtheboundary.OnMouseOut += HoverOff;
 
+            apathy = new UIImageButton(Request<Texture2D>("StarsAbove/UI/Starfarers/NegativeEffects/Apathy"));
+            apathy.OnLeftClick += apathyClick;
+            apathy.Width.Set(56, 0f);
+            apathy.Height.Set(44, 0f);
+            apathy.Left.Set(78, 0f);
+            apathy.Top.Set(264, 0f);
+            apathy.OnMouseOver += apathyHover;
+            apathy.OnMouseOut += HoverOff;
+
+            cursedMind = new UIImageButton(Request<Texture2D>("StarsAbove/UI/Starfarers/NegativeEffects/CursedMind"));
+            cursedMind.OnLeftClick += cursedMindClick;
+            cursedMind.Width.Set(56, 0f);
+            cursedMind.Height.Set(44, 0f);
+            cursedMind.Left.Set(136, 0f);
+            cursedMind.Top.Set(264, 0f);
+            cursedMind.OnMouseOver += cursedMindHover;
+            cursedMind.OnMouseOut += HoverOff;
+
+            achillesHeel = new UIImageButton(Request<Texture2D>("StarsAbove/UI/Starfarers/NegativeEffects/AchillesHeel"));
+            achillesHeel.OnLeftClick += achillesHeelClick;
+            achillesHeel.Width.Set(56, 0f);
+            achillesHeel.Height.Set(44, 0f);
+            achillesHeel.Left.Set(194, 0f);
+            achillesHeel.Top.Set(264, 0f);
+            achillesHeel.OnMouseOver += achillesHeelHover;
+            achillesHeel.OnMouseOut += HoverOff;
+
+            miredFighter = new UIImageButton(Request<Texture2D>("StarsAbove/UI/Starfarers/NegativeEffects/MiredFighter"));
+            miredFighter.OnLeftClick += miredFighterClick;
+            miredFighter.Width.Set(56, 0f);
+            miredFighter.Height.Set(44, 0f);
+            miredFighter.Left.Set(78, 0f);
+            miredFighter.Top.Set(314, 0f);
+            miredFighter.OnMouseOver += miredFighterHover;
+            miredFighter.OnMouseOut += HoverOff;
+
+            cowardice = new UIImageButton(Request<Texture2D>("StarsAbove/UI/Starfarers/NegativeEffects/Cowardice"));
+            cowardice.OnLeftClick += cowardiceClick;
+            cowardice.Width.Set(56, 0f);
+            cowardice.Height.Set(44, 0f);
+            cowardice.Left.Set(136, 0f);
+            cowardice.Top.Set(314, 0f);
+            cowardice.OnMouseOver += cowardiceHover;
+            cowardice.OnMouseOut += HoverOff;
+
+            aMomentsLife = new UIImageButton(Request<Texture2D>("StarsAbove/UI/Starfarers/NegativeEffects/AMomentsLife"));
+            aMomentsLife.OnLeftClick += aMomentsLifeClick;
+            aMomentsLife.Width.Set(56, 0f);
+            aMomentsLife.Height.Set(44, 0f);
+            aMomentsLife.Left.Set(194, 0f);
+            aMomentsLife.Top.Set(314, 0f);
+            aMomentsLife.OnMouseOver += aMomentsLifeHover;
+            aMomentsLife.OnMouseOut += HoverOff;
+
+            overconsumption = new UIImageButton(Request<Texture2D>("StarsAbove/UI/Starfarers/NegativeEffects/Overconsumption"));
+            overconsumption.OnLeftClick += overconsumptionClick;
+            overconsumption.Width.Set(56, 0f);
+            overconsumption.Height.Set(44, 0f);
+            overconsumption.Left.Set(276, 0f);
+            overconsumption.Top.Set(264, 0f);
+            overconsumption.OnMouseOver += overconsumptionHover;
+            overconsumption.OnMouseOut += HoverOff;
+
+            daredevil = new UIImageButton(Request<Texture2D>("StarsAbove/UI/Starfarers/NegativeEffects/Daredevil"));
+            daredevil.OnLeftClick += daredevilClick;
+            daredevil.Width.Set(56, 0f);
+            daredevil.Height.Set(44, 0f);
+            daredevil.Left.Set(336, 0f);
+            daredevil.Top.Set(264, 0f);
+            daredevil.OnMouseOver += daredevilHover;
+            daredevil.OnMouseOut += HoverOff;
+
+            stamina = new UIImageButton(Request<Texture2D>("StarsAbove/UI/Starfarers/NegativeEffects/Stamina"));
+            stamina.OnLeftClick += staminaClick;
+            stamina.Width.Set(56, 0f);
+            stamina.Height.Set(44, 0f);
+            stamina.Left.Set(276, 0f);
+            stamina.Top.Set(314, 0f);
+            stamina.OnMouseOver += staminaHover;
+            stamina.OnMouseOut += HoverOff;
+
+            superimposition = new UIImageButton(Request<Texture2D>("StarsAbove/UI/Starfarers/NegativeEffects/Superimposition"));
+            superimposition.OnLeftClick += superimpositionClick;
+            superimposition.Width.Set(56, 0f);
+            superimposition.Height.Set(44, 0f);
+            superimposition.Left.Set(336, 0f);
+            superimposition.Top.Set(314, 0f);
+            superimposition.OnMouseOver += superimpositionHover;
+            superimposition.OnMouseOut += HoverOff;
+
+            herosBane = new UIImageButton(Request<Texture2D>("StarsAbove/UI/Starfarers/NegativeEffects/HerosBane"));
+            herosBane.OnLeftClick += herosBaneClick;
+            herosBane.Width.Set(56, 0f);
+            herosBane.Height.Set(44, 0f);
+            herosBane.Left.Set(418, 0f);
+            herosBane.Top.Set(264, 0f);
+            herosBane.OnMouseOver += herosBaneHover;
+            herosBane.OnMouseOut += HoverOff;
+
+            crumblingConstitution = new UIImageButton(Request<Texture2D>("StarsAbove/UI/Starfarers/NegativeEffects/CrumblingConstitution"));
+            crumblingConstitution.OnLeftClick += crumblingConstitutionClick;
+            crumblingConstitution.Width.Set(56, 0f);
+            crumblingConstitution.Height.Set(44, 0f);
+            crumblingConstitution.Left.Set(418, 0f);
+            crumblingConstitution.Top.Set(314, 0f);
+            crumblingConstitution.OnMouseOver += crumblingConstitutionHover;
+            crumblingConstitution.OnMouseOut += HoverOff;
+
 			/*Asphodene = new UIImage(Request<Texture2D>("StarsAbove/UI/Starfarers/Eridani"));
 			Asphodene.OnMouseOver += MouseOverA;
 			Asphodene.OnClick += MouseClickA;
@@ -584,6 +705,19 @@ namespace StarsAbove.UI.Starfarers
 			area.Append(beyondtheboundary);
 			area.Append(weaknessexploit);
 			area.Append(aprismatism);
+
+            area.Append(apathy);
+            area.Append(cursedMind);
+            area.Append(achillesHeel);
+            area.Append(miredFighter);
+            area.Append(cowardice);
+            area.Append(aMomentsLife);
+            area.Append(overconsumption);
+            area.Append(daredevil);
+            area.Append(stamina);
+            area.Append(superimposition);
+            area.Append(herosBane);
+            area.Append(crumblingConstitution);
 
 			
 			
@@ -878,6 +1012,21 @@ namespace StarsAbove.UI.Starfarers
                 Main.LocalPlayer.GetModPlayer<StarsAbovePlayer>().stellarGauge -= 1;
                 Main.LocalPlayer.GetModPlayer<StarsAbovePlayer>().spectralNail = 1;
             }
+            var player = Main.LocalPlayer.GetModPlayer<StarsAbovePlayer>();
+            int previousEnergy = StarsAbovePlayer.UseLegacyStellarArrayEnergy ? 0 : Math.Min(5, player.CurseCost);
+            player.apathy = 1;
+            player.cursedMind = 1;
+            player.achillesHeel = 1;
+            player.miredFighter = 1;
+            player.cowardice = 1;
+            player.aMomentsLife = 1;
+            player.overconsumption = 1;
+            player.daredevil = 1;
+            player.stamina = 1;
+            player.superimposition = 1;
+            player.herosBane = 1;
+            player.crumblingConstitution = 1;
+            player.stellarGaugeMax -= previousEnergy;
             // Remember to add to here
         }
 
@@ -886,6 +1035,7 @@ namespace StarsAbove.UI.Starfarers
 			if (!(Main.LocalPlayer.GetModPlayer<StarsAbovePlayer>().stellarArrayVisibility >= 2f && Main.LocalPlayer.GetModPlayer<StarsAbovePlayer>().stellarArray == true))
 				return;
 			Main.LocalPlayer.GetModPlayer<StarsAbovePlayer>().description = LangHelper.GetTextValue($"StellarArray.Misc.Confirm", Main.LocalPlayer);
+			Main.LocalPlayer.GetModPlayer<StarsAbovePlayer>().textVisible = true;
 
 			// We can do stuff in here!
 		}
@@ -1484,6 +1634,114 @@ namespace StarsAbove.UI.Starfarers
             }
             player.textVisible = true;
         }
+        private void apathyHover(UIMouseEvent evt, UIElement listeningElement)
+        {
+            var player = Main.LocalPlayer.GetModPlayer<StarsAbovePlayer>();
+            if (!(player.stellarArrayVisibility >= 2f && player.stellarArray == true))
+                return;
+            player.passiveTitle = LangHelper.GetTextValue($"StellarArray.Banes.Apathy.Name", Main.LocalPlayer);
+            player.description = LangHelper.GetTextValue($"StellarArray.Banes.Apathy.Description", Main.LocalPlayer);
+            player.textVisible = true;
+        }
+        private void cursedMindHover(UIMouseEvent evt, UIElement listeningElement)
+        {
+            var player = Main.LocalPlayer.GetModPlayer<StarsAbovePlayer>();
+            if (!(player.stellarArrayVisibility >= 2f && player.stellarArray == true))
+                return;
+            player.passiveTitle = LangHelper.GetTextValue($"StellarArray.Banes.CursedMind.Name", Main.LocalPlayer);
+            player.description = LangHelper.GetTextValue($"StellarArray.Banes.CursedMind.Description", Main.LocalPlayer);
+            player.textVisible = true;
+        }
+        private void achillesHeelHover(UIMouseEvent evt, UIElement listeningElement)
+        {
+            var player = Main.LocalPlayer.GetModPlayer<StarsAbovePlayer>();
+            if (!(player.stellarArrayVisibility >= 2f && player.stellarArray == true))
+                return;
+            player.passiveTitle = LangHelper.GetTextValue($"StellarArray.Banes.AchillesHeel.Name", Main.LocalPlayer);
+            player.description = LangHelper.GetTextValue($"StellarArray.Banes.AchillesHeel.Description", Main.LocalPlayer);
+            player.textVisible = true;
+        }
+        private void miredFighterHover(UIMouseEvent evt, UIElement listeningElement)
+        {
+            var player = Main.LocalPlayer.GetModPlayer<StarsAbovePlayer>();
+            if (!(player.stellarArrayVisibility >= 2f && player.stellarArray == true))
+                return;
+            player.passiveTitle = LangHelper.GetTextValue($"StellarArray.Banes.MiredFighter.Name", Main.LocalPlayer);
+            player.description = LangHelper.GetTextValue($"StellarArray.Banes.MiredFighter.Description", Main.LocalPlayer);
+            player.textVisible = true;
+        }
+        private void cowardiceHover(UIMouseEvent evt, UIElement listeningElement)
+        {
+            var player = Main.LocalPlayer.GetModPlayer<StarsAbovePlayer>();
+            if (!(player.stellarArrayVisibility >= 2f && player.stellarArray == true))
+                return;
+            player.passiveTitle = LangHelper.GetTextValue($"StellarArray.Banes.Cowardice.Name", Main.LocalPlayer);
+            player.description = LangHelper.GetTextValue($"StellarArray.Banes.Cowardice.Description", Main.LocalPlayer);
+            player.textVisible = true;
+        }
+        private void aMomentsLifeHover(UIMouseEvent evt, UIElement listeningElement)
+        {
+            var player = Main.LocalPlayer.GetModPlayer<StarsAbovePlayer>();
+            if (!(player.stellarArrayVisibility >= 2f && player.stellarArray == true))
+                return;
+            player.passiveTitle = LangHelper.GetTextValue($"StellarArray.Banes.AMomentsLife.Name", Main.LocalPlayer);
+            player.description = LangHelper.GetTextValue($"StellarArray.Banes.AMomentsLife.Description", Main.LocalPlayer);
+            player.textVisible = true;
+        }
+        private void overconsumptionHover(UIMouseEvent evt, UIElement listeningElement)
+        {
+            var player = Main.LocalPlayer.GetModPlayer<StarsAbovePlayer>();
+            if (!(player.stellarArrayVisibility >= 2f && player.stellarArray == true))
+                return;
+            player.passiveTitle = LangHelper.GetTextValue($"StellarArray.Banes.Overconsumption.Name", Main.LocalPlayer);
+            player.description = LangHelper.GetTextValue($"StellarArray.Banes.Overconsumption.Description", Main.LocalPlayer);
+            player.textVisible = true;
+        }
+        private void daredevilHover(UIMouseEvent evt, UIElement listeningElement)
+        {
+            var player = Main.LocalPlayer.GetModPlayer<StarsAbovePlayer>();
+            if (!(player.stellarArrayVisibility >= 2f && player.stellarArray == true))
+                return;
+            player.passiveTitle = LangHelper.GetTextValue($"StellarArray.Banes.Daredevil.Name", Main.LocalPlayer);
+            player.description = LangHelper.GetTextValue($"StellarArray.Banes.Daredevil.Description", Main.LocalPlayer);
+            player.textVisible = true;
+        }
+        private void staminaHover(UIMouseEvent evt, UIElement listeningElement)
+        {
+            var player = Main.LocalPlayer.GetModPlayer<StarsAbovePlayer>();
+            if (!(player.stellarArrayVisibility >= 2f && player.stellarArray == true))
+                return;
+            player.passiveTitle = LangHelper.GetTextValue($"StellarArray.Banes.Stamina.Name", Main.LocalPlayer);
+            player.description = LangHelper.GetTextValue($"StellarArray.Banes.Stamina.Description", Main.LocalPlayer);
+            player.textVisible = true;
+        }
+        private void superimpositionHover(UIMouseEvent evt, UIElement listeningElement)
+        {
+            var player = Main.LocalPlayer.GetModPlayer<StarsAbovePlayer>();
+            if (!(player.stellarArrayVisibility >= 2f && player.stellarArray == true))
+                return;
+            player.passiveTitle = LangHelper.GetTextValue($"StellarArray.Banes.Superimposition.Name", Main.LocalPlayer);
+            player.description = LangHelper.GetTextValue($"StellarArray.Banes.Superimposition.Description", Main.LocalPlayer);
+            player.textVisible = true;
+        }
+        private void herosBaneHover(UIMouseEvent evt, UIElement listeningElement)
+        {
+            var player = Main.LocalPlayer.GetModPlayer<StarsAbovePlayer>();
+            if (!(player.stellarArrayVisibility >= 2f && player.stellarArray == true))
+                return;
+            player.passiveTitle = LangHelper.GetTextValue($"StellarArray.Banes.HeroBane.Name", Main.LocalPlayer);
+            player.description = LangHelper.GetTextValue($"StellarArray.Banes.HeroBane.Description", Main.LocalPlayer);
+            player.textVisible = true;
+        }
+        private void crumblingConstitutionHover(UIMouseEvent evt, UIElement listeningElement)
+        {
+            var player = Main.LocalPlayer.GetModPlayer<StarsAbovePlayer>();
+            if (!(player.stellarArrayVisibility >= 2f && player.stellarArray == true))
+                return;
+            player.passiveTitle = LangHelper.GetTextValue($"StellarArray.Banes.CrumblingConstitution.Name", Main.LocalPlayer);
+            player.description = LangHelper.GetTextValue($"StellarArray.Banes.CrumblingConstitution.Description", Main.LocalPlayer);
+            player.textVisible = true;
+        }
         private void hikariHover(UIMouseEvent evt, UIElement listeningElement)
 		{
 			if (!(Main.LocalPlayer.GetModPlayer<StarsAbovePlayer>().stellarArrayVisibility >= 2f && Main.LocalPlayer.GetModPlayer<StarsAbovePlayer>().stellarArray == true))
@@ -1856,6 +2114,270 @@ namespace StarsAbove.UI.Starfarers
 
 
             // We can do stuff in here!
+        }
+        private void apathyClick(UIMouseEvent evt, UIElement listeningElement)
+        {
+            var player = Main.LocalPlayer.GetModPlayer<StarsAbovePlayer>();
+            if (!(player.stellarArrayVisibility >= 2f && player.stellarArray == true))
+                return;
+            int previousEnergy = Math.Min(5, player.CurseCost);
+            if (player.apathy != 2)
+            {
+                player.apathy = 2;
+            }
+            else
+            {
+                player.apathy = 1;
+            }
+            int energyChange = StarsAbovePlayer.UseLegacyStellarArrayEnergy ? 0 : Math.Min(5, player.CurseCost) - previousEnergy;
+            if (energyChange < 0 && player.stellarGauge > player.stellarGaugeMax + energyChange)
+            {
+                player.apathy = 2;
+                return;
+            }
+            player.stellarGaugeMax += energyChange;
+        }
+        private void cursedMindClick(UIMouseEvent evt, UIElement listeningElement)
+        {
+            var player = Main.LocalPlayer.GetModPlayer<StarsAbovePlayer>();
+            if (!(player.stellarArrayVisibility >= 2f && player.stellarArray == true))
+                return;
+            int previousEnergy = Math.Min(5, player.CurseCost);
+            if (player.cursedMind != 2)
+            {
+                player.cursedMind = 2;
+            }
+            else
+            {
+                player.cursedMind = 1;
+            }
+            int energyChange = StarsAbovePlayer.UseLegacyStellarArrayEnergy ? 0 : Math.Min(5, player.CurseCost) - previousEnergy;
+            if (energyChange < 0 && player.stellarGauge > player.stellarGaugeMax + energyChange)
+            {
+                player.cursedMind = 2;
+                return;
+            }
+            player.stellarGaugeMax += energyChange;
+        }
+        private void achillesHeelClick(UIMouseEvent evt, UIElement listeningElement)
+        {
+            var player = Main.LocalPlayer.GetModPlayer<StarsAbovePlayer>();
+            if (!(player.stellarArrayVisibility >= 2f && player.stellarArray == true))
+                return;
+            int previousEnergy = Math.Min(5, player.CurseCost);
+            if (player.achillesHeel != 2)
+            {
+                player.achillesHeel = 2;
+            }
+            else
+            {
+                player.achillesHeel = 1;
+            }
+            int energyChange = StarsAbovePlayer.UseLegacyStellarArrayEnergy ? 0 : Math.Min(5, player.CurseCost) - previousEnergy;
+            if (energyChange < 0 && player.stellarGauge > player.stellarGaugeMax + energyChange)
+            {
+                player.achillesHeel = 2;
+                return;
+            }
+            player.stellarGaugeMax += energyChange;
+        }
+        private void miredFighterClick(UIMouseEvent evt, UIElement listeningElement)
+        {
+            var player = Main.LocalPlayer.GetModPlayer<StarsAbovePlayer>();
+            if (!(player.stellarArrayVisibility >= 2f && player.stellarArray == true))
+                return;
+            int previousEnergy = Math.Min(5, player.CurseCost);
+            if (player.miredFighter != 2)
+            {
+                player.miredFighter = 2;
+            }
+            else
+            {
+                player.miredFighter = 1;
+            }
+            int energyChange = StarsAbovePlayer.UseLegacyStellarArrayEnergy ? 0 : Math.Min(5, player.CurseCost) - previousEnergy;
+            if (energyChange < 0 && player.stellarGauge > player.stellarGaugeMax + energyChange)
+            {
+                player.miredFighter = 2;
+                return;
+            }
+            player.stellarGaugeMax += energyChange;
+        }
+        private void cowardiceClick(UIMouseEvent evt, UIElement listeningElement)
+        {
+            var player = Main.LocalPlayer.GetModPlayer<StarsAbovePlayer>();
+            if (!(player.stellarArrayVisibility >= 2f && player.stellarArray == true))
+                return;
+            int previousEnergy = Math.Min(5, player.CurseCost);
+            if (player.cowardice != 2)
+            {
+                player.cowardice = 2;
+            }
+            else
+            {
+                player.cowardice = 1;
+            }
+            int energyChange = StarsAbovePlayer.UseLegacyStellarArrayEnergy ? 0 : Math.Min(5, player.CurseCost) - previousEnergy;
+            if (energyChange < 0 && player.stellarGauge > player.stellarGaugeMax + energyChange)
+            {
+                player.cowardice = 2;
+                return;
+            }
+            player.stellarGaugeMax += energyChange;
+        }
+        private void aMomentsLifeClick(UIMouseEvent evt, UIElement listeningElement)
+        {
+            var player = Main.LocalPlayer.GetModPlayer<StarsAbovePlayer>();
+            if (!(player.stellarArrayVisibility >= 2f && player.stellarArray == true))
+                return;
+            int previousEnergy = Math.Min(5, player.CurseCost);
+            if (player.aMomentsLife != 2)
+            {
+                player.aMomentsLife = 2;
+            }
+            else
+            {
+                player.aMomentsLife = 1;
+            }
+            int energyChange = StarsAbovePlayer.UseLegacyStellarArrayEnergy ? 0 : Math.Min(5, player.CurseCost) - previousEnergy;
+            if (energyChange < 0 && player.stellarGauge > player.stellarGaugeMax + energyChange)
+            {
+                player.aMomentsLife = 2;
+                return;
+            }
+            player.stellarGaugeMax += energyChange;
+        }
+        private void overconsumptionClick(UIMouseEvent evt, UIElement listeningElement)
+        {
+            var player = Main.LocalPlayer.GetModPlayer<StarsAbovePlayer>();
+            if (!(player.stellarArrayVisibility >= 2f && player.stellarArray == true))
+                return;
+            int previousEnergy = Math.Min(5, player.CurseCost);
+            if (player.overconsumption != 2)
+            {
+                player.overconsumption = 2;
+            }
+            else
+            {
+                player.overconsumption = 1;
+            }
+            int energyChange = StarsAbovePlayer.UseLegacyStellarArrayEnergy ? 0 : Math.Min(5, player.CurseCost) - previousEnergy;
+            if (energyChange < 0 && player.stellarGauge > player.stellarGaugeMax + energyChange)
+            {
+                player.overconsumption = 2;
+                return;
+            }
+            player.stellarGaugeMax += energyChange;
+        }
+        private void daredevilClick(UIMouseEvent evt, UIElement listeningElement)
+        {
+            var player = Main.LocalPlayer.GetModPlayer<StarsAbovePlayer>();
+            if (!(player.stellarArrayVisibility >= 2f && player.stellarArray == true))
+                return;
+            int previousEnergy = Math.Min(5, player.CurseCost);
+            if (player.daredevil != 2)
+            {
+                player.daredevil = 2;
+            }
+            else
+            {
+                player.daredevil = 1;
+            }
+            int energyChange = StarsAbovePlayer.UseLegacyStellarArrayEnergy ? 0 : Math.Min(5, player.CurseCost) - previousEnergy;
+            if (energyChange < 0 && player.stellarGauge > player.stellarGaugeMax + energyChange)
+            {
+                player.daredevil = 2;
+                return;
+            }
+            player.stellarGaugeMax += energyChange;
+        }
+        private void staminaClick(UIMouseEvent evt, UIElement listeningElement)
+        {
+            var player = Main.LocalPlayer.GetModPlayer<StarsAbovePlayer>();
+            if (!(player.stellarArrayVisibility >= 2f && player.stellarArray == true))
+                return;
+            int previousEnergy = Math.Min(5, player.CurseCost);
+            if (player.stamina != 2)
+            {
+                player.stamina = 2;
+            }
+            else
+            {
+                player.stamina = 1;
+            }
+            int energyChange = StarsAbovePlayer.UseLegacyStellarArrayEnergy ? 0 : Math.Min(5, player.CurseCost) - previousEnergy;
+            if (energyChange < 0 && player.stellarGauge > player.stellarGaugeMax + energyChange)
+            {
+                player.stamina = 2;
+                return;
+            }
+            player.stellarGaugeMax += energyChange;
+        }
+        private void superimpositionClick(UIMouseEvent evt, UIElement listeningElement)
+        {
+            var player = Main.LocalPlayer.GetModPlayer<StarsAbovePlayer>();
+            if (!(player.stellarArrayVisibility >= 2f && player.stellarArray == true))
+                return;
+            int previousEnergy = Math.Min(5, player.CurseCost);
+            if (player.superimposition != 2)
+            {
+                player.superimposition = 2;
+            }
+            else
+            {
+                player.superimposition = 1;
+            }
+            int energyChange = StarsAbovePlayer.UseLegacyStellarArrayEnergy ? 0 : Math.Min(5, player.CurseCost) - previousEnergy;
+            if (energyChange < 0 && player.stellarGauge > player.stellarGaugeMax + energyChange)
+            {
+                player.superimposition = 2;
+                return;
+            }
+            player.stellarGaugeMax += energyChange;
+        }
+        private void herosBaneClick(UIMouseEvent evt, UIElement listeningElement)
+        {
+            var player = Main.LocalPlayer.GetModPlayer<StarsAbovePlayer>();
+            if (!(player.stellarArrayVisibility >= 2f && player.stellarArray == true))
+                return;
+            int previousEnergy = Math.Min(5, player.CurseCost);
+            if (player.herosBane != 2)
+            {
+                player.herosBane = 2;
+            }
+            else
+            {
+                player.herosBane = 1;
+            }
+            int energyChange = StarsAbovePlayer.UseLegacyStellarArrayEnergy ? 0 : Math.Min(5, player.CurseCost) - previousEnergy;
+            if (energyChange < 0 && player.stellarGauge > player.stellarGaugeMax + energyChange)
+            {
+                player.herosBane = 2;
+                return;
+            }
+            player.stellarGaugeMax += energyChange;
+        }
+        private void crumblingConstitutionClick(UIMouseEvent evt, UIElement listeningElement)
+        {
+            var player = Main.LocalPlayer.GetModPlayer<StarsAbovePlayer>();
+            if (!(player.stellarArrayVisibility >= 2f && player.stellarArray == true))
+                return;
+            int previousEnergy = Math.Min(5, player.CurseCost);
+            if (player.crumblingConstitution != 2)
+            {
+                player.crumblingConstitution = 2;
+            }
+            else
+            {
+                player.crumblingConstitution = 1;
+            }
+            int energyChange = StarsAbovePlayer.UseLegacyStellarArrayEnergy ? 0 : Math.Min(5, player.CurseCost) - previousEnergy;
+            if (energyChange < 0 && player.stellarGauge > player.stellarGaugeMax + energyChange)
+            {
+                player.crumblingConstitution = 2;
+                return;
+            }
+            player.stellarGaugeMax += energyChange;
         }
         private void spectralNailClick(UIMouseEvent evt, UIElement listeningElement)
         {
@@ -2866,7 +3388,7 @@ namespace StarsAbove.UI.Starfarers
 			// Calculate quotient
 			base.DrawSelf(spriteBatch);
 
-			UI.StarfarerMenu.StarfarerMenu.AdjustAreaBasedOnPlayerVelocity(ref area,30,100);
+			UI.StarfarerMenu.StarfarerMenu.AdjustAreaBasedOnPlayerVelocity(ref area,30,50);
 
 			area.Top.Set(area.Top.Pixels - modPlayer.stellarArrayMoveIn, 0);
 
@@ -2909,6 +3431,19 @@ namespace StarsAbove.UI.Starfarers
             Rectangle swiftstrikeTheoryArea = swiftstrikeTheory.GetInnerDimensions().ToRectangle();
             Rectangle inevitableEndArea = inevitableEnd.GetInnerDimensions().ToRectangle();
             Rectangle lavenderRefrainArea = lavenderRefrain.GetInnerDimensions().ToRectangle();
+
+            Rectangle apathyArea = apathy.GetInnerDimensions().ToRectangle();
+            Rectangle cursedMindArea = cursedMind.GetInnerDimensions().ToRectangle();
+            Rectangle achillesHeelArea = achillesHeel.GetInnerDimensions().ToRectangle();
+            Rectangle miredFighterArea = miredFighter.GetInnerDimensions().ToRectangle();
+            Rectangle cowardiceArea = cowardice.GetInnerDimensions().ToRectangle();
+            Rectangle aMomentsLifeArea = aMomentsLife.GetInnerDimensions().ToRectangle();
+            Rectangle overconsumptionArea = overconsumption.GetInnerDimensions().ToRectangle();
+            Rectangle daredevilArea = daredevil.GetInnerDimensions().ToRectangle();
+            Rectangle staminaArea = stamina.GetInnerDimensions().ToRectangle();
+            Rectangle superimpositionArea = superimposition.GetInnerDimensions().ToRectangle();
+            Rectangle herosBaneArea = herosBane.GetInnerDimensions().ToRectangle();
+            Rectangle crumblingConstitutionArea = crumblingConstitution.GetInnerDimensions().ToRectangle();
 
             Rectangle MeleeAspectArea = MeleeAspect.GetInnerDimensions().ToRectangle();
 			Rectangle SummonAspectArea = SummonAspect.GetInnerDimensions().ToRectangle();
@@ -3181,6 +3716,54 @@ namespace StarsAbove.UI.Starfarers
             {
                 spriteBatch.Draw((Texture2D)Request<Texture2D>("StarsAbove/UI/Starfarers/lavenderRefrain"), lavenderRefrainArea, Color.White * modPlayer.stellarArrayVisibility);
             }
+            if (modPlayer.apathy == 2)
+            {
+                spriteBatch.Draw((Texture2D)Request<Texture2D>("StarsAbove/UI/Starfarers/NegativeEffects/Apathy"), apathyArea, Color.White * modPlayer.stellarArrayVisibility);
+            }
+            if (modPlayer.cursedMind == 2)
+            {
+                spriteBatch.Draw((Texture2D)Request<Texture2D>("StarsAbove/UI/Starfarers/NegativeEffects/CursedMind"), cursedMindArea, Color.White * modPlayer.stellarArrayVisibility);
+            }
+            if (modPlayer.achillesHeel == 2)
+            {
+                spriteBatch.Draw((Texture2D)Request<Texture2D>("StarsAbove/UI/Starfarers/NegativeEffects/AchillesHeel"), achillesHeelArea, Color.White * modPlayer.stellarArrayVisibility);
+            }
+            if (modPlayer.miredFighter == 2)
+            {
+                spriteBatch.Draw((Texture2D)Request<Texture2D>("StarsAbove/UI/Starfarers/NegativeEffects/MiredFighter"), miredFighterArea, Color.White * modPlayer.stellarArrayVisibility);
+            }
+            if (modPlayer.cowardice == 2)
+            {
+                spriteBatch.Draw((Texture2D)Request<Texture2D>("StarsAbove/UI/Starfarers/NegativeEffects/Cowardice"), cowardiceArea, Color.White * modPlayer.stellarArrayVisibility);
+            }
+            if (modPlayer.aMomentsLife == 2)
+            {
+                spriteBatch.Draw((Texture2D)Request<Texture2D>("StarsAbove/UI/Starfarers/NegativeEffects/AMomentsLife"), aMomentsLifeArea, Color.White * modPlayer.stellarArrayVisibility);
+            }
+            if (modPlayer.overconsumption == 2)
+            {
+                spriteBatch.Draw((Texture2D)Request<Texture2D>("StarsAbove/UI/Starfarers/NegativeEffects/Overconsumption"), overconsumptionArea, Color.White * modPlayer.stellarArrayVisibility);
+            }
+            if (modPlayer.daredevil == 2)
+            {
+                spriteBatch.Draw((Texture2D)Request<Texture2D>("StarsAbove/UI/Starfarers/NegativeEffects/Daredevil"), daredevilArea, Color.White * modPlayer.stellarArrayVisibility);
+            }
+            if (modPlayer.stamina == 2)
+            {
+                spriteBatch.Draw((Texture2D)Request<Texture2D>("StarsAbove/UI/Starfarers/NegativeEffects/Stamina"), staminaArea, Color.White * modPlayer.stellarArrayVisibility);
+            }
+            if (modPlayer.superimposition == 2)
+            {
+                spriteBatch.Draw((Texture2D)Request<Texture2D>("StarsAbove/UI/Starfarers/NegativeEffects/Superimposition"), superimpositionArea, Color.White * modPlayer.stellarArrayVisibility);
+            }
+            if (modPlayer.herosBane == 2)
+            {
+                spriteBatch.Draw((Texture2D)Request<Texture2D>("StarsAbove/UI/Starfarers/NegativeEffects/HerosBane"), herosBaneArea, Color.White * modPlayer.stellarArrayVisibility);
+            }
+            if (modPlayer.crumblingConstitution == 2)
+            {
+                spriteBatch.Draw((Texture2D)Request<Texture2D>("StarsAbove/UI/Starfarers/NegativeEffects/CrumblingConstitution"), crumblingConstitutionArea, Color.White * modPlayer.stellarArrayVisibility);
+            }
             if (!(Main.LocalPlayer.GetModPlayer<StarsAbovePlayer>().stellarArrayVisibility > 0))
 			{
 				area.Remove();
@@ -3234,8 +3817,28 @@ namespace StarsAbove.UI.Starfarers
 			// Setting the text per tick to update and show our resource values.
 			text.SetText($"{modPlayer.stellarGauge}/{modPlayer.stellarGaugeMax}");
 
-			passiveTitle.SetText($"{modPlayer.passiveTitle}");
-			description.SetText(LangHelper.Wrap($"{modPlayer.description}", 70));
+			if (modPlayer.stellarArray && modPlayer.stellarArrayVisibility >= 2f &&
+				area.GetElementAt(Main.MouseScreen) is UIImageButton hoveredButton && hoveredButton.IsMouseHovering)
+			{
+				if (!modPlayer.textVisible)
+				{
+					hoveredButton.MouseOver(new UIMouseEvent(hoveredButton, Main.MouseScreen));
+				}
+				passiveTitle.SetText($"{modPlayer.passiveTitle}");
+				description.SetText(LangHelper.Wrap($"{modPlayer.description}", 70));
+			}
+			else if (StarsAbovePlayer.UseLegacyStellarArrayEnergy)
+			{
+				passiveTitle.SetText("");
+				description.SetText("");
+			}
+			else
+			{
+				passiveTitle.SetText("");
+				string penalty = modPlayer.CurseCost > 5 ? "ArrayPenaltyOvercap" : "ArrayPenalty";
+				string penaltyText = LangHelper.GetTextValue($"StellarArray.{penalty}", Main.LocalPlayer);
+				description.SetText(LangHelper.Wrap(penaltyText, 70));
+			}
 			
 
 			//text.SetText($"[c/5970cf:{modPlayer.judgementGauge} / 100]");

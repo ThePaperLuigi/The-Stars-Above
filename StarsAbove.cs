@@ -15,17 +15,19 @@ using StarsAbove.SceneEffects.CustomSkies;
 using ReLogic.Content;
 using Microsoft.Xna.Framework;
 using Terraria.ID;
-using Terraria.Audio;
 
 using ReLogic.Content.Sources;
 
 using StarsAbove.Systems;
+using StarsAbove.Items.Consumables;
+using StarsAbove.Subworlds;
 using StarsAbove.NPCs.WarriorOfLight;
 using StarsAbove.NPCs.Vagrant;
 using StarsAbove.NPCs.Tsukiyomi;
 using StarsAbove.NPCs.Dioskouroi;
 using StarsAbove.NPCs.Nalhaun;
 using StarsAbove.NPCs.GoddessOfMemory;
+using StarsAbove.Projectiles.Bosses.GoddessOfMemory;
 using StarsAbove.NPCs;
 using Terraria.GameContent.UI.Elements;
 using Terraria.IO;
@@ -219,14 +221,6 @@ namespace StarsAbove
 					}
 
 					break;
-				case 2:
-					Vector2 healPosition = new Vector2(reader.ReadSingle(), reader.ReadSingle());
-					if (Main.netMode == NetmodeID.MultiplayerClient)
-					{
-						SoundEngine.PlaySound(SoundID.Item29 with { MaxInstances = 0 }, healPosition);
-					}
-
-					break;
 				case 3:
 					if (Main.netMode == NetmodeID.MultiplayerClient)
 					{
@@ -244,6 +238,41 @@ namespace StarsAbove
 					break;
 				case GoddessOfMemoryArenaSystem.EntrancePacketId:
 					ModContent.GetInstance<GoddessOfMemoryArenaSystem>().HandleEntrancePacket(reader, whoAmI);
+					break;
+				case GoddessOfMemoryDukeBubbles.PopPacketId:
+					GoddessOfMemoryDukeBubbles.HandlePopRequest(reader.ReadInt32(), whoAmI);
+					break;
+				case MnemonicSigil.TravelPacketId:
+					if (Main.netMode != NetmodeID.Server || whoAmI < 0 || SubworldSystem.IsActive<EternalConfluence>())
+					{
+						break;
+					}
+					if (whoAmI < Main.maxPlayers)
+					{
+						Player player = Main.player[whoAmI];
+						if (!player.active || player.dead || player.ghost || !player.HasItem(ModContent.ItemType<MnemonicSigil>(), player.inventory) ||
+							NPC.AnyNPCs(ModContent.NPCType<TsukiyomiBoss>()))
+						{
+							break;
+						}
+					}
+					if (SubworldSystem.Current == null)
+					{
+						Main.QueueMainThreadAction(() =>
+						{
+							for (int i = 0; i < Main.maxPlayers; i++)
+							{
+								if (Netplay.Clients[i].State == 10 && Netplay.Clients[i].IsConnected())
+								{
+									SubworldSystem.MovePlayerToSubworld<EternalConfluence>(i);
+								}
+							}
+						});
+					}
+					else if (whoAmI < Main.maxPlayers)
+					{
+						SubworldSystem.SendToMainServer(this, new[] { msgType });
+					}
 					break;
 				default:
 					Logger.WarnFormat("StarsAbove: Unknown Message type: {0}", msgType);
@@ -328,6 +357,14 @@ namespace StarsAbove
 
 				return canSeeBoss;
 			};
+			Func<bool> CanSeeGoddessOfMemory = () =>
+			{
+				bool TsukiDowned = DownedBossSystem.downedTsuki;
+
+				bool canSeeBoss = TsukiDowned;
+
+				return canSeeBoss;
+			};
             Func<bool> CanSeeStarfarers = () =>
             {
                 bool PenthDowned = DownedBossSystem.downedPenth;
@@ -381,25 +418,6 @@ namespace StarsAbove
 
 					}
 				);
-                bossChecklist.Call(//TEMP
-                    "LogBoss",
-                    this,
-                    nameof(VagrantBoss),
-                    20f,
-                    () => DownedBossSystem.downedVagrant,
-                    ModContent.NPCType<VagrantBoss>(),
-                    new Dictionary<string, object>()
-                    {
-                        ["spawnItems"] = ModContent.ItemType<Items.Consumables.ShatteredDisk>(),
-                        ["customPortrait"] = (SpriteBatch sb, Rectangle rect, Color color) =>
-                        {
-                            Texture2D texture = ModContent.Request<Texture2D>("StarsAbove/Bestiary/PerseusBossChecklist").Value;
-                            Vector2 centered = new Vector2(rect.X + (rect.Width / 2) - (texture.Width / 2), rect.Y + (rect.Height / 2) - (texture.Height / 2));
-                            sb.Draw(texture, centered, color);
-                        }
-
-                    }
-                );
                 //Thespian
                 bossChecklist.Call(
                     "LogBoss",
@@ -529,6 +547,20 @@ namespace StarsAbove
 					{
 						["spawnItems"] = ModContent.ItemType<Items.Consumables.MnemonicSigil>(),
 						["availability"] = CanSeeTsuki,
+
+					}
+				);
+				bossChecklist.Call(
+					"LogBoss",
+					this,
+					nameof(GoddessOfMemoryBoss),
+					18.5f,
+					() => DownedBossSystem.downedGoddessOfMemory,
+					ModContent.NPCType<GoddessOfMemoryBoss>(),
+					new Dictionary<string, object>()
+					{
+						["spawnItems"] = ModContent.ItemType<Items.Consumables.OneTrueMemory>(),
+						["availability"] = CanSeeGoddessOfMemory,
 
 					}
 				);

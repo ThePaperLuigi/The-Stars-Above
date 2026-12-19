@@ -6,6 +6,7 @@ using StarsAbove.Projectiles.Summon.Wavedancer;
 using StarsAbove.Systems;
 using StarsAbove.Utilities;
 using System;
+using Terraria.DataStructures;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
@@ -21,7 +22,6 @@ namespace StarsAbove.Projectiles.Generics
 	 * */
     public abstract class StarsAboveSword : ModProjectile
 	{
-		public override string Texture => "StarsAbove/Projectiles/Generics/StarsAboveSword";//Replace in the implementation
         public abstract bool UseRecoil { get; }
         public abstract bool DoSpin { get; }
         public abstract Color BackDarkColor { get; }
@@ -29,6 +29,7 @@ namespace StarsAbove.Projectiles.Generics
         public abstract Color FrontLightColor  { get; }
         public virtual bool CenterOnPlayer { get; }
         public virtual bool Rotate45Degrees { get; }
+        protected virtual float SwingDuration => Main.player[Projectile.owner].itemTimeMax * 0.9f;
         public virtual float EffectScaleMulti { get; } = 0.6f;
         public virtual float EffectScaleAdder { get; } = 1f;
         public override void SetStaticDefaults()
@@ -58,7 +59,7 @@ namespace StarsAbove.Projectiles.Generics
 			Projectile.ignoreWater = true;
 			Projectile.tileCollide = false;
 		}
-        public ref float AI_State => ref Projectile.ai[0];
+        public ref float AI_State => ref Projectile.localAI[0];
         public ref float SwingDirection => ref Projectile.ai[1];//0 is normal, 1 is reversed
         public ref float Rotation => ref Projectile.localAI[1];
         public ref float PlayerDirection => ref Projectile.ai[2];
@@ -69,7 +70,7 @@ namespace StarsAbove.Projectiles.Generics
         float distance = 0;
 
         float swingAnimationProgress;
-        float swingAnimationProgressMax = 10f;
+        private ref float swingAnimationProgressMax => ref Projectile.ai[0];
         float recoilAnimationProgress;
         float recoilAnimationProgressMax = 10f;
         double deg;
@@ -146,74 +147,62 @@ namespace StarsAbove.Projectiles.Generics
         }
         float startingPosition = 0f;
 
+        public override void OnSpawn(IEntitySource source)
+        {
+            Player player = Main.player[Projectile.owner];
+            Projectile.velocity = player.DirectionTo(Main.MouseWorld);
+            swingAnimationProgressMax = 10f;
+        }
+
+        public override bool ShouldUpdatePosition()
+        {
+            return false;
+        }
+
         private void SwingAnimation(Player projOwner)
         {
             //Remember this is activating every tick.
             if (swingAnimationProgress == 0f)
             {
-                startingPosition = MathHelper.ToDegrees((float)Math.Atan2(Main.MouseWorld.Y - projOwner.Center.Y, Main.MouseWorld.X - projOwner.Center.X)) - 180;
-                if (UseRecoil)
+                startingPosition = MathHelper.ToDegrees(Projectile.velocity.ToRotation()) - 180;
+                if (Main.myPlayer == Projectile.owner)
                 {
-                    swingAnimationProgressMax = projOwner.itemTimeMax / 2; //Half of the time spent after using the item is this animation.
-                }
-                else
-                {
-                    swingAnimationProgressMax = projOwner.itemTimeMax * 0.9f;
-                }
-                if (SwingDirection == 0)//0 is normal, 1 is reverse
-                {
-                    int projType = ProjectileType<StarsAboveSwordEffect>();
-
-                    //Projectile.NewProjectile(projOwner.GetSource_FromThis(), projOwner.MountedCenter, new Vector2(projOwner.direction, 0f), projType, 0, 0, projOwner.whoAmI, projOwner.direction, swingAnimationProgressMax, 1);
-                    int proj = Projectile.NewProjectile(projOwner.GetSource_FromThis(), projOwner.MountedCenter, new Vector2(projOwner.direction, 0f), projType, 0, 0, projOwner.whoAmI, projOwner.direction, swingAnimationProgressMax, Projectile.scale);
-                    StarsAboveSwordEffect projectile = Main.projectile[proj].ModProjectile as StarsAboveSwordEffect;
-                    projectile.backDarkColor = BackDarkColor;
-                    projectile.middleMediumColor = MiddleMediumColor;
-                    projectile.frontLightColor = FrontLightColor;
-                    projectile.scaleMulti = EffectScaleMulti;
-                    projectile.scaleAdder = EffectScaleAdder;
-                    if(DoSpin)
+                    if (UseRecoil)
                     {
-                        projectile.spin = true;
-                    }
-                    if(!CenterOnPlayer)
-                    {
-                        projectile.centerOnMouse = true;
-                    }
-                }
-                else
-                {
-                    int projType = ProjectileType<StarsAboveSwordEffect>();
-
-                    if (PlayerDirection == 1)
-                    {
-                        int proj = Projectile.NewProjectile(projOwner.GetSource_FromThis(), projOwner.MountedCenter, new Vector2(projOwner.direction, 0f), projType, 0, 0, projOwner.whoAmI, -1, swingAnimationProgressMax, Projectile.scale);
-                        StarsAboveSwordEffect projectile = Main.projectile[proj].ModProjectile as StarsAboveSwordEffect;
-                        projectile.backDarkColor = BackDarkColor;
-                        projectile.middleMediumColor = MiddleMediumColor;
-                        projectile.frontLightColor = FrontLightColor;
-                        projectile.scaleMulti = EffectScaleMulti;
-                        projectile.scaleAdder = EffectScaleAdder;
-                        if (DoSpin)
-                        {
-                            projectile.spin = true;
-                        }
+                        swingAnimationProgressMax = projOwner.itemTimeMax / 2; //Half of the time spent after using the item is this animation.
                     }
                     else
                     {
-                        int proj = Projectile.NewProjectile(projOwner.GetSource_FromThis(), projOwner.MountedCenter, new Vector2(projOwner.direction, 0f), projType, 0, 0, projOwner.whoAmI, 1, swingAnimationProgressMax, Projectile.scale);
-                        StarsAboveSwordEffect projectile = Main.projectile[proj].ModProjectile as StarsAboveSwordEffect;
+                        swingAnimationProgressMax = SwingDuration;
+                    }
+                    swingAnimationProgressMax = Math.Max(1f, swingAnimationProgressMax);
+                    Projectile.netUpdate = true;
+                    int projType = ProjectileType<StarsAboveSwordEffect>();
+                    Vector2 direction = Projectile.velocity;
+                    int proj;
+                    if (SwingDirection == 0)//0 is normal, 1 is reverse
+                    {
+                        //Projectile.NewProjectile(projOwner.GetSource_FromThis(), projOwner.MountedCenter, new Vector2(projOwner.direction, 0f), projType, 0, 0, projOwner.whoAmI, projOwner.direction, swingAnimationProgressMax, 1);
+                        proj = Projectile.NewProjectile(Projectile.GetSource_FromThis(), projOwner.MountedCenter, direction, projType, 0, 0, projOwner.whoAmI, projOwner.direction, swingAnimationProgressMax, Projectile.scale);
+                    }
+                    else if (PlayerDirection == 1)
+                    {
+                        proj = Projectile.NewProjectile(Projectile.GetSource_FromThis(), projOwner.MountedCenter, direction, projType, 0, 0, projOwner.whoAmI, -1, swingAnimationProgressMax, Projectile.scale);
+                    }
+                    else
+                    {
+                        proj = Projectile.NewProjectile(Projectile.GetSource_FromThis(), projOwner.MountedCenter, direction, projType, 0, 0, projOwner.whoAmI, 1, swingAnimationProgressMax, Projectile.scale);
+                    }
+                    if (proj >= 0 && proj < Main.maxProjectiles && Main.projectile[proj].ModProjectile is StarsAboveSwordEffect projectile)
+                    {
                         projectile.backDarkColor = BackDarkColor;
                         projectile.middleMediumColor = MiddleMediumColor;
                         projectile.frontLightColor = FrontLightColor;
                         projectile.scaleMulti = EffectScaleMulti;
                         projectile.scaleAdder = EffectScaleAdder;
-                        if (DoSpin)
-                        {
-                            projectile.spin = true;
-                        }
+                        projectile.spin = DoSpin;
+                        projectile.centerOnMouse = !CenterOnPlayer && SwingDirection == 0;
                     }
-
                 }
 
                 distance = BaseDistance;

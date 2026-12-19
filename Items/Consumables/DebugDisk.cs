@@ -97,7 +97,7 @@ namespace StarsAbove.Items.Consumables
 			Main.LocalPlayer.GetModPlayer<StarsAbovePlayer>().penthBossItemDialogue = 0;
 			Main.LocalPlayer.GetModPlayer<StarsAbovePlayer>().arbiterBossItemDialogue = 0;
 			Main.LocalPlayer.GetModPlayer<StarsAbovePlayer>().warriorBossItemDialogue = 0;
-			Main.LocalPlayer.GetModPlayer<StarsAbovePlayer>().tsukiyomiDialogue = 0;
+			Main.LocalPlayer.GetModPlayer<StarsAbovePlayer>().tsukiyomiPostBattleDialogue = 0;
 			//calamity
 			Main.LocalPlayer.GetModPlayer<StarsAbovePlayer>().desertscourgeDialogue = 0;
 			Main.LocalPlayer.GetModPlayer<StarsAbovePlayer>().crabulonDialogue = 0;

@@ -5,6 +5,8 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.Audio;
+using System;
+using StarsAbove.Systems;
 
 namespace StarsAbove.Projectiles.Summon.HollowheartAlbion
 {
@@ -13,19 +15,20 @@ namespace StarsAbove.Projectiles.Summon.HollowheartAlbion
         public override void SetStaticDefaults()
         {
             // DisplayName.SetDefault("Hollowheart Albion");     //The English name of the projectile
+            ProjectileID.Sets.MinionShot[Projectile.type] = true;
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 15;    //The length of old position to be recorded
             ProjectileID.Sets.TrailingMode[Projectile.type] = 0;        //The recording mode
         }
 
         public override void SetDefaults()
         {
-            Projectile.damage = 250;
+            Projectile.DamageType = DamageClass.Summon;
             Projectile.width = 54;               //The width of projectile hitbox
             Projectile.height = 60;              //The height of projectile hitbox
             Projectile.aiStyle = 1;             //The ai style of the projectile, please reference the source code of Terraria
             Projectile.friendly = true;         //Can the projectile deal damage to enemies?
             Projectile.hostile = false;         //Can the projectile deal damage to the player?
-            Projectile.minion = true;           //Is the projectile shoot by a ranged weapon?
+            Projectile.minion = false;           //Is the projectile shoot by a ranged weapon?
             Projectile.penetrate = 1;           //How many monsters the projectile can penetrate. (OnTileCollide below also decrements penetrate for bounces as well)
             Projectile.timeLeft = 600;          //The live time for the projectile (60 = 1 second, so 600 is 10 seconds)
             Projectile.alpha = 255;             //The transparency of the projectile, 255 for completely transparent. (aiStyle 1 quickly fades the projectile in) Make sure to delete this if you aren't using an aiStyle that fades in. You'll wonder why your projectile is invisible.
@@ -62,8 +65,30 @@ namespace StarsAbove.Projectiles.Summon.HollowheartAlbion
             return false;
         }
 
+        bool firstSpawn = true;
         public override void AI()
         {
+            if (firstSpawn && !Main.dedServ)
+            {
+                firstSpawn = false;
+                float rotation = (-Projectile.velocity).ToRotation();//Aim towards mouse
+                for (int d = 0; d < 25; d++)
+                {
+                    float Speed2 = Main.rand.NextFloat(10, 18);  //projectile speed
+                    Vector2 perturbedSpeed = new Vector2((float)((Math.Cos(rotation) * Speed2) * -1), (float)((Math.Sin(rotation) * Speed2) * -1)).RotatedByRandom(MathHelper.ToRadians(15)); // 30 degree spread.
+                    int dustIndex = Dust.NewDust(Projectile.Center, 0, 0, 219, perturbedSpeed.X, perturbedSpeed.Y, 150, default(Color), 1f);
+                    Main.dust[dustIndex].noGravity = true;
+                }//Dust
+                for (int d = 0; d < 45; d++)
+                {
+                    float Speed3 = Main.rand.NextFloat(8, 14);  //projectile speed
+                    Vector2 perturbedSpeed = new Vector2((float)((Math.Cos(rotation) * Speed3) * -1), (float)((Math.Sin(rotation) * Speed3) * -1)).RotatedByRandom(MathHelper.ToRadians(60)); // 30 degree spread.
+                    int dustIndex = Dust.NewDust(Projectile.Center, 0, 0, 86, perturbedSpeed.X, perturbedSpeed.Y, 150, default(Color), 2f);
+                    Main.dust[dustIndex].noGravity = true;
+                }//Dust
+
+                SoundEngine.PlaySound(StarsAboveAudio.SFX_AlbionBlast, Main.player[Projectile.owner].Center);
+            }
             Projectile.netUpdate = true;
             for (int d = 0; d < 2; d++)
             {

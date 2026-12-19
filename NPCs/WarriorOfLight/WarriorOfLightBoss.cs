@@ -32,8 +32,6 @@ namespace StarsAbove.NPCs.WarriorOfLight
 
 	public class WarriorOfLightBoss : ModNPC
     {
-        public static bool disableBossVoiceLines = true;
-
         public int AttackTimer = 120;
 
 		private enum Frame
@@ -115,7 +113,9 @@ namespace StarsAbove.NPCs.WarriorOfLight
 			//NPC.DeathSound = SoundID.NPCDeath52;
 
 
-			Music = MusicLoader.GetMusicSlot(Mod, "Sounds/Music/Boss/WarriorOfLight/ToTheEdgeInstrumental");
+			Music = ModContent.GetInstance<StarsAboveConfigClient>().LegacyWarriorOfLight
+				? MusicLoader.GetMusicSlot(Mod, "Sounds/Music/Boss/WarriorOfLight/ToTheEdgeInstrumental")
+				: MusicLoader.GetMusicSlot(Mod, "Sounds/Music/Boss/BeastsOfNoNationLooped");
 			SpawnModBiomes = new int[1] { ModContent.GetInstance<Biomes.SeaOfStarsBiome>().Type };
 			NPC.netAlways = true;
 		}
@@ -183,11 +183,19 @@ namespace StarsAbove.NPCs.WarriorOfLight
 
 			base.BossLoot(ref name, ref potionType);
         }
+		internal static void PlayVoice(SoundStyle voice, Vector2? position)
+		{
+			if (!Main.dedServ && ModContent.GetInstance<StarsAboveConfigClient>().LegacyWarriorOfLight)
+			{
+				SoundEngine.PlaySound(voice, position);
+			}
+		}
+
         public override bool CheckDead()
 		{
 			if (NPC.ai[0] != (float)ActionState.Dying) //If the boss is defeated, but the death animation hasn't played yet, play the death animation.
 			{
-                if(!disableBossVoiceLines)SoundEngine.PlaySound(StarsAboveAudio.WarriorOfLight_YouStillStand, NPC.Center);
+				PlayVoice(StarsAboveAudio.WarriorOfLight_YouStillStand, NPC.Center);
 
 				NPC.ai[0] = (float)ActionState.Dying; //Flag boss as "dying"
 				NPC.damage = 0; //Disable contact damage
@@ -217,6 +225,7 @@ namespace StarsAbove.NPCs.WarriorOfLight
 
                 return;
             }
+			BossVisuals();
             switch (AI_State)
             {
                 case (float)ActionState.Spawning:
@@ -572,18 +581,21 @@ namespace StarsAbove.NPCs.WarriorOfLight
 
 			}
 
-			BossVisuals();
 			//DrawOffsetY = MathHelper.Lerp(-10, 10, EaseHelper.Pulse(NPC.localAI[0]));
 		}
 		private void BossVisuals()
         {
-			if (NPC.localAI[1] != 0)
+			if (AI_RotationNumber >= 17)
 			{
-				Music = MusicLoader.GetMusicSlot(Mod, "Sounds/Music/Boss/WarriorOfLight/ToTheEdge");
+				Music = ModContent.GetInstance<StarsAboveConfigClient>().LegacyWarriorOfLight
+					? MusicLoader.GetMusicSlot(Mod, "Sounds/Music/Boss/WarriorOfLight/ToTheEdge")
+					: MusicLoader.GetMusicSlot(Mod, "Sounds/Music/Boss/BeastsOfNoNationReflectionRemix");
 			}
 			else
 			{
-				Music = MusicLoader.GetMusicSlot(Mod, "Sounds/Music/Boss/WarriorOfLight/ToTheEdgeInstrumental");
+				Music = ModContent.GetInstance<StarsAboveConfigClient>().LegacyWarriorOfLight
+					? MusicLoader.GetMusicSlot(Mod, "Sounds/Music/Boss/WarriorOfLight/ToTheEdgeInstrumental")
+					: MusicLoader.GetMusicSlot(Mod, "Sounds/Music/Boss/BeastsOfNoNationLooped");
 			}
 		}
         private void FindTargetPlayer()

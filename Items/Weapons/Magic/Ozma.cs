@@ -46,7 +46,7 @@ namespace StarsAbove.Items.Weapons.Magic
 
 		public override void SetDefaults()
 		{
-			Item.damage = 139;
+			Item.damage = 195;
             Item.DamageType = ModContent.GetInstance<Systems.MysticDamageClass>();
             Item.width = 130;            //Weapon's texture's width
 			Item.height = 130;           //Weapon's texture's height
@@ -121,7 +121,7 @@ namespace StarsAbove.Items.Weapons.Magic
 									Item.damage,
 									2f,
 									player.whoAmI);
-					player.AddBuff(BuffType<FinaleDescendsCooldown>(), 7200);
+					player.AddBuff(BuffType<FinaleDescendsCooldown>(), 3600);
                 }
 				else
                 {

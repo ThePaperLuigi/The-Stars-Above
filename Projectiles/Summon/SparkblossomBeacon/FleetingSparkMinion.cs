@@ -98,7 +98,8 @@ namespace StarsAbove.Projectiles.Summon.SparkblossomBeacon
                     Vector2 direction = Vector2.Normalize(targetCenter - Projectile.Center);
                     Vector2 velocity = direction * launchSpeed;
 
-                    int index = Projectile.NewProjectile(Projectile.GetSource_FromThis(), position.X, position.Y, velocity.X, velocity.Y, type, (int)(Projectile.damage * damageBonus), 0f, owner.whoAmI);
+                    int index = Projectile.NewProjectile(Projectile.GetSource_FromThis(), position.X, position.Y, velocity.X, velocity.Y, type, (int)(Projectile.originalDamage * damageBonus), 0f, owner.whoAmI);
+                    Main.projectile[index].DamageType = Projectile.DamageType;
                     Projectile.alpha = 255;
                     Projectile.scale = 0;
                     Projectile.ai[1] = Main.rand.Next(0, 360);
@@ -130,9 +131,6 @@ namespace StarsAbove.Projectiles.Summon.SparkblossomBeacon
                         damageBonus = 1;
 
                     }
-
-                    Main.projectile[index].originalDamage = Projectile.damage;
-
                 }
             }
             Projectile.ai[0]++;

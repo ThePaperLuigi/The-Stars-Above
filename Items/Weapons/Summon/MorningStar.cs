@@ -91,13 +91,15 @@ namespace StarsAbove.Items.Weapons.Summon
 				
 				
 
+				StarsAboveGlobalItem.ApplyWeaponDamage(Item, player, out int originalDamage, out DamageClass damageType);
 				if (player.GetModPlayer<WeaponPlayer>().activeMinions + 3 <= player.maxMinions)
 				{
 					player.AddBuff(BuffType<Buffs.Summon.MorningStar.AlucardSwordBuff3>(), 2);
 
 
-					int index = Projectile.NewProjectile(player.GetSource_FromThis(), player.Center, Vector2.Zero, ProjectileType<AlucardSword3>(), player.GetWeaponDamage(player.HeldItem), 4, player.whoAmI, 0f);
-					Main.projectile[index].originalDamage = player.GetWeaponDamage(player.HeldItem);
+					int index = Projectile.NewProjectile(player.GetSource_FromThis(), player.Center, Vector2.Zero, ProjectileType<AlucardSword3>(), originalDamage, 4, player.whoAmI, 0f);
+					Main.projectile[index].originalDamage = originalDamage;
+					Main.projectile[index].DamageType = damageType;
 
 				}
 				if (player.GetModPlayer<WeaponPlayer>().activeMinions + 2 == player.maxMinions)
@@ -106,8 +108,9 @@ namespace StarsAbove.Items.Weapons.Summon
 
 					player.AddBuff(BuffType<Buffs.Summon.MorningStar.AlucardSwordBuff2>(), 2);
 
-					int index1 = Projectile.NewProjectile(player.GetSource_FromThis(), player.Center, Vector2.Zero, ProjectileType<AlucardSword2>(), player.GetWeaponDamage(player.HeldItem), 4, player.whoAmI, 0f);
-					Main.projectile[index1].originalDamage = player.GetWeaponDamage(player.HeldItem);
+					int index1 = Projectile.NewProjectile(player.GetSource_FromThis(), player.Center, Vector2.Zero, ProjectileType<AlucardSword2>(), originalDamage, 4, player.whoAmI, 0f);
+					Main.projectile[index1].originalDamage = originalDamage;
+					Main.projectile[index1].DamageType = damageType;
 
 				}
 				if (player.GetModPlayer<WeaponPlayer>().activeMinions + 1 == player.maxMinions)
@@ -115,8 +118,9 @@ namespace StarsAbove.Items.Weapons.Summon
 					//if (Main.netMode != NetmodeID.Server){Main.NewText(Language.GetTextValue($"Tried 1"), 250, 100, 247);}
 
 					player.AddBuff(BuffType<Buffs.Summon.MorningStar.AlucardSwordBuff1>(), 2);
-					int index2 = Projectile.NewProjectile(player.GetSource_FromThis(), player.Center, Vector2.Zero, ProjectileType<AlucardSword1>(), player.GetWeaponDamage(player.HeldItem), 4, player.whoAmI, 0f);
-					Main.projectile[index2].originalDamage = player.GetWeaponDamage(player.HeldItem);
+					int index2 = Projectile.NewProjectile(player.GetSource_FromThis(), player.Center, Vector2.Zero, ProjectileType<AlucardSword1>(), originalDamage, 4, player.whoAmI, 0f);
+					Main.projectile[index2].originalDamage = originalDamage;
+					Main.projectile[index2].DamageType = damageType;
 
 				}
 
